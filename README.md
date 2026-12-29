@@ -3,6 +3,7 @@
 《三国志·战略版》非官方玩家研究工具：一边是可逐字段标记/评论的 Wiki，一边是社区拆解模型的确定性战斗沙盘。
 
 - 站点：<https://sgs.liulesi.cc/> · 备用短链：<https://sg.liulesi.cc/>（同一站点）
+- GitHub：<https://github.com/odysliu/san_sim>
 - 源码只读镜像（Git dumb HTTP）：<https://sgs.liulesi.cc/git/sangoku-sim.git>。克隆用 `git -c http.version=HTTP/1.1 clone https://sg.liulesi.cc/git/sangoku-sim.git`（Cloudflare HTTP/2 上 Git 的 dumb clone 会卡，显式 HTTP/1.1 可通；见 `deploy/DEPLOYMENT.md`）。
 - 首轮战报（5 路 × 10 场）：<https://sgs.liulesi.cc/results>
 - 资料质量与缺口：<https://sgs.liulesi.cc/data>
@@ -31,6 +32,18 @@
 
 未发生歼灭的场次，引擎按 8 回合结束时的剩余兵力判胜；页面同时单列歼灭次数，不把“判胜”说成歼灭。
 
+
+## 第二阶段 · Windows DSH CUA 工作流
+
+用户选择：**只做 Windows DSH 的 CUA 工作流**，不交独立 exe（2026-12-29）。入口文档：[docs/WINDOWS_CUA.md](docs/WINDOWS_CUA.md)，项目 skill：[.agents/skills/san-sim-cua/SKILL.md](.agents/skills/san-sim-cua/SKILL.md)。
+
+- 目标客户端：官方 PC 客户端 `S3Client.exe`（EJOY2DX，可伸缩非全屏窗口）。公开社区实测称其只有顶层窗口、没有内部 UIA 控件；真机先用 `probeGame` 复核。
+- 语义：`cua/san_sim_cua.mjs` + 项目 skill + 任务模板（`cua/tasks/00_probe.md` → 尚书台 → 武将名鉴 → 联盟战报搜索 → 详细战报）。
+- 数据：`cua/targets.json` 由质量报告生成 87 武将 / 132 战法 / 44 特技等缺失目标；`cua/game-map.json` 的公开攻略 hints 标为未验证，只有真机 `verified:true` 的证据边才能进入 `pages/edges`。
+- 安全：只读导航直接允许；`cua/action-policy.json -> reversibleWhitelist` 当前为空；充值/抽卡/聊天/发兵/征兵/删除等明确禁止。证据包写 `cua/evidence/<runId>/`，默认被 gitignore、不自动上传。
+- Windows 11 x64 + DSH Computer Use（官方建议 PTC 模式；`cua_run_code` 也可）；不支持 WSL。应用授权、UAC、管理员权限都会拦，不能绕。
+- 首次探测从 `cua/tasks/00_probe.md` 开始，**不点击**；无截图证据不要猜菜单路径。
+
 ## 口径
 
 - **资料主快照**：三略库 SLGSIM，陆服简体，2026-12-02（257 武将 / 417 战法 / 111 装备特技 / 63 军师技 / 1336 推荐阵容）。每条记录保留原始页 URL 与采集时间。
@@ -48,7 +61,7 @@
 npm install
 npm run build          # 重跑 50 场 → 合并资料 → vite build
 npm start              # http://127.0.0.1:8794 （需先 build）
-npm test               # 15 项数据/模拟/评论 API 回归测试
+npm test               # 19 项数据/模拟/评论/CUA helper 回归测试
 npm run typecheck
 ```
 

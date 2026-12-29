@@ -7,13 +7,14 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5178",
     "build": "npm run data && vite build",
-    "data": "node scripts/simulate.mjs && node scripts/build-data.mjs",
-    "data:build": "node scripts/build-data.mjs",
+    "data": "node scripts/simulate.mjs && node scripts/build-data.mjs && node scripts/build-cua-targets.mjs",
+    "data:build": "node scripts/build-data.mjs && node scripts/build-cua-targets.mjs",
     "data:simulate": "node scripts/simulate.mjs",
     "collect": "python3 scripts/collect_slgsim.py --out data/raw/slgsim-2026-12-02",
     "start": "node server/index.mjs",
     "test": "node --test tests/*.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "data:cua-targets": "node scripts/build-cua-targets.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

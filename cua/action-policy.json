@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29",
+  "mode": "readonly_plus_reversible_whitelist",
+  "meaning": "用户选了“只读 + 可逆玩法操作”。只读导航可做；具体可逆玩法动作必须在 reversibleWhitelist 中逐类列出并获批，否则不得执行。",
+  "allowWithoutExtraConfirmation": [
+    "window probe / capabilities / screenshot / accessibility-tree read",
+    "click visible navigation labels, tabs, cards and buttons that only change the viewed page",
+    "expand or collapse a card/row; open or close a dialog",
+    "scroll a list; go back one screen",
+    "type a literal search keyword into a visibly verified search field (never into chat)",
+    "choose a filter option and confirm the filter",
+    "open a battle report list or its detail page; read text; take screenshots"
+  ],
+  "reversibleWhitelist": [],
+  "explicitlyForbidden": [
+    "充值、购买、兑换、任何花费元宝/金铢/玉璧或人民币的操作",
+    "招募、抽卡、求贤、典藏/卡包、招募相关的确认",
+    "发送聊天、世界/同盟/私聊消息、邮件、好友申请、同意/拒绝他人申请",
+    "创建/解散/转让同盟，审批入盟，盟标/告示修改",
+    "发兵、出征、驻守、扫荡、打野、练兵、演武、战斗结算、征兵、城建升级、委任/卸任",
+    "删除邮件、删除好友、放弃土地、退出/解散队伍、迁移主城、任何不可逆删除",
+    "输入密码、验证码、密钥、账号密码或任何凭据"
+  ],
+  "howToAddReversibleAction": "先向用户说明动作名称、点击位置、会消耗什么/是否可逆；得到明确同意后把动作 id 加入 reversibleWhitelist 并 git commit。只做该白名单项，不扩大到同类其他按钮。"
+}

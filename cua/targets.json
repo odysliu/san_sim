@@ -1,0 +1,2703 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-29T14:43:19.891Z",
+  "source": "public/data/wiki.json",
+  "wikiVersion": "phase1-2026-12-29",
+  "purpose": "Windows DSH CUA 用最少的聊天操作，优先核对/补全这些缺失字段；不要在未看真机截图前相信任何路径提示。",
+  "counts": {
+    "generalTargets": 87,
+    "tacticTargets": 132,
+    "equipmentTargets": 44,
+    "missingAvatars": 23,
+    "teamsWithMissingFields": 1004
+  },
+  "generalTargets": [
+    {
+      "name": "SP·公孙瓒",
+      "displayName": "SP公孙瓒",
+      "id": "sp-公孙瓒",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 6,
+      "season": "PK",
+      "wiki": "https://sg.liulesi.cc/generals/sp-%E5%85%AC%E5%AD%99%E7%93%92",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/sp-%E5%85%AC%E5%AD%99%E7%93%92/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "SP·潘凤",
+      "displayName": "SP潘凤",
+      "id": "sp-潘凤",
+      "faction": "汉",
+      "rarity": 5,
+      "cost": 5,
+      "season": "PK",
+      "wiki": "https://sg.liulesi.cc/generals/sp-%E6%BD%98%E5%87%A4",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/sp-%E6%BD%98%E5%87%A4/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "丁原",
+      "displayName": "丁原",
+      "id": "丁原",
+      "faction": "汉",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E4%B8%81%E5%8E%9F",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E4%B8%81%E5%8E%9F/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "严畯",
+      "displayName": "严畯",
+      "id": "严畯",
+      "faction": "吴",
+      "rarity": 2,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E4%B8%A5%E7%95%AF",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E4%B8%A5%E7%95%AF/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "何进",
+      "displayName": "何进",
+      "id": "何进",
+      "faction": "汉",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E4%BD%95%E8%BF%9B",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E4%BD%95%E8%BF%9B/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "傅士仁",
+      "displayName": "傅士仁",
+      "id": "傅士仁",
+      "faction": "蜀",
+      "rarity": 3,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%82%85%E5%A3%AB%E4%BB%81",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%82%85%E5%A3%AB%E4%BB%81/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "全琮",
+      "displayName": "全琮",
+      "id": "全琮",
+      "faction": "吴",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%85%A8%E7%90%AE",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%85%A8%E7%90%AE/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "军士",
+      "displayName": "军士",
+      "id": "军士",
+      "faction": "群",
+      "rarity": 1,
+      "cost": 2,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%86%9B%E5%A3%AB",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%86%9B%E5%A3%AB/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "刘岱",
+      "displayName": "刘岱",
+      "id": "刘岱",
+      "faction": "汉",
+      "rarity": 4,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%88%98%E5%B2%B1",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%88%98%E5%B2%B1/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "刘巴",
+      "displayName": "刘巴",
+      "id": "刘巴",
+      "faction": "蜀",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%88%98%E5%B7%B4",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%88%98%E5%B7%B4/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "刘焉",
+      "displayName": "刘焉",
+      "id": "刘焉",
+      "faction": "汉",
+      "rarity": 5,
+      "cost": 6,
+      "season": "PK",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%88%98%E7%84%89",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%88%98%E7%84%89/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "刘璋",
+      "displayName": "刘璋",
+      "id": "刘璋",
+      "faction": "汉",
+      "rarity": 4,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%88%98%E7%92%8B",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%88%98%E7%92%8B/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "刘禅",
+      "displayName": "刘禅",
+      "id": "刘禅",
+      "faction": "蜀",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%88%98%E7%A6%85",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%88%98%E7%A6%85/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "刘繇",
+      "displayName": "刘繇",
+      "id": "刘繇",
+      "faction": "汉",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%88%98%E7%B9%87",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%88%98%E7%B9%87/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "刘虞",
+      "displayName": "刘虞",
+      "id": "刘虞",
+      "faction": "汉",
+      "rarity": 4,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%88%98%E8%99%9E",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%88%98%E8%99%9E/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "华歆",
+      "displayName": "华歆",
+      "id": "华歆",
+      "faction": "魏",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%8D%8E%E6%AD%86",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%8D%8E%E6%AD%86/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "卞喜",
+      "displayName": "卞喜",
+      "id": "卞喜",
+      "faction": "魏",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%8D%9E%E5%96%9C",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%8D%9E%E5%96%9C/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "向宠",
+      "displayName": "向宠",
+      "id": "向宠",
+      "faction": "蜀",
+      "rarity": 3,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%90%91%E5%AE%A0",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%90%91%E5%AE%A0/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "向朗",
+      "displayName": "向朗",
+      "id": "向朗",
+      "faction": "蜀",
+      "rarity": 2,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%90%91%E6%9C%97",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%90%91%E6%9C%97/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "吕虔",
+      "displayName": "吕虔",
+      "id": "吕虔",
+      "faction": "魏",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%90%95%E8%99%94",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%90%95%E8%99%94/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "吴懿",
+      "displayName": "吴懿",
+      "id": "吴懿",
+      "faction": "蜀",
+      "rarity": 3,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%90%B4%E6%87%BF",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%90%B4%E6%87%BF/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "城卫",
+      "displayName": "城卫",
+      "id": "城卫",
+      "faction": "群",
+      "rarity": 1,
+      "cost": 2,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%9F%8E%E5%8D%AB",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%9F%8E%E5%8D%AB/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "夏侯恩",
+      "displayName": "夏侯恩",
+      "id": "夏侯恩",
+      "faction": "魏",
+      "rarity": 3,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%A4%8F%E4%BE%AF%E6%81%A9",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%A4%8F%E4%BE%AF%E6%81%A9/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "孔伷",
+      "displayName": "孔伷",
+      "id": "孔伷",
+      "faction": "汉",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%AD%94%E4%BC%B7",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%AD%94%E4%BC%B7/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "孙乾",
+      "displayName": "孙乾",
+      "id": "孙乾",
+      "faction": "蜀",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%AD%99%E4%B9%BE",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%AD%99%E4%B9%BE/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "孙皓",
+      "displayName": "孙皓",
+      "id": "孙皓",
+      "faction": "吴",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%AD%99%E7%9A%93",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%AD%99%E7%9A%93/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "孙静",
+      "displayName": "孙静",
+      "id": "孙静",
+      "faction": "吴",
+      "rarity": 2,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%AD%99%E9%9D%99",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%AD%99%E9%9D%99/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "宋宪",
+      "displayName": "宋宪",
+      "id": "宋宪",
+      "faction": "群",
+      "rarity": 3,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%AE%8B%E5%AE%AA",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%AE%8B%E5%AE%AA/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "张允",
+      "displayName": "张允",
+      "id": "张允",
+      "faction": "汉",
+      "rarity": 4,
+      "cost": 5,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%BC%A0%E5%85%81",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%BC%A0%E5%85%81/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "张宝",
+      "displayName": "张宝",
+      "id": "张宝",
+      "faction": "群",
+      "rarity": 4,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%BC%A0%E5%AE%9D",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%BC%A0%E5%AE%9D/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "张杨",
+      "displayName": "张杨",
+      "id": "张杨",
+      "faction": "汉",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%BC%A0%E6%9D%A8",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%BC%A0%E6%9D%A8/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "张梁",
+      "displayName": "张梁",
+      "id": "张梁",
+      "faction": "群",
+      "rarity": 4,
+      "cost": 5,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%BC%A0%E6%A2%81",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%BC%A0%E6%A2%81/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "张邈",
+      "displayName": "张邈",
+      "id": "张邈",
+      "faction": "汉",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E5%BC%A0%E9%82%88",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E5%BC%A0%E9%82%88/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "曹休",
+      "displayName": "曹休",
+      "id": "曹休",
+      "faction": "魏",
+      "rarity": 3,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%9B%B9%E4%BC%91",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%9B%B9%E4%BC%91/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "曹昂",
+      "displayName": "曹昂",
+      "id": "曹昂",
+      "faction": "魏",
+      "rarity": 2,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%9B%B9%E6%98%82",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%9B%B9%E6%98%82/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "曹真",
+      "displayName": "曹真",
+      "id": "曹真",
+      "faction": "魏",
+      "rarity": 4,
+      "cost": 5,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%9B%B9%E7%9C%9F",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%9B%B9%E7%9C%9F/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "朱然",
+      "displayName": "朱然",
+      "id": "朱然",
+      "faction": "吴",
+      "rarity": 3,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%9C%B1%E7%84%B6",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%9C%B1%E7%84%B6/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "步练师",
+      "displayName": "步练师",
+      "id": "步练师",
+      "faction": "吴",
+      "rarity": 4,
+      "cost": 6,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%AD%A5%E7%BB%83%E5%B8%88",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%AD%A5%E7%BB%83%E5%B8%88/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "步骘",
+      "displayName": "步骘",
+      "id": "步骘",
+      "faction": "吴",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%AD%A5%E9%AA%98",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%AD%A5%E9%AA%98/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "死士",
+      "displayName": "死士",
+      "id": "死士",
+      "faction": "群",
+      "rarity": 1,
+      "cost": 2,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%AD%BB%E5%A3%AB",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%AD%BB%E5%A3%AB/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "毛玠",
+      "displayName": "毛玠",
+      "id": "毛玠",
+      "faction": "魏",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%AF%9B%E7%8E%A0",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%AF%9B%E7%8E%A0/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "淳于琼",
+      "displayName": "淳于琼",
+      "id": "淳于琼",
+      "faction": "汉",
+      "rarity": 4,
+      "cost": 5,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%B7%B3%E4%BA%8E%E7%90%BC",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%B7%B3%E4%BA%8E%E7%90%BC/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "游骑",
+      "displayName": "游骑",
+      "id": "游骑",
+      "faction": "群",
+      "rarity": 1,
+      "cost": 2,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%B8%B8%E9%AA%91",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%B8%B8%E9%AA%91/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "潘凤",
+      "displayName": "潘凤",
+      "id": "潘凤",
+      "faction": "群",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%BD%98%E5%87%A4",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%BD%98%E5%87%A4/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "潘濬",
+      "displayName": "潘濬",
+      "id": "潘濬",
+      "faction": "吴",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E6%BD%98%E6%BF%AC",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E6%BD%98%E6%BF%AC/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "王允",
+      "displayName": "王允",
+      "id": "王允",
+      "faction": "汉",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E7%8E%8B%E5%85%81",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E7%8E%8B%E5%85%81/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "皇甫嵩",
+      "displayName": "皇甫嵩",
+      "id": "皇甫嵩",
+      "faction": "汉",
+      "rarity": 4,
+      "cost": 5,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E7%9A%87%E7%94%AB%E5%B5%A9",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E7%9A%87%E7%94%AB%E5%B5%A9/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "程秉",
+      "displayName": "程秉",
+      "id": "程秉",
+      "faction": "吴",
+      "rarity": 2,
+      "cost": 5,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E7%A8%8B%E7%A7%89",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E7%A8%8B%E7%A7%89/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "糜芳",
+      "displayName": "糜芳",
+      "id": "糜芳",
+      "faction": "蜀",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E7%B3%9C%E8%8A%B3",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E7%B3%9C%E8%8A%B3/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "胡质",
+      "displayName": "胡质",
+      "id": "胡质",
+      "faction": "魏",
+      "rarity": 2,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%83%A1%E8%B4%A8",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%83%A1%E8%B4%A8/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "董厥",
+      "displayName": "董厥",
+      "id": "董厥",
+      "faction": "蜀",
+      "rarity": 2,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%91%A3%E5%8E%A5",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%91%A3%E5%8E%A5/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "董承",
+      "displayName": "董承",
+      "id": "董承",
+      "faction": "汉",
+      "rarity": 2,
+      "cost": 5,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%91%A3%E6%89%BF",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%91%A3%E6%89%BF/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "董昭",
+      "displayName": "董昭",
+      "id": "董昭",
+      "faction": "魏",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%91%A3%E6%98%AD",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%91%A3%E6%98%AD/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "虞翻",
+      "displayName": "虞翻",
+      "id": "虞翻",
+      "faction": "吴",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%99%9E%E7%BF%BB",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%99%9E%E7%BF%BB/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "许贡",
+      "displayName": "许贡",
+      "id": "许贡",
+      "faction": "汉",
+      "rarity": 4,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%AE%B8%E8%B4%A1",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%AE%B8%E8%B4%A1/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "诸葛瑾",
+      "displayName": "诸葛瑾",
+      "id": "诸葛瑾",
+      "faction": "吴",
+      "rarity": 4,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%AF%B8%E8%91%9B%E7%91%BE",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%AF%B8%E8%91%9B%E7%91%BE/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "诸葛瞻",
+      "displayName": "诸葛瞻",
+      "id": "诸葛瞻",
+      "faction": "蜀",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%AF%B8%E8%91%9B%E7%9E%BB",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%AF%B8%E8%91%9B%E7%9E%BB/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "谯周",
+      "displayName": "谯周",
+      "id": "谯周",
+      "faction": "蜀",
+      "rarity": 2,
+      "cost": 5,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%B0%AF%E5%91%A8",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%B0%AF%E5%91%A8/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "费诗",
+      "displayName": "费诗",
+      "id": "费诗",
+      "faction": "蜀",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%B4%B9%E8%AF%97",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%B4%B9%E8%AF%97/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "车冑",
+      "displayName": "车冑",
+      "id": "车冑",
+      "faction": "魏",
+      "rarity": 3,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E8%BD%A6%E5%86%91",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E8%BD%A6%E5%86%91/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "邓芝",
+      "displayName": "邓芝",
+      "id": "邓芝",
+      "faction": "蜀",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E9%82%93%E8%8A%9D",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E9%82%93%E8%8A%9D/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "阚泽",
+      "displayName": "阚泽",
+      "id": "阚泽",
+      "faction": "吴",
+      "rarity": 3,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E9%98%9A%E6%B3%BD",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E9%98%9A%E6%B3%BD/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "陶谦",
+      "displayName": "陶谦",
+      "id": "陶谦",
+      "faction": "汉",
+      "rarity": 3,
+      "cost": 4,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E9%99%B6%E8%B0%A6",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E9%99%B6%E8%B0%A6/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "魏攸",
+      "displayName": "魏攸",
+      "id": "魏攸",
+      "faction": "汉",
+      "rarity": 2,
+      "cost": 3,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E9%AD%8F%E6%94%B8",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E9%AD%8F%E6%94%B8/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "鲍信",
+      "displayName": "鲍信",
+      "id": "鲍信",
+      "faction": "汉",
+      "rarity": 4,
+      "cost": 5,
+      "season": "S1",
+      "wiki": "https://sg.liulesi.cc/generals/%E9%B2%8D%E4%BF%A1",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/generals/%E9%B2%8D%E4%BF%A1/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "无双曹丕",
+      "displayName": "无双曹丕",
+      "id": "sg-wushuang-caopi",
+      "faction": "魏",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-wushuang-caopi",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "无双吕玲绮",
+      "displayName": "无双吕玲绮",
+      "id": "sg-wushuang-lvlingqi",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-wushuang-lvlingqi",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "无双星彩",
+      "displayName": "无双星彩",
+      "id": "sg-wushuang-xingcai",
+      "faction": "蜀",
+      "rarity": 5,
+      "cost": 6,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-wushuang-xingcai",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "无双关平",
+      "displayName": "无双关平",
+      "id": "sg-wushuang-guanping",
+      "faction": "蜀",
+      "rarity": 5,
+      "cost": 6,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-wushuang-guanping",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "无双大乔",
+      "displayName": "无双大乔",
+      "id": "sg-wushuang-daqiao",
+      "faction": "吴",
+      "rarity": 5,
+      "cost": 6,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-wushuang-daqiao",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "无双朱然",
+      "displayName": "无双朱然",
+      "id": "sg-wushuang-zhuran",
+      "faction": "吴",
+      "rarity": 5,
+      "cost": 6,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-wushuang-zhuran",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "无双甄姬",
+      "displayName": "无双甄姬",
+      "id": "sg-wushuang-zhenji",
+      "faction": "魏",
+      "rarity": 5,
+      "cost": 5,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-wushuang-zhenji",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "无双小乔",
+      "displayName": "无双小乔",
+      "id": "sg-wushuang-xiaoqiao",
+      "faction": "吴",
+      "rarity": 5,
+      "cost": 5,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-wushuang-xiaoqiao",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "张氏",
+      "displayName": "张氏",
+      "id": "sg-zhangshi",
+      "faction": "蜀",
+      "rarity": 5,
+      "cost": 4,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-zhangshi",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "沈姮",
+      "displayName": "沈姮",
+      "id": "sg-duwei-shenheng",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-shenheng",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "秦溪",
+      "displayName": "秦溪",
+      "id": "sg-duwei-qinxi",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-qinxi",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "柳沁",
+      "displayName": "柳沁",
+      "id": "sg-duwei-liuqin",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-liuqin",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "萧芷",
+      "displayName": "萧芷",
+      "id": "sg-duwei-xiaozhi",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-xiaozhi",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "陈翊",
+      "displayName": "陈翊",
+      "id": "sg-duwei-chenyi",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-chenyi",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "周劭",
+      "displayName": "周劭",
+      "id": "sg-duwei-zhoushao",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-zhoushao",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "陈熙",
+      "displayName": "陈熙",
+      "id": "sg-duwei-chenxi",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-chenxi",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "苏信",
+      "displayName": "苏信",
+      "id": "sg-duwei-suxin",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-suxin",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "皇甫宏",
+      "displayName": "皇甫宏",
+      "id": "sg-duwei-huangfuhong",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-huangfuhong",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "徐彦",
+      "displayName": "徐彦",
+      "id": "sg-duwei-xuyan",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-xuyan",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "杨琪",
+      "displayName": "杨琪",
+      "id": "sg-duwei-yangqi",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-yangqi",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "马禅",
+      "displayName": "马禅",
+      "id": "sg-duwei-machan",
+      "faction": "群",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-duwei-machan",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "40Y吕布",
+      "displayName": "40Y吕布",
+      "id": "sg-y40-lvbu",
+      "faction": "汉",
+      "rarity": 5,
+      "cost": 7,
+      "season": "模拟快照补充",
+      "wiki": "https://sg.liulesi.cc/generals/sg-y40-lvbu",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    }
+  ],
+  "tacticTargets": [
+    {
+      "name": "七步成诗",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E4%B8%83%E6%AD%A5%E6%88%90%E8%AF%97-26024",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E4%B8%83%E6%AD%A5%E6%88%90%E8%AF%97-26024/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "不战蚀谋",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E4%B8%8D%E6%88%98%E8%9A%80%E8%B0%8B-26505",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E4%B8%8D%E6%88%98%E8%9A%80%E8%B0%8B-26505/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "乌巢遗恨",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E4%B9%8C%E5%B7%A2%E9%81%97%E6%81%A8-20867",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E4%B9%8C%E5%B7%A2%E9%81%97%E6%81%A8-20867/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "争分夺秒",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E4%BA%89%E5%88%86%E5%A4%BA%E7%A7%92-26049",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E4%BA%89%E5%88%86%E5%A4%BA%E7%A7%92-26049/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "五谷丰登",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E4%BA%94%E8%B0%B7%E4%B8%B0%E7%99%BB-26017",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E4%BA%94%E8%B0%B7%E4%B8%B0%E7%99%BB-26017/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "仓廪丰实",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E4%BB%93%E5%BB%AA%E4%B8%B0%E5%AE%9E-22006",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E4%BB%93%E5%BB%AA%E4%B8%B0%E5%AE%9E-22006/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "先驱陷阵",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%85%88%E9%A9%B1%E9%99%B7%E9%98%B5-26507",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%85%88%E9%A9%B1%E9%99%B7%E9%98%B5-26507/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "克遵画一",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%85%8B%E9%81%B5%E7%94%BB%E4%B8%80-26010",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%85%8B%E9%81%B5%E7%94%BB%E4%B8%80-26010/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "养兵千日",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%85%BB%E5%85%B5%E5%8D%83%E6%97%A5-26031",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%85%BB%E5%85%B5%E5%8D%83%E6%97%A5-26031/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "养马有道",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%85%BB%E9%A9%AC%E6%9C%89%E9%81%93-26051",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%85%BB%E9%A9%AC%E6%9C%89%E9%81%93-26051/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "出口成章",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%87%BA%E5%8F%A3%E6%88%90%E7%AB%A0-26028",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%87%BA%E5%8F%A3%E6%88%90%E7%AB%A0-26028/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "别具匠心",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%88%AB%E5%85%B7%E5%8C%A0%E5%BF%83-26085",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%88%AB%E5%85%B7%E5%8C%A0%E5%BF%83-26085/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "功勋克举",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%8A%9F%E5%8B%8B%E5%85%8B%E4%B8%BE-26008",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%8A%9F%E5%8B%8B%E5%85%8B%E4%B8%BE-26008/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "取磨寸铁",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%8F%96%E7%A3%A8%E5%AF%B8%E9%93%81-26038",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%8F%96%E7%A3%A8%E5%AF%B8%E9%93%81-26038/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "固境恩民",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%9B%BA%E5%A2%83%E6%81%A9%E6%B0%91-26501",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%9B%BA%E5%A2%83%E6%81%A9%E6%B0%91-26501/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "国色",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%9B%BD%E8%89%B2-26019",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%9B%BD%E8%89%B2-26019/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "天下名巧",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%A4%A9%E4%B8%8B%E5%90%8D%E5%B7%A7-26084",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%A4%A9%E4%B8%8B%E5%90%8D%E5%B7%A7-26084/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "天香",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%A4%A9%E9%A6%99-26020",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%A4%A9%E9%A6%99-26020/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "奇施经略",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%A5%87%E6%96%BD%E7%BB%8F%E7%95%A5-26009",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%A5%87%E6%96%BD%E7%BB%8F%E7%95%A5-26009/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "奋斧争先",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%A5%8B%E6%96%A7%E4%BA%89%E5%85%88-26506",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%A5%8B%E6%96%A7%E4%BA%89%E5%85%88-26506/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "妙书铭石",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%A6%99%E4%B9%A6%E9%93%AD%E7%9F%B3-26040",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%A6%99%E4%B9%A6%E9%93%AD%E7%9F%B3-26040/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "守望相助",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%AE%88%E6%9C%9B%E7%9B%B8%E5%8A%A9-26503",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%AE%88%E6%9C%9B%E7%9B%B8%E5%8A%A9-26503/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "守正出锋",
+      "kind": "被动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%AE%88%E6%AD%A3%E5%87%BA%E9%94%8B-20866",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%AE%88%E6%AD%A3%E5%87%BA%E9%94%8B-20866/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "定军安民",
+      "kind": "指挥",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%AE%9A%E5%86%9B%E5%AE%89%E6%B0%91-20871",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%AE%9A%E5%86%9B%E5%AE%89%E6%B0%91-20871/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "定军斩将",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E5%AE%9A%E5%86%9B%E6%96%A9%E5%B0%86-20835",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E5%AE%9A%E5%86%9B%E6%96%A9%E5%B0%86-20835/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "恩厚得众",
+      "kind": "突击",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%81%A9%E5%8E%9A%E5%BE%97%E4%BC%97-20870",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%81%A9%E5%8E%9A%E5%BE%97%E4%BC%97-20870/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "戮力上国",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%88%AE%E5%8A%9B%E4%B8%8A%E5%9B%BD-26077",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%88%AE%E5%8A%9B%E4%B8%8A%E5%9B%BD-26077/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "拓·一骑当千",
+      "kind": "突击",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E4%B8%80%E9%AA%91%E5%BD%93%E5%8D%83-20277",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E4%B8%80%E9%AA%91%E5%BD%93%E5%8D%83-20277/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·不辱使命",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E4%B8%8D%E8%BE%B1%E4%BD%BF%E5%91%BD-20285",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E4%B8%8D%E8%BE%B1%E4%BD%BF%E5%91%BD-20285/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·以寡敌众",
+      "kind": "被动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E4%BB%A5%E5%AF%A1%E6%95%8C%E4%BC%97-20523",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E4%BB%A5%E5%AF%A1%E6%95%8C%E4%BC%97-20523/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·众志成城",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E4%BC%97%E5%BF%97%E6%88%90%E5%9F%8E-20783",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E4%BC%97%E5%BF%97%E6%88%90%E5%9F%8E-20783/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·刮骨疗毒",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%88%AE%E9%AA%A8%E7%96%97%E6%AF%92-20279",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%88%AE%E9%AA%A8%E7%96%97%E6%AF%92-20279/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·勠力同心",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%8B%A0%E5%8A%9B%E5%90%8C%E5%BF%83-20986",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%8B%A0%E5%8A%9B%E5%90%8C%E5%BF%83-20986/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·南蛮渠魁",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%8D%97%E8%9B%AE%E6%B8%A0%E9%AD%81-28177",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%8D%97%E8%9B%AE%E6%B8%A0%E9%AD%81-28177/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·后发制人",
+      "kind": "被动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%90%8E%E5%8F%91%E5%88%B6%E4%BA%BA-20979",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%90%8E%E5%8F%91%E5%88%B6%E4%BA%BA-20979/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·坐守孤城",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%9D%90%E5%AE%88%E5%AD%A4%E5%9F%8E-20280",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%9D%90%E5%AE%88%E5%AD%A4%E5%9F%8E-20280/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·士别三日",
+      "kind": "被动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%A3%AB%E5%88%AB%E4%B8%89%E6%97%A5-29941",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%A3%AB%E5%88%AB%E4%B8%89%E6%97%A5-29941/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·天降火雨",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%A4%A9%E9%99%8D%E7%81%AB%E9%9B%A8-20981",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%A4%A9%E9%99%8D%E7%81%AB%E9%9B%A8-20981/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·太平道法",
+      "kind": "被动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%A4%AA%E5%B9%B3%E9%81%93%E6%B3%95-29943",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%A4%AA%E5%B9%B3%E9%81%93%E6%B3%95-29943/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·夺魂挟魄",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%A4%BA%E9%AD%82%E6%8C%9F%E9%AD%84-20936",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%A4%BA%E9%AD%82%E6%8C%9F%E9%AD%84-20936/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·妖术",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%A6%96%E6%9C%AF-20976",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%A6%96%E6%9C%AF-20976/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·威谋靡亢",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%A8%81%E8%B0%8B%E9%9D%A1%E4%BA%A2-29940",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%A8%81%E8%B0%8B%E9%9D%A1%E4%BA%A2-29940/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·屠几上肉",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%B1%A0%E5%87%A0%E4%B8%8A%E8%82%89-20980",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%B1%A0%E5%87%A0%E4%B8%8A%E8%82%89-20980/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·弯弓饮羽",
+      "kind": "突击",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%BC%AF%E5%BC%93%E9%A5%AE%E7%BE%BD-20977",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%BC%AF%E5%BC%93%E9%A5%AE%E7%BE%BD-20977/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·当锋摧决",
+      "kind": "突击",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%BD%93%E9%94%8B%E6%91%A7%E5%86%B3-20536",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%BD%93%E9%94%8B%E6%91%A7%E5%86%B3-20536/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·御敌屏障",
+      "kind": "指挥",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E5%BE%A1%E6%95%8C%E5%B1%8F%E9%9A%9C-20972",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E5%BE%A1%E6%95%8C%E5%B1%8F%E9%9A%9C-20972/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·手起刀落",
+      "kind": "突击",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E6%89%8B%E8%B5%B7%E5%88%80%E8%90%BD-20283",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E6%89%8B%E8%B5%B7%E5%88%80%E8%90%BD-20283/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·料事如神",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E6%96%99%E4%BA%8B%E5%A6%82%E7%A5%9E-20982",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E6%96%99%E4%BA%8B%E5%A6%82%E7%A5%9E-20982/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·暂避其锋",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E6%9A%82%E9%81%BF%E5%85%B6%E9%94%8B-29946",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E6%9A%82%E9%81%BF%E5%85%B6%E9%94%8B-29946/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·暗藏玄机",
+      "kind": "突击",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E6%9A%97%E8%97%8F%E7%8E%84%E6%9C%BA-20978",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E6%9A%97%E8%97%8F%E7%8E%84%E6%9C%BA-20978/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·暴敛四方",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E6%9A%B4%E6%95%9B%E5%9B%9B%E6%96%B9-20971",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E6%9A%B4%E6%95%9B%E5%9B%9B%E6%96%B9-20971/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·杯蛇鬼车",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E6%9D%AF%E8%9B%87%E9%AC%BC%E8%BD%A6-20278",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E6%9D%AF%E8%9B%87%E9%AC%BC%E8%BD%A6-20278/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·校胜帷幄",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E6%A0%A1%E8%83%9C%E5%B8%B7%E5%B9%84-28180",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E6%A0%A1%E8%83%9C%E5%B8%B7%E5%B9%84-28180/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·横扫千军",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E6%A8%AA%E6%89%AB%E5%8D%83%E5%86%9B-20276",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E6%A8%AA%E6%89%AB%E5%8D%83%E5%86%9B-20276/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·济贫好施",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E6%B5%8E%E8%B4%AB%E5%A5%BD%E6%96%BD-20477",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E6%B5%8E%E8%B4%AB%E5%A5%BD%E6%96%BD-20477/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·疾风骤雨",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E7%96%BE%E9%A3%8E%E9%AA%A4%E9%9B%A8-20532",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E7%96%BE%E9%A3%8E%E9%AA%A4%E9%9B%A8-20532/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·白眉",
+      "kind": "被动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E7%99%BD%E7%9C%89-20284",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E7%99%BD%E7%9C%89-20284/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·监统震军",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E7%9B%91%E7%BB%9F%E9%9C%87%E5%86%9B-20479",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E7%9B%91%E7%BB%9F%E9%9C%87%E5%86%9B-20479/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·短兵相见",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E7%9F%AD%E5%85%B5%E7%9B%B8%E8%A7%81-29972",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E7%9F%AD%E5%85%B5%E7%9B%B8%E8%A7%81-29972/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·绝计折谋",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E7%BB%9D%E8%AE%A1%E6%8A%98%E8%B0%8B-20975",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E7%BB%9D%E8%AE%A1%E6%8A%98%E8%B0%8B-20975/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·聚石成金",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E8%81%9A%E7%9F%B3%E6%88%90%E9%87%91-20879",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E8%81%9A%E7%9F%B3%E6%88%90%E9%87%91-20879/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·草船借箭",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E8%8D%89%E8%88%B9%E5%80%9F%E7%AE%AD-20539",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E8%8D%89%E8%88%B9%E5%80%9F%E7%AE%AD-20539/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·落雷",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E8%90%BD%E9%9B%B7-20282",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E8%90%BD%E9%9B%B7-20282/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·蓄势待发",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E8%93%84%E5%8A%BF%E5%BE%85%E5%8F%91-20988",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E8%93%84%E5%8A%BF%E5%BE%85%E5%8F%91-20988/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·虎痴",
+      "kind": "被动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E8%99%8E%E7%97%B4-28178",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E8%99%8E%E7%97%B4-28178/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·轻勇飞燕",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E8%BD%BB%E5%8B%87%E9%A3%9E%E7%87%95-20281",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E8%BD%BB%E5%8B%87%E9%A3%9E%E7%87%95-20281/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·避实击虚",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E9%81%BF%E5%AE%9E%E5%87%BB%E8%99%9A-29973",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E9%81%BF%E5%AE%9E%E5%87%BB%E8%99%9A-29973/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·锋矢阵",
+      "kind": "阵法",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E9%94%8B%E7%9F%A2%E9%98%B5-29942",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E9%94%8B%E7%9F%A2%E9%98%B5-29942/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·镇扼防拒",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E9%95%87%E6%89%BC%E9%98%B2%E6%8B%92-20478",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E9%95%87%E6%89%BC%E9%98%B2%E6%8B%92-20478/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·长者之风",
+      "kind": "指挥",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E9%95%BF%E8%80%85%E4%B9%8B%E9%A3%8E-20973",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E9%95%BF%E8%80%85%E4%B9%8B%E9%A3%8E-20973/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·风声鹤唳",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E9%A3%8E%E5%A3%B0%E9%B9%A4%E5%94%B3-20974",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E9%A3%8E%E5%A3%B0%E9%B9%A4%E5%94%B3-20974/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·鱼鳞阵",
+      "kind": "阵法",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E9%B1%BC%E9%B3%9E%E9%98%B5-20939",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E9%B1%BC%E9%B3%9E%E9%98%B5-20939/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "拓·鸱苕凤姿",
+      "kind": "被动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8B%93%C2%B7%E9%B8%B1%E8%8B%95%E5%87%A4%E5%A7%BF-28179",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8B%93%C2%B7%E9%B8%B1%E8%8B%95%E5%87%A4%E5%A7%BF-28179/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "按图索骥",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%8C%89%E5%9B%BE%E7%B4%A2%E9%AA%A5-26052",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%8C%89%E5%9B%BE%E7%B4%A2%E9%AA%A5-26052/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "斩将搴旗",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%96%A9%E5%B0%86%E6%90%B4%E6%97%97-26508",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%96%A9%E5%B0%86%E6%90%B4%E6%97%97-26508/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "明察秋毫",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%98%8E%E5%AF%9F%E7%A7%8B%E6%AF%AB-26027",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%98%8E%E5%AF%9F%E7%A7%8B%E6%AF%AB-26027/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "晓知良木",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%99%93%E7%9F%A5%E8%89%AF%E6%9C%A8-26011",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%99%93%E7%9F%A5%E8%89%AF%E6%9C%A8-26011/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "枝叶扶苏",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%9E%9D%E5%8F%B6%E6%89%B6%E8%8B%8F-26039",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%9E%9D%E5%8F%B6%E6%89%B6%E8%8B%8F-26039/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "枯木逢春",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%9E%AF%E6%9C%A8%E9%80%A2%E6%98%A5-26015",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%9E%AF%E6%9C%A8%E9%80%A2%E6%98%A5-26015/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "水镜先生",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%B0%B4%E9%95%9C%E5%85%88%E7%94%9F-26059",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%B0%B4%E9%95%9C%E5%85%88%E7%94%9F-26059/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "清流雅望",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E6%B8%85%E6%B5%81%E9%9B%85%E6%9C%9B-26007",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E6%B8%85%E6%B5%81%E9%9B%85%E6%9C%9B-26007/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "王佐之才",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E7%8E%8B%E4%BD%90%E4%B9%8B%E6%89%8D-26001",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E7%8E%8B%E4%BD%90%E4%B9%8B%E6%89%8D-26001/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "疑城",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E7%96%91%E5%9F%8E-24009",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E7%96%91%E5%9F%8E-24009/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "白马镇北",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E7%99%BD%E9%A9%AC%E9%95%87%E5%8C%97-26504",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E7%99%BD%E9%A9%AC%E9%95%87%E5%8C%97-26504/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "硕果累累",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E7%A1%95%E6%9E%9C%E7%B4%AF%E7%B4%AF-26037",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E7%A1%95%E6%9E%9C%E7%B4%AF%E7%B4%AF-26037/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "精·锋矢阵",
+      "kind": "阵法",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E7%B2%BE%C2%B7%E9%94%8B%E7%9F%A2%E9%98%B5-20557",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E7%B2%BE%C2%B7%E9%94%8B%E7%9F%A2%E9%98%B5-20557/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "精·锋矢阵",
+      "kind": "阵法",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E7%B2%BE%C2%B7%E9%94%8B%E7%9F%A2%E9%98%B5-20557",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E7%B2%BE%C2%B7%E9%94%8B%E7%9F%A2%E9%98%B5-20557/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "精·鱼鳞阵",
+      "kind": "阵法",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E7%B2%BE%C2%B7%E9%B1%BC%E9%B3%9E%E9%98%B5-20556",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E7%B2%BE%C2%B7%E9%B1%BC%E9%B3%9E%E9%98%B5-20556/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "细致入微",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E7%BB%86%E8%87%B4%E5%85%A5%E5%BE%AE-26035",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E7%BB%86%E8%87%B4%E5%85%A5%E5%BE%AE-26035/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "经术政要",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E7%BB%8F%E6%9C%AF%E6%94%BF%E8%A6%81-26025",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E7%BB%8F%E6%9C%AF%E6%94%BF%E8%A6%81-26025/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "花容月貌",
+      "kind": "内政",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%8A%B1%E5%AE%B9%E6%9C%88%E8%B2%8C-26021",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%8A%B1%E5%AE%B9%E6%9C%88%E8%B2%8C-26021/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "见机行事",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%A7%81%E6%9C%BA%E8%A1%8C%E4%BA%8B-26026",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%A7%81%E6%9C%BA%E8%A1%8C%E4%BA%8B-26026/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "识主先知",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%AF%86%E4%B8%BB%E5%85%88%E7%9F%A5-20864",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%AF%86%E4%B8%BB%E5%85%88%E7%9F%A5-20864/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·众志成城",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E4%BC%97%E5%BF%97%E6%88%90%E5%9F%8E-20393",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E4%BC%97%E5%BF%97%E6%88%90%E5%9F%8E-20393/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·兵无常势",
+      "kind": "被动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E5%85%B5%E6%97%A0%E5%B8%B8%E5%8A%BF-20395",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E5%85%B5%E6%97%A0%E5%B8%B8%E5%8A%BF-20395/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·刮骨疗毒",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E5%88%AE%E9%AA%A8%E7%96%97%E6%AF%92-20389",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E5%88%AE%E9%AA%A8%E7%96%97%E6%AF%92-20389/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·士别三日",
+      "kind": "被动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E5%A3%AB%E5%88%AB%E4%B8%89%E6%97%A5-20390",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E5%A3%AB%E5%88%AB%E4%B8%89%E6%97%A5-20390/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·夺魂挟魄",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E5%A4%BA%E9%AD%82%E6%8C%9F%E9%AD%84-20388",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E5%A4%BA%E9%AD%82%E6%8C%9F%E9%AD%84-20388/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·威震华夏",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E5%A8%81%E9%9C%87%E5%8D%8E%E5%A4%8F-20877",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E5%A8%81%E9%9C%87%E5%8D%8E%E5%A4%8F-20877/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·形一阵",
+      "kind": "阵法",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E5%BD%A2%E4%B8%80%E9%98%B5-20876",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E5%BD%A2%E4%B8%80%E9%98%B5-20876/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·抚辑军民",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E6%8A%9A%E8%BE%91%E5%86%9B%E6%B0%91-20394",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E6%8A%9A%E8%BE%91%E5%86%9B%E6%B0%91-20394/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·暂避其锋",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E6%9A%82%E9%81%BF%E5%85%B6%E9%94%8B-20397",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E6%9A%82%E9%81%BF%E5%85%B6%E9%94%8B-20397/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·横扫千军",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E6%A8%AA%E6%89%AB%E5%8D%83%E5%86%9B-20392",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E6%A8%AA%E6%89%AB%E5%8D%83%E5%86%9B-20392/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·狮子奋迅",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E7%8B%AE%E5%AD%90%E5%A5%8B%E8%BF%85-29999",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E7%8B%AE%E5%AD%90%E5%A5%8B%E8%BF%85-29999/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·用武通神",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E7%94%A8%E6%AD%A6%E9%80%9A%E7%A5%9E-20413",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E7%94%A8%E6%AD%A6%E9%80%9A%E7%A5%9E-20413/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "转·非攻制胜",
+      "kind": "指挥",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E8%BD%AC%C2%B7%E9%9D%9E%E6%94%BB%E5%88%B6%E8%83%9C-20391",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E8%BD%AC%C2%B7%E9%9D%9E%E6%94%BB%E5%88%B6%E8%83%9C-20391/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "鉴时审势",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/%E9%89%B4%E6%97%B6%E5%AE%A1%E5%8A%BF-26502",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E9%89%B4%E6%97%B6%E5%AE%A1%E5%8A%BF-26502/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "镇压黄巾",
+      "kind": "指挥",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E9%95%87%E5%8E%8B%E9%BB%84%E5%B7%BE-24027",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E9%95%87%E5%8E%8B%E9%BB%84%E5%B7%BE-24027/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "闭境自安",
+      "kind": "指挥",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E9%97%AD%E5%A2%83%E8%87%AA%E5%AE%89-20865",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E9%97%AD%E5%A2%83%E8%87%AA%E5%AE%89-20865/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "顽铁生辉",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E9%A1%BD%E9%93%81%E7%94%9F%E8%BE%89-26016",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E9%A1%BD%E9%93%81%E7%94%9F%E8%BE%89-26016/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "饮恨遗仇",
+      "kind": "主动",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E9%A5%AE%E6%81%A8%E9%81%97%E4%BB%87-20872",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E9%A5%AE%E6%81%A8%E9%81%97%E4%BB%87-20872/",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "高瞻远瞩",
+      "kind": "内政",
+      "grade": "A",
+      "wiki": "https://sg.liulesi.cc/tactics/%E9%AB%98%E7%9E%BB%E8%BF%9C%E7%9E%A9-26047",
+      "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/tactics/%E9%AB%98%E7%9E%BB%E8%BF%9C%E7%9E%A9-26047/",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "三军之众",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmo1751t30006u8f8ohgurr10",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "戮力上心",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmo174vzt0001u8f8mkveovba",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "伐木精通",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk2e600037gf8p32yj1v5",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "博闻",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk2mi00057gf8p7me04p4",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "垂惠万物",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmo175beg000hu8f8yds38crx",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "巧匠",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk2qo00067gf8162ws5q5",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "急驯",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk37a000a7gf8eibjswyb",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "挖采",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk33400097gf8gx50jsyc",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "挖矿精通",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk21o00027gf8x0bwul7e",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "采石精通",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk2ic00047gf8bj1r6ls1",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "砍伐",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk2yz00087gf8uf2lttj5",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "种田精通",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk1p500017gf8c7o6i3fj",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "端庄持重",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmo1754pp0008u8f82cz6s6g4",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "简政",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk1l000007gf89xvy1t34",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "铸匠",
+      "kind": "主动",
+      "grade": "B",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-cmp0lk2uu00077gf8t3ap7uut",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "宜城之志",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-%E5%AE%9C%E5%9F%8E%E4%B9%8B%E5%BF%97",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "鸠毒",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-%E9%B8%A0%E6%AF%92",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "千里馈粮",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-%E5%8D%83%E9%87%8C%E9%A6%88%E7%B2%AE",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "暗潮汹涌",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-%E6%9A%97%E6%BD%AE%E6%B1%B9%E6%B6%8C",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    },
+    {
+      "name": "负重",
+      "kind": "主动",
+      "grade": "S",
+      "wiki": "https://sg.liulesi.cc/tactics/sg-tactic-%E8%B4%9F%E9%87%8D",
+      "sourceUrl": "https://github.com/bestcy/sg-web",
+      "reason": "engine-unsupported"
+    }
+  ],
+  "equipmentTargets": [
+    {
+      "name": "修身",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E4%BF%AE%E8%BA%AB-27988",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "倔强",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%80%94%E5%BC%BA-28058",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "出奇",
+      "specialType": "装备专属",
+      "slot": "爪黄飞电",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%87%BA%E5%A5%87-28045",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "刚毅",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%88%9A%E6%AF%85-28015",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "利爪",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%88%A9%E7%88%AA-28001",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "劈风",
+      "specialType": "装备专属",
+      "slot": "斩马刀",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%8A%88%E9%A3%8E-28095",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "千钧",
+      "specialType": "武将专属",
+      "slot": "快航",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%8D%83%E9%92%A7-28096",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "号令",
+      "specialType": "武将专属",
+      "slot": "思召刀",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%8F%B7%E4%BB%A4-28091",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "天命",
+      "specialType": "武将专属",
+      "slot": "思召刀",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%A4%A9%E5%91%BD-28085",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "奇算",
+      "specialType": "武将专属",
+      "slot": "蚕丛锦衣",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%A5%87%E7%AE%97-28082",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "守心",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%AE%88%E5%BF%83-27990",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "幸运",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%B9%B8%E8%BF%90-28029",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "弓兵",
+      "specialType": "兵种适性",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%BC%93%E5%85%B5-28102",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "御策",
+      "specialType": "武将专属",
+      "slot": "倚天剑",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%BE%A1%E7%AD%96-27987",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "忍让",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%BF%8D%E8%AE%A9-28018",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "忠诚",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E5%BF%A0%E8%AF%9A-28021",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "惊鸿",
+      "specialType": "武将专属",
+      "slot": "射日弓",
+      "wiki": "https://sg.liulesi.cc/equipment/%E6%83%8A%E9%B8%BF-28094",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "扶危",
+      "specialType": "装备专属",
+      "slot": "白鹄",
+      "wiki": "https://sg.liulesi.cc/equipment/%E6%89%B6%E5%8D%B1-28078",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "护主",
+      "specialType": "装备专属",
+      "slot": "的卢",
+      "wiki": "https://sg.liulesi.cc/equipment/%E6%8A%A4%E4%B8%BB-28044",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "明朗",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E6%98%8E%E6%9C%97-28004",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "望族",
+      "specialType": "武将专属",
+      "slot": "袁氏家谱",
+      "wiki": "https://sg.liulesi.cc/equipment/%E6%9C%9B%E6%97%8F-28080",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "机谋",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E6%9C%BA%E8%B0%8B-28077",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "枪兵",
+      "specialType": "兵种适性",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E6%9E%AA%E5%85%B5-28103",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "沉势",
+      "specialType": "装备专属",
+      "slot": "铁脊蛇矛",
+      "wiki": "https://sg.liulesi.cc/equipment/%E6%B2%89%E5%8A%BF-27995",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "治军",
+      "specialType": "武将专属",
+      "slot": "孟德新书",
+      "wiki": "https://sg.liulesi.cc/equipment/%E6%B2%BB%E5%86%9B-27996",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "济世",
+      "specialType": "武将专属",
+      "slot": "青囊书",
+      "wiki": "https://sg.liulesi.cc/equipment/%E6%B5%8E%E4%B8%96-28074",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "盾兵",
+      "specialType": "兵种适性",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E7%9B%BE%E5%85%B5-28111",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "祝福",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E7%A5%9D%E7%A6%8F-28013",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "神医",
+      "specialType": "武将专属",
+      "slot": "银尖刀",
+      "wiki": "https://sg.liulesi.cc/equipment/%E7%A5%9E%E5%8C%BB-28093",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "突进",
+      "specialType": "装备专属",
+      "slot": "绝影",
+      "wiki": "https://sg.liulesi.cc/equipment/%E7%AA%81%E8%BF%9B-28046",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "贤明",
+      "specialType": "装备专属",
+      "slot": "斩蛇剑",
+      "wiki": "https://sg.liulesi.cc/equipment/%E8%B4%A4%E6%98%8E-28084",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "踔厉",
+      "specialType": "装备专属",
+      "slot": "翻羽",
+      "wiki": "https://sg.liulesi.cc/equipment/%E8%B8%94%E5%8E%89-27991",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "躲闪",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E8%BA%B2%E9%97%AA-28016",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "轻盈",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E8%BD%BB%E7%9B%88-28003",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "迅疾",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E8%BF%85%E7%96%BE-28020",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "连营",
+      "specialType": "武将专属",
+      "slot": "雕金剑",
+      "wiki": "https://sg.liulesi.cc/equipment/%E8%BF%9E%E8%90%A5-28079",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "道纲",
+      "specialType": "武将专属",
+      "slot": "太平要术",
+      "wiki": "https://sg.liulesi.cc/equipment/%E9%81%93%E7%BA%B2-28072",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "酣战",
+      "specialType": "武将专属",
+      "slot": "角端弓",
+      "wiki": "https://sg.liulesi.cc/equipment/%E9%85%A3%E6%88%98-27992",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "鏖兵",
+      "specialType": "武将专属",
+      "slot": "织锦战袍",
+      "wiki": "https://sg.liulesi.cc/equipment/%E9%8F%96%E5%85%B5-27994",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "锋啸",
+      "specialType": "武将专属",
+      "slot": "斩马刀",
+      "wiki": "https://sg.liulesi.cc/equipment/%E9%94%8B%E5%95%B8-27997",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "雄姿",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E9%9B%84%E5%A7%BF-28057",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "集智",
+      "specialType": "通用特技",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E9%9B%86%E6%99%BA-27993",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "雍雅",
+      "specialType": "装备专属",
+      "slot": "深衣",
+      "wiki": "https://sg.liulesi.cc/equipment/%E9%9B%8D%E9%9B%85-28089",
+      "reason": "not-in-simulation-snapshot"
+    },
+    {
+      "name": "骑兵",
+      "specialType": "兵种适性",
+      "slot": "官方效果文本未限定具体装备",
+      "wiki": "https://sg.liulesi.cc/equipment/%E9%AA%91%E5%85%B5-28101",
+      "reason": "not-in-simulation-snapshot"
+    }
+  ],
+  "dataFlags": {
+    "missingAvatars": [
+      "诸葛璟",
+      "无双曹丕",
+      "无双吕玲绮",
+      "无双星彩",
+      "无双关平",
+      "无双大乔",
+      "无双朱然",
+      "无双甄姬",
+      "无双小乔",
+      "张氏",
+      "沈姮",
+      "秦溪",
+      "柳沁",
+      "萧芷",
+      "陈翊",
+      "周劭",
+      "陈熙",
+      "苏信",
+      "皇甫宏",
+      "徐彦",
+      "杨琪",
+      "马禅",
+      "40Y吕布"
+    ],
+    "seasonAnomalies": [
+      {
+        "name": "SP·卢植",
+        "season": "S1"
+      }
+    ],
+    "teamFlagExamples": [
+      {
+        "id": "og-bingyan-40y-lvbu-b",
+        "name": "40Y 吕布弓(王异法正)",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "og-bingyan-40y-lvbu-c",
+        "name": "40Y 吕布群弓(甘宁许攸)",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s27-han-luzhi-taishi-gong",
+        "name": "SP·卢植太师弓",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s27-han-zhujun-rou-gong",
+        "name": "SP·朱俊汉肉弓",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s16-sp-quan-qiang",
+        "name": "SP·权枪",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s16-sp-taoyuan",
+        "name": "SP·桃园",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s17-sp-taoyuan",
+        "name": "SP·桃园",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s18-sp-taoyuan",
+        "name": "SP·桃园",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s25-huangfu-qun-nei",
+        "name": "SP·皇甫群内",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s28-huangfu-qun-nei",
+        "name": "SP·皇甫群内",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s16-sp-qun-gong",
+        "name": "SP·群弓",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s17-sp-qun-gong",
+        "name": "SP·群弓",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s18-sp-qun-gong",
+        "name": "SP·群弓",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s27-han-xunyu-rou-gong",
+        "name": "SP·荀彧(汉)肉弓",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s22-sp-shu-zhi",
+        "name": "SP·蜀智",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s19-sp-shu-qiang",
+        "name": "SP·蜀枪",
+        "flags": [
+          "加点未注明",
+          "兵书未注明"
+        ]
+      },
+      {
+        "id": "s27-han-yuanshao-rou-gong",
+        "name": "SP·袁绍汉肉弓",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "sp-1w1vm5",
+        "name": "SP·诸葛枪",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "sp2-1mlm83p",
+        "name": "SP·诸葛枪2",
+        "flags": [
+          "加点未注明"
+        ]
+      },
+      {
+        "id": "s14-sp-zhuge-shu-qiang",
+        "name": "SP·诸葛蜀枪",
+        "flags": [
+          "加点未注明"
+        ]
+      }
+    ]
+  },
+  "priorities": [
+    {
+      "id": "season_anomaly",
+      "text": "通过武将名鉴/尚书台核对 SP·卢植 的赛季字段；三略库记为 S1，疑似异常。",
+      "refs": [
+        "SP·卢植"
+      ]
+    },
+    {
+      "id": "battle_text",
+      "text": "在尚书台查未解析的 132 条战法原文，优先战斗类（非内政）与 5 星；与 wiki 文本对齐。",
+      "refs": [
+        "七步成诗",
+        "不战蚀谋",
+        "乌巢遗恨",
+        "争分夺秒",
+        "五谷丰登",
+        "仓廪丰实",
+        "先驱陷阵",
+        "克遵画一",
+        "养兵千日",
+        "养马有道",
+        "出口成章",
+        "别具匠心",
+        "功勋克举",
+        "取磨寸铁",
+        "固境恩民",
+        "国色",
+        "天下名巧",
+        "天香",
+        "奇施经略",
+        "奋斧争先"
+      ]
+    },
+    {
+      "id": "general_stats",
+      "text": "在武将名鉴查 87 个未进入模型武将的属性/成长/兵种适性/自带战法。",
+      "refs": [
+        "SP·公孙瓒",
+        "SP·潘凤",
+        "丁原",
+        "严畯",
+        "何进",
+        "傅士仁",
+        "全琮",
+        "军士",
+        "刘岱",
+        "刘巴",
+        "刘焉",
+        "刘璋",
+        "刘禅",
+        "刘繇",
+        "刘虞",
+        "华歆",
+        "卞喜",
+        "向宠",
+        "向朗",
+        "吕虔"
+      ]
+    },
+    {
+      "id": "battle_reports",
+      "text": "在同盟战报搜索查带目标武将的双方详细战报，重点看技能实际发动、目标与数值。",
+      "refs": [
+        "大汉弓",
+        "皇马枪",
+        "法官盾",
+        "五谋骑",
+        "麒麟弓",
+        "香香吴骑"
+      ]
+    },
+    {
+      "id": "equipment",
+      "text": "在尚书台/图鉴核对 44 条未解析装备特技的文本与适配。",
+      "refs": [
+        "修身",
+        "倔强",
+        "出奇",
+        "刚毅",
+        "利爪",
+        "劈风",
+        "千钧",
+        "号令",
+        "天命",
+        "奇算",
+        "守心",
+        "幸运",
+        "弓兵",
+        "御策",
+        "忍让",
+        "忠诚",
+        "惊鸿",
+        "扶危",
+        "护主",
+        "明朗"
+      ]
+    }
+  ]
+}

@@ -10,3 +10,5 @@ data/.cache/
 *.sqlite3
 *.sqlite3-*
 public/git/
+cua/evidence/*
+!cua/evidence/.gitkeep

@@ -1,0 +1,98 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import fss from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as wf from '../cua/san_sim_cua.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('坐标 box 转千分位、中心点与边界校验', () => {
+  assert.deepEqual(wf.pixelsToRelativeBox([80, 45, 160, 90], 800, 450), [100, 100, 200, 200]);
+  assert.deepEqual(wf.boxCenter([100, 100, 200, 200]), [200, 200]);
+  assert.throws(() => wf.validateRelativeBox([999, 999, 2, 1]));
+  assert.throws(() => wf.validateRelativeBox([0, 0, 0, 10]));
+});
+
+test('createRun / probeGame / observations / edges / extracts / finalize 的完整证据包', async () => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'sgs-cua-test-'));
+  const fakeShot = path.join(tmp, 'fake-shot.png');
+  await fs.writeFile(fakeShot, Buffer.from('fake png bytes — not a real image, only path/width/heights are read by this unit test'));
+  const image = { path: fakeShot, width: 800, height: 450, attachmentId: 'img-1' };
+  const appInfo = { id: 's3-app-id', displayName: '三国志·战略版', identity: 'C:\\Games\\S3Client.exe', isRunning: true };
+  const winInfo = { windowId: 'win-1', title: '三国志·战略版', bounds: { x: 10, y: 20, width: 800, height: 450 }, isOnScreen: true };
+  const calls = [];
+  const fakeWin = {
+    windowId: 'win-1',
+    getScreenshot: async () => image,
+    getAccessibilityTree: async () => 'root window only',
+    click: async (target, opts) => { calls.push([target, opts]); return { dispatched: true }; },
+  };
+  const fakeApp = { getWindows: async () => [winInfo, { windowId: 'tiny', title: '', bounds: { x: 0, y: 0, width: 1, height: 1 } }], getWindow: async (id) => fakeWin };
+  const cua = {
+    getCapabilities: async () => ({ platform: 'win32', sessionLocked: false, methods: ['getScreenshot', 'click'], keyboard: ['app'] }),
+    listApps: async () => [appInfo],
+    findApps: async (q) => q.toLowerCase().includes('s3client') ? [appInfo] : [],
+    getApp: async (sel) => { assert.equal(sel, appInfo.id); return fakeApp; },
+  };
+  const run = await wf.createRun({ root: tmp, label: 'probe-测试', purpose: 'unit test' });
+  assert.ok(fss.existsSync(path.join(run.dir, 'manifest.json')));
+  const p = await wf.probeGame(cua, run);
+  assert.equal(p.appId, appInfo.id); assert.equal(p.windowId, 'win-1');
+  assert.equal(p.screenshot.width, 800); assert.equal(p.uia.textLength, 'root window only'.length);
+  assert.ok(fss.existsSync(path.join(run.dir, p.screenshot.file)));
+  assert.ok(fss.existsSync(path.join(run.dir, 'probe.json')));
+  assert.ok((await fs.readFile(path.join(run.dir, p.uia.file), 'utf8')).includes('root window'));
+
+  const o = await wf.recordObservation(run, { page: 'city', pageLabel: '主城', screenshot: p.screenshot, path: ['entry','city'], elements: [
+    { label: '武将', kind: 'tab', box: [100,100,200,200], confidence: .95, clickable: true },
+    { label: '尚书台', kind: 'button', box: wf.pixelsToRelativeBox([5,5,20,10],800,450), confidence: .8 },
+  ]});
+  assert.equal(o.elements.length, 2); assert.equal(o.index, 1);
+  await assert.rejects(() => wf.recordObservation(run, { page: 'x', elements: [{ label:'x', box:[0,0,1001,2] }] }));
+
+  const edge = await wf.recordEdge(run, { from: 'city', to: 'shangshutai', action: 'click', targetLabel: '尚书台', box: [100,100,200,200], verified: true, screenshotBefore: p.screenshot.file, screenshotAfter: p.screenshot.file });
+  assert.equal(edge.verified, true);
+  const ext = await wf.recordExtract(run, 'tactic', { name: '不战蚀谋', rawText: '测试原文', source: '尚书台', confidence: 'high', unresolved: [] });
+  assert.ok(fss.existsSync(ext.file)); assert.ok(ext.file.includes('extracts/tactics'));
+
+  const hit = await wf.clickNormalized(fakeWin, 500, 500, { waitMs: 1 });
+  assert.deepEqual(calls[0], [[500, 500], { relative: true }]);
+  assert.equal(hit.screenChanged, false);
+  await assert.rejects(() => wf.clickNormalized(fakeWin, 1000, 500, { waitMs: 1 }));
+
+  const report = await wf.finalizeRun(run, { summary: '测试摘要', findings: ['见到主城'], openQuestions: [], next: ['进入尚书台'] });
+  assert.ok(fss.existsSync(report)); assert.ok((await fs.readFile(report, 'utf8')).includes('测试摘要'));
+  assert.equal((await wf.openRun(run.dir)).manifest.status, 'complete');
+  assert.deepEqual(await wf.runCounts(run), { observations: 1, edges: 1 });
+  await fs.rm(tmp, { recursive: true, force: true });
+});
+
+test('项目技能、参考文档、策略、未验证地图和 targets 都已在仓库中', async () => {
+  const skill = await fs.readFile(path.join(ROOT, '.agents/skills/san-sim-cua/SKILL.md'), 'utf8');
+  assert.match(skill, /^---\nname: san-sim-cua\n/m);
+  assert.ok(skill.includes('computer-use'));
+  assert.ok(skill.includes('cua/action-policy.json'));
+  assert.ok(skill.includes('cua/targets.json'));
+  for (const f of ['semantic-tree.md', 'extraction.md', 'evidence.md']) assert.ok(fss.existsSync(path.join(ROOT, '.agents/skills/san-sim-cua/references', f)));
+  const policy = JSON.parse(await fs.readFile(path.join(ROOT, 'cua/action-policy.json'), 'utf8'));
+  assert.equal(policy.mode, 'readonly_plus_reversible_whitelist'); assert.deepEqual(policy.reversibleWhitelist, []);
+  assert.ok(policy.explicitlyForbidden.some((x) => x.includes('充值')));
+  const map = JSON.parse(await fs.readFile(path.join(ROOT, 'cua/game-map.json'), 'utf8'));
+  assert.equal(map.status, 'unverified-public-hints');
+  assert.ok(map.knownHints.shangshutai && map.knownHints.general_codex && map.knownHints.alliance_report_search);
+  assert.deepEqual(map.pages, {}); assert.deepEqual(map.edges, []);
+  const targets = JSON.parse(await fs.readFile(path.join(ROOT, 'cua/targets.json'), 'utf8'));
+  const wiki = JSON.parse(await fs.readFile(path.join(ROOT, 'public/data/wiki.json'), 'utf8'));
+  assert.equal(targets.generalTargets.length, wiki.dataQuality.missingInSim.generals.length);
+  assert.equal(targets.tacticTargets.length, wiki.dataQuality.missingInSim.tactics.length);
+  assert.equal(targets.equipmentTargets.length, wiki.dataQuality.missingInSim.equipment.length);
+  assert.ok(targets.priorities.length >= 5);
+});
+
+test('证据目录被 ignore，证据文件不会在 git 变更里意外出现（结构检查）', async () => {
+  const gi = await fs.readFile(path.join(ROOT, '.gitignore'), 'utf8');
+  assert.ok(gi.includes('cua/evidence/*')); assert.ok(gi.includes('!cua/evidence/.gitkeep'));
+});

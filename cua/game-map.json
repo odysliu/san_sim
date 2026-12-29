@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29",
+  "status": "unverified-public-hints",
+  "warning": "以下路径来自公开攻略与版本更新说明，不是真机实测。不得拿它当事实；在 Windows 上先看截图再点，点后用新截图确认，并把 verified=true 的边追加到 cua/evidence 的 navigation.edges.jsonl 后再人工整理进此文件。",
+  "knownHints": {
+    "shangshutai": {
+      "label": "尚书台",
+      "hints": ["主城界面 → 左下角「好友」→「尚书台」", "输入武将名、战法名或状态名可查定位、发动条件/目标/持续回合/规则说明"],
+      "status": "unverified-hint",
+      "sources": [
+        "https://www.700g.com/zixun03/245562.html",
+        "https://xin.18183.com/wiki/4412526.html"
+      ]
+    },
+    "general_codex": {
+      "label": "武将名鉴",
+      "hints": ["沙盘主界面底部「武将」→ 武将列表页左下角「名鉴」", "名鉴里有总览/战法/属性等分页；可按阵营、品质、统御、兵种适性、获取状态筛选", "点武将卡可看成长、兵种适性、自带/传承战法"],
+      "status": "unverified-hint",
+      "sources": [
+        "https://www.zhengrui909.cn/ruizx01/5418.html",
+        "https://www.zhaomi345.cn/omizx01/3306.html"
+      ]
+    },
+    "alliance_report_search": {
+      "label": "联盟战报搜索（同盟/联盟战报）",
+      "hints": ["同盟/联盟战报 → 右上角放大镜 → 输入武将名", "最多可搜索 3 名武将", "筛选：部队兵种（不限/骑兵/盾兵/弓兵/枪兵）、战斗胜负（不限/仅胜利/仅失败/仅战平）、战报范围（不限/仅己方/仅敌方）", "点搜索；结果里点一条战报看详情"],
+      "status": "unverified-hint",
+      "sources": [
+        "https://news.17173.com/content/07312025/095101781.shtml",
+        "http://mp.weixin.qq.com/s?__biz=MzkyNzIzODA5MA==&mid=2247520393&idx=2&sn=b930be27bcdf617e7f4165662f17f208"
+      ]
+    },
+    "battle_detail": {
+      "label": "详细战报",
+      "hints": ["从战报列表点卡片可进入详情；详情入口文字可能为「详细战报」/「战报」/「回放」", "要抄原文与数字；不要把不同按钮当同一个"],
+      "status": "unverified-hint",
+      "sources": []
+    }
+  },
+  "pages": {},
+  "edges": []
+}
