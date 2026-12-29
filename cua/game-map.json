@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-29",
-  "verifiedAt": "2026-12-29T23:56:00+08:00",
+  "verifiedAt": "2026-12-30T00:07:00+08:00",
   "status": "partially-verified",
   "warning": "knownHints 来自公开攻略与版本更新说明，不是真机实测。pages/edges 只收录 verified=true 的真机观测（证据在本地 cua/evidence/<runId>/，已被 gitignore）；未验证的控件不要当作已验证。",
   "knownHints": {
@@ -146,6 +146,48 @@
         "height": 1002
       },
       "note": "在战报搜索弹窗选郭嘉并点“搜索”后，弹窗关闭，回到同盟战报列表；右上出现绿色筛选条件“郭嘉,...”+X；列表出现包含郭嘉的战报卡（屏幕前两条：2026-12-29 23:33:07 空地(1258,1360) 我方败、敌方郭嘉/太史慈/吕布均50级；23:27:54 1级粮食(1259,1360) 同样）。未见总数/分页计数。点右上返回直接回主城。"
+    },
+    "more_menu": {
+      "label": "主城 · 更多 弹出菜单",
+      "verified": true,
+      "evidenceRun": "20261229-155820Z-equipment-fallback",
+      "note": "主城底部“更多”弹出的两行菜单：同盟 / 库藏 / 试炼 / 霸业 / 排行 / 系统。"
+    },
+    "kucang_overview": {
+      "label": "库藏 · 总览",
+      "verified": true,
+      "evidenceRun": "20261229-155820Z-equipment-fallback",
+      "note": "更多→库藏。页签 总览/装备/材料/道具/营造；总览里可见兵种书/武器/防具/坐骑及特技标签；底部 货布商店 / 营造商店 / 副本商店 / 批量出售（不可点出售）。"
+    },
+    "kucang_equipment": {
+      "label": "库藏 · 装备",
+      "verified": true,
+      "evidenceRun": "20261229-155820Z-equipment-fallback",
+      "note": "库藏→装备：列表列 品质/类型/持有/详情+特技标签；底部有 货布商店、装备名称搜索、可容纳297/300、批量出售（不可点）。点装备行展开属性与flavor文字，出现 出售/回收（灰）、查看（金）。搜索“深衣”得 2 件：深衣（袁术，统率+9.37 魅力+3.25，特技 雍雅）；深衣（--，智力+3.64 政治+7.09，特技 荆棘）。短按特技标签无反应；要长按。"
+    },
+    "general_equip_detail": {
+      "label": "武将 · 装备页（从库藏“查看”打开）",
+      "verified": true,
+      "evidenceRun": "20261229-155820Z-equipment-fallback",
+      "note": "库藏装备行展开点“查看”打开该装备持有者（例 张苞、袁术）的武将界面装备页。右侧竖排 详情/装备/加点/军师/列传；显示已装备装备的属性、特技标签和flavor。**长按特技标签(约1.3s)在按住状态截图**会出现 tooltip；松开即消失。袁术装备的深衣：特技 雍雅 → tooltip 原文“深衣专属，自身速度降低20%，智力提升3%”。不能点 卸下/回收/出售。"
+    },
+    "huobu_shop": {
+      "label": "货布商店",
+      "verified": true,
+      "evidenceRun": "20261229-155820Z-equipment-fallback",
+      "note": "库藏→货布商店。顶部货币：金货布76/银货布47/考工残卷3（2026-12-30 00:01观察）；页签 顶级物资/高级物资/珍奇物资/军备物资；左下 物资回收；右上 返回。仅查看，不点购买/兑换。"
+    },
+    "huobu_shop_zhenqi": {
+      "label": "货布商店 · 珍奇物资",
+      "verified": true,
+      "evidenceRun": "20261229-155820Z-equipment-fallback",
+      "note": "货布商店→珍奇物资 tab。商品为 考工记注·…；可见 雄烈/胆略/灼裂/长虑/天机/谋攻/反间/神算/擐甲/乔装/连营/贤明/风声/精锐/神威/应变/破势/明略/锋啸/治军/破军/华服/长健/乐奏/雍雅/劈风/兴师/沉势/荣光/活力/回响/荆棘。在列表区向上拖可滚动（win.scroll 会要求前台）。考工记注·雍雅：8考工残卷，限定兑换次数 2/3。"
+    },
+    "huobu_shop_item": {
+      "label": "货布商店 · 商品详情（考工记注·雍雅）",
+      "verified": true,
+      "evidenceRun": "20261229-155820Z-equipment-fallback",
+      "note": "点 考工记注·雍雅 卡片弹详情：库藏0；类型 特技书；介绍“可对防具深衣使用，使用后获得雍雅特技（但是会清除该装备之前所拥有的特技），不会改变其原有属性。”；兑换次数2/3；底部 购买 按钮 消耗8考工残卷（未点！）。此页没有雍雅具体效果；点介绍里的橙色“雍雅”无跳转；点弹窗外空白可关闭。"
     }
   },
   "edges": [
@@ -373,6 +415,158 @@
       "verified": true,
       "evidenceRun": "20261229-154222Z-pilot-missing",
       "note": "在好友面板点左下角绿色竖排“尚书台”快捷入口，直接打开全屏尚书台“热点”首页；随后在底部输入框输入关键词即可得到问答卡。"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:05:20.731Z",
+      "from": "city",
+      "to": "more_menu",
+      "action": "click",
+      "targetLabel": "更多",
+      "box": [
+        606,
+        928,
+        64,
+        64
+      ],
+      "screenshotBefore": "screenshots/20261229-155829Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-155829Z-after-click.webp",
+      "verified": true,
+      "note": "主城底部“更多”打开两行菜单（同盟/库藏/试炼/霸业/排行/系统）。",
+      "evidenceRun": "20261229-155820Z-equipment-fallback"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:05:20.733Z",
+      "from": "more_menu",
+      "to": "kucang_overview",
+      "action": "click",
+      "targetLabel": "库藏",
+      "box": [
+        430,
+        788,
+        93,
+        60
+      ],
+      "screenshotBefore": "screenshots/20261229-155846Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-155846Z-after-click.webp",
+      "verified": true,
+      "note": "更多菜单→库藏（总览）：页签 总览/装备/材料/道具/营造。",
+      "evidenceRun": "20261229-155820Z-equipment-fallback"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:05:20.739Z",
+      "from": "kucang_overview",
+      "to": "kucang_equipment",
+      "action": "click",
+      "targetLabel": "装备",
+      "box": [
+        221,
+        172,
+        105,
+        54
+      ],
+      "screenshotBefore": "screenshots/20261229-155856Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-155856Z-after-click.webp",
+      "verified": true,
+      "note": "库藏→装备：列表含装备名称/类型/持有/详情/特技标签；底部 货布商店/装备名称搜索/批量出售。",
+      "evidenceRun": "20261229-155820Z-equipment-fallback"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:05:20.740Z",
+      "from": "kucang_equipment",
+      "to": "general_equip_detail",
+      "action": "click",
+      "targetLabel": "查看",
+      "box": [
+        891,
+        299,
+        99,
+        80
+      ],
+      "screenshotBefore": "screenshots/20261229-155921Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-155921Z-after-click.webp",
+      "verified": true,
+      "note": "库藏装备行 文八蛇矛 展开后点金色“查看”打开武将装备页（张苞、御6）。",
+      "evidenceRun": "20261229-155820Z-equipment-fallback"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:05:20.741Z",
+      "from": "general_equip_detail",
+      "to": "kucang_equipment",
+      "action": "click",
+      "targetLabel": "关闭",
+      "box": [
+        871,
+        60,
+        58,
+        80
+      ],
+      "screenshotBefore": "screenshots/20261229-155949Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-155949Z-after-click.webp",
+      "verified": true,
+      "note": "点武将装备页右上角红X回到库藏装备页。",
+      "evidenceRun": "20261229-155820Z-equipment-fallback"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:05:20.742Z",
+      "from": "kucang_equipment",
+      "to": "huobu_shop",
+      "action": "click",
+      "targetLabel": "货布商店",
+      "box": [
+        93,
+        918,
+        134,
+        60
+      ],
+      "screenshotBefore": "screenshots/20261229-160132Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-160132Z-after-click.webp",
+      "verified": true,
+      "note": "库藏左下“货布商店”打开商店（顶部 金货布/银货布/考工残卷，页签 顶级/高级/珍奇/军备物资）。",
+      "evidenceRun": "20261229-155820Z-equipment-fallback"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:05:20.748Z",
+      "from": "huobu_shop",
+      "to": "huobu_shop_zhenqi",
+      "action": "click",
+      "targetLabel": "珍奇物资",
+      "box": [
+        581,
+        145,
+        151,
+        65
+      ],
+      "screenshotBefore": "screenshots/20261229-160140Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-160140Z-after-click.webp",
+      "verified": true,
+      "note": "货布商店→珍奇物资，可见 考工记注·雄烈/胆略/灼裂/长虑/天机/谋攻/反间/神算…",
+      "evidenceRun": "20261229-155820Z-equipment-fallback"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:05:20.749Z",
+      "from": "huobu_shop_zhenqi",
+      "to": "huobu_shop_item",
+      "action": "click",
+      "targetLabel": "考工记注·雍雅",
+      "box": [
+        302,
+        250,
+        166,
+        309
+      ],
+      "screenshotBefore": "screenshots/20261229-160211Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-160211Z-after-click.webp",
+      "verified": true,
+      "note": "向上拖3次（列表滚动）找到考工记注·雍雅（8考工残卷，限定2/3），点卡片打开详情。未点购买。弹窗外点空白可关闭。",
+      "evidenceRun": "20261229-155820Z-equipment-fallback"
     }
   ]
 }

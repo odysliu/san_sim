@@ -63,7 +63,7 @@
 npm install
 npm run build          # 重跑 50 场 → 合并资料 → vite build
 npm start              # http://127.0.0.1:8794 （需先 build）
-npm test               # 21 项数据/模拟/评论/CUA helper 回归测试
+npm test               # 22 项数据/模拟/评论/CUA helper 回归测试
 npm run typecheck
 ```
 

@@ -149,3 +149,25 @@ test('askShangshutai：一次调用串起 点击输入 → typeText → 发送 �
     await fs.rm(tmp, { recursive: true, force: true });
   }
 });
+
+test('holdToReveal：按下后等 holdMs，在松开前截图，并在 finally 抬起', async () => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'sgs-cua-hold-test-'));
+  try {
+    const src = path.join(tmp, 'cua-shot.webp');
+    await fs.writeFile(src, Buffer.concat([Buffer.from('RIFF'), Buffer.from([1, 0, 0, 0]), Buffer.from('WEBP')]));
+    const image = { path: src, width: 1722, height: 1002 };
+    const events = [];
+    const fakeWin = {
+      getScreenshot: async () => image,
+      mouseMove: async (target) => { events.push(['move', target]); return { dispatched: true, hoverRoute: 'window-message' }; },
+      toggleMouse: async (button, direction) => { events.push([direction]); return { dispatched: true }; },
+    };
+    const run = await wf.createRun({ root: tmp, label: 'hold' });
+    const res = await wf.holdToReveal(run, fakeWin, [801, 381, 58, 50], { holdMs: 1, hoverMs: 0 });
+    assert.deepEqual(events, [['move', [1429, 407]], ['down'], ['up']]);
+    assert.match(res.screenshot.file, /hold-reveal-held\.webp$/);
+    assert.ok(fss.existsSync(path.join(run.dir, res.screenshot.file)));
+  } finally {
+    await fs.rm(tmp, { recursive: true, force: true });
+  }
+});

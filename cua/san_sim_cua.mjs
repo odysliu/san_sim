@@ -312,6 +312,31 @@ export async function dragToReveal(run, win, from, to, { label = 'drag-reveal', 
   return { result, before: before.screenshot, after: after.screenshot };
 }
 
+/**
+ * Long-press a visual element (e.g. an equipment trait tag) and screenshot WHILE the button is
+ * still held. The game closes these tooltips on release, so a normal click or a click({holdMs})
+ * followed by a screenshot misses them. The button is always released in finally.
+ * `box` is a validated 0..999 relative box from the current screenshot/observation.
+ */
+export async function holdToReveal(run, win, box, { holdMs = 1300, hoverMs = 100, label = 'hold-reveal' } = {}) {
+  const before = await captureScreen(run, win, `${label}-before`);
+  const center = boxCenter(box);
+  const pixel = [Math.round(center[0] / 1000 * before.screenshot.width), Math.round(center[1] / 1000 * before.screenshot.height)];
+  await win.mouseMove(pixel); // absolute screenshot pixels
+  if (hoverMs > 0) await sleep(hoverMs);
+  let down = false;
+  try {
+    await win.toggleMouse('left', 'down');
+    down = true;
+    await sleep(holdMs);
+    const image = await win.getScreenshot();
+    const screenshot = await saveScreenshot(run, image, `${label}-held`);
+    return { box, point: center, pixel, holdMs, screenshot, image };
+  } finally {
+    if (down) await win.toggleMouse('left', 'up');
+  }
+}
+
 /** Write report.md and mark the run complete. */
 export async function finalizeRun(run, { summary = '', findings = [], openQuestions = [], next = [] } = {}) {
   const m = await reloadManifest(run);

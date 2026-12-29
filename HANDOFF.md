@@ -1,6 +1,6 @@
 # 三战演武录 · 项目交接手册
 
-**最后更新**：2026-12-29 23:58 CST（Asia/Shanghai）
+**最后更新**：2026-12-30 00:12 CST（Asia/Shanghai）
 **仓库**：<https://github.com/odysliu/san_sim>
 **线上站点**：<https://sg.liulesi.cc/>（同站别名 <https://sgs.liulesi.cc/>）
 **当前接力对象**：另一台 Windows 11 x64 机器上的 DSH（用官方 Computer Use 调试/采集游戏）
@@ -13,7 +13,7 @@
 ## 1. 一句话现状
 
 - **第一阶段（已上线、公网验收）**：可逐字段标记/评论的 Wiki + PK 通用战斗模拟器 + 满红大汉弓对五队各 10 场的可复现战报，主站在 <https://sg.liulesi.cc/>。
-- **第二阶段（已入库，真机只读采集已跑通 10/20/30，三类缺失目标 pilot 各 3 项完成）**：Windows DSH 的 CUA 游戏工作流（项目技能、helper、任务、未验证菜单提示、缺失目标、证据包协议）。2026-12-29 23:10 在 Windows 真机完成两次只读窗口探测；23:18 用户以管理员身份重启 DSH 后权限恢复，完成 好友→尚书台 的实际查询与提取，随后完成 武将→名鉴→武将详情、个人战报→同盟战报→战报搜索→郭嘉结果。23:42–23:57 完成缺失目标 pilot：武将/战法/装备特技各 3 项，验证 helper 后又抓 3 项。已把 10 个页面 / 15 条 verified 边写入 `cua/game-map.json`；`40` 仍未验证，详见 §11。
+- **第二阶段（已入库，真机只读采集已跑通 10/20/30，三类缺失目标 pilot 各 3 项完成，装备特技替代入口打通）**：Windows DSH 的 CUA 游戏工作流（项目技能、helper、任务、未验证菜单提示、缺失目标、证据包协议）。2026-12-29 23:10 在 Windows 真机完成两次只读窗口探测；23:18 用户以管理员身份重启 DSH 后权限恢复，完成 好友→尚书台 的实际查询与提取，随后完成 武将→名鉴→武将详情、个人战报→同盟战报→战报搜索→郭嘉结果。23:42–23:57 完成缺失目标 pilot：武将/战法/装备特技各 3 项，验证 helper 后又抓 3 项。00:00–00:08 打通尚书台查不到的装备特技替代入口（库藏→装备→深衣→查看→**长按特技标签**，雍雅效果已拿到；货布商店珍奇物资可看 考工记注·雍雅 的获取说明）。已把 17 个页面 / 23 条 verified 边写入 `cua/game-map.json`；`40` 仍未验证，详见 §11。
 
 ---
 
@@ -176,7 +176,7 @@ npm start            # 127.0.0.1:8794（需先 build；线上服务已由 Launch
 
 ## 6. 现在尚缺 / 未完成
 
-1. **真机探测、尚书台、武将名鉴、联盟战报搜索、三类缺失目标 pilot 已完成**：管理员级 DSH 下 UIA 读到 730 字符窗口壳（无游戏内部控件），截图、点击、typeText 均成功；已验证 城市→好友→尚书台→城市、城市→武将列表→名鉴→SP·卢植详情→返回、城市→个人战报→同盟战报→战报搜索→郭嘉结果→城市（10 页 15 边）。`10_shangshutai` 已取得不战蚀谋/先攻/SP·卢植 三份提取物；`20_general_codex` 已取得武将列表/名鉴筛选/SP·卢植详情；`30` 已验证同盟战报搜索；pilot 抓了 武将 SP·公孙瓒/SP·潘凤/刘焉、战法 奋斧争先/先驱陷阵/固境恩民、装备特技 修身/御策/出奇（各3项），验证 helper 后又抓 定军斩将/丁原/刚毅。提取物都在本机 `cua/evidence/`；`40` 尚未验证；SP·卢植赛季在所有查看过的页面都未显示，仍未核实。详见 §11。
+1. **真机探测、尚书台、武将名鉴、联盟战报搜索、三类缺失目标 pilot、装备特技替代入口已完成**：管理员级 DSH 下 UIA 读到 730 字符窗口壳（无游戏内部控件），截图、点击、typeText 均成功；已验证 城市→好友→尚书台→城市、城市→武将列表→名鉴→SP·卢植详情→返回、城市→个人战报→同盟战报→战报搜索→郭嘉结果→城市、城市→更多→库藏→装备→货布商店/武将装备页（17 页 23 边）。`10_shangshutai` 已取得不战蚀谋/先攻/SP·卢植 三份提取物；`20_general_codex` 已取得武将列表/名鉴筛选/SP·卢植详情；`30` 已验证同盟战报搜索；pilot 抓了 武将 SP·公孙瓒/SP·潘凤/刘焉、战法 奋斧争先/先驱陷阵/固境恩民、装备特技 修身/御策/出奇（各3项），验证 helper 后又抓 定军斩将/丁原/刚毅；`雍雅` 在尚书台查不到，已用装备页长按标签 tooltip 取得“深衣专属，自身速度降低20%，智力提升3%”。提取物都在本机 `cua/evidence/`；`40` 尚未验证；SP·卢植赛季在所有查看过的页面都未显示，仍未核实。详见 §11。
 2. **菜单入口待确认**：公开攻略称尚书台在「主城 → 左下角好友 → 尚书台」；武将名鉴在「主城底部 武将 → 左下角名鉴」；联盟战报搜索在「同盟/联盟战报 → 右上角放大镜 → 武将在最多3名 + 兵种/胜负/范围筛选」。当前 UI 可能已改，必须以截图为准。
 3. **字段提取未核对**：五类模板（general/tactic/battle_report/note）尚未和真实界面逐项对照；真机后按 [extraction.md](.agents/skills/san-sim-cua/references/extraction.md) 改。
 4. **没有独立 OCR**：视觉语义树靠模型看截图，尚未接 Windows OCR。高批量识别要后续加。
@@ -231,7 +231,7 @@ npm start            # 127.0.0.1:8794（需先 build；线上服务已由 Launch
 
 ## 9. 下一步（按优先级）
 
-> 2026-12-29 23:58 更新：三类缺失目标 pilot（武将/战法/装备特技各3项）完成，`askShangshutai` helper + `references/capabilities.md` 已新增并验证；验证后又抓 3 项。`cua/game-map.json` 10 页 15 边。下一步：继续用 helper 批量抓其他缺失目标，或做 `40_battle_detail`。
+> 2026-12-30 00:12 更新：`雍雅` 等尚书台未命中的装备特技，可从 主城更多→库藏→装备→搜索装备名→查看→武将装备页→**长按特技标签**（按住1.3秒，按住时截图）取得 tooltip；替代路径已写入 `references/capabilities.md` 与 `game-map`（17页23边）。`holdToReveal` helper 已实测。下一步：继续用 helper 抓更多缺失目标，或做 `40_battle_detail`。
 
 1. **Windows DSH**：`git clone` → 新会话 → 读 `computer-use` + `san-sim-cua` → 跑 `00_probe`（只读）→ 回传 `cua/evidence/<runId>/` 摘要（截图、窗口信息、UIA textLength、候选）。
 2. 根据首次截图：确认/修正 `game-map` 的可见入口与窗口选择；把当前页面元素填进 observations。
@@ -289,3 +289,15 @@ npm start            # 127.0.0.1:8794（需先 build；线上服务已由 Launch
 - 验证 helper 后的追加 run：`cua/evidence/20261229-155532Z-post-pilot/`（4 observations、1 edge、3 extracts）：`tactics/定军斩将.json`（base 98%/16% → max 196%/32%；主动/35%/兵刃群体/敌军群体3人/自带SP黄忠）、`generals/丁原.json`（汉/3星/御3；骑C盾C弓B枪C器械A；猛击自带+传承；缘分无；3星卡仅 基础信息/如何获取 两页签）、`equipment/刚毅.json`（被动/增益/自己/100%，“有1%概率不受敌军负面状态影响”）。
 - 新 helper（`cua/san_sim_cua.mjs`，有 mock 测试）：`askShangshutai(run, win, query)` 一次完成「截图→点输入→typeText→存已输入→点发送→等待→存答案截图」，返回 before/typed/after 与 images；仍需人看截图，不做 OCR。默认布局只适用于 1722×1002（`SHANGSHUTAI_LAYOUT_1722x1002`），resize 后传 inputBox/sendBox。`dragToReveal(run, win, from, to)` 封装长文 drag。`npm test` 已到 **21/21**。
 - 本轮范围：`cua/targets.json` 的三个结构化词条类（generalTargets / tacticTargets / equipmentTargets）。`dataFlags.missingAvatars`（23）与 `teamsWithMissingFields`（1004）不是词条类，这次没有抓；`40_battle_detail` 也未做。
+
+### 11.2 装备特技替代入口：库藏/装备/货布商店 + 长按特技标签（2026-12-30 00:00–00:08 CST）
+
+- 触发：`雍雅` 在尚书台只弹出人名候选（顾雍/简雍），非特技卡。用户提示可看 更多/包裹/装备/商店，并明确提醒**不要点错兑换**。
+- run：`cua/evidence/20261229-155820Z-equipment-fallback/`（17 observations、8 edges、2 extracts：`equipment/雍雅.json`、`equipment/考工记注·雍雅（特技书）.json`）。
+- 已走通（只读，未点购买/兑换/出售/回收/卸下）：
+  - 主城底部「更多」→「库藏」→「装备」tab → 底部「装备名称」搜索 `深衣`。玩家持有两件深衣：`深衣（袁术，统率+9.37 魅力+3.25，特技 雍雅）`、`深衣（--，智力+3.64 政治+7.09，特技 荆棘）`。
+  - 点深衣行展开：属性、flavor “上衣与下裳连体缝制的服饰，雍容典雅”，按钮 回收（灰）/查看（金）。点「查看」打开持有者(袁术)的 **武将 · 装备页**；右侧 详情/装备/加点/军师/列传。未点「卸下」。
+  - **关键：长按特技标签约 1.3 秒 → 在按住状态下截图 → tooltip 原文**：“深衣专属，自身速度降低20%，智力提升3%”（与 wiki effectText 一致）。松开后 tooltip 消失：普通点击、短按、`click({holdMs})` 的 after 截图都抓不到。新增 `wf.holdToReveal(run, win, box, {holdMs:1300})` helper（mouseMove→left down→等→getScreenshot→finally left up），已真机成功（截图 `screenshots/20261229-160441Z-yongya-helper-held.webp`）并加 mock 测试；测试 **22/22**。
+  - `库藏→货布商店→珍奇物资`：列表向上拖 3 次（drag 滚动）找到 `考工记注·雍雅`（8 考工残卷，限定兑换 2/3）。点卡片只开详情：库藏 0、类型 特技书、介绍“可对防具深衣使用，使用后获得雍雅特技（但是会清除该装备之前所拥有的特技），不会改变其原有属性。”、兑换次数 2/3、底部“购买”消耗 8（**没有点**）。该详情页不含雍雅具体数值；点文字里的橙色“雍雅”无反应；点弹窗外空白可关闭。`物资回收`/`购买`/`批量出售`/`回收`/`卸下` 全都没点。
+  - 其他发现：库藏装备行里短按特技标签无反应；货布商店「返回」回库藏；装备「查看」看的是持有者武将的装备页；库藏右上「返回」回主城。`game-map` 新增 pages：more_menu、kucang_overview、kucang_equipment、general_equip_detail、huobu_shop、huobu_shop_zhenqi、huobu_shop_item；加入 8 条 verified 边（more→库藏→装备→查看→返回、库藏→货布商店→珍奇物资→考工记注·雍雅）。
+  - 00:00 跨日游戏自动弹出「今日签到奖励」；用户单独允许一次「确认」但弹窗随后自己消失，我未点击它，也没有做其他签到操作。
