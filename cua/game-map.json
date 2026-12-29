@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-29",
-  "verifiedAt": "2026-12-29T23:28:00+08:00",
+  "verifiedAt": "2026-12-29T23:42:00+08:00",
   "status": "partially-verified",
   "warning": "knownHints 来自公开攻略与版本更新说明，不是真机实测。pages/edges 只收录 verified=true 的真机观测（证据在本地 cua/evidence/<runId>/，已被 gitignore）；未验证的控件不要当作已验证。",
   "knownHints": {
@@ -106,6 +106,46 @@
         "height": 1002
       },
       "note": "名鉴中点击武将行打开。右侧竖排 详情/装备/加点/军师/列传；显示等级/体力/兵种适性（骑兵B 盾兵C 弓兵S 枪兵B 器械S 水军C）/六维与成长/自带战法（S 国之桢干 等级1 指挥）/两格未学习；右上角红色X关闭回 general_codex。未见赛季字段。"
+    },
+    "personal_reports": {
+      "label": "个人战报",
+      "verified": true,
+      "evidenceRun": "20261229-153237Z-alliance-reports",
+      "screenshot": {
+        "width": 1722,
+        "height": 1002
+      },
+      "note": "主城左下“战报”打开。页签 全部/开拓/交战/侦察/军师/收藏；右上 全部标记已读 / 只看个人▼ / 🔍搜索（放大镜）。“只看个人▼”下拉里只有两项：只看个人 / 只看同盟；选 只看同盟 后标题变为“同盟战报”。"
+    },
+    "alliance_reports": {
+      "label": "同盟战报",
+      "verified": true,
+      "evidenceRun": "20261229-153237Z-alliance-reports",
+      "screenshot": {
+        "width": 1722,
+        "height": 1002
+      },
+      "note": "从个人战报的 只看个人▼→只看同盟 进入，标题变 同盟战报，加载约2秒。页签 全部/夺取/交战/攻城；右上 全部标记已读 / 只看同盟▼ / 🔍搜索；下方是同盟战报卡片列表（双方面板）。"
+    },
+    "alliance_report_search": {
+      "label": "同盟战报 → 战报搜索",
+      "verified": true,
+      "evidenceRun": "20261229-153237Z-alliance-reports",
+      "screenshot": {
+        "width": 1722,
+        "height": 1002
+      },
+      "note": "点同盟战报右上“🔍搜索”打开弹窗。标题 战报搜索，右上红X；武将结果展示 + 添加武将“最多可搜索3名武将”；武将头像选择区，阵营 全部/魏/蜀/吴/群/汉；部队兵种 不限/骑兵/盾兵/弓兵/枪兵（默认不限）；战斗胜负 不限/仅胜利/仅失败/仅战平（默认不限）；战报范围 不限/仅己方/仅敌方（默认不限）；底部 搜索 / 上次搜索条件。"
+    },
+    "alliance_report_results": {
+      "label": "同盟战报 → 搜索结果",
+      "verified": true,
+      "evidenceRun": "20261229-153237Z-alliance-reports",
+      "screenshot": {
+        "width": 1722,
+        "height": 1002
+      },
+      "note": "在战报搜索弹窗选郭嘉并点“搜索”后，弹窗关闭，回到同盟战报列表；右上出现绿色筛选条件“郭嘉,...”+X；列表出现包含郭嘉的战报卡（屏幕前两条：2026-12-29 23:33:07 空地(1258,1360) 我方败、敌方郭嘉/太史慈/吕布均50级；23:27:54 1级粮食(1259,1360) 同样）。未见总数/分页计数。点右上返回直接回主城。"
     }
   },
   "edges": [
@@ -243,6 +283,81 @@
       "verified": true,
       "evidenceRun": "20261229-152634Z-general-codex",
       "note": "点武将列表右上角“返回”回到沙盘主城。"
+    },
+    {
+      "from": "city",
+      "to": "personal_reports",
+      "action": "click",
+      "targetLabel": "战报",
+      "box": [
+        8,
+        794,
+        98,
+        60
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-153237Z-alliance-reports",
+      "note": "点主城左下角竖排“战报”进入个人战报。"
+    },
+    {
+      "from": "personal_reports",
+      "to": "alliance_reports",
+      "action": "click",
+      "targetLabel": "只看同盟",
+      "box": [
+        740,
+        254,
+        107,
+        65
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-153237Z-alliance-reports",
+      "note": "在“只看个人▼”下拉里点第二项“只看同盟”，标题从个人战报变同盟战报，加载约2秒。"
+    },
+    {
+      "from": "alliance_reports",
+      "to": "alliance_report_search",
+      "action": "click",
+      "targetLabel": "搜索",
+      "box": [
+        842,
+        145,
+        116,
+        60
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-153237Z-alliance-reports",
+      "note": "点同盟战报右上角🔍搜索，打开“战报搜索”弹窗。"
+    },
+    {
+      "from": "alliance_report_search",
+      "to": "alliance_report_results",
+      "action": "click",
+      "targetLabel": "搜索",
+      "box": [
+        435,
+        858,
+        134,
+        55
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-153237Z-alliance-reports",
+      "note": "弹窗中选武将 郭嘉（部队兵种/战斗胜负/战报范围均为 不限）后，点底部“搜索”；弹窗关闭，列表出现郭嘉筛选标签和结果卡。"
+    },
+    {
+      "from": "alliance_report_results",
+      "to": "city",
+      "action": "click",
+      "targetLabel": "返回",
+      "box": [
+        886,
+        30,
+        102,
+        80
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-153237Z-alliance-reports",
+      "note": "在同盟战报搜索结果页点右上角“返回”直接回到沙盘主城。"
     }
   ]
 }
