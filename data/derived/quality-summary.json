@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-29T10:33:05.904Z",
+  "counts": {
+    "generals": 280,
+    "tactics": 467,
+    "equipment": 113,
+    "advisors": 63,
+    "teams": 1336,
+    "simLineups": 136,
+    "simLineupsRunnable": 131,
+    "bingshu": 73,
+    "bonds": 20,
+    "simGenerals": 193,
+    "simTactics": 335,
+    "simEquipment": 69,
+    "lockedTeams": 6,
+    "base": {
+      "generals": 257,
+      "tactics": 417,
+      "equipment": 111,
+      "advisors": 63,
+      "teams": 1336
+    },
+    "supplement": {
+      "generals": 23,
+      "tactics": 50,
+      "equipment": 2
+    }
+  },
+  "coverage": {
+    "simGenerals": 193,
+    "simTactics": 335,
+    "simEquipment": 69,
+    "simLineups": 131,
+    "percent": {
+      "generals": 68.9,
+      "tactics": 71.7,
+      "equipment": 61.1
+    }
+  },
+  "rawSizes": {
+    "generals": 257,
+    "tactics": 417,
+    "equipment": 111,
+    "advisors": 63,
+    "teams": 1336
+  },
+  "wikiBytes": 3533925,
+  "results": {
+    "matchups": 5,
+    "battles": 50
+  }
+}

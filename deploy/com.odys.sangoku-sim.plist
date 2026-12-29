@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.odys.sangoku-sim</string>
+  <key>ProgramArguments</key>
+  <array><string>/Users/odys/.nvm/versions/node/v26.15.0/bin/node</string><string>/Users/odys/4-farm/sangoku-sim/server/index.mjs</string></array>
+  <key>WorkingDirectory</key><string>/Users/odys/4-farm/sangoku-sim</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>SANGOKU_PORT</key><string>8794</string><key>SANGOKU_HOST</key><string>127.0.0.1</string><key>NODE_ENV</key><string>production</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>5</integer>
+  <key>StandardOutPath</key><string>/Users/odys/4-farm/sangoku-sim/data/server.log</string>
+  <key>StandardErrorPath</key><string>/Users/odys/4-farm/sangoku-sim/data/server.err.log</string>
+</dict>
+</plist>

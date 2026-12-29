@@ -1,0 +1,1132 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-29T10:33:05.793Z",
+  "engine": "sgs-pei-jiang JS engine via bestcy/sg-web (community model, not official)",
+  "engineSha256": "cf67ccd8d540dce90de7a9acb59874f5508ae92beeb538e0e19b949cdfd24851",
+  "baseline": {
+    "id": "pk-standard-lv50-red5-full",
+    "label": "PK 通用 · 标准满配演武",
+    "level": 50,
+    "redStars": 5,
+    "troopsPerGeneral": 10000,
+    "campLv": 10,
+    "city": "满城建（模型固定：武智统速 +20）",
+    "factionTech": "同阵营 3 人：全属性 ×1.10（混编不触发）",
+    "morale": 100,
+    "jiuba": false,
+    "scenario": null,
+    "equipmentPolicy": "不佩戴装备特技（只计算武将、主战法、兵书、城建/兵种营与阵营）",
+    "randomness": "确定性种子；五路共用同一组 10 个种子",
+    "seeds": [
+      20261229,
+      20261230,
+      20261231,
+      20261232,
+      20261233,
+      20261234,
+      20261235,
+      20261236,
+      20261237,
+      20261238
+    ],
+    "notes": [
+      "50级+5红折算每人100点自由属性点；引擎把城建满级的 +20、同阵营 +10%、兵种营10级计入（阵营相同时才触发）。",
+      "阵营值按三略库 2026-12-02 的资料校正；旧模拟快照把 SP曹操/SP卢植/SP貂蝉/SP皇甫嵩等记在魏或群，已改为快照中的汉。修正明细见结果文件的 factionPatches。",
+      "士气系数=0.30+0.007×士气，模型内士气固定100；无九八、无剧本、无天气等额外修正。",
+      "第一轮官方战报统一不佩戴装备特技，让六队处在可比的同一口径；互动模拟器可选装备。",
+      "配速：为了复现资料建议的行动顺序，在大汉弓 SP卢植、五谋骑 SP荀彧、香香吴骑 孙尚香身上做了少量速度加点代理；详见各队 notes。",
+      "引擎在 campLv=10 时会随机抽一名武将持有兵种营附赠战法；这会随种子变化，属于模型规则的一部分。",
+      "按三略库 2026-12-02 的阵营，皇马枪是混编（SP马超/许攸=群，SP皇甫嵩=汉），因此不触发同阵营+10%；旧模拟快照把 SP皇甫嵩记作群，已校正。"
+    ]
+  },
+  "factionPatches": [
+    {
+      "name": "SP 呂蒙",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "SP 周瑜",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "SP 孫堅",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "SP 曹操",
+      "old": "魏",
+      "new": "汉"
+    },
+    {
+      "name": "SP 朱儁",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "SP 步練師",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "SP 皇甫嵩",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "SP 盧植",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "SP 董卓",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "SP 貂蟬",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "何氏",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "凌統",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "呂蒙",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "周泰",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "周瑜",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "大喬",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "太史慈",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "孫堅",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "孫尚香",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "孫權",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "孫策",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "小喬",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "張昭",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "張紘",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "張讓",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "甘寧",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "程普",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "華佗",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "董卓",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "蔡文姬",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "蔡邕",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "袁紹",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "諸葛恪",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "貂蟬",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "陸抗",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "陸遜",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "馬忠",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "魯肅",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "黃蓋",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "丁奉",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "劉表",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "呂範",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "孔融",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "張任",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "徐盛",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "朱儁",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "潘璋",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "盧植",
+      "old": "群",
+      "new": "汉"
+    },
+    {
+      "name": "董襲",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "蔣欽",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "諸葛璟",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "陳武",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "陳琳",
+      "old": "魏",
+      "new": "汉"
+    },
+    {
+      "name": "韓當",
+      "old": "吳",
+      "new": "吴"
+    },
+    {
+      "name": "顧雍",
+      "old": "吳",
+      "new": "吴"
+    }
+  ],
+  "totalBattles": 50,
+  "matchups": [
+    {
+      "id": "dahan-vs-huangma",
+      "index": 1,
+      "opponentId": "duel-huangma",
+      "opponentName": "皇马枪",
+      "opponentShortName": "皇马枪",
+      "title": "大汉弓 vs 皇马枪",
+      "subtitle": "满红大汉弓（A）对满红对手（B）",
+      "summary": {
+        "n": 10,
+        "winsA": 2,
+        "winsB": 8,
+        "winRateA": 20,
+        "killsA": 0,
+        "killsB": 0,
+        "judgementWinsA": 2,
+        "judgementWinsB": 8,
+        "avgRounds": 8,
+        "avgRemainA": 24511,
+        "avgRemainB": 26321,
+        "avgLossA": 5489,
+        "avgLossB": 3679,
+        "exchangeRatio": 0.67,
+        "maxRemainA": 28490,
+        "minRemainA": 16042
+      },
+      "battles": [
+        {
+          "id": "dahan-vs-huangma--20261229",
+          "matchupId": "dahan-vs-huangma",
+          "seed": 20261229,
+          "winner": "B",
+          "winnerName": "皇马枪",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 24567,
+          "remainB": 25227
+        },
+        {
+          "id": "dahan-vs-huangma--20261230",
+          "matchupId": "dahan-vs-huangma",
+          "seed": 20261230,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "皇马枪",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 27780,
+          "remainB": 26381
+        },
+        {
+          "id": "dahan-vs-huangma--20261231",
+          "matchupId": "dahan-vs-huangma",
+          "seed": 20261231,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "皇马枪",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 28490,
+          "remainB": 26172
+        },
+        {
+          "id": "dahan-vs-huangma--20261232",
+          "matchupId": "dahan-vs-huangma",
+          "seed": 20261232,
+          "winner": "B",
+          "winnerName": "皇马枪",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 23688,
+          "remainB": 26483
+        },
+        {
+          "id": "dahan-vs-huangma--20261233",
+          "matchupId": "dahan-vs-huangma",
+          "seed": 20261233,
+          "winner": "B",
+          "winnerName": "皇马枪",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 26120,
+          "remainB": 26603
+        },
+        {
+          "id": "dahan-vs-huangma--20261234",
+          "matchupId": "dahan-vs-huangma",
+          "seed": 20261234,
+          "winner": "B",
+          "winnerName": "皇马枪",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 25288,
+          "remainB": 25966
+        },
+        {
+          "id": "dahan-vs-huangma--20261235",
+          "matchupId": "dahan-vs-huangma",
+          "seed": 20261235,
+          "winner": "B",
+          "winnerName": "皇马枪",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 16042,
+          "remainB": 27830
+        },
+        {
+          "id": "dahan-vs-huangma--20261236",
+          "matchupId": "dahan-vs-huangma",
+          "seed": 20261236,
+          "winner": "B",
+          "winnerName": "皇马枪",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 26076,
+          "remainB": 26732
+        },
+        {
+          "id": "dahan-vs-huangma--20261237",
+          "matchupId": "dahan-vs-huangma",
+          "seed": 20261237,
+          "winner": "B",
+          "winnerName": "皇马枪",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 21365,
+          "remainB": 25534
+        },
+        {
+          "id": "dahan-vs-huangma--20261238",
+          "matchupId": "dahan-vs-huangma",
+          "seed": 20261238,
+          "winner": "B",
+          "winnerName": "皇马枪",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 25692,
+          "remainB": 26286
+        }
+      ]
+    },
+    {
+      "id": "dahan-vs-faguandun",
+      "index": 2,
+      "opponentId": "duel-faguandun",
+      "opponentName": "法官盾（刘备腰平版）",
+      "opponentShortName": "法官盾",
+      "title": "大汉弓 vs 法官盾",
+      "subtitle": "满红大汉弓（A）对满红对手（B）",
+      "summary": {
+        "n": 10,
+        "winsA": 0,
+        "winsB": 10,
+        "winRateA": 0,
+        "killsA": 0,
+        "killsB": 0,
+        "judgementWinsA": 0,
+        "judgementWinsB": 10,
+        "avgRounds": 8,
+        "avgRemainA": 18560,
+        "avgRemainB": 27584,
+        "avgLossA": 11440,
+        "avgLossB": 2416,
+        "exchangeRatio": 0.21,
+        "maxRemainA": 27553,
+        "minRemainA": 3013
+      },
+      "battles": [
+        {
+          "id": "dahan-vs-faguandun--20261229",
+          "matchupId": "dahan-vs-faguandun",
+          "seed": 20261229,
+          "winner": "B",
+          "winnerName": "法官盾",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 27553,
+          "remainB": 28108
+        },
+        {
+          "id": "dahan-vs-faguandun--20261230",
+          "matchupId": "dahan-vs-faguandun",
+          "seed": 20261230,
+          "winner": "B",
+          "winnerName": "法官盾",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 18870,
+          "remainB": 27053
+        },
+        {
+          "id": "dahan-vs-faguandun--20261231",
+          "matchupId": "dahan-vs-faguandun",
+          "seed": 20261231,
+          "winner": "B",
+          "winnerName": "法官盾",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 8969,
+          "remainB": 26898
+        },
+        {
+          "id": "dahan-vs-faguandun--20261232",
+          "matchupId": "dahan-vs-faguandun",
+          "seed": 20261232,
+          "winner": "B",
+          "winnerName": "法官盾",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 3013,
+          "remainB": 28701
+        },
+        {
+          "id": "dahan-vs-faguandun--20261233",
+          "matchupId": "dahan-vs-faguandun",
+          "seed": 20261233,
+          "winner": "B",
+          "winnerName": "法官盾",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 22372,
+          "remainB": 26200
+        },
+        {
+          "id": "dahan-vs-faguandun--20261234",
+          "matchupId": "dahan-vs-faguandun",
+          "seed": 20261234,
+          "winner": "B",
+          "winnerName": "法官盾",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 23858,
+          "remainB": 28066
+        },
+        {
+          "id": "dahan-vs-faguandun--20261235",
+          "matchupId": "dahan-vs-faguandun",
+          "seed": 20261235,
+          "winner": "B",
+          "winnerName": "法官盾",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 18923,
+          "remainB": 28142
+        },
+        {
+          "id": "dahan-vs-faguandun--20261236",
+          "matchupId": "dahan-vs-faguandun",
+          "seed": 20261236,
+          "winner": "B",
+          "winnerName": "法官盾",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 19614,
+          "remainB": 27114
+        },
+        {
+          "id": "dahan-vs-faguandun--20261237",
+          "matchupId": "dahan-vs-faguandun",
+          "seed": 20261237,
+          "winner": "B",
+          "winnerName": "法官盾",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 17824,
+          "remainB": 27540
+        },
+        {
+          "id": "dahan-vs-faguandun--20261238",
+          "matchupId": "dahan-vs-faguandun",
+          "seed": 20261238,
+          "winner": "B",
+          "winnerName": "法官盾",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 24600,
+          "remainB": 28019
+        }
+      ]
+    },
+    {
+      "id": "dahan-vs-wumouqi",
+      "index": 3,
+      "opponentId": "duel-wumouqi",
+      "opponentName": "五谋骑",
+      "opponentShortName": "五谋骑",
+      "title": "大汉弓 vs 五谋骑",
+      "subtitle": "满红大汉弓（A）对满红对手（B）",
+      "summary": {
+        "n": 10,
+        "winsA": 3,
+        "winsB": 7,
+        "winRateA": 30,
+        "killsA": 0,
+        "killsB": 1,
+        "judgementWinsA": 3,
+        "judgementWinsB": 6,
+        "avgRounds": 8,
+        "avgRemainA": 14788,
+        "avgRemainB": 20027,
+        "avgLossA": 15212,
+        "avgLossB": 9973,
+        "exchangeRatio": 0.66,
+        "maxRemainA": 27061,
+        "minRemainA": 0
+      },
+      "battles": [
+        {
+          "id": "dahan-vs-wumouqi--20261229",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261229,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "五谋骑",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 23544,
+          "remainB": 11880
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261230",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261230,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "五谋骑",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 27061,
+          "remainB": 7994
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261231",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261231,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "五谋骑",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 24565,
+          "remainB": 22627
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261232",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261232,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 7091,
+          "remainB": 21430
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261233",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261233,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 8474,
+          "remainB": 26483
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261234",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261234,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 15865,
+          "remainB": 16537
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261235",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261235,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "被歼灭",
+          "kill": true,
+          "rounds": 8,
+          "remainA": 0,
+          "remainB": 20999
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261236",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261236,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 14262,
+          "remainB": 21542
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261237",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261237,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 19431,
+          "remainB": 24057
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261238",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261238,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 7583,
+          "remainB": 26718
+        }
+      ]
+    },
+    {
+      "id": "dahan-vs-qilin",
+      "index": 4,
+      "opponentId": "duel-qilin",
+      "opponentName": "麒麟弓",
+      "opponentShortName": "麒麟弓",
+      "title": "大汉弓 vs 麒麟弓",
+      "subtitle": "满红大汉弓（A）对满红对手（B）",
+      "summary": {
+        "n": 10,
+        "winsA": 1,
+        "winsB": 9,
+        "winRateA": 10,
+        "killsA": 0,
+        "killsB": 0,
+        "judgementWinsA": 1,
+        "judgementWinsB": 9,
+        "avgRounds": 8,
+        "avgRemainA": 13426,
+        "avgRemainB": 24966,
+        "avgLossA": 16574,
+        "avgLossB": 5034,
+        "exchangeRatio": 0.3,
+        "maxRemainA": 21519,
+        "minRemainA": 8508
+      },
+      "battles": [
+        {
+          "id": "dahan-vs-qilin--20261229",
+          "matchupId": "dahan-vs-qilin",
+          "seed": 20261229,
+          "winner": "B",
+          "winnerName": "麒麟弓",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 9030,
+          "remainB": 27248
+        },
+        {
+          "id": "dahan-vs-qilin--20261230",
+          "matchupId": "dahan-vs-qilin",
+          "seed": 20261230,
+          "winner": "B",
+          "winnerName": "麒麟弓",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 19064,
+          "remainB": 26381
+        },
+        {
+          "id": "dahan-vs-qilin--20261231",
+          "matchupId": "dahan-vs-qilin",
+          "seed": 20261231,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "麒麟弓",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 21519,
+          "remainB": 8115
+        },
+        {
+          "id": "dahan-vs-qilin--20261232",
+          "matchupId": "dahan-vs-qilin",
+          "seed": 20261232,
+          "winner": "B",
+          "winnerName": "麒麟弓",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 12543,
+          "remainB": 28032
+        },
+        {
+          "id": "dahan-vs-qilin--20261233",
+          "matchupId": "dahan-vs-qilin",
+          "seed": 20261233,
+          "winner": "B",
+          "winnerName": "麒麟弓",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 8508,
+          "remainB": 26956
+        },
+        {
+          "id": "dahan-vs-qilin--20261234",
+          "matchupId": "dahan-vs-qilin",
+          "seed": 20261234,
+          "winner": "B",
+          "winnerName": "麒麟弓",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 9805,
+          "remainB": 27335
+        },
+        {
+          "id": "dahan-vs-qilin--20261235",
+          "matchupId": "dahan-vs-qilin",
+          "seed": 20261235,
+          "winner": "B",
+          "winnerName": "麒麟弓",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 11974,
+          "remainB": 25137
+        },
+        {
+          "id": "dahan-vs-qilin--20261236",
+          "matchupId": "dahan-vs-qilin",
+          "seed": 20261236,
+          "winner": "B",
+          "winnerName": "麒麟弓",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 12235,
+          "remainB": 28082
+        },
+        {
+          "id": "dahan-vs-qilin--20261237",
+          "matchupId": "dahan-vs-qilin",
+          "seed": 20261237,
+          "winner": "B",
+          "winnerName": "麒麟弓",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 14816,
+          "remainB": 25005
+        },
+        {
+          "id": "dahan-vs-qilin--20261238",
+          "matchupId": "dahan-vs-qilin",
+          "seed": 20261238,
+          "winner": "B",
+          "winnerName": "麒麟弓",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 14770,
+          "remainB": 27371
+        }
+      ]
+    },
+    {
+      "id": "dahan-vs-xiangxiangwuqi",
+      "index": 5,
+      "opponentId": "duel-xiangxiangwuqi",
+      "opponentName": "香香吴骑",
+      "opponentShortName": "香香吴骑",
+      "title": "大汉弓 vs 香香吴骑",
+      "subtitle": "满红大汉弓（A）对满红对手（B）",
+      "summary": {
+        "n": 10,
+        "winsA": 5,
+        "winsB": 5,
+        "winRateA": 50,
+        "killsA": 0,
+        "killsB": 1,
+        "judgementWinsA": 5,
+        "judgementWinsB": 4,
+        "avgRounds": 7.9,
+        "avgRemainA": 15713,
+        "avgRemainB": 14724,
+        "avgLossA": 14288,
+        "avgLossB": 15276,
+        "exchangeRatio": 1.07,
+        "maxRemainA": 27043,
+        "minRemainA": 0
+      },
+      "battles": [
+        {
+          "id": "dahan-vs-xiangxiangwuqi--20261229",
+          "matchupId": "dahan-vs-xiangxiangwuqi",
+          "seed": 20261229,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "香香吴骑",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 16101,
+          "remainB": 12432
+        },
+        {
+          "id": "dahan-vs-xiangxiangwuqi--20261230",
+          "matchupId": "dahan-vs-xiangxiangwuqi",
+          "seed": 20261230,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "香香吴骑",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 22992,
+          "remainB": 11587
+        },
+        {
+          "id": "dahan-vs-xiangxiangwuqi--20261231",
+          "matchupId": "dahan-vs-xiangxiangwuqi",
+          "seed": 20261231,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "香香吴骑",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 27043,
+          "remainB": 8549
+        },
+        {
+          "id": "dahan-vs-xiangxiangwuqi--20261232",
+          "matchupId": "dahan-vs-xiangxiangwuqi",
+          "seed": 20261232,
+          "winner": "B",
+          "winnerName": "香香吴骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "被歼灭",
+          "kill": true,
+          "rounds": 7,
+          "remainA": 0,
+          "remainB": 19051
+        },
+        {
+          "id": "dahan-vs-xiangxiangwuqi--20261233",
+          "matchupId": "dahan-vs-xiangxiangwuqi",
+          "seed": 20261233,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "香香吴骑",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 19032,
+          "remainB": 13717
+        },
+        {
+          "id": "dahan-vs-xiangxiangwuqi--20261234",
+          "matchupId": "dahan-vs-xiangxiangwuqi",
+          "seed": 20261234,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "香香吴骑",
+          "outcomeLabel": "判胜",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 25592,
+          "remainB": 10336
+        },
+        {
+          "id": "dahan-vs-xiangxiangwuqi--20261235",
+          "matchupId": "dahan-vs-xiangxiangwuqi",
+          "seed": 20261235,
+          "winner": "B",
+          "winnerName": "香香吴骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 4517,
+          "remainB": 9312
+        },
+        {
+          "id": "dahan-vs-xiangxiangwuqi--20261236",
+          "matchupId": "dahan-vs-xiangxiangwuqi",
+          "seed": 20261236,
+          "winner": "B",
+          "winnerName": "香香吴骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 13670,
+          "remainB": 21993
+        },
+        {
+          "id": "dahan-vs-xiangxiangwuqi--20261237",
+          "matchupId": "dahan-vs-xiangxiangwuqi",
+          "seed": 20261237,
+          "winner": "B",
+          "winnerName": "香香吴骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 16336,
+          "remainB": 22254
+        },
+        {
+          "id": "dahan-vs-xiangxiangwuqi--20261238",
+          "matchupId": "dahan-vs-xiangxiangwuqi",
+          "seed": 20261238,
+          "winner": "B",
+          "winnerName": "香香吴骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "判负",
+          "kill": false,
+          "rounds": 8,
+          "remainA": 11842,
+          "remainB": 18006
+        }
+      ]
+    }
+  ],
+  "overall": {
+    "winsA": 11,
+    "winsB": 39,
+    "winRateA": 22,
+    "killsA": 0,
+    "killsB": 2,
+    "note": "5路×10场=50场；每路共用同一组10个种子，胜者按引擎在8回合内歼灭或回合末剩余兵力更高判定。"
+  },
+  "notes": [
+    "这是社区拆解模型的推演结果，不是官方服务器战报，不应视为真实胜率。",
+    "装备特技、剧本/治军/推演加成与九八均未计入；模型固定了城建满级 +20 与士气100。",
+    "引擎允许8回合打满按剩余兵力判胜；页面同时列出歼灭次数，避免把判胜误当歼灭。",
+    "6队均按满红Lv50基线（每人100点可分配属性）配置。配速代理详见每条锁定阵容的 notes。",
+    "引擎以三略库的当前阵营值修正了旧快照的阵营：见 factionPatches。"
+  ]
+}

@@ -1,0 +1,107 @@
+# 三战演武录 · 资料库与战斗模拟
+
+《三国志·战略版》非官方玩家研究工具：一边是可逐字段标记/评论的 Wiki，一边是社区拆解模型的确定性战斗沙盘。
+
+- 站点：<https://sgs.liulesi.cc/>
+- 源码只读镜像（Git dumb HTTP）：<https://sgs.liulesi.cc/git/sangoku-sim.git>
+- 首轮战报（5 路 × 10 场）：<https://sgs.liulesi.cc/results>
+- 资料质量与缺口：<https://sgs.liulesi.cc/data>
+- 标记总览：<https://sgs.liulesi.cc/review>
+- 来源与许可：<https://sgs.liulesi.cc/sources>
+
+> 非官方、非商业研究工具；不是游戏服务器，不保证与游戏内战报逐字一致。资料与模型来自公开社区，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 第一阶段交付
+
+| 目标 | 落地 |
+|---|---|
+| 可标记/评论区 wiki | 280 名武将（三略库 257 + 模拟快照补 23）、467 条战法（417 + 50）、113 条装备特技（111 + 2）、63 条军师技、1336 支推荐阵容；另收 73 条兵书、20 条缘分、136 套可推演模板（131 可跑）。详情页的每个属性/效果/来源字段都有「＋标」，整条目另有评论区。匿名昵称可写，浏览器保留删除凭据；支持 `/review` 总览与 CSV 导出。 |
+| 满红大汉弓 5 路 × 10 场 | 同一套大汉弓分别对皇马枪、法官盾、五谋骑、麒麟弓、香香吴骑，各 10 场，共 50 场。每场有可复现种子、逐回合文字战报、逐武将伤害/治疗/发动统计。 |
+
+**首轮结果（判胜，含歼灭；括号内为歼灭 汉/对）**
+
+| 对阵 | 大汉弓 | 对手 | 平均余兵 汉/对 | 战损交换 敌损/我损 |
+|---|---:|---:|---:|---:|
+| 大汉弓 vs 皇马枪 | 2 | 8 | 24,511 / 26,321 | 0.67 |
+| 大汉弓 vs 法官盾 | 0 | 10 | 18,560 / 27,584 | 0.21 |
+| 大汉弓 vs 五谋骑 | 3 | 7 | 14,788 / 20,027 | 0.66 |
+| 大汉弓 vs 麒麟弓 | 1 | 9 | 13,426 / 24,966 | 0.30 |
+| 大汉弓 vs 香香吴骑 | 5 | 5 | 15,713 / 14,724 | 1.07 |
+| **合计** | **11** | **39** |  |  |
+
+未发生歼灭的场次，引擎按 8 回合结束时的剩余兵力判胜；页面同时单列歼灭次数，不把“判胜”说成歼灭。
+
+## 口径
+
+- **资料主快照**：三略库 SLGSIM，陆服简体，2026-12-02（257 武将 / 417 战法 / 111 装备特技 / 63 军师技 / 1336 推荐阵容）。每条记录保留原始页 URL 与采集时间。
+- **模拟快照**：bestcy/sg-web 2026-12-15 整合的社区模型数据（193 可推演武将、335 可推演战法、136 模板），引擎来自 easychiu/sgs-pei-jiang（10509 行 JS）。
+- **默认战场**：PK 通用，不启用任何剧本特殊加成、治军、推演战法、军师技、九八、天气或装备特技；士气 100。
+- **满配基线**：Lv50、5 红、每人 10000 兵、满战法、满兵书、兵营 Lv10、同阵营三人 +10%、城建 +20。50级+5红折算每人 100 点自由属性。
+- **配速代理**：无装备基线不能复刻速度装备白值，所以只做了三处少量属性点代理并逐条写明：大汉弓 SP卢植 10 统→速、五谋骑 SP荀彧 30 智→速、香香吴骑 孙尚香 5 武→速。凌统自带先攻，前3回合仍由凌统先动，第4回合起孙尚香先动（种子 20261229 已验证）。
+- **阵营校正**：按三略库 2026-12-02 的阵营值修正旧模拟快照（如 SP曹操/SP卢植/SP貂蝉/SP皇甫嵩归汉）。因此皇马枪是混编（SP皇甫嵩汉、SP马超/许攸群），**不触发**同阵营 +10%。旧快照里的群标签已覆盖。详见结果文件 `factionPatches`。
+- **首轮种子**：`20261229 … 20261238`，五路共用同一组种子。相同请求重复跑可得到相同结果。
+- **未计入**：装备特技、军师技、九八、天气、守方建筑、剧本；模型固定 `CITY=20` 与士气 100。互动沙盘还可选红度、兵营等级、场数、起始种子；第一版不支持自由换将/换战法/换兵书/选装备。
+
+## 本地运行
+
+```bash
+npm install
+npm run build          # 重跑 50 场 → 合并资料 → vite build
+npm start              # http://127.0.0.1:8794 （需先 build）
+npm test               # 15 项数据/模拟/评论 API 回归测试
+npm run typecheck
+```
+
+数据管线（全部可重跑）：
+
+```bash
+python3 scripts/collect_slgsim.py --out data/raw/slgsim-2026-12-02 --workers 4
+node scripts/simulate.mjs
+node scripts/build-data.mjs
+npx vite build
+```
+
+- 采集器 `scripts/collect_slgsim.py`：只读公开三略库页面，有 HTML 缓存、有限并发、重试退避、manifest 哈希；每类都按固定详细页 URL 采集。
+- 归一化 `scripts/build-data.mjs`：合并主快照与 sg-web 补充、别名（朱俊→朱儁、马云禄→马云騄等）、阵营一致性、模拟覆盖、质量报告。
+- 推演 `scripts/simulate.mjs`：固定锁定阵容、同一组种子，输出 `data/derived/results.json` 与逐场 `public/data/battle-logs/*.json`。
+- 互动 API `server/sim-core.mjs` 与 `server/index.mjs`：SQLite 评论/标记、`/api/simulate`，首轮 API 可精确复现每场结果（有回归测试）。
+
+## 目录
+
+```
+data/raw/slgsim-2026-12-02/    三略库公开页面采集快照（general/tactics/equipment/advisors/teams）
+data/sources/sg-web-2026-12-15/ catalog.json + engine/* 数据快照
+data/curated/locked-lineups.json 六套锁定阵容、口径、来源与备注
+data/derived/results.json        50 场摘要（无大段日志）
+public/data/wiki.json            UI 读取的归一化资料
+public/data/battle-logs/         50 个可直链战报 detail
+scripts/                         采集、归一化、首轮模拟
+server/                          静态站点 + SQLite 评论 API + 模拟 API
+third_party/sgs-pei-jiang-engine.js  10509 行社区战斗引擎
+src/                             React 19 + Vite 8 前端
+tests/                           node:test 回归
+deploy/                          本机 launchd 与 Cloudflare 隧道部署说明
+```
+
+## 评论区
+
+- `POST /api/comments`，字段级与整条级；标记类型：有误 / 缺漏 / 来源 / 讨论。
+- 不登录，匿名昵称；按 IP 摘要限流（30/分钟、400/天），正文 ≤800 字；纯文本保存、React 自动转义。
+- 发布时返回一次性删除凭据，只存浏览器 localStorage；`DELETE /api/comments/:id` 校验 X-Delete-Token。
+- 评论在 `data/comments.sqlite3`，不进 git。可 `GET /api/comments/export.csv` 导出。问题汇总 `GET /api/comments/summary`、`/review` 页面。
+- 评论是待核对线索，不是自动改数据；修改资料仍需重新采集/更新数据文件。
+
+## 已知限制与下一阶段建议
+
+- 官方不公开完整公式，引擎是社区按战报实测反推；存在近似、旧值、未建模交互。**不能当真实胜率**。
+- 主快照与模拟快照不是同一日：2019–2026 的版本差异会造成数值/技能文本不一致；页面用「主快照 / 模拟快照补充 / 可推演」标记区分。
+- 当前只能模拟 193/280 武将、335/467 战法、69/113 特技；其余只可查。不可推演不等于资料错。
+- 第一版互动沙盘没有自由换将/换战法/换兵书/装备；只可选 6 套锁定阵容或 131 套可推演模板、调红度/兵营/种子。
+- 资料许可：多个公开仓库未见明确再发布许可证，当前按非商业引用并逐条署名；商用/再分发前须联系原作者。详见 THIRD_PARTY_NOTICES.md。
+- 下一阶段应先让用户标出的错误回流（重新采集/差异审校），再补展示战法文本到引擎效果的逐条对照，补装备特技（含御策/治军/雍雅等）、任意自定义编队与更多随机种子统计。
+
+## 主要路由
+
+`/` 首页 · `/generals` · `/tactics` · `/equipment` · `/advisors` · `/teams` · `/bingshu` · `/bonds` · `/mechanics` · `/data` · `/sources` · `/review` · `/simulator` · `/results` · `/results/:matchup` · `/battle/:battleId` · `/search?q=`。
+
+详细口径见 [docs/METHODOLOGY.md](docs/METHODOLOGY.md)，来源见 [docs/SOURCES.md](docs/SOURCES.md)，首轮摘要见 [docs/RESULTS.md](docs/RESULTS.md)。

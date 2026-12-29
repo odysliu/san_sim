@@ -1,0 +1,32 @@
+{
+  "name": "sangoku-sim-wiki",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "三国志战略版资料库、字段级纠错与 PK 通用战斗模拟器（非官方研究工具）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5178",
+    "build": "npm run data && vite build",
+    "data": "node scripts/simulate.mjs && node scripts/build-data.mjs",
+    "data:build": "node scripts/build-data.mjs",
+    "data:simulate": "node scripts/simulate.mjs",
+    "collect": "python3 scripts/collect_slgsim.py --out data/raw/slgsim-2026-12-02",
+    "start": "node server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "opencc-js": "^1.4.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

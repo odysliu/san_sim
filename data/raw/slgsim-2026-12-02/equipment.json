@@ -1,0 +1,2111 @@
+[
+  {
+    "id": "乐奏-28065",
+    "name": "乐奏",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E4%B9%90%E5%A5%8F-28065/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "颂瑟",
+    "exclusive": "周瑜",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50376",
+      "特技 ID": "28065",
+      "效果类型": "被动"
+    },
+    "effectText": "颂瑟专属，周瑜装备时，提高3%主动战法发动几率",
+    "fetchedAt": "2026-12-29T10:06:59.908572+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "乔装-28068",
+    "name": "乔装",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E4%B9%94%E8%A3%85-28068/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "行商白衣",
+    "exclusive": "吕蒙",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50380",
+      "特技 ID": "28068",
+      "效果类型": "被动"
+    },
+    "effectText": "行商白衣专属，吕蒙装备时，自带战法造成控制的概率提高6%，战斗第2回合，使敌军群体（1-2人）处于遇袭状态",
+    "fetchedAt": "2026-12-29T10:06:59.916996+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "佳人-28062",
+    "name": "佳人",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E4%BD%B3%E4%BA%BA-28062/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "锦貂裘",
+    "exclusive": "貂蝉",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50378",
+      "特技 ID": "28062",
+      "效果类型": "被动"
+    },
+    "effectText": "锦貂裘专属，貂蝉装备时，每回合有25%几率恢复一定兵力（回复率100%)",
+    "fetchedAt": "2026-12-29T10:06:59.913112+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "修身-27988",
+    "name": "修身",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E4%BF%AE%E8%BA%AB-27988/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50920",
+      "特技 ID": "27988",
+      "效果类型": "被动"
+    },
+    "effectText": "回合结束时，若自身未发动过主动战法，则自身主动战法发动率提升3%（受统率与智力中的较高值影响），持续1回合",
+    "fetchedAt": "2026-12-29T10:07:00.017362+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "倔强-28058",
+    "name": "倔强",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%80%94%E5%BC%BA-28058/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50456",
+      "特技 ID": "28058",
+      "效果类型": "被动"
+    },
+    "effectText": "提升8点统率",
+    "fetchedAt": "2026-12-29T10:06:59.945660+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "兴师-28100",
+    "name": "兴师",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%85%B4%E5%B8%88-28100/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "绿沉枪",
+    "exclusive": "姜维",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50740",
+      "特技 ID": "28100",
+      "效果类型": "被动"
+    },
+    "effectText": "绿沉枪专属，姜维装备时，自身武力提升，提升值为智力属性的10%",
+    "fetchedAt": "2026-12-29T10:07:00.004869+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "冲阵-28022",
+    "name": "冲阵",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%86%B2%E9%98%B5-28022/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50340",
+      "特技 ID": "28022",
+      "效果类型": "被动"
+    },
+    "effectText": "首次造成伤害时使目标损失兵力（损失量为速度的280%）",
+    "fetchedAt": "2026-12-29T10:06:59.882226+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "凝神-28012",
+    "name": "凝神",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%87%9D%E7%A5%9E-28012/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50330",
+      "特技 ID": "28012",
+      "效果类型": "被动"
+    },
+    "effectText": "提高2%会心几率（触发时兵刃伤害提高100%）",
+    "fetchedAt": "2026-12-29T10:06:59.861347+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "出奇-28045",
+    "name": "出奇",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%87%BA%E5%A5%87-28045/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "爪黄飞电",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "坐骑",
+      "附魔书 ID": "50318",
+      "特技 ID": "28045",
+      "效果类型": "被动"
+    },
+    "effectText": "爪黄飞电专属，战斗前2回合自己获得25点智力",
+    "fetchedAt": "2026-12-29T10:06:59.837074+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "刚体-28023",
+    "name": "刚体",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%88%9A%E4%BD%93-28023/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50345",
+      "特技 ID": "28023",
+      "效果类型": "被动"
+    },
+    "effectText": "所受伤害减少3%，减伤受统率影响",
+    "fetchedAt": "2026-12-29T10:06:59.892110+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "刚毅-28015",
+    "name": "刚毅",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%88%9A%E6%AF%85-28015/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50333",
+      "特技 ID": "28015",
+      "效果类型": "被动"
+    },
+    "effectText": "有1%概率不受敌军负面状态影响",
+    "fetchedAt": "2026-12-29T10:06:59.867786+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "利爪-28001",
+    "name": "利爪",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%88%A9%E7%88%AA-28001/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50451",
+      "特技 ID": "28001",
+      "效果类型": "被动"
+    },
+    "effectText": "提高5点武力",
+    "fetchedAt": "2026-12-29T10:06:59.935259+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "劈风-28095",
+    "name": "劈风",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%8A%88%E9%A3%8E-28095/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "斩马刀",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50638",
+      "特技 ID": "28095",
+      "效果类型": "被动"
+    },
+    "effectText": "斩马刀专属，准备战法发动率提升3%",
+    "fetchedAt": "2026-12-29T10:06:59.994366+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "千钧-28096",
+    "name": "千钧",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%8D%83%E9%92%A7-28096/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "快航",
+    "exclusive": "孙权",
+    "fields": {
+      "装备部位": "坐骑",
+      "附魔书 ID": "50646",
+      "特技 ID": "28096",
+      "效果类型": "被动"
+    },
+    "effectText": "快航专属，孙权装备时，自带战法触发概率提升5%",
+    "fetchedAt": "2026-12-29T10:06:59.996925+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "华服-28066",
+    "name": "华服",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%8D%8E%E6%9C%8D-28066/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "文绣披",
+    "exclusive": "甘宁",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50379",
+      "特技 ID": "28066",
+      "效果类型": "被动"
+    },
+    "effectText": "文绣披专属，甘宁装备时，提高12%会心伤害",
+    "fetchedAt": "2026-12-29T10:06:59.915050+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "反间-28048",
+    "name": "反间",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%8F%8D%E9%97%B4-28048/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "孟德新书",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50321",
+      "特技 ID": "28048",
+      "效果类型": "被动"
+    },
+    "effectText": "孟德新书专属，战斗第3回合开始时，对敌军单体施加混乱状态，持续1回合",
+    "fetchedAt": "2026-12-29T10:06:59.842979+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "号令-28091",
+    "name": "号令",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%8F%B7%E4%BB%A4-28091/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "思召刀",
+    "exclusive": "SP袁绍",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50623",
+      "特技 ID": "28091",
+      "效果类型": "被动"
+    },
+    "effectText": "思召刀专属，SP袁绍装备时，箭楼发射时机由自身行动时改为回合开始时",
+    "fetchedAt": "2026-12-29T10:06:59.984585+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "周旋-28076",
+    "name": "周旋",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%91%A8%E6%97%8B-28076/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "紫金狻猊甲",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50465",
+      "特技 ID": "28076",
+      "效果类型": "被动"
+    },
+    "effectText": "紫金狻猊甲专属，自身兵力首次低于70%时，使自己获得9%倒戈，持续2回合。",
+    "fetchedAt": "2026-12-29T10:06:59.955572+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "嘶风-28056",
+    "name": "嘶风",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%98%B6%E9%A3%8E-28056/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50457",
+      "特技 ID": "28056",
+      "效果类型": "被动"
+    },
+    "effectText": "提升8点武力",
+    "fetchedAt": "2026-12-29T10:06:59.947631+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "回元-27989",
+    "name": "回元",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%9B%9E%E5%85%83-27989/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50921",
+      "特技 ID": "27989",
+      "效果类型": "被动"
+    },
+    "effectText": "每累计受到最大可携带兵力25%的伤害后，治疗自身（治疗率50%，受智力影响）",
+    "fetchedAt": "2026-12-29T10:07:00.019389+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "回响-28011",
+    "name": "回响",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%9B%9E%E5%93%8D-28011/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "七星宝刀",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50309",
+      "特技 ID": "28011",
+      "效果类型": "被动"
+    },
+    "effectText": "七星宝刀专属，提高1.5%主动战法发动几率",
+    "fetchedAt": "2026-12-29T10:06:59.818866+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "天公-28061",
+    "name": "天公",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%A4%A9%E5%85%AC-28061/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "九节杖",
+    "exclusive": "张角",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50375",
+      "特技 ID": "28061",
+      "效果类型": "被动"
+    },
+    "effectText": "九节杖专属，张角装备时，自带战法发动时有70%几率会额外施放一次谋略攻击",
+    "fetchedAt": "2026-12-29T10:06:59.906555+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "天命-28085",
+    "name": "天命",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%A4%A9%E5%91%BD-28085/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "思召刀",
+    "exclusive": "袁绍",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50608",
+      "特技 ID": "28085",
+      "效果类型": "被动"
+    },
+    "effectText": "思召刀专属，袁绍装备时，与袁绍阵营相同的我军武将造成伤害提升2.5%",
+    "fetchedAt": "2026-12-29T10:06:59.980719+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "天机-28060",
+    "name": "天机",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%A4%A9%E6%9C%BA-28060/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "四轮车",
+    "exclusive": "诸葛亮",
+    "fields": {
+      "装备部位": "坐骑",
+      "附魔书 ID": "50382",
+      "特技 ID": "28060",
+      "效果类型": "被动"
+    },
+    "effectText": "四轮车专属，诸葛亮装备时，自带战法的触发几率增加4%",
+    "fetchedAt": "2026-12-29T10:06:59.920904+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "奇算-28082",
+    "name": "奇算",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%A5%87%E7%AE%97-28082/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "蚕丛锦衣",
+    "exclusive": "法正",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50585",
+      "特技 ID": "28082",
+      "效果类型": "被动"
+    },
+    "effectText": "蚕丛锦衣专属，法正装备时，自带战法发动率及效果判定成功概率提升3%",
+    "fetchedAt": "2026-12-29T10:06:59.972220+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "奇袭-28086",
+    "name": "奇袭",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%A5%87%E8%A2%AD-28086/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "雕弓长箭",
+    "exclusive": "夏侯渊",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50607",
+      "特技 ID": "28086",
+      "效果类型": "被动"
+    },
+    "effectText": "雕弓长箭专属，夏侯渊装备时，自带战法对已有计穷状态的敌军额外造成一次兵刃伤害（伤害率30%）",
+    "fetchedAt": "2026-12-29T10:06:59.978165+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "奇门-28071",
+    "name": "奇门",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%A5%87%E9%97%A8-28071/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "遁甲天书",
+    "exclusive": "左慈",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50439",
+      "特技 ID": "28071",
+      "效果类型": "被动"
+    },
+    "effectText": "遁甲天书专属，左慈携带时，我方仙人获得金丹秘术的规避时，额外获得10%规避",
+    "fetchedAt": "2026-12-29T10:06:59.926803+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "奸雄-28036",
+    "name": "奸雄",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%A5%B8%E9%9B%84-28036/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "倚天剑",
+    "exclusive": "曹操",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50305",
+      "特技 ID": "28036",
+      "效果类型": "被动"
+    },
+    "effectText": "倚天剑专属，曹操装备时，战斗首回合我军群体（2-3人）行动前获得洞察状态，行动后洞察消失。",
+    "fetchedAt": "2026-12-29T10:06:59.810365+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "好学-28030",
+    "name": "好学",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%A5%BD%E5%AD%A6-28030/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50344",
+      "特技 ID": "28030",
+      "效果类型": "被动"
+    },
+    "effectText": "战斗后获得经验提高10%",
+    "fetchedAt": "2026-12-29T10:06:59.890133+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "妖气-28010",
+    "name": "妖气",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%A6%96%E6%B0%94-28010/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50329",
+      "特技 ID": "28010",
+      "效果类型": "被动"
+    },
+    "effectText": "普通攻击后，使自身恢复一定兵力（回复率10%)",
+    "fetchedAt": "2026-12-29T10:06:59.859377+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "学识-28028",
+    "name": "学识",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%AD%A6%E8%AF%86-28028/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50342",
+      "特技 ID": "28028",
+      "效果类型": "内政"
+    },
+    "effectText": "提高8点政治",
+    "fetchedAt": "2026-12-29T10:06:59.886147+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "守心-27990",
+    "name": "守心",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%AE%88%E5%BF%83-27990/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50922",
+      "特技 ID": "27990",
+      "效果类型": "被动"
+    },
+    "effectText": "自身行动时，若处于控制状态，则自身受到伤害降低4%（受最高属性影响），持续1回合",
+    "fetchedAt": "2026-12-29T10:07:00.021377+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "平衡-28009",
+    "name": "平衡",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%B9%B3%E8%A1%A1-28009/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50328",
+      "特技 ID": "28009",
+      "效果类型": "被动"
+    },
+    "effectText": "提高3点武力、智力、统率、速度",
+    "fetchedAt": "2026-12-29T10:06:59.857396+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "幸运-28029",
+    "name": "幸运",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%B9%B8%E8%BF%90-28029/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50343",
+      "特技 ID": "28029",
+      "效果类型": "内政"
+    },
+    "effectText": "提高8点魅力",
+    "fetchedAt": "2026-12-29T10:06:59.888109+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "幽影-28007",
+    "name": "幽影",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%B9%BD%E5%BD%B1-28007/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50326",
+      "特技 ID": "28007",
+      "效果类型": "被动"
+    },
+    "effectText": "提高8点速度",
+    "fetchedAt": "2026-12-29T10:06:59.853467+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "应变-28097",
+    "name": "应变",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%BA%94%E5%8F%98-28097/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "吴起兵法",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50647",
+      "特技 ID": "28097",
+      "效果类型": "被动"
+    },
+    "effectText": "吴起兵法专属，战斗第3回合，对敌军单体施加1回合缴械状态",
+    "fetchedAt": "2026-12-29T10:06:59.998885+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "弓兵-28102",
+    "name": "弓兵",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%BC%93%E5%85%B5-28102/",
+    "source": "slgsim",
+    "headline": "装备特技 · 兵种适性",
+    "specialType": "兵种适性",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50349",
+      "特技 ID": "28102",
+      "效果类型": "被动"
+    },
+    "effectText": "弓兵适性提高为S（对仙人无效）",
+    "fetchedAt": "2026-12-29T10:06:59.900606+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "弓神-28039",
+    "name": "弓神",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%BC%93%E7%A5%9E-28039/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "养由基弓",
+    "exclusive": "黄忠",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50308",
+      "特技 ID": "28039",
+      "效果类型": "被动"
+    },
+    "effectText": "养由基弓专属，黄忠装备时，战斗前2回合自己获得必中状态",
+    "fetchedAt": "2026-12-29T10:06:59.816287+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "御策-27987",
+    "name": "御策",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%BE%A1%E7%AD%96-27987/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "倚天剑",
+    "exclusive": "曹操",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50925",
+      "特技 ID": "27987",
+      "效果类型": "被动"
+    },
+    "effectText": "倚天剑专属，曹操装备时，每回合提升自身智力，提升值为统率属性的2%",
+    "fetchedAt": "2026-12-29T10:07:00.027257+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "忍让-28018",
+    "name": "忍让",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%BF%8D%E8%AE%A9-28018/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50336",
+      "特技 ID": "28018",
+      "效果类型": "被动"
+    },
+    "effectText": "受到普通攻击时，提高3点统率，持续1回合，最多叠加5次",
+    "fetchedAt": "2026-12-29T10:06:59.873714+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "忠诚-28021",
+    "name": "忠诚",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E5%BF%A0%E8%AF%9A-28021/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50339",
+      "特技 ID": "28021",
+      "效果类型": "被动"
+    },
+    "effectText": "兵力低于30%时，提高10点统率、速度",
+    "fetchedAt": "2026-12-29T10:06:59.879667+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "惊鸿-28094",
+    "name": "惊鸿",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%83%8A%E9%B8%BF-28094/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "射日弓",
+    "exclusive": "孙尚香",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50637",
+      "特技 ID": "28094",
+      "效果类型": "被动"
+    },
+    "effectText": "射日弓专属，孙尚香装备时，战斗第4回合起，自身获得必中状态",
+    "fetchedAt": "2026-12-29T10:06:59.992403+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "扶危-28078",
+    "name": "扶危",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%89%B6%E5%8D%B1-28078/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "白鹄",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "坐骑",
+      "附魔书 ID": "50552",
+      "特技 ID": "28078",
+      "效果类型": "被动"
+    },
+    "effectText": "白鹄专属，自身造成的恢复效果提升6%",
+    "fetchedAt": "2026-12-29T10:06:59.960163+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "护主-28044",
+    "name": "护主",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%8A%A4%E4%B8%BB-28044/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "的卢",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "坐骑",
+      "附魔书 ID": "50317",
+      "特技 ID": "28044",
+      "效果类型": "被动"
+    },
+    "effectText": "的卢专属，战斗前2回合自己获得25点统率",
+    "fetchedAt": "2026-12-29T10:06:59.835105+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "援助-28042",
+    "name": "援助",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%8F%B4%E5%8A%A9-28042/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "八宝夜明铠",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50312",
+      "特技 ID": "28042",
+      "效果类型": "被动"
+    },
+    "effectText": "八宝夜明铠专属，战斗首回合自己会援护所有友军",
+    "fetchedAt": "2026-12-29T10:06:59.824685+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "擐甲-28064",
+    "name": "擐甲",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%93%90%E7%94%B2-28064/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "鎏金盔",
+    "exclusive": "司马懿",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50381",
+      "特技 ID": "28064",
+      "效果类型": "被动"
+    },
+    "effectText": "鎏金盔专属，司马懿装备时，战斗前4回合，所受伤害减少4%（受智力影响）",
+    "fetchedAt": "2026-12-29T10:06:59.918956+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "无双-28035",
+    "name": "无双",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%97%A0%E5%8F%8C-28035/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "方天画戟",
+    "exclusive": "吕布",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50303",
+      "特技 ID": "28035",
+      "效果类型": "被动"
+    },
+    "effectText": "方天画戟专属，吕布装备时，战斗首回合自己获得连击状态",
+    "fetchedAt": "2026-12-29T10:06:59.806298+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "无惧-28067",
+    "name": "无惧",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%97%A0%E6%83%A7-28067/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "月牙戟",
+    "exclusive": "张辽",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50377",
+      "特技 ID": "28067",
+      "效果类型": "被动"
+    },
+    "effectText": "月牙戟专属，张辽装备时，战斗前2回合，自身免疫缴械状态",
+    "fetchedAt": "2026-12-29T10:06:59.910631+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "无畏-28002",
+    "name": "无畏",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%97%A0%E7%95%8F-28002/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50452",
+      "特技 ID": "28002",
+      "效果类型": "被动"
+    },
+    "effectText": "提高5点统率",
+    "fetchedAt": "2026-12-29T10:06:59.937251+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "明朗-28004",
+    "name": "明朗",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%98%8E%E6%9C%97-28004/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50454",
+      "特技 ID": "28004",
+      "效果类型": "被动"
+    },
+    "effectText": "提高5点智力",
+    "fetchedAt": "2026-12-29T10:06:59.941211+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "明略-27999",
+    "name": "明略",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%98%8E%E7%95%A5-27999/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "黑羽扇",
+    "exclusive": "司马懿",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50742",
+      "特技 ID": "27999",
+      "效果类型": "被动"
+    },
+    "effectText": "黑羽扇专属，司马懿装备时，战斗第4回合，自身获得7%攻心或奇谋，持续到战斗结束",
+    "fetchedAt": "2026-12-29T10:07:00.008833+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "昭烈-28051",
+    "name": "昭烈",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%98%AD%E7%83%88-28051/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "雌雄双股剑",
+    "exclusive": "刘备",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50302",
+      "特技 ID": "28051",
+      "效果类型": "被动"
+    },
+    "effectText": "雌雄双股剑专属，刘备装备时，战斗中普通攻击有12%概率使目标缴械，持续1回合",
+    "fetchedAt": "2026-12-29T10:06:59.804306+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "暴躁-28024",
+    "name": "暴躁",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%9A%B4%E8%BA%81-28024/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50346",
+      "特技 ID": "28024",
+      "效果类型": "被动"
+    },
+    "effectText": "提高3%造成伤害",
+    "fetchedAt": "2026-12-29T10:06:59.894089+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "望族-28080",
+    "name": "望族",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%9C%9B%E6%97%8F-28080/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "袁氏家谱",
+    "exclusive": "袁术",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50583",
+      "特技 ID": "28080",
+      "效果类型": "被动"
+    },
+    "effectText": "袁氏家谱专属，袁术装备时，首回合获得玉玺的概率提升至65%",
+    "fetchedAt": "2026-12-29T10:06:59.968325+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "机巧-28083",
+    "name": "机巧",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%9C%BA%E5%B7%A7-28083/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "机关兽",
+    "exclusive": "黄月英",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50586",
+      "特技 ID": "28083",
+      "效果类型": "被动"
+    },
+    "effectText": "机关兽专属，黄月英装备时，自带战法伤害降低效果改为我军单体",
+    "fetchedAt": "2026-12-29T10:06:59.974193+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "机谋-28077",
+    "name": "机谋",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%9C%BA%E8%B0%8B-28077/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50551",
+      "特技 ID": "28077",
+      "效果类型": "被动"
+    },
+    "effectText": "自身施加的负面状态有6%的几率变为不可被清除",
+    "fetchedAt": "2026-12-29T10:06:59.957569+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "枪兵-28103",
+    "name": "枪兵",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%9E%AA%E5%85%B5-28103/",
+    "source": "slgsim",
+    "headline": "装备特技 · 兵种适性",
+    "specialType": "兵种适性",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50372",
+      "特技 ID": "28103",
+      "效果类型": "被动"
+    },
+    "effectText": "枪兵适性提高为S（对仙人无效）",
+    "fetchedAt": "2026-12-29T10:06:59.902574+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "枭姬-28099",
+    "name": "枭姬",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%9E%AD%E5%A7%AC-28099/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "香雪簪",
+    "exclusive": "孙尚香",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50741",
+      "特技 ID": "28099",
+      "效果类型": "被动"
+    },
+    "effectText": "香雪簪专属，孙尚香装备时，自身魅力属性的10%-50%转为统率和速度",
+    "fetchedAt": "2026-12-29T10:07:00.006870+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "武圣-28033",
+    "name": "武圣",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%AD%A6%E5%9C%A3-28033/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "青龙偃月刀",
+    "exclusive": "关羽",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50301",
+      "特技 ID": "28033",
+      "效果类型": "被动"
+    },
+    "effectText": "青龙偃月刀专属，关羽装备时，自带战法发动率增加5%",
+    "fetchedAt": "2026-12-29T10:06:59.802296+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "沉势-27995",
+    "name": "沉势",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%B2%89%E5%8A%BF-27995/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "铁脊蛇矛",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50896",
+      "特技 ID": "27995",
+      "效果类型": "被动"
+    },
+    "effectText": "铁脊蛇矛专属，自身速度降低15，会心率提升3%",
+    "fetchedAt": "2026-12-29T10:07:00.015398+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "沉重-28019",
+    "name": "沉重",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%B2%89%E9%87%8D-28019/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50337",
+      "特技 ID": "28019",
+      "效果类型": "被动"
+    },
+    "effectText": "提升15点统率，降低5速度",
+    "fetchedAt": "2026-12-29T10:06:59.875663+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "治军-27996",
+    "name": "治军",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%B2%BB%E5%86%9B-27996/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "孟德新书",
+    "exclusive": "曹操",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50895",
+      "特技 ID": "27996",
+      "效果类型": "被动"
+    },
+    "effectText": "孟德新书专属，曹操装备时，受到伤害后自身统率提升2%，可叠加5次",
+    "fetchedAt": "2026-12-29T10:07:00.013425+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "活力-28055",
+    "name": "活力",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%B4%BB%E5%8A%9B-28055/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "吞天麒麟甲",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50314",
+      "特技 ID": "28055",
+      "效果类型": "被动"
+    },
+    "effectText": "吞天麒麟甲专属，提高5%统率",
+    "fetchedAt": "2026-12-29T10:06:59.828607+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "济世-28074",
+    "name": "济世",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E6%B5%8E%E4%B8%96-28074/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "青囊书",
+    "exclusive": "华佗",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50442",
+      "特技 ID": "28074",
+      "效果类型": "被动"
+    },
+    "effectText": "青囊书专属，华佗携带时，自带战法施加目标数量20%概率变为我军全体",
+    "fetchedAt": "2026-12-29T10:06:59.933304+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "灵动-28040",
+    "name": "灵动",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%81%B5%E5%8A%A8-28040/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "金丝软甲",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50310",
+      "特技 ID": "28040",
+      "效果类型": "被动"
+    },
+    "effectText": "金丝软甲专属，战斗首回合自己获得1次抵御",
+    "fetchedAt": "2026-12-29T10:06:59.820822+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "灼裂-28041",
+    "name": "灼裂",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%81%BC%E8%A3%82-28041/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "玄铁连环甲",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50311",
+      "特技 ID": "28041",
+      "效果类型": "被动"
+    },
+    "effectText": "玄铁连环甲专属，战斗首回合自己获得反击效果（伤害率125%），该效果最多生效2次",
+    "fetchedAt": "2026-12-29T10:06:59.822758+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "玄妙-28092",
+    "name": "玄妙",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%8E%84%E5%A6%99-28092/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "青懒衣",
+    "exclusive": "左慈",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50739",
+      "特技 ID": "28092",
+      "效果类型": "被动"
+    },
+    "effectText": "青懒衣专属，左慈装备时，自身规避成功后有60%概率治疗我军单体（治疗率50%）",
+    "fetchedAt": "2026-12-29T10:07:00.002880+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "王道-28050",
+    "name": "王道",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%8E%8B%E9%81%93-28050/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "和氏璧",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50323",
+      "特技 ID": "28050",
+      "效果类型": "被动"
+    },
+    "effectText": "和氏璧专属，战斗前2回合，提高自身20%会心（触发时兵刃伤害提高100%）和奇谋几率（触发时谋略伤害提高100%）",
+    "fetchedAt": "2026-12-29T10:06:59.846976+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "疾驰-28043",
+    "name": "疾驰",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%96%BE%E9%A9%B0-28043/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "赤兔",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "坐骑",
+      "附魔书 ID": "50316",
+      "特技 ID": "28043",
+      "效果类型": "被动"
+    },
+    "effectText": "赤兔专属，战斗前2回合自己获得25点速度",
+    "fetchedAt": "2026-12-29T10:06:59.833097+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "盾兵-28111",
+    "name": "盾兵",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%9B%BE%E5%85%B5-28111/",
+    "source": "slgsim",
+    "headline": "装备特技 · 兵种适性",
+    "specialType": "兵种适性",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50413",
+      "特技 ID": "28111",
+      "效果类型": "被动"
+    },
+    "effectText": "盾兵适性提高为S（对仙人无效）",
+    "fetchedAt": "2026-12-29T10:06:59.924833+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "石肤-28006",
+    "name": "石肤",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%9F%B3%E8%82%A4-28006/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50325",
+      "特技 ID": "28006",
+      "效果类型": "被动"
+    },
+    "effectText": "提高8点统率",
+    "fetchedAt": "2026-12-29T10:06:59.851528+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "破势-28098",
+    "name": "破势",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%A0%B4%E5%8A%BF-28098/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "赤兔",
+    "exclusive": "关羽、吕布",
+    "fields": {
+      "装备部位": "坐骑",
+      "附魔书 ID": "50738",
+      "特技 ID": "28098",
+      "效果类型": "被动"
+    },
+    "effectText": "赤兔专属，关羽、吕布装备时，战斗前2回合，自身统率提升15%",
+    "fetchedAt": "2026-12-29T10:07:00.000899+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "祈祷-28032",
+    "name": "祈祷",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%A5%88%E7%A5%B7-28032/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50347",
+      "特技 ID": "28032",
+      "效果类型": "被动"
+    },
+    "effectText": "受到治疗时，提高8%治疗效果",
+    "fetchedAt": "2026-12-29T10:06:59.896631+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "祝福-28013",
+    "name": "祝福",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%A5%9D%E7%A6%8F-28013/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50331",
+      "特技 ID": "28013",
+      "效果类型": "被动"
+    },
+    "effectText": "受到普通攻击时，减免10点伤害，数值受统率影响",
+    "fetchedAt": "2026-12-29T10:06:59.863296+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "神医-28093",
+    "name": "神医",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%A5%9E%E5%8C%BB-28093/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "银尖刀",
+    "exclusive": "华佗",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50625",
+      "特技 ID": "28093",
+      "效果类型": "被动"
+    },
+    "effectText": "银尖刀专属，华佗装备时，战斗第5-8回合，自身获得急救效果（治疗率30%，受智力影响）",
+    "fetchedAt": "2026-12-29T10:06:59.988457+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "神威-28090",
+    "name": "神威",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%A5%9E%E5%A8%81-28090/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "湛金枪",
+    "exclusive": "马超",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50626",
+      "特技 ID": "28090",
+      "效果类型": "被动"
+    },
+    "effectText": "湛金枪专属，马超装备时，自身武力提升18点（受速度影响）",
+    "fetchedAt": "2026-12-29T10:06:59.990436+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "神算-28059",
+    "name": "神算",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%A5%9E%E7%AE%97-28059/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "白羽扇",
+    "exclusive": "诸葛亮",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50374",
+      "特技 ID": "28059",
+      "效果类型": "被动"
+    },
+    "effectText": "白羽扇专属，诸葛亮装备时，战斗首回合，我军群体受到谋略攻击的伤害降低7%（受智力影响）",
+    "fetchedAt": "2026-12-29T10:06:59.904563+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "突进-28046",
+    "name": "突进",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%AA%81%E8%BF%9B-28046/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "绝影",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "坐骑",
+      "附魔书 ID": "50319",
+      "特技 ID": "28046",
+      "效果类型": "被动"
+    },
+    "effectText": "绝影专属，战斗前2回合自己获得25点武力",
+    "fetchedAt": "2026-12-29T10:06:59.839004+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "符咒-28008",
+    "name": "符咒",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%AC%A6%E5%92%92-28008/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50327",
+      "特技 ID": "28008",
+      "效果类型": "被动"
+    },
+    "effectText": "提高8点智力",
+    "fetchedAt": "2026-12-29T10:06:59.855434+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "精神-28017",
+    "name": "精神",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%B2%BE%E7%A5%9E-28017/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50335",
+      "特技 ID": "28017",
+      "效果类型": "被动"
+    },
+    "effectText": "降低5%受到谋略伤害",
+    "fetchedAt": "2026-12-29T10:06:59.871705+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "精锐-28087",
+    "name": "精锐",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E7%B2%BE%E9%94%90-28087/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "玄甲",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50609",
+      "特技 ID": "28087",
+      "效果类型": "被动"
+    },
+    "effectText": "玄甲专属，使自身受到的兵刃伤害降低5%",
+    "fetchedAt": "2026-12-29T10:06:59.982629+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "胆略-28037",
+    "name": "胆略",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%83%86%E7%95%A5-28037/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "青釭剑",
+    "exclusive": "赵云",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50306",
+      "特技 ID": "28037",
+      "效果类型": "被动"
+    },
+    "effectText": "青釭剑专属，赵云装备时，会心几率及倒戈均提高7%",
+    "fetchedAt": "2026-12-29T10:06:59.812329+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "荆棘-28014",
+    "name": "荆棘",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%8D%86%E6%A3%98-28014/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50332",
+      "特技 ID": "28014",
+      "效果类型": "被动"
+    },
+    "effectText": "受到普通攻击时，反弹5%伤害",
+    "fetchedAt": "2026-12-29T10:06:59.865822+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "荣光-28053",
+    "name": "荣光",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%8D%A3%E5%85%89-28053/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "凤翅黄金甲",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50313",
+      "特技 ID": "28053",
+      "效果类型": "被动"
+    },
+    "effectText": "凤翅黄金甲专属，受到谋略伤害时，有4%几率免疫此次伤害",
+    "fetchedAt": "2026-12-29T10:06:59.826657+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "虎峙-28073",
+    "name": "虎峙",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%99%8E%E5%B3%99-28073/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "丈八蛇矛",
+    "exclusive": "张苞",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50459",
+      "特技 ID": "28073",
+      "效果类型": "被动"
+    },
+    "effectText": "丈八蛇矛专属，张苞装备时，首回合提高自带战法15%发动率",
+    "fetchedAt": "2026-12-29T10:06:59.951630+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "蛮力-28005",
+    "name": "蛮力",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%9B%AE%E5%8A%9B-28005/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50324",
+      "特技 ID": "28005",
+      "效果类型": "被动"
+    },
+    "effectText": "提高8点武力",
+    "fetchedAt": "2026-12-29T10:06:59.849607+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "行雨-28070",
+    "name": "行雨",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%A1%8C%E9%9B%A8-28070/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "太平清领道",
+    "exclusive": "于吉",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50440",
+      "特技 ID": "28070",
+      "效果类型": "被动"
+    },
+    "effectText": "太平清领道专属，于吉携带时，兴云布雨的水攻持续回合增加1-2回合",
+    "fetchedAt": "2026-12-29T10:06:59.929363+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "谋攻-28047",
+    "name": "谋攻",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%B0%8B%E6%94%BB-28047/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "孙子兵法",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50320",
+      "特技 ID": "28047",
+      "效果类型": "被动"
+    },
+    "effectText": "孙子兵法专属，战斗第3回合开始时，对敌军单体施加计穷状态，持续1回合",
+    "fetchedAt": "2026-12-29T10:06:59.841040+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "贤明-28084",
+    "name": "贤明",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%B4%A4%E6%98%8E-28084/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "斩蛇剑",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50584",
+      "特技 ID": "28084",
+      "效果类型": "被动"
+    },
+    "effectText": "斩蛇剑专属，战斗第3回合，清除我军随机单体的负面状态",
+    "fetchedAt": "2026-12-29T10:06:59.970325+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "赳螑-28075",
+    "name": "赳螑",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%B5%B3%E8%9E%91-28075/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "乌云踏雪",
+    "exclusive": "张飞",
+    "fields": {
+      "装备部位": "坐骑",
+      "附魔书 ID": "50464",
+      "特技 ID": "28075",
+      "效果类型": "被动"
+    },
+    "effectText": "乌云踏雪专属，张飞携带时，第4回合行动前有50%的几率使敌军群体（1-2人）陷入缴械状态，无法进行普通攻击，持续1回合",
+    "fetchedAt": "2026-12-29T10:06:59.953598+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "踔厉-27991",
+    "name": "踔厉",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%B8%94%E5%8E%89-27991/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "翻羽",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "坐骑",
+      "附魔书 ID": "50923",
+      "特技 ID": "27991",
+      "效果类型": "被动"
+    },
+    "effectText": "翻羽专属，战斗中，自身兵力首次低于85%时，战斗属性提升3%",
+    "fetchedAt": "2026-12-29T10:07:00.023295+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "踩踏-28025",
+    "name": "踩踏",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%B8%A9%E8%B8%8F-28025/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50341",
+      "特技 ID": "28025",
+      "效果类型": "被动"
+    },
+    "effectText": "普通攻击之后，使目标损失兵力（损失量为速度的35%）",
+    "fetchedAt": "2026-12-29T10:06:59.884172+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "躲闪-28016",
+    "name": "躲闪",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%BA%B2%E9%97%AA-28016/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50334",
+      "特技 ID": "28016",
+      "效果类型": "被动"
+    },
+    "effectText": "每回合有6%概率获得1次抵御",
+    "fetchedAt": "2026-12-29T10:06:59.869728+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "轻盈-28003",
+    "name": "轻盈",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%BD%BB%E7%9B%88-28003/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50453",
+      "特技 ID": "28003",
+      "效果类型": "被动"
+    },
+    "effectText": "提高5点速度",
+    "fetchedAt": "2026-12-29T10:06:59.939218+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "迅疾-28020",
+    "name": "迅疾",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%BF%85%E7%96%BE-28020/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50338",
+      "特技 ID": "28020",
+      "效果类型": "被动"
+    },
+    "effectText": "提升8点速度",
+    "fetchedAt": "2026-12-29T10:06:59.877658+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "连营-28079",
+    "name": "连营",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E8%BF%9E%E8%90%A5-28079/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "雕金剑",
+    "exclusive": "陆逊",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50582",
+      "特技 ID": "28079",
+      "效果类型": "被动"
+    },
+    "effectText": "雕金剑专属，陆逊装备时，首次施放火烧连营有30%概率额外施加1次灼烧状态",
+    "fetchedAt": "2026-12-29T10:06:59.966356+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "逆鳞-28054",
+    "name": "逆鳞",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%80%86%E9%B3%9E-28054/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "亮金龙鳞甲",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50315",
+      "特技 ID": "28054",
+      "效果类型": "被动"
+    },
+    "effectText": "亮金龙鳞甲专属，受到伤害时，有3%几率获得10%会心，持续2回合，可叠加2次",
+    "fetchedAt": "2026-12-29T10:06:59.830575+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "道纲-28072",
+    "name": "道纲",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%81%93%E7%BA%B2-28072/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "太平要术",
+    "exclusive": "张角",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50441",
+      "特技 ID": "28072",
+      "效果类型": "被动"
+    },
+    "effectText": "太平要术专属，张角携带时，我方黄巾军和仙人统率属性会增加自身智力属性的6%",
+    "fetchedAt": "2026-12-29T10:06:59.931349+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "酣战-27992",
+    "name": "酣战",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%85%A3%E6%88%98-27992/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "角端弓",
+    "exclusive": "太史慈",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50924",
+      "特技 ID": "27992",
+      "效果类型": "被动"
+    },
+    "effectText": "角端弓专属，太史慈装备时，发动突击战法后提升5点统率，可叠加8次",
+    "fetchedAt": "2026-12-29T10:07:00.025298+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "鏖兵-27994",
+    "name": "鏖兵",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%8F%96%E5%85%B5-27994/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "织锦战袍",
+    "exclusive": "关银屏",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50927",
+      "特技 ID": "27994",
+      "效果类型": "被动"
+    },
+    "effectText": "织锦战袍专属，关银屏装备时，第2回合起，每回合提升2%会心",
+    "fetchedAt": "2026-12-29T10:07:00.031794+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "锋啸-27997",
+    "name": "锋啸",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%94%8B%E5%95%B8-27997/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "斩马刀",
+    "exclusive": "马岱",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50787",
+      "特技 ID": "27997",
+      "效果类型": "被动"
+    },
+    "effectText": "斩马刀专属，马岱装备时，我军全体受到持续性状态伤害降低3%",
+    "fetchedAt": "2026-12-29T10:07:00.010906+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "长健-28049",
+    "name": "长健",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%95%BF%E5%81%A5-28049/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "青囊书",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50322",
+      "特技 ID": "28049",
+      "效果类型": "被动"
+    },
+    "effectText": "青囊书专属，战斗首回合，己方全体获得急救效果，每次受到伤害时回复一定兵力（治疗率10%，受智力影响）",
+    "fetchedAt": "2026-12-29T10:06:59.844997+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "长虑-28063",
+    "name": "长虑",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%95%BF%E8%99%91-28063/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "巾帼女衣",
+    "exclusive": "司马懿",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50383",
+      "特技 ID": "28063",
+      "效果类型": "被动"
+    },
+    "effectText": "巾帼女衣专属，司马懿装备时，提高10%奇谋伤害，并使自身获得攻心的效果提高30%",
+    "fetchedAt": "2026-12-29T10:06:59.922869+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "雄姿-28057",
+    "name": "雄姿",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%9B%84%E5%A7%BF-28057/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50455",
+      "特技 ID": "28057",
+      "效果类型": "被动"
+    },
+    "effectText": "提升8点智力",
+    "fetchedAt": "2026-12-29T10:06:59.943120+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "雄才-28038",
+    "name": "雄才",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%9B%84%E6%89%8D-28038/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "古锭刀",
+    "exclusive": "孙坚、孙策、孙权",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50307",
+      "特技 ID": "28038",
+      "效果类型": "被动"
+    },
+    "effectText": "古锭刀专属，孙坚、孙策、孙权装备时，战斗首回合自己获得70%群攻",
+    "fetchedAt": "2026-12-29T10:06:59.814293+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "雄烈-28034",
+    "name": "雄烈",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%9B%84%E7%83%88-28034/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "丈八蛇矛",
+    "exclusive": "张飞",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50304",
+      "特技 ID": "28034",
+      "效果类型": "被动"
+    },
+    "effectText": "丈八蛇矛专属，张飞装备时，战斗前2回合自身获得破阵状态",
+    "fetchedAt": "2026-12-29T10:06:59.808299+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "集智-27993",
+    "name": "集智",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%9B%86%E6%99%BA-27993/",
+    "source": "slgsim",
+    "headline": "装备特技 · 通用特技",
+    "specialType": "通用特技",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50926",
+      "特技 ID": "27993",
+      "效果类型": "被动"
+    },
+    "effectText": "第3回合时，提升10点智力（受已损失兵力影响）",
+    "fetchedAt": "2026-12-29T10:07:00.029837+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "雍雅-28089",
+    "name": "雍雅",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%9B%8D%E9%9B%85-28089/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "深衣",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "防具",
+      "附魔书 ID": "50624",
+      "特技 ID": "28089",
+      "效果类型": "被动"
+    },
+    "effectText": "深衣专属，自身速度降低20%，智力提升3%",
+    "fetchedAt": "2026-12-29T10:06:59.986502+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "风声-28081",
+    "name": "风声",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%A3%8E%E5%A3%B0-28081/",
+    "source": "slgsim",
+    "headline": "装备特技 · 装备专属",
+    "specialType": "装备专属",
+    "slot": "铃毦",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "宝物",
+      "附魔书 ID": "50587",
+      "特技 ID": "28081",
+      "效果类型": "被动"
+    },
+    "effectText": "铃毦专属，战斗首回合，普通攻击后使随机敌军武将进入禁疗状态，持续1回合",
+    "fetchedAt": "2026-12-29T10:06:59.976165+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "骑兵-28101",
+    "name": "骑兵",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%AA%91%E5%85%B5-28101/",
+    "source": "slgsim",
+    "headline": "装备特技 · 兵种适性",
+    "specialType": "兵种适性",
+    "slot": "官方效果文本未限定具体装备",
+    "exclusive": "无专属武将限制",
+    "fields": {
+      "装备部位": "官方数据未注明",
+      "附魔书 ID": "50348",
+      "特技 ID": "28101",
+      "效果类型": "被动"
+    },
+    "effectText": "骑兵适性提高为S（对仙人无效）",
+    "fetchedAt": "2026-12-29T10:06:59.898602+00:00",
+    "snapshotDate": "2026-12-02"
+  },
+  {
+    "id": "龙骧-28069",
+    "name": "龙骧",
+    "sourceUrl": "https://sanzhan.slgsim.com/zh-hans/equipment/%E9%BE%99%E9%AA%A7-28069/",
+    "source": "slgsim",
+    "headline": "装备特技 · 武将专属",
+    "specialType": "武将专属",
+    "slot": "青龙偃月刀",
+    "exclusive": "关兴",
+    "fields": {
+      "装备部位": "武器",
+      "附魔书 ID": "50458",
+      "特技 ID": "28069",
+      "效果类型": "被动"
+    },
+    "effectText": "青龙偃月刀专属，关兴装备时，标记首次对我军主将造成伤害的目标，自身对该目标造成伤害提高10%（受武力影响）",
+    "fetchedAt": "2026-12-29T10:06:59.949615+00:00",
+    "snapshotDate": "2026-12-02"
+  }
+]

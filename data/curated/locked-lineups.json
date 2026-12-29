@@ -1,0 +1,468 @@
+{
+  "baseline": {
+    "id": "pk-standard-lv50-red5-full",
+    "label": "PK 通用 · 标准满配演武",
+    "level": 50,
+    "redStars": 5,
+    "troopsPerGeneral": 10000,
+    "campLv": 10,
+    "city": "满城建（模型固定：武智统速 +20）",
+    "factionTech": "同阵营 3 人：全属性 ×1.10（混编不触发）",
+    "morale": 100,
+    "jiuba": false,
+    "scenario": null,
+    "equipmentPolicy": "不佩戴装备特技（只计算武将、主战法、兵书、城建/兵种营与阵营）",
+    "randomness": "确定性种子；五路共用同一组 10 个种子",
+    "seeds": [
+      20261229,
+      20261230,
+      20261231,
+      20261232,
+      20261233,
+      20261234,
+      20261235,
+      20261236,
+      20261237,
+      20261238
+    ],
+    "notes": [
+      "50级+5红折算每人100点自由属性点；引擎把城建满级的 +20、同阵营 +10%、兵种营10级计入（阵营相同时才触发）。",
+      "阵营值按三略库 2026-12-02 的资料校正；旧模拟快照把 SP曹操/SP卢植/SP貂蝉/SP皇甫嵩等记在魏或群，已改为快照中的汉。修正明细见结果文件的 factionPatches。",
+      "士气系数=0.30+0.007×士气，模型内士气固定100；无九八、无剧本、无天气等额外修正。",
+      "第一轮官方战报统一不佩戴装备特技，让六队处在可比的同一口径；互动模拟器可选装备。",
+      "配速：为了复现资料建议的行动顺序，在大汉弓 SP卢植、五谋骑 SP荀彧、香香吴骑 孙尚香身上做了少量速度加点代理；详见各队 notes。",
+      "引擎在 campLv=10 时会随机抽一名武将持有兵种营附赠战法；这会随种子变化，属于模型规则的一部分。",
+      "按三略库 2026-12-02 的阵营，皇马枪是混编（SP马超/许攸=群，SP皇甫嵩=汉），因此不触发同阵营+10%；旧模拟快照把 SP皇甫嵩记作群，已校正。"
+    ]
+  },
+  "teams": [
+    {
+      "id": "duel-dahangong",
+      "shortName": "大汉弓",
+      "name": "大汉弓",
+      "role": "A 擂主",
+      "troop": "弓",
+      "tier": "T0",
+      "seasonLabel": "PK 通用（2026-12 主流）",
+      "sourceLabel": "大汉弓 2026 满红顶配标准版：桃园结义+刚柔并济 / 雁行阵+先登死士 / 深藏若虚+勠力同心，兵书全队 三军之众+统军+久战",
+      "sourceUrls": [
+        "https://mp.weixin.qq.com/s?__biz=Mzg4NDc4NjIxMw==&mid=2247510632&idx=1&sn=dbfdf4b756074efcfe147a7688fd0022",
+        "https://www.kunduo.com/strategy/53800.html",
+        "https://www.360kuai.com/pc/9a53a98afdd85b778"
+      ],
+      "notes": [
+        "SP曹操主将、SP卢植一速、SP貂蝉尾速；资料推荐速度链为 卢植＞曹操＞貂蝉。",
+        "无装备基线无法复刻装备的速度白值，本阵容把 SP卢植 的10点统率改加为速度（90统+10速），使50级按模型公式的顺序为卢植＞曹操＞貂蝉；其余全统/全智。",
+        "装备特技未计入；桃园结义、先登死士等按快照中文名映射到模型。"
+      ],
+      "members": [
+        {
+          "role": "主将",
+          "general": "SP·曹操",
+          "tactics": [
+            "桃园结义",
+            "刚柔并济"
+          ],
+          "bingshu": [
+            "三军之众",
+            "统军",
+            "久战"
+          ],
+          "alloc": {
+            "统率": 100
+          },
+          "pointsLabel": "全统（100）"
+        },
+        {
+          "role": "副将 1",
+          "general": "SP·卢植",
+          "tactics": [
+            "雁行阵",
+            "先登死士"
+          ],
+          "bingshu": [
+            "三军之众",
+            "统军",
+            "久战"
+          ],
+          "alloc": {
+            "统率": 90,
+            "速度": 10
+          },
+          "pointsLabel": "全统，10点改速度配一速"
+        },
+        {
+          "role": "副将 2",
+          "general": "SP·貂蝉",
+          "tactics": [
+            "深藏若虚",
+            "勠力同心"
+          ],
+          "bingshu": [
+            "三军之众",
+            "统军",
+            "久战"
+          ],
+          "alloc": {
+            "智力": 100
+          },
+          "pointsLabel": "全智（100）"
+        }
+      ]
+    },
+    {
+      "id": "duel-huangma",
+      "shortName": "皇马枪",
+      "name": "皇马枪",
+      "role": "B 挑战者",
+      "troop": "枪",
+      "tier": "T0",
+      "seasonLabel": "PK 通用（2026-12 主流）",
+      "sourceLabel": "sg-web 2026-12-15 社区快照 lineups/curated-huangma「皇马枪 · 赛季主流」",
+      "sourceUrls": [
+        "https://github.com/bestcy/sg-web"
+      ],
+      "notes": [
+        "SP马超主将全速；SP皇甫嵩全统、许攸全智。",
+        "未采用龙舆争衡等剧本专属治军/推演战法；仅为武将与战法模板。",
+        "装备特技未计入。"
+      ],
+      "members": [
+        {
+          "role": "主将",
+          "general": "SP·马超",
+          "tactics": [
+            "当锋摧决",
+            "速乘其利"
+          ],
+          "bingshu": [
+            "一鼓作气",
+            "胜战",
+            "执锐"
+          ],
+          "alloc": {
+            "速度": 100
+          },
+          "pointsLabel": "全速（100）"
+        },
+        {
+          "role": "副将 1",
+          "general": "SP·皇甫嵩",
+          "tactics": [
+            "草船借箭",
+            "抚辑军民"
+          ],
+          "bingshu": [
+            "惜兵爱民",
+            "守势",
+            "防备"
+          ],
+          "alloc": {
+            "统率": 100
+          },
+          "pointsLabel": "全统（100）"
+        },
+        {
+          "role": "副将 2",
+          "general": "许攸",
+          "tactics": [
+            "解烦卫",
+            "临危救主"
+          ],
+          "bingshu": [
+            "惜兵爱民",
+            "守势",
+            "防备"
+          ],
+          "alloc": {
+            "智力": 100
+          },
+          "pointsLabel": "全智（100）"
+        }
+      ]
+    },
+    {
+      "id": "duel-faguandun",
+      "shortName": "法官盾",
+      "name": "法官盾（刘备腰平版）",
+      "role": "B 挑战者",
+      "troop": "盾",
+      "tier": "T0",
+      "seasonLabel": "PK-S24 · 霸王讨逆（三略库收录）",
+      "sourceLabel": "三略库推荐队伍 team-1x19qnl「法官盾(腰平版)」T0 115分",
+      "sourceUrls": [
+        "https://sanzhan.slgsim.com/zh-hans/teams/team-1x19qnl/"
+      ],
+      "notes": [
+        "SP关羽主将、SP法正、刘备。战法/兵书按三略库该条；加点源条目只写 SP关羽全武力，本锁定把 SP法正补为全智、刘备补为全统（常规加法）。",
+        "没有采用剧本专属战法/军师技；装备特技未计入。"
+      ],
+      "members": [
+        {
+          "role": "主将",
+          "general": "SP·关羽",
+          "tactics": [
+            "以寡敌众",
+            "击其惰归"
+          ],
+          "bingshu": [
+            "惜兵爱民",
+            "静心",
+            "勇毅"
+          ],
+          "alloc": {
+            "武力": 100
+          },
+          "pointsLabel": "全武力（100）"
+        },
+        {
+          "role": "副将 1",
+          "general": "SP·法正",
+          "tactics": [
+            "非攻制胜",
+            "蓄势待发"
+          ],
+          "bingshu": [
+            "三军之众",
+            "统军",
+            "锤炼"
+          ],
+          "alloc": {
+            "智力": 100
+          },
+          "pointsLabel": "全智（源条目未写，按常规补齐）"
+        },
+        {
+          "role": "副将 2",
+          "general": "刘备",
+          "tactics": [
+            "藤甲兵",
+            "鱼鳞阵"
+          ],
+          "bingshu": [
+            "援其必攻",
+            "励军",
+            "掩虚"
+          ],
+          "alloc": {
+            "统率": 100
+          },
+          "pointsLabel": "全统（源条目未写，按常规补齐）"
+        }
+      ]
+    },
+    {
+      "id": "duel-wumouqi",
+      "shortName": "五谋骑",
+      "name": "五谋骑",
+      "role": "B 挑战者",
+      "troop": "骑",
+      "tier": "T0",
+      "seasonLabel": "PK 通用（2026-12 主流）",
+      "sourceLabel": "sg-web 2026-12-15 社区快照 lineups/curated-wumouqi「五谋骑 · 富贵体系」",
+      "sourceUrls": [
+        "https://github.com/bestcy/sg-web"
+      ],
+      "notes": [
+        "SP荀彧主将；原推荐标注「全智/1速」。无装备基线用30点速度把SP荀彧调至队内一速，其余加智力；SP郭嘉、贾诩全智。",
+        "未采用龙舆专属治军/推演；装备特技（含未收录的奇略）未计入。"
+      ],
+      "members": [
+        {
+          "role": "主将",
+          "general": "SP·荀彧",
+          "tactics": [
+            "竭力佐谋",
+            "刮骨疗毒"
+          ],
+          "bingshu": [
+            "援其必攻",
+            "励军",
+            "掩虚"
+          ],
+          "alloc": {
+            "智力": 70,
+            "速度": 30
+          },
+          "pointsLabel": "全智/1速（30点改速度）"
+        },
+        {
+          "role": "副将 1",
+          "general": "SP·郭嘉",
+          "tactics": [
+            "夺魂挟魄",
+            "当锋摧决"
+          ],
+          "bingshu": [
+            "奇正相生",
+            "文韬",
+            "藏刀"
+          ],
+          "alloc": {
+            "智力": 100
+          },
+          "pointsLabel": "全智（100）"
+        },
+        {
+          "role": "副将 2",
+          "general": "贾诩",
+          "tactics": [
+            "伪书相间",
+            "暂避其锋"
+          ],
+          "bingshu": [
+            "以治击乱",
+            "神机",
+            "鬼谋"
+          ],
+          "alloc": {
+            "智力": 100
+          },
+          "pointsLabel": "全智（100）"
+        }
+      ]
+    },
+    {
+      "id": "duel-qilin",
+      "shortName": "麒麟弓",
+      "name": "麒麟弓",
+      "role": "B 挑战者",
+      "troop": "弓",
+      "tier": "T0",
+      "seasonLabel": "PK-S28 · 九州兵兴（三略库收录）",
+      "sourceLabel": "三略库推荐队伍 s28-qilin-gong「麒麟弓」T0 113分",
+      "sourceUrls": [
+        "https://sanzhan.slgsim.com/zh-hans/teams/s28-qilin-gong/"
+      ],
+      "notes": [
+        "姜维主将，庞统、诸葛亮；战法与兵书按三略库该条。",
+        "加点源条目只显示姜维/庞统全智，本锁定将诸葛亮补为全智。装备特技未计入。"
+      ],
+      "members": [
+        {
+          "role": "主将",
+          "general": "姜维",
+          "tactics": [
+            "夺魂挟魄",
+            "当锋摧决"
+          ],
+          "bingshu": [
+            "奇正相生",
+            "文韬",
+            "执锐"
+          ],
+          "alloc": {
+            "智力": 100
+          },
+          "pointsLabel": "全智（100）"
+        },
+        {
+          "role": "副将 1",
+          "general": "庞统",
+          "tactics": [
+            "太平道法",
+            "无当飞军"
+          ],
+          "bingshu": [
+            "后发先至",
+            "将威",
+            "鬼谋"
+          ],
+          "alloc": {
+            "智力": 100
+          },
+          "pointsLabel": "全智（100）"
+        },
+        {
+          "role": "副将 2",
+          "general": "诸葛亮",
+          "tactics": [
+            "刮骨疗毒",
+            "草船借箭"
+          ],
+          "bingshu": [
+            "援其必攻",
+            "掩虚",
+            "励军"
+          ],
+          "alloc": {
+            "智力": 100
+          },
+          "pointsLabel": "全智（源条目未写，按常规补齐）"
+        }
+      ]
+    },
+    {
+      "id": "duel-xiangxiangwuqi",
+      "shortName": "香香吴骑",
+      "name": "香香吴骑",
+      "role": "B 挑战者",
+      "troop": "骑",
+      "tier": "T0.5",
+      "seasonLabel": "PK-S28 · 九州兵兴（三略库收录）",
+      "sourceLabel": "三略库推荐队伍 s28-wu-qi「吴骑」T0.5 105分（孙尚香为中军）",
+      "sourceUrls": [
+        "https://sanzhan.slgsim.com/zh-hans/teams/s28-wu-qi/"
+      ],
+      "notes": [
+        "周泰主将、孙尚香、凌统；战法与兵书按三略库该条。",
+        "资料常规速度线要求孙尚香略快于凌统；源条目两人都写全武，本锁定给孙尚香5点速度（95武+5速）使裸速度略高。凌统自带「国士将风」先攻：战报前3回合仍由凌统先动，第4回合起孙尚香先于凌统（已用种子20261229复核）。",
+        "装备特技未计入。"
+      ],
+      "members": [
+        {
+          "role": "主将",
+          "general": "周泰",
+          "tactics": [
+            "西凉铁骑",
+            "盛气凌敌"
+          ],
+          "bingshu": [
+            "守而有道",
+            "防备",
+            "守势"
+          ],
+          "alloc": {
+            "统率": 100
+          },
+          "pointsLabel": "全统（100）"
+        },
+        {
+          "role": "副将 1",
+          "general": "孙尚香",
+          "tactics": [
+            "裸衣血战",
+            "百骑劫营"
+          ],
+          "bingshu": [
+            "胜而益强",
+            "胜战",
+            "执锐"
+          ],
+          "alloc": {
+            "武力": 95,
+            "速度": 5
+          },
+          "pointsLabel": "全武，5点改速度（面板略快；凌统先攻另算）"
+        },
+        {
+          "role": "副将 2",
+          "general": "凌统",
+          "tactics": [
+            "破军威胜",
+            "横扫千军"
+          ],
+          "bingshu": [
+            "以治击乱",
+            "鬼谋",
+            "将威"
+          ],
+          "alloc": {
+            "武力": 100
+          },
+          "pointsLabel": "全武（100）"
+        }
+      ]
+    }
+  ]
+}
