@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-29",
-  "status": "unverified-public-hints",
-  "warning": "以下路径来自公开攻略与版本更新说明，不是真机实测。不得拿它当事实；在 Windows 上先看截图再点，点后用新截图确认，并把 verified=true 的边追加到 cua/evidence 的 navigation.edges.jsonl 后再人工整理进此文件。",
+  "verifiedAt": "2026-12-29T23:24:00+08:00",
+  "status": "partially-verified",
+  "warning": "knownHints 来自公开攻略与版本更新说明，不是真机实测。pages/edges 只收录 verified=true 的真机观测（证据在本地 cua/evidence/<runId>/，已被 gitignore）；未验证的控件不要当作已验证。",
   "knownHints": {
     "shangshutai": {
       "label": "尚书台",
@@ -38,6 +39,57 @@
       "sources": []
     }
   },
-  "pages": {},
-  "edges": []
+  "pages": {
+    "city": {
+      "label": "沙盘主界面（主城）",
+      "verified": true,
+      "evidenceRun": "20261229-151800Z-admin-probe",
+      "screenshot": { "width": 1722, "height": 1002 },
+      "note": "2026-12-29 真机截图：底部有 任务/武将/战法/政厅/更多/招募，左侧竖排 地图/战报/好友/信件。除“好友”外均未点击验证。UIA 仅有标题栏窗口壳；元素为视觉语义标注。"
+    },
+    "friends": {
+      "label": "好友面板（我的好友 → 尚书台会话）",
+      "verified": true,
+      "evidenceRun": "20261229-151800Z-admin-probe",
+      "note": "从沙盘主界面的“好友”进入。左侧有 好友/最近/同袍/群组 与 交流圈/尚书台 快捷入口；我的好友列表第二项是“尚书台”；右侧为诸葛军师头像的会话，底部有“输入文字(60字)”与“发送”。在输入框输入关键词并点发送后，弹出全屏尚书台问答窗口。"
+    },
+    "shangshutai": {
+      "label": "尚书台（问答）",
+      "verified": true,
+      "evidenceRun": "20261229-151800Z-admin-probe",
+      "note": "全屏窗口，右上角红色X关闭后直接回到沙盘主城。右侧有“热点/问答”竖排页签（问答选中）。底部输入框占位“点击输入文字”+“发送”。已查：不战蚀谋（战法卡）、先攻（机制）、SP·卢植（武将卡，含基础信息与如何获取页签）。"
+    }
+  },
+  "edges": [
+    {
+      "from": "city",
+      "to": "friends",
+      "action": "click",
+      "targetLabel": "好友",
+      "box": [8, 860, 98, 60],
+      "verified": true,
+      "evidenceRun": "20261229-151800Z-admin-probe",
+      "note": "点击城市沙盘左下角竖排“好友”一次，打开好友面板。"
+    },
+    {
+      "from": "friends",
+      "to": "shangshutai",
+      "action": "click",
+      "targetLabel": "发送",
+      "box": [720, 928, 108, 60],
+      "verified": true,
+      "evidenceRun": "20261229-151800Z-admin-probe",
+      "note": "在“输入文字(60字)”输入查询词“不战蚀谋”后点“发送”，弹出全屏尚书台问答窗口。后续输入“先攻”“SP·卢植”也返回了对应答案。"
+    },
+    {
+      "from": "shangshutai",
+      "to": "city",
+      "action": "click",
+      "targetLabel": "关闭",
+      "box": [845, 80, 45, 78],
+      "verified": true,
+      "evidenceRun": "20261229-151800Z-admin-probe",
+      "note": "点尚书台窗口右上角的红色X，直接回到沙盘主城（好友面板也关闭）。"
+    }
+  ]
 }

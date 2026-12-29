@@ -81,9 +81,16 @@ test('项目技能、参考文档、策略、未验证地图和 targets 都已�
   assert.equal(policy.mode, 'readonly_plus_reversible_whitelist'); assert.deepEqual(policy.reversibleWhitelist, []);
   assert.ok(policy.explicitlyForbidden.some((x) => x.includes('充值')));
   const map = JSON.parse(await fs.readFile(path.join(ROOT, 'cua/game-map.json'), 'utf8'));
-  assert.equal(map.status, 'unverified-public-hints');
+  assert.equal(map.status, 'partially-verified');
   assert.ok(map.knownHints.shangshutai && map.knownHints.general_codex && map.knownHints.alliance_report_search);
-  assert.deepEqual(map.pages, {}); assert.deepEqual(map.edges, []);
+  for (const key of ['city', 'friends', 'shangshutai']) assert.equal(map.pages[key]?.verified, true, key);
+  assert.ok(map.edges.length >= 3);
+  for (const e of map.edges) {
+    assert.equal(e.verified, true, `${e.from}->${e.to}`);
+    assert.ok(map.pages[e.from] && map.pages[e.to], `${e.from}->${e.to}`);
+    assert.equal(e.box.length, 4);
+  }
+  assert.ok(map.edges.some((e) => e.from === 'city' && e.to === 'friends' && e.targetLabel === '好友'));
   const targets = JSON.parse(await fs.readFile(path.join(ROOT, 'cua/targets.json'), 'utf8'));
   const wiki = JSON.parse(await fs.readFile(path.join(ROOT, 'public/data/wiki.json'), 'utf8'));
   assert.equal(targets.generalTargets.length, wiki.dataQuality.missingInSim.generals.length);
