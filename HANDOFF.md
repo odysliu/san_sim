@@ -1,6 +1,6 @@
 # 三战演武录 · 项目交接手册
 
-**最后更新**：2026-12-29 23:01 CST（Asia/Shanghai）
+**最后更新**：2026-12-29 23:15 CST（Asia/Shanghai）
 **仓库**：<https://github.com/odysliu/san_sim>
 **线上站点**：<https://sg.liulesi.cc/>（同站别名 <https://sgs.liulesi.cc/>）
 **当前接力对象**：另一台 Windows 11 x64 机器上的 DSH（用官方 Computer Use 调试/采集游戏）
@@ -13,7 +13,7 @@
 ## 1. 一句话现状
 
 - **第一阶段（已上线、公网验收）**：可逐字段标记/评论的 Wiki + PK 通用战斗模拟器 + 满红大汉弓对五队各 10 场的可复现战报，主站在 <https://sg.liulesi.cc/>。
-- **第二阶段（已入库，未真机跑）**：Windows DSH 的 CUA 游戏工作流（项目技能、helper、任务、未验证菜单提示、缺失目标、证据包协议）。尚未在 Windows 上真机探测——所以当前没有可信的菜单路径/坐标，所有入口位置都等 Windows DSH 回传截图后再填。
+- **第二阶段（已入库，已开始真机只读探测）**：Windows DSH 的 CUA 游戏工作流（项目技能、helper、任务、未验证菜单提示、缺失目标、证据包协议）。2026-12-29 23:10 在 Windows 真机完成了两次只读窗口探测（**没有点击**）；因权限级别被拦，详见 §11。目前仍没有经过真机验证的菜单路径/坐标。
 
 ---
 
@@ -176,7 +176,7 @@ npm start            # 127.0.0.1:8794（需先 build；线上服务已由 Launch
 
 ## 6. 现在尚缺 / 未完成
 
-1. **真机首次探测未做**：没有当前游戏的真实截图，没有真实 UIA 结果，没有真实窗口尺寸/DPI。所有菜单路径只是提示。
+1. **真机首次探测已完成（仅只读）**：已有真实截图/窗口尺寸/两次探测结果；UIA 因权限级别返回 `PERMISSION_DENIED`（0 字符）。当前阻塞见 §11；所有菜单路径仍未验证。
 2. **菜单入口待确认**：公开攻略称尚书台在「主城 → 左下角好友 → 尚书台」；武将名鉴在「主城底部 武将 → 左下角名鉴」；联盟战报搜索在「同盟/联盟战报 → 右上角放大镜 → 武将在最多3名 + 兵种/胜负/范围筛选」。当前 UI 可能已改，必须以截图为准。
 3. **字段提取未核对**：五类模板（general/tactic/battle_report/note）尚未和真实界面逐项对照；真机后按 [extraction.md](.agents/skills/san-sim-cua/references/extraction.md) 改。
 4. **没有独立 OCR**：视觉语义树靠模型看截图，尚未接 Windows OCR。高批量识别要后续加。
@@ -231,6 +231,8 @@ npm start            # 127.0.0.1:8794（需先 build；线上服务已由 Launch
 
 ## 9. 下一步（按优先级）
 
+> 2026-12-29 23:15 更新：Windows 真机已完成 `00_probe`（两次，无点击），当前卡在权限级别（游戏 High / DSH Medium）。先解决 §11 的阻塞，再继续 `10_shangshutai`。
+
 1. **Windows DSH**：`git clone` → 新会话 → 读 `computer-use` + `san-sim-cua` → 跑 `00_probe`（只读）→ 回传 `cua/evidence/<runId>/` 摘要（截图、窗口信息、UIA textLength、候选）。
 2. 根据首次截图：确认/修正 `game-map` 的可见入口与窗口选择；把当前页面元素填进 observations。
 3. 逐步跑 `10_shangshutai`、`20_general_codex`、`30_alliance_report_search`、`40_battle_detail`；每步只读、保存原文、记录 verified 边。
@@ -247,3 +249,17 @@ npm start            # 127.0.0.1:8794（需先 build；线上服务已由 Launch
 - 站点：<https://sg.liulesi.cc/> · <https://sgs.liulesi.cc/>；战报 `/results`；评论 `/review`；数据 `/data`；模拟器 `/simulator`；来源 `/sources`；机制 `/mechanics`
 - 健康检查：`https://sg.liulesi.cc/api/health`（2026-12-29 23:01 CST 查：ok）
 - 代码测试：`npm test` 19/19（2026-12-29 23:0x 的 HEAD `99ce6ca`）；此交接文件提交后的 head 以 `git log -1` 为准。
+
+## 11. Windows 真机接力记录（2026-12-29 23:15 CST）
+
+- 工作目录 `E:\dsh\san_sim`，接手时 HEAD `34ea563`；已 `npm install`，`node_modules` 在本地。
+- 已完成两次**只读、零点击**的 `00_probe`：
+  - `cua/evidence/20261229-150441Z-probe/`：observations 1（视觉标注 12 个入口）、edges 0；截图 1722×1004，windowId 395602。
+  - `cua/evidence/20261229-151044Z-probe2/`：用户普通重开游戏后的复核；observations 0、edges 0；截图 1722×1002，windowId 985546。
+  - 两个 run 都保存在本机且被 `.gitignore` 忽略，未上传。
+- 两次都拿到截图；`win.getAccessibilityTree()` 均返回 `PERMISSION_DENIED: The window belongs to a process with higher privileges than the CUA helper; only screenshots are allowed`（a11y 文本 0 字符）。
+- **权限实测**：`S3Client.exe` 嵌入 manifest 含 `requestedExecutionLevel level="requireAdministrator"`；其进程完整性 High (0x3000)，Explorer/DSH/`dsh-cua-windows.exe` 都是 Medium (0x2000)。用户即便“普通双击”也会被 manifest 提升。仅截图可用，UIA 与窗口级点击/键盘会被拦；不能绕过。
+- **要解除阻塞**：由用户决定让 DSH 与游戏同级（如在用户明确同意下以管理员身份重启 DSH）。目前尚未确认同级后的 UIA/点击结果；不要声称点击已验证。
+- 已在 Windows 修好并验证：7 处 `new URL(import.meta.url).pathname` → `fileURLToPath(import.meta.url)`（`server/sim-core.mjs`、`scripts/simulate.mjs`、`scripts/build-data.mjs`、`scripts/build-cua-targets.mjs`、3 个测试文件）；`saveScreenshot()` 按字节魔数决定扩展名（CUA 源图为无扩展名 WebP）；`engineSha256` 对 LF 归一化后再哈希，避免 Windows CRLF 改哈希；CRLF 下的前导 frontmatter 正则已兼容。
+- 验证结果：`npm test` **20/20**、`npm run typecheck`、`npm run build` 全通过（build 仅重写 generatedAt；已还原自动生成文件，不污染提交）。
+- 下一步：等权限同级后，从 `10_shangshutai` 开始：先验证左下角「好友」入口（已知画面可见），逐次截图→视觉 observation→点击→after 截图→记录 verified edge；`cua/game-map.json` 的 `pages`/`edges` 仍为空。

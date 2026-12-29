@@ -11,6 +11,13 @@
 - 截图与点击都走 DSH 的 `cua` 对象；不用 Win32 注入、不读内存、不抓包。
 - 窗口非全屏、可伸缩：绝不写死像素坐标；每次重新截图、用相对坐标/框、在 box 上标置信度。
 
+## 真机实测补充（2026-12-29，Windows 11 x64）
+
+- `cua.getCapabilities().platform` 在本机返回 `windows`（旧文档写作 `win32`），`sessionLocked=false`，`keyboard=['window']`，`systemInput=true`，`appLevelAccessibility=false`；`getScreenshot()` 可用。
+- `S3Client.exe` 的嵌入 manifest 含 `requestedExecutionLevel level="requireAdministrator"`：即使用户普通双击，进程也会以 **High (0x3000)** 运行；DSH 与 `dsh-cua-windows.exe` 是 **Medium (0x2000)**。此时 `win.getAccessibilityTree()` 返回空并报 `PERMISSION_DENIED: The window belongs to a process with higher privileges than the CUA helper; only screenshots are allowed`。只允许截图，UIA 与窗口级点击/键盘会被拦。**只能由用户决定让两者同级**（例如用户主动以管理员身份启动 DSH）；不要用 `useSystemInput` 等方式绕过。
+- CUA `Image.path` 是不带扩展名的附件对象（内容是 WebP）；`saveScreenshot()` 已按字节魔数命名扩展名。
+- 窗口 bounds 与截图尺寸不一致（实测 bounds 1945×1132 / 截图 1722×1002）；相对坐标/box 一律按截图尺寸换算。
+
 ## DSH 官方 CUA 要点（当前安装版 0.3.0-rc.4）
 
 - Computer Use 支持 macOS 14+ 与 **Windows 11 x64**；**不支持 WSL**。

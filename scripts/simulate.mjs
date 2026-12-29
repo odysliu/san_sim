@@ -9,10 +9,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as OpenCC from 'opencc-js';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const R = (...p) => path.join(ROOT, ...p);
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const mkdirp = (p) => fs.mkdirSync(p, { recursive: true });
@@ -230,7 +230,8 @@ const results = {
   schemaVersion: 1,
   generatedAt: new Date().toISOString(),
   engine: 'sgs-pei-jiang JS engine via bestcy/sg-web (community model, not official)',
-  engineSha256: crypto.createHash('sha256').update(fs.readFileSync(R('third_party/sgs-pei-jiang-engine.js'))).digest('hex'),
+  // Hash the LF-normalized text so Windows CRLF checkouts reproduce the committed snapshot hash.
+  engineSha256: crypto.createHash('sha256').update(fs.readFileSync(R('third_party/sgs-pei-jiang-engine.js'), 'utf8').replace(/\r\n/g, '\n')).digest('hex'),
   baseline: locked.baseline,
   factionPatches,
   totalBattles,

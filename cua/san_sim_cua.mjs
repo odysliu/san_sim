@@ -33,6 +33,17 @@ export function evidenceRoot(root) { return path.join(resolveWorkspace(root), 'c
 export function toPosix(p) { return String(p).replace(/\\/g, '/'); }
 export function sha256Text(s) { return crypto.createHash('sha256').update(String(s)).digest('hex'); }
 
+/** Detect the real image format. CUA screenshot handles may have no extension. */
+export function imageExtensionFromBuffer(buf, fallbackPath = '') {
+  const b = Buffer.isBuffer(buf) ? buf : Buffer.from(buf || []);
+  if (b.length >= 12 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') return '.webp';
+  if (b.length >= 8 && b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return '.png';
+  if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return '.jpg';
+  if (b.length >= 6 && /^GIF8[79]a$/.test(b.toString('ascii', 0, 6))) return '.gif';
+  const ext = path.extname(String(fallbackPath || '')).toLowerCase();
+  return ['.png', '.webp', '.jpg', '.jpeg', '.gif'].includes(ext) ? ext : '.png';
+}
+
 export async function writeJson(p, obj) {
   await fs.mkdir(path.dirname(p), { recursive: true });
   await fs.writeFile(p, JSON.stringify(obj, null, 2) + '\n', 'utf8');
@@ -172,10 +183,11 @@ export async function discoverGameCandidates(cua) {
 /** Copy a CuaProgramImage into a run directory. Returns relative path + metadata. */
 export async function saveScreenshot(run, image, label = 'screen') {
   if (!image?.path) throw new Error('screenshot has no path');
-  const filename = `${stampForPath()}-${cleanSegment(label, 'shot')}.png`;
+  const buf = await fs.readFile(image.path);
+  const filename = `${stampForPath()}-${cleanSegment(label, 'shot')}${imageExtensionFromBuffer(buf, image.path)}`;
   const dest = path.join(run.dir, 'screenshots', filename);
-  await fs.copyFile(image.path, dest);
-  const buf = await fs.readFile(dest);
+  await fs.mkdir(path.dirname(dest), { recursive: true });
+  await fs.writeFile(dest, buf);
   const meta = { file: toPosix(path.relative(run.dir, dest)), width: Number(image.width), height: Number(image.height), sha256: crypto.createHash('sha256').update(buf).digest('hex') };
   await addManifestFile(run, meta.file);
   return meta;

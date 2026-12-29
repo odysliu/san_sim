@@ -56,7 +56,7 @@ test('createRun / probeGame / observations / edges / extracts / finalize 的完�
   const edge = await wf.recordEdge(run, { from: 'city', to: 'shangshutai', action: 'click', targetLabel: '尚书台', box: [100,100,200,200], verified: true, screenshotBefore: p.screenshot.file, screenshotAfter: p.screenshot.file });
   assert.equal(edge.verified, true);
   const ext = await wf.recordExtract(run, 'tactic', { name: '不战蚀谋', rawText: '测试原文', source: '尚书台', confidence: 'high', unresolved: [] });
-  assert.ok(fss.existsSync(ext.file)); assert.ok(ext.file.includes('extracts/tactics'));
+  assert.ok(fss.existsSync(ext.file)); assert.ok(wf.toPosix(path.relative(run.dir, ext.file)).startsWith('extracts/tactics/'));
 
   const hit = await wf.clickNormalized(fakeWin, 500, 500, { waitMs: 1 });
   assert.deepEqual(calls[0], [[500, 500], { relative: true }]);
@@ -72,7 +72,7 @@ test('createRun / probeGame / observations / edges / extracts / finalize 的完�
 
 test('项目技能、参考文档、策略、未验证地图和 targets 都已在仓库中', async () => {
   const skill = await fs.readFile(path.join(ROOT, '.agents/skills/san-sim-cua/SKILL.md'), 'utf8');
-  assert.match(skill, /^---\nname: san-sim-cua\n/m);
+  assert.match(skill, /^---\r?\nname: san-sim-cua\r?\n/m);
   assert.ok(skill.includes('computer-use'));
   assert.ok(skill.includes('cua/action-policy.json'));
   assert.ok(skill.includes('cua/targets.json'));
@@ -95,4 +95,20 @@ test('项目技能、参考文档、策略、未验证地图和 targets 都已�
 test('证据目录被 ignore，证据文件不会在 git 变更里意外出现（结构检查）', async () => {
   const gi = await fs.readFile(path.join(ROOT, '.gitignore'), 'utf8');
   assert.ok(gi.includes('cua/evidence/*')); assert.ok(gi.includes('!cua/evidence/.gitkeep'));
+});
+
+test('CUA 截图按真实字节格式命名：WebP 源即使没有扩展名也保存为 .webp', async () => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'sgs-cua-image-test-'));
+  try {
+    const src = path.join(tmp, 'cua-object-without-extension');
+    const bytes = Buffer.concat([Buffer.from('RIFF'), Buffer.from([1, 0, 0, 0]), Buffer.from('WEBP'), Buffer.from('fake')]);
+    await fs.writeFile(src, bytes);
+    const run = await wf.createRun({ root: tmp, label: 'image-format' });
+    const meta = await wf.saveScreenshot(run, { path: src, width: 10, height: 10 }, 'probe');
+    assert.match(meta.file, /\.webp$/);
+    assert.equal(meta.width, 10); assert.equal(meta.height, 10);
+    assert.deepEqual(await fs.readFile(path.join(run.dir, meta.file)), bytes);
+  } finally {
+    await fs.rm(tmp, { recursive: true, force: true });
+  }
 });

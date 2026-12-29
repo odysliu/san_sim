@@ -39,7 +39,9 @@ description: "Windows DSH 专用：用内置 Computer Use 操作《三国志·�
 
 ## 3. 首轮：只读探测（00_probe）
 
-先让用户确认游戏窗口已开。每轮先用 `cua.getCapabilities()` 看 `platform === 'win32'` 与 `sessionLocked === false`。
+先让用户确认游戏窗口已开。每轮先用 `cua.getCapabilities()` 看 `platform` 为 `windows`（本机实测；旧文档写 `win32`）与 `sessionLocked === false`。
+
+**权限级别**：实测 `S3Client.exe` 的 manifest 要求管理员，进程为 High，而 DSH/helper 是 Medium，`getAccessibilityTree()` 会报 `PERMISSION_DENIED ... only screenshots are allowed`。此时只允许截图，UIA 与窗口级点击会被拦；请用户选择是否以管理员级别启动 DSH（或让两者同级），**不要绕过权限**。
 
 用 `cua_run_code` 的一个程序：
 

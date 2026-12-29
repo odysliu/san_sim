@@ -10,7 +10,7 @@
 
 ## 步骤
 
-1. 确认 `cua.getCapabilities()` 的 `platform` 是 `win32`、`sessionLocked === false`。不是就停下报告。
+1. 确认 `cua.getCapabilities()` 的 `platform` 是 `windows`（本机实测；旧文档写 `win32`）、`sessionLocked === false`。不是就停下报告。
 2. 用 `cua.listApps()` / `cua.findApps("S3Client")` / `cua.findApps("三国志战略版")` 找候选；把候选的 id/displayName/identity 给用户看。`cua.getApp(...)` 会弹出应用授权：**先告诉用户要授权 S3Client，若拒绝即停止，不换路线。**
 3. 在一个 `cua_run_code` 程序里运行（或等价地手动调 helper 的各函数）：
 
