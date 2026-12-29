@@ -1,12 +1,12 @@
 # 部署记录（本机 + Cloudflare 隧道）
 
-目标 URL：<https://sgs.liulesi.cc/>
+目标 URL：<https://sgs.liulesi.cc/> · 备用短链：<https://sg.liulesi.cc/>（同一隧道/服务）
 
 方案按用户 2026-12-29 的选择：现有 Cloudflare 命名隧道 `dsh` 接本机 `127.0.0.1:8794` 的 Node + SQLite 服务。
 
 ## 已做
 
-1. `~/.cloudflared/config.yml` 的 ingress 中、`http_status:404` 前加入：
+1. `~/.cloudflared/config.yml` 的 ingress 中、`http_status:404` 前加入 `sgs.liulesi.cc` 与备用短链 `sg.liulesi.cc`；下面是主域名片段：
 
    ```yaml
    - hostname: sgs.liulesi.cc
