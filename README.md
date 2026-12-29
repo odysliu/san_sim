@@ -105,3 +105,7 @@ deploy/                          本机 launchd 与 Cloudflare 隧道部署说�
 `/` 首页 · `/generals` · `/tactics` · `/equipment` · `/advisors` · `/teams` · `/bingshu` · `/bonds` · `/mechanics` · `/data` · `/sources` · `/review` · `/simulator` · `/results` · `/results/:matchup` · `/battle/:battleId` · `/search?q=`。
 
 详细口径见 [docs/METHODOLOGY.md](docs/METHODOLOGY.md)，来源见 [docs/SOURCES.md](docs/SOURCES.md)，首轮摘要见 [docs/RESULTS.md](docs/RESULTS.md)。
+
+## License
+
+本仓库沿用 GitHub 仓库 `odysliu/san_sim` 初始提交所带的 **GNU Lesser General Public License v2.1**（见 `LICENSE`）。本项目的原创代码与文档按该许可提供；来自三略库、sg-web、sgs-pei-jiang 等的数据/引擎有各自的权属和许可限制，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，不因本仓库的 LICENSE 而改变。
