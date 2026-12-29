@@ -34,6 +34,10 @@ const engineBonds = read(R(SG, 'engine/bonds_parsed.json'));
 const engineBingshu = read(R(SG, 'engine/bingshu_parsed.json'));
 const engineEquips = read(R(SG, 'engine/equips_parsed.json'));
 const engineTacticsParsed = read(R(SG, 'engine/tactics_parsed.json'));
+const gameObservations = exists(R('data/curated/game-client-observations.json'))
+  ? read(R('data/curated/game-client-observations.json')) : null;
+const battleTruth = exists(R('data/curated/battle-truth-reports.json'))
+  ? read(R('data/curated/battle-truth-reports.json')) : null;
 
 const norm = (s) => String(s ?? '').normalize('NFKC').replace(/[·•.\s\u3000]/g, '').toLowerCase();
 const splitBS = (s) => String(s ?? '').split(/\s+/).filter(Boolean);
@@ -238,6 +242,21 @@ const teams = slg.teams.map((t) => {
 });
 
 // ---------------------------------------------------------------------------
+// 1.5 in-game client cross-checks (read-only CUA observations, see HANDOFF §11)
+// ---------------------------------------------------------------------------
+const gameObsIndex = new Map();
+for (const o of gameObservations?.observations || []) {
+  if (!['general', 'tactic', 'equipment'].includes(o.entityType)) continue;
+  gameObsIndex.set(o.entityType + ':' + norm(o.name), o);
+}
+for (const [kind, list] of [['general', generals], ['tactic', tactics], ['equipment', equipment]]) {
+  for (const e of list) {
+    const o = gameObsIndex.get(kind + ':' + norm(e.name));
+    if (o) e.gameObservation = o;
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 2. simulator-only supplements (sg-web snapshot, 2026-12-15)
 // ---------------------------------------------------------------------------
 const bingshu = catalog.bingshu.map((b) => ({
@@ -386,6 +405,17 @@ const dataIssues = [
 if (teamOrphanGens.size) dataIssues.push({ level: 'warn', title: '推荐队伍引用了资料库不存在的武将', detail: [...teamOrphanGens].join('、') });
 const oddSpSeason = generals.filter((g) => /^SP/.test(g.name) && ['S1', 'S2', 'S3'].includes(g.season)).map((g) => `${g.name}（${g.season}）`);
 if (oddSpSeason.length) dataIssues.push({ level: 'warn', title: 'SP 武将的「赛季」字段疑似异常', detail: `${oddSpSeason.join('、')} 的赛季归档看起来与 SP 武将上线时间不符；页面临时保留三略库原值，请用字段评论校对。` });
+if (gameObservations) {
+  const matched = {
+    generals: generals.filter((g) => g.gameObservation),
+    tactics: tactics.filter((t) => t.gameObservation),
+    equipment: equipment.filter((e) => e.gameObservation),
+  };
+  dataIssues.push({
+    level: 'info', title: '部分条目已用官方 PC 客户端作游戏内对照',
+    detail: `已用尚书台问答/名鉴/库藏长按特技标签等只读界面复核 ${matched.generals.length} 将、${matched.tactics.length} 法、${matched.equipment.length} 特技，共 ${matched.generals.length + matched.tactics.length + matched.equipment.length} 项。每条对应实体新增 gameObservation 字段（保留界面原文、观测时间、证据 run 指针与 unresolved）；原三略库主快照与 confidence 标签不被改写。三略库仍为资料主源。客户端窗口标题版本标记：${gameObservations.client?.versionToken || '未知'}。`
+  });
+}
 
 const counts = {
   generals: generals.length, tactics: tactics.length, equipment: equipment.length,
@@ -418,6 +448,14 @@ const sources = [
     licenseNote: '公开 GitHub 仓库；快照中未见许可证文件。仅作非商业研究参考，若需商用请先联系作者。'
   },
   {
+    id: 'game-client-2026-12-29', name: '三国志·战略版 官方PC客户端（游戏内只读抽查）',
+    kind: '游戏内实测对照',
+    url: 'https://github.com/odysliu/san_sim/blob/main/data/curated/game-client-observations.json',
+    observedAtRange: gameObservations?.observedAtRange || null,
+    description: `Windows 11 x64 官方 PC 客户端（窗口标题「${gameObservations?.client?.windowTitle || '三国志·战略版 电脑模拟器'}」）内，用 DSH Computer Use 只读查询并抄录：${gameObservations?.counts?.general || 0} 条武将记录、${gameObservations?.counts?.tactic || 0} 条战法记录、${gameObservations?.counts?.equipment || 0} 条装备特技/特技书记录、${gameObservations?.counts?.note || 0} 条机制/搜索笔记。未读内存、未注入、未抓包。`,
+    licenseNote: '游戏内界面文字与截图为玩家在自己账号中的只读观察；截图原包留在本地 cua/evidence，不入库。'
+  },
+  {
     id: 'sgs-pei-jiang', name: 'easychiu/sgs-pei-jiang', kind: '战斗引擎与战法原语',
     url: 'https://github.com/easychiu/sgs-pei-jiang', snapshotDate: '2026-08-11',
     description: '社区实测/拆解的战斗模型。包含 10,510 行 JS 战斗引擎、战法原语、校准锚点、兵书/缘分/装备解析。',
@@ -448,6 +486,30 @@ const dataQuality = {
     equipmentWithoutText: equipment.filter((e) => !e.effectText).map((e) => e.name),
   },
 };
+if (gameObservations) {
+  const names = {
+    generals: generals.filter((g) => g.gameObservation).map((g) => g.name),
+    tactics: tactics.filter((t) => t.gameObservation).map((t) => t.name),
+    equipment: equipment.filter((e) => e.gameObservation).map((e) => e.name),
+  };
+  dataQuality.gameVerification = {
+    source: 'game-client-2026-12-29',
+    client: gameObservations.client,
+    observedAtRange: gameObservations.observedAtRange,
+    counts: { ...gameObservations.counts, matched: { generals: names.generals.length, tactics: names.tactics.length, equipment: names.equipment.length } },
+    matchedNames: names,
+    note: '全部逐条抄自主角账号的游戏内界面；未改写三略库原值，diffFromWiki 差异保留在 gameObservation 中。',
+  };
+}
+if (battleTruth) {
+  dataQuality.battleTruth = {
+    source: 'data/curated/battle-truth-reports.json',
+    capturedAt: battleTruth.capturedAt,
+    reports: battleTruth.reports?.length || 0,
+    comparativeReports: (battleTruth.reports || []).filter((r) => r.comparative === true).length,
+    note: '真实同盟战报摘录。当前两场均非双方满兵同条件（comparative=false），只可用于机制/日志对照，不能直接当 50 场标准基线真值。',
+  };
+}
 function pct(a, b) { return b ? Math.round(a * 1000 / b) / 10 : 0; }
 
 // Human-readable confidence labels are deliberately coarse; provenance remains
@@ -479,10 +541,13 @@ const wiki = {
     title: '三战演武录', generatedAt: new Date().toISOString(),
     snapshotDate: '2026-12-02', simSnapshotDate: '2026-12-15',
     dataVersion: 'phase1-2026-12-29',
+    gameClientVersion: gameObservations?.client?.versionToken || null,
     counts,
     sourcePaths: {
       slgsim: `${SLG}/{generals,tactics,equipment,advisors,teams}.json`,
       sgWeb: `${SG}/catalog.json`,
+      gameClient: 'data/curated/game-client-observations.json',
+      battleTruth: 'data/curated/battle-truth-reports.json',
     },
     licenseCaution: '非官方玩家研究工具。资料与模型来自公开社区，未见明确再发布许可证；请勿商用，权利人可要求移除。'
   },
@@ -490,6 +555,8 @@ const wiki = {
   scenarios: catalog.scenarios, formulaDoc: catalog.formulaDoc, anchorsSummary: catalog.anchorsSummary,
   lockedDuel: { baseline: lockedDoc.baseline, teams: lockedTeams },
   results, headToHead, dataQuality, mechanicsMeta,
+  gameObservations: gameObservations?.observations || [],
+  battleTruthReports: battleTruth?.reports || [],
 };
 
 fs.mkdirSync(R('public/data'), { recursive: true });

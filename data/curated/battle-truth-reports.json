@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "title": "联盟战报真值摘录 · 大汉弓相关（2026-12-30 00:10 / 00:08 两场）",
+  "description": "从官方 PC 客户端“同盟战报 → 只看同盟 → 搜索”中只读打开的真实战报。两场都与首轮锁定模拟的“大汉弓”骨架相关：001 的敌方正好是锁定阵容“香香吴骑”（孙尚香/凌统/周泰），但为鏖战第5场残兵局；002 是大汉弓镜像，敌方防守入场仅 15569 兵。两场均不是双方满 30000 的同条件基线，comparative=false；可作为真实日志、战法触发、伤害顺序与机制对照，不可直接代替 50 场标准满配基线。",
+  "capturedAt": "2026-12-30T00:19:22+08:00",
+  "versionContext": {
+    "clientWindowTitle": "三国志·战略版 电脑模拟器 1394.1942",
+    "clientVersionToken": "1394.1942",
+    "executable": "S3Client.exe / EJOY2DX",
+    "platform": "Windows 11 x64",
+    "timeZone": "Asia/Shanghai",
+    "reportTimes": {
+      "truth-20261230-001": "2026-12-30 00:10:23",
+      "truth-20261230-002": "2026-12-30 00:08:59"
+    },
+    "latestNoticeSeenInGame": "《三国志·战略版》12月2日维护更新公告（尚书台-热点；早前同会话所示文本，未显示更新后的补丁号）",
+    "noticeCaveat": "“12月2日维护更新公告”只在尚书台热点列表看到标题，正文/补丁号未查；1394.1942 来自窗口标题，不把它冒充官方服务器补丁号。",
+    "dataSnapshotContext": {
+      "wikiMain": "slgsim 2026-12-02",
+      "simSnapshot": "sg-web 2026-12-15",
+      "capturedAt": "2026-12-30 00:19 +08"
+    }
+  },
+  "searchContext": {
+    "route": "主城→战报→只看同盟→搜索（战报搜索）→武将汉阵营→选SP曹操→添加武将文本栏键入“SP卢植”→底部搜索",
+    "selectedGenerals": [
+      "SP·曹操"
+    ],
+    "typedText": "SP卢植",
+    "filters": {
+      "troop": "不限",
+      "outcome": "不限",
+      "scope": "不限"
+    },
+    "filtersNote": "筛选框展示：部队兵种 不限 / 战斗胜负 不限 / 战报范围 不限。只看同盟来自结果页顶部开关。",
+    "resultsObserved": [
+      "鏖战5场：胜/平/败混合；第5场 00:10:23 为我方防守残兵SP曹操969 对 香香吴骑；第一场(00:08:59)为镜像大汉弓；另见桃园等对手。",
+      "下方另有鏖战3场 战功6721 等结果，其中第一场为镜像大汉弓；未逐条抄完搜索列表。"
+    ],
+    "caveat": "“添加武将”文本栏是否作为独立 AND 条件生效未单独验证；结果中双方/单方确实出现SP·曹操与SP卢植。记录该不确定性。"
+  },
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "kind": "battle_report",
+      "recordedAt": "2026-12-29T16:20:23.436Z",
+      "name": "truth-20261230-001_dahangong-vs-shaixiangwuqi",
+      "title": "鏖战5场·第五场：大汉弓 对 香香吴骑（我方残兵）",
+      "battleId": null,
+      "time": "2026-12-30 00:10:23",
+      "outcome": "败",
+      "resultBySide": {
+        "A": "败",
+        "B": "胜"
+      },
+      "rounds": 1,
+      "location": "营帐二(1051,1069)",
+      "relation": "我方为防守方；敌方为进攻方",
+      "teamsA": [
+        {
+          "side": "A",
+          "relation": "我方（防守）",
+          "name": "SP·曹操",
+          "level": 50,
+          "redStars": 5,
+          "troop": "弓",
+          "troopRank": "S",
+          "position": "主将",
+          "tactics": [
+            "承天靖世",
+            "刚柔并济"
+          ],
+          "initialTroops": 969,
+          "remaining": 0,
+          "state": "主将兵力为0，战败",
+          "stats": [
+            {
+              "name": "承天靖世",
+              "activations": 1,
+              "kills": 0,
+              "heals": 0
+            }
+          ]
+        }
+      ],
+      "seriesTeamA": [
+        "SP·曹操",
+        "SP·卢植",
+        "SP·貂蝉"
+      ],
+      "teamsB": [
+        {
+          "side": "B",
+          "relation": "敌方（进攻）",
+          "name": "孙尚香",
+          "level": 50,
+          "redStars": 5,
+          "troop": "骑",
+          "troopRank": "S",
+          "position": "副将",
+          "tactics": [
+            "弓腰姬",
+            "裸衣血战",
+            "虎踞鹰扬"
+          ],
+          "initialTroops": 10000,
+          "remaining": 10000,
+          "stats": [
+            {
+              "name": "弓腰姬",
+              "activations": 3,
+              "kills": 0,
+              "heals": 0
+            }
+          ]
+        },
+        {
+          "side": "B",
+          "relation": "敌方（进攻）",
+          "name": "凌统",
+          "level": 50,
+          "redStars": 5,
+          "troop": "骑",
+          "troopRank": "S",
+          "position": "副将",
+          "tactics": [
+            "国士将风"
+          ],
+          "initialTroops": 10000,
+          "remaining": 10000,
+          "stats": [
+            {
+              "name": "国士将风",
+              "activations": 1,
+              "kills": 0,
+              "heals": 0
+            }
+          ]
+        },
+        {
+          "side": "B",
+          "relation": "敌方（进攻）",
+          "name": "周泰",
+          "level": 50,
+          "redStars": 5,
+          "troop": "骑",
+          "troopRank": "S",
+          "position": "主将",
+          "tactics": [
+            "肉身铁壁"
+          ],
+          "initialTroops": 10000,
+          "remaining": 10000,
+          "stats": [
+            {
+              "name": "肉身铁壁",
+              "activations": 2,
+              "kills": 0,
+              "heals": 0
+            }
+          ]
+        }
+      ],
+      "summaryStats": {
+        "remainA": 0,
+        "startTroopsA": 969,
+        "lossA": 969,
+        "woundedA": 610,
+        "moraleA": 104,
+        "remainB": 30000,
+        "startTroopsB": 30000,
+        "lossB": 0,
+        "woundedB": 0,
+        "moraleB": 120,
+        "damageDoneBySunShangxiang": 969
+      },
+      "teamSeries": {
+        "title": "鏖战 5 场",
+        "merit": "6338",
+        "note": "第5场；同系列其他4场未逐场抄录"
+      },
+      "preparationHighlights": [
+        "[周泰]队获得【武库】强化效果，【武力】属性提升了10",
+        "[周泰]队获得【太学】强化效果，【智力】属性提升了10",
+        "[周泰]队获得【养精蓄锐】的【经验增加】，获得经验提升了10%",
+        "[曹操]队获得【太学】强化效果，【智力】属性提升了10",
+        "[曹操]队获得【养精蓄锐】的【经验增加】，获得经验提升了10%",
+        "[曹操]获得【游龙登云卡框】的【勤学】，获得经验提升了2%",
+        "[周泰]队当前士气值为120.00，造成伤害不变",
+        "[曹操]队当前士气值为104.40，造成伤害不变",
+        "周泰/凌统/孙尚香 骑兵S：属性调整为原来的120.0%；曹操 弓兵S：属性调整为原来的120.0%",
+        "周泰队获得【兵战-速】，【速度】属性提升了18；曹操队获得【兵战-武】+20、【兵战-谋】+20、【兵战-防】+20、【兵战-速】+16；曹操队获得【弓兵营】全属性提升了10",
+        "装备加成：周泰【凤翅黄金甲】的【沉重】；凌统【倚天剑】的【凝神】、【金丝软甲】的【灵动】、【追电】的【嘶风】；孙尚香【绝影】的【冲阵】"
+      ],
+      "roundsText": [
+        "【第一回合】",
+        "[孙尚香]的先攻生效",
+        "[凌统]的先攻生效",
+        "[曹操]执行来自【承天靖世】的「承天[预备]」效果",
+        "[孙尚香]的「威慑」效果已施加",
+        "[孙尚香]的【弓腰姬】由于威慑暂时失效",
+        "[孙尚香]的「弓腰姬」暂时失效",
+        "[孙尚香]的「弓腰姬[预备]」暂时失效",
+        "[曹操]执行来自【刚柔并济】的「刚柔[预备]」效果",
+        "[曹操]受到的兵刃伤害降低了16.92% (-16.92%)",
+        "[曹操]受到的谋略伤害降低了16.92% (-16.92%)",
+        "[孙尚香]行动回合  兵力 10000  杀敌 969  救援 0",
+        "[孙尚香]开始行动",
+        "[孙尚香]对[曹操]发动普通攻击",
+        "[孙尚香]由于【肉身铁壁】的「肉身铁壁」效果，本次攻击造成的伤害增加了40.54%",
+        "[曹操]损失了兵力969（0）",
+        "[曹操]兵力为0，无法再战",
+        "[孙尚香]执行来自【裸衣血战】的「倒戈」效果",
+        "[孙尚香]恢复了兵力0（10000）",
+        "[孙尚香]执行来自【虎踞鹰扬】的「平江东[预备]」效果",
+        "[孙尚香]造成的兵刃伤害提高了7.00% (43.32%)",
+        "防守方主将[曹操]兵力为0，无法再战，攻击方胜利！"
+      ],
+      "roundsTextPartial": true,
+      "comparative": false,
+      "comparability": "同一大汉弓骨架+敌方正是锁定阵容中的香香吴骑（孙尚香/凌统/周泰），但这是鏖战5场的第5场残兵局：我方仅SP曹操带969兵入场，敌方满30000；且敌方战法为裸衣血战/虎踞鹰扬，和锁定基线（孙尚香：裸衣血战/百骑劫营）不同。不能当30000vs30000满兵公平样本直接对齐，只作机制/日志真值佐证。",
+      "searchQuery": {
+        "mode": "只看同盟 → 全部 → 搜索",
+        "selectedGenerals": [
+          "SP·曹操"
+        ],
+        "typedText": "SP卢植",
+        "filters": {
+          "troop": "不限",
+          "outcome": "不限",
+          "scope": "不限"
+        }
+      },
+      "source": "同盟战报搜索 → 鏖战5场 → 第五场 → 中央败字 → 统计/详情",
+      "screenshots": [
+        "screenshots/20261229-161544Z-after-result-scrollback.webp",
+        "screenshots/20261229-161604Z-expanded-battle-shaixiang.webp",
+        "screenshots/20261229-161624Z-battle-detail-initial.webp",
+        "screenshots/20261229-161644Z-detail-prep-top.webp",
+        "screenshots/20261229-161647Z-detail-log-after-scroll1.webp",
+        "screenshots/20261229-161733Z-round1-start.webp",
+        "screenshots/20261229-161735Z-round1-scroll1-after.webp",
+        "screenshots/20261229-161738Z-round1-scroll2-after.webp",
+        "screenshots/20261229-161741Z-round1-last.webp",
+        "screenshots/20261229-161812Z-stats-after-scroll1.webp"
+      ],
+      "observedAt": "2026-12-30T00:19:22+08:00",
+      "confidence": "high",
+      "partial": true,
+      "versionContext": {
+        "capturedAt": "2026-12-30T00:19:22+08:00",
+        "clientWindowTitle": "三国志·战略版 电脑模拟器 1394.1942",
+        "clientVersionToken": "1394.1942",
+        "executable": "S3Client.exe / EJOY2DX",
+        "platform": "Windows 11 x64",
+        "reportTimeZone": "Asia/Shanghai",
+        "noticeSeenInGame": "《三国志·战略版》12月2日维护更新公告（尚书台-热点；早前同会话所见，未见更新后的补丁号）",
+        "captureMethod": "DSH Computer Use 只读截图+人工视觉抄录；未读内存/未注入/未抓包；昵称不写入仓库真值"
+      },
+      "unresolved": [
+        "我方副将SP貂蝉/SP卢植在该场明细里只有阵亡空位；具体入场兵力、红度、装备战法未显示",
+        "孙尚香、凌统、周泰除截图战法行与日志所提外，其余装备战法未完整读出（tactics 仅列已观察名）",
+        "完整逐回合文字为 partial：抓了首屏/部分中间屏/末屏；中间有滚动截图",
+        "未取得战报编号 battleId"
+      ],
+      "diffFromWiki": []
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "battle_report",
+      "recordedAt": "2026-12-29T16:20:23.437Z",
+      "name": "truth-20261230-002_dahangong-mirror",
+      "title": "鏖战3场·第一场：大汉弓 镜像（我方进攻 / 敌方防守）",
+      "battleId": null,
+      "time": "2026-12-30 00:08:59",
+      "outcome": "平",
+      "resultBySide": {
+        "A": "平",
+        "B": "平"
+      },
+      "rounds": 8,
+      "roundTabsObserved": [
+        "准备",
+        "回合一",
+        "回合二",
+        "回合三",
+        "回合四",
+        "回合五",
+        "回合六",
+        "回合七",
+        "回合八"
+      ],
+      "location": "营帐二(1051,1069)",
+      "relation": "我方为进攻方；敌方为防守方",
+      "teamsA": [
+        {
+          "side": "A",
+          "relation": "我方（进攻）",
+          "name": "SP·曹操",
+          "level": 50,
+          "redStars": 5,
+          "troop": "弓",
+          "troopRank": "S",
+          "position": "主将",
+          "selfTactic": "承天靖世",
+          "initialTroops": 10000,
+          "remaining": 9135,
+          "stats": [
+            {
+              "name": "承天靖世",
+              "activations": 1,
+              "kills": 2152,
+              "heals": 0
+            }
+          ]
+        },
+        {
+          "side": "A",
+          "relation": "我方（进攻）",
+          "name": "SP·卢植",
+          "level": 50,
+          "redStars": 5,
+          "troop": "弓",
+          "troopRank": "S",
+          "position": "副将",
+          "selfTactic": "国之桢干",
+          "initialTroops": 10000,
+          "remaining": 0,
+          "state": "溃灭",
+          "stats": [
+            {
+              "name": "国之桢干",
+              "activations": 1,
+              "kills": 0,
+              "heals": 668
+            }
+          ]
+        },
+        {
+          "side": "A",
+          "relation": "我方（进攻）",
+          "name": "SP·貂蝉",
+          "level": 50,
+          "redStars": 5,
+          "troop": "弓",
+          "troopRank": "S",
+          "position": "副将",
+          "selfTactic": "离月",
+          "initialTroops": 10000,
+          "remaining": 9321,
+          "stats": [
+            {
+              "name": "离月",
+              "activations": 1,
+              "kills": 8172,
+              "heals": 2829
+            }
+          ]
+        }
+      ],
+      "teamsB": [
+        {
+          "side": "B",
+          "relation": "敌方（防守）",
+          "name": "SP·卢植",
+          "level": 50,
+          "redStars": 5,
+          "troop": "弓",
+          "troopRank": "S",
+          "position": "副将",
+          "selfTactic": "国之桢干",
+          "initialTroops": 5155,
+          "remaining": 3143,
+          "stats": [
+            {
+              "name": "国之桢干",
+              "activations": 1,
+              "kills": 0,
+              "heals": 735
+            }
+          ]
+        },
+        {
+          "side": "B",
+          "relation": "敌方（防守）",
+          "name": "SP·貂蝉",
+          "level": 50,
+          "redStars": 5,
+          "troop": "弓",
+          "troopRank": "S",
+          "position": "副将",
+          "selfTactic": "离月",
+          "initialTroops": 5246,
+          "remaining": 2766,
+          "stats": [
+            {
+              "name": "离月",
+              "activations": 1,
+              "kills": 10660,
+              "heals": 4576
+            }
+          ]
+        },
+        {
+          "side": "B",
+          "relation": "敌方（防守）",
+          "name": "SP·曹操",
+          "level": 50,
+          "redStars": 5,
+          "troop": "弓",
+          "troopRank": "S",
+          "position": "主将",
+          "selfTactic": "承天靖世",
+          "initialTroops": 5168,
+          "remaining": 4317,
+          "stats": [
+            {
+              "name": "承天靖世",
+              "activations": 1,
+              "kills": 4915,
+              "heals": 0
+            }
+          ]
+        }
+      ],
+      "summaryStats": {
+        "remainA": 18456,
+        "startTroopsA": 30000,
+        "woundedA": 5042,
+        "moraleA": 104,
+        "remainB": 10226,
+        "startTroopsB": 15569,
+        "woundedB": 1843,
+        "moraleB": 120,
+        "rewards": [
+          "同盟经验 +1014",
+          "战功 +2027",
+          "门阀声望 +142",
+          "威望 +406",
+          "太学经验 +0"
+        ]
+      },
+      "teamSeries": {
+        "title": "鏖战 3 场",
+        "merit": "6721",
+        "note": "第一场平；同系列另2场未逐场抄录"
+      },
+      "detailLogExcerpt": [
+        "【准备回合】",
+        "[曹操]队获得【太学】强化效果，【智力】属性提升了10",
+        "[曹操]队获得【养精蓄锐】的【经验增加】，获得经验提升了10%",
+        "[曹操]队获得【武库】强化效果，【武力】属性提升了10",
+        "[曹操]获得【游龙登云卡框】的【勤学】，获得经验提升了2%",
+        "[卢植]获得【游龙登云卡框】的【勤学】，获得经验提升了2%",
+        "[貂蝉]获得【游龙登云卡框】的【勤学】，获得经验提升了2%",
+        "[曹操]队当前士气值为104.40，造成伤害不变",
+        "[曹操]队当前士气值为120.00，造成伤害不变",
+        "[曹操]的【弓兵】兵种适性为【S】，属性调整为原来的120.0%"
+      ],
+      "roundsTextPartial": true,
+      "comparative": false,
+      "comparability": "同为大汉弓镜像对局（SP曹操/SP卢植/SP貂蝉双方都是50级、5红、弓兵S），但敌方防守入场总兵力只有15569（5155+5246+5168），我方进攻30000；不是双方满兵同条件，不能直接当基线胜负样本。保留了8回合的逐人统计（已录头部统计栏）与详情页结构。",
+      "searchQuery": {
+        "mode": "只看同盟 → 全部 → 搜索",
+        "selectedGenerals": [
+          "SP·曹操"
+        ],
+        "typedText": "SP卢植",
+        "filters": {
+          "troop": "不限",
+          "outcome": "不限",
+          "scope": "不限"
+        }
+      },
+      "source": "同盟战报搜索 → 鏖战3场 → 第一场 → 中央平字 → 统计/详情",
+      "screenshots": [
+        "screenshots/20261229-161830Z-find-first-battle.webp",
+        "screenshots/20261229-161847Z-expanded-mirror-battle.webp",
+        "screenshots/20261229-161901Z-mirror-detail-stats.webp",
+        "screenshots/20261229-161903Z-after-click.webp",
+        "screenshots/20261229-161849Z-after-click.webp"
+      ],
+      "observedAt": "2026-12-30T00:19:22+08:00",
+      "confidence": "high",
+      "partial": true,
+      "versionContext": {
+        "capturedAt": "2026-12-30T00:19:22+08:00",
+        "clientWindowTitle": "三国志·战略版 电脑模拟器 1394.1942",
+        "clientVersionToken": "1394.1942",
+        "executable": "S3Client.exe / EJOY2DX",
+        "platform": "Windows 11 x64",
+        "reportTimeZone": "Asia/Shanghai",
+        "noticeSeenInGame": "《三国志·战略版》12月2日维护更新公告（尚书台-热点；早前同会话所见，未见更新后的补丁号）",
+        "captureMethod": "DSH Computer Use 只读截图+人工视觉抄录；未读内存/未注入/未抓包；昵称不写入仓库真值"
+      },
+      "unresolved": [
+        "完整逐回合原文未逐字转写（仅抓了详情页首屏 准备预览 与截图）；rounds 8 来自顶部的回合一…回合八标签",
+        "每位武将第二/第三装备战法与兵书未在统计首屏完整显示；只录了画面上看到的自带战法行，不用 wiki 补",
+        "battleId 未在画面显示"
+      ],
+      "diffFromWiki": []
+    }
+  ],
+  "comparisonGuidance": [
+    "truth-20261230-001：可研究“承天靖世/刚柔并济”预备、先攻、弓腰姬被威慑失效、肉身铁壁增伤40.54%、普通攻击969击溃等行为链；不可拿来做30000满兵胜率校准。",
+    "truth-20261230-002：可用于8回合镜像对局的人群/伤害/治疗统计头部、自带战法发动次数与战果奖励；守方入场只有15569，不能当双方满兵平局基准。",
+    "若要作为50场标准满配的1:1真值，后续需筛出双方/至少我方满30000且红度、等级、兵书接近的“新鲜”战报；当前2场不满足。"
+  ],
+  "sourceEvidence": {
+    "run": "cua/evidence/20261229-161357Z-battle-reports-truth",
+    "note": "截图原包在本地证据目录，受 .gitignore 忽略，不入库；本文件保留字段、原文行与截图相对路径。"
+  }
+}

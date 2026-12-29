@@ -93,3 +93,60 @@ test('首轮结果整体计票与明细相符', () => {
   assert.equal(wa + wb, 50);
   assert.equal(wiki.results, wiki.results); // serializable sanity
 });
+
+test('游戏内真机观测已写入资料库，带来源/时间/原文，并保留与 wiki 的差异', () => {
+  assert.ok(Array.isArray(wiki.gameObservations));
+  assert.equal(wiki.gameObservations.length, 19);
+  const gsz = wiki.generals.find((g) => g.name === 'SP·公孙瓒');
+  assert.equal(gsz.gameObservation?.entityType, 'general');
+  assert.equal(gsz.gameObservation.fields.stats['武力'].initial, 83);
+  assert.equal(gsz.gameObservation.fields.stats['武力'].growth, 1.88);
+  assert.equal(gsz.gameObservation.fields.affinity['骑兵'], 'S');
+  assert.ok(gsz.gameObservation.evidenceRun.includes('pilot-missing'));
+  assert.ok(gsz.gameObservation.observedAt);
+  const tactic = wiki.tactics.find((t) => t.name === '先驱陷阵');
+  assert.match(tactic.gameObservation?.effectTextMax || '', /296%/);
+  assert.match(tactic.gameObservation.effectTextMax, /^1回合准备，使自身和敌军群体/);
+  const sleek = wiki.equipment.find((e) => e.name === '修身');
+  assert.match(sleek.gameObservation.effectText, /受统率智力较高一项影响/);
+  assert.ok(sleek.gameObservation.diffFromWiki.length >= 1);
+  const yongya = wiki.equipment.find((e) => e.name === '雍雅');
+  assert.equal(yongya.gameObservation.effectText, '深衣专属，自身速度降低20%，智力提升3%');
+  assert.ok(yongya.gameObservation.evidenceRun.includes('equipment-fallback'));
+  assert.equal(wiki.dataQuality.gameVerification.counts.matched.generals, 5);
+  assert.equal(wiki.dataQuality.gameVerification.counts.matched.tactics, 5);
+  assert.equal(wiki.dataQuality.gameVerification.counts.matched.equipment, 5);
+  assert.equal(wiki.meta.gameClientVersion, '1394.1942');
+  assert.ok(wiki.sources.some((s) => s.id === 'game-client-2026-12-29'));
+});
+
+test('真实同盟战报摘录带版本信息、双方阵容/统计，并标注可比性限制', () => {
+  const truth = read('data/curated/battle-truth-reports.json');
+  assert.equal(wiki.battleTruthReports.length, 2);
+  assert.equal(wiki.dataQuality.battleTruth.comparativeReports, 0);
+  const [a, b] = [...truth.reports].sort((x, y) => x.name.localeCompare(y.name));
+  assert.equal(a.name, 'truth-20261230-001_dahangong-vs-shaixiangwuqi');
+  assert.equal(a.time, '2026-12-30 00:10:23');
+  assert.equal(a.outcome, '败');
+  assert.equal(a.rounds, 1);
+  assert.deepEqual(a.teamsB.map((g) => g.name), ['孙尚香', '凌统', '周泰']);
+  assert.equal(a.teamsA[0].name, 'SP·曹操');
+  assert.equal(a.teamsA[0].initialTroops, 969);
+  assert.equal(a.summaryStats.startTroopsB, 30000);
+  assert.equal(a.comparative, false);
+  assert.match(a.roundsText.at(-1), /攻击方胜利/);
+  assert.equal(b.time, '2026-12-30 00:08:59');
+  assert.equal(b.rounds, 8);
+  assert.equal(b.outcome, '平');
+  assert.deepEqual(b.teamsA.map((g) => g.name), ['SP·曹操', 'SP·卢植', 'SP·貂蝉']);
+  assert.deepEqual(b.teamsB.map((g) => g.name), ['SP·卢植', 'SP·貂蝉', 'SP·曹操']);
+  assert.equal(b.summaryStats.startTroopsB, 15569);
+  assert.equal(b.summaryStats.remainA, 18456);
+  assert.equal(b.comparative, false);
+  for (const r of truth.reports) {
+    assert.equal(r.versionContext.clientVersionToken, '1394.1942');
+    assert.match(r.versionContext.clientWindowTitle, /电脑模拟器 1394\.1942/);
+    assert.match(r.versionContext.capturedAt, /^2026-12-30T00:19:22\+08:00$/);
+    assert.ok(r.partial, '逐回合/战法均有 partial 标记');
+  }
+});

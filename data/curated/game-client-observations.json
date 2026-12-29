@@ -1,0 +1,1281 @@
+{
+  "schemaVersion": 1,
+  "title": "官方PC客户端 · 游戏内观测记录（真机只读）",
+  "note": "逐条抄自游戏内界面（尚书台问答卡、武将名鉴详情、库藏装备长按特技标签与货布商店详情）。证据截图保存在本地 cua/evidence/<runId>/，被 .gitignore 忽略；此处保留字段、原文、时间与 run 指针。不改写三略库来源快照。",
+  "client": {
+    "name": "三国志·战略版 电脑模拟器（官方 PC 客户端 S3Client.exe / EJOY2DX）",
+    "windowTitle": "三国志·战略版 电脑模拟器 1394.1942",
+    "versionToken": "1394.1942",
+    "platform": "Windows 11 x64",
+    "access": "DSH Computer Use，管理员级（与 S3Client.exe 同级）；窗口截图 + 视觉语义标注；只读，未读内存/注入/抓包"
+  },
+  "observedAtRange": {
+    "from": "2026-12-29T15:21:04.868Z",
+    "to": "2026-12-29T16:04:13.233Z",
+    "local": "2026-12-29 23:18 → 2026-12-30 00:05 Asia/Shanghai"
+  },
+  "counts": {
+    "general": 6,
+    "tactic": 5,
+    "equipment": 6,
+    "note": 2
+  },
+  "observations": [
+    {
+      "schemaVersion": 1,
+      "kind": "general",
+      "recordedAt": "2026-12-29T15:22:08.827Z",
+      "name": "SP·卢植",
+      "source": "尚书台 · 问答 · 武将卡 · 基础信息",
+      "faction": "汉",
+      "rarity": "5星",
+      "cost": 6,
+      "season": null,
+      "fields": {
+        "faction": "汉",
+        "rarity": "5星",
+        "cost": "6",
+        "season": null,
+        "stats": {
+          "武力": {
+            "initial": 63,
+            "growth": 1.04
+          },
+          "智力": {
+            "initial": 82,
+            "growth": 2.07
+          },
+          "统率": {
+            "initial": 86,
+            "growth": 2.05
+          },
+          "速度": {
+            "initial": 64,
+            "growth": 0.55
+          },
+          "政治": {
+            "initial": 85,
+            "growth": 1.76
+          },
+          "魅力": {
+            "initial": 81,
+            "growth": 1.65
+          }
+        },
+        "affinity": {
+          "骑兵": "B",
+          "盾兵": "C",
+          "弓兵": "S",
+          "枪兵": "B",
+          "器械": "S"
+        },
+        "innateTactic": {
+          "name": "国之桢干"
+        },
+        "inheritedTactic": {
+          "name": "雁行阵"
+        },
+        "bonds": [
+          "汉末职忠"
+        ]
+      },
+      "rawText": [
+        "SP · 卢植",
+        "基础信息",
+        "如何获取",
+        "武将分析",
+        "配点推荐",
+        "阵容搭配",
+        "御 6",
+        "SP",
+        "汉",
+        "★★★★★",
+        "卢植",
+        "兵种适性：骑兵 B / 盾兵 C / 弓兵 S / 枪兵 B / 器械 S",
+        "武力 63.00 (+1.04)",
+        "智力 82.00 (+2.07)",
+        "统率 86.00 (+2.05)",
+        "速度 64.00 (+0.55)",
+        "政治 85.00 (+1.76)",
+        "魅力 81.00 (+1.65)",
+        "武将战法 国之桢干",
+        "传承战法 雁行阵",
+        "武将缘分 汉末职忠"
+      ],
+      "screenshots": [
+        "screenshots/20261229-152149Z-after-click.webp",
+        "screenshots/20261229-152211Z-after-click.webp"
+      ],
+      "observedAt": "2026-12-29T15:22:37.228Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "赛季字段未在“基础信息”中显示",
+        "赛季字段仍未在“如何获取”页显示（SP·卢植赛季待其他入口核实）",
+        "“英雄集结”在界面中连续出现两次，已原样抄录"
+      ],
+      "note": "全部数值抄自尚书台武将卡；⭐数按卡面5个勾玉计为5星。",
+      "acquisitionRawText": [
+        "【可以获得“SP卢植”的卡包】",
+        "名将卡包：完成皇图霸业杨奉救驾后解锁",
+        "皇图霸业EX卡包：纵横天下 英雄集结 英雄集结 其疾如风",
+        "赛季奖励卡包：无"
+      ],
+      "acquisition": {
+        "generalCardPack": "完成皇图霸业杨奉救驾后解锁",
+        "exCardPacks": [
+          "纵横天下",
+          "英雄集结",
+          "英雄集结",
+          "其疾如风"
+        ],
+        "seasonRewardCardPack": "无"
+      },
+      "evidenceRun": "20261229-151800Z-admin-probe",
+      "evidenceFile": "extracts/generals/SP·卢植.json",
+      "isMissingTarget": false,
+      "entityType": "general"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "note",
+      "recordedAt": "2026-12-29T15:21:35.953Z",
+      "name": "先攻",
+      "query": "先攻",
+      "source": "尚书台",
+      "category": "战斗机制",
+      "rawText": [
+        "先攻",
+        "先攻:优先行动",
+        "多名武将同时有先攻状态时则根据速度高低决定行动顺序",
+        "若武将同时具有先攻状态和遇袭状态，则效果互相抵消",
+        "具备该效果的战法：",
+        "八门金锁阵 工神 国士将风 白马义从 坐断东南 蓄势待发"
+      ],
+      "definition": "先攻:优先行动",
+      "rules": [
+        "多名武将同时有先攻状态时则根据速度高低决定行动顺序",
+        "若武将同时具有先攻状态和遇袭状态，则效果互相抵消"
+      ],
+      "relatedTactics": [
+        "八门金锁阵",
+        "工神",
+        "国士将风",
+        "白马义从",
+        "坐断东南",
+        "蓄势待发"
+      ],
+      "screenshots": [
+        "screenshots/20261229-152125Z-xian-gong-answer.webp"
+      ],
+      "observedAt": "2026-12-29T15:21:35.953Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [],
+      "evidenceRun": "20261229-151800Z-admin-probe",
+      "evidenceFile": "extracts/notes/先攻.json",
+      "entityType": "note"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "指挥",
+      "recordedAt": "2026-12-29T15:21:04.868Z",
+      "name": "不战蚀谋",
+      "query": "不战蚀谋",
+      "source": "尚书台",
+      "rate": "100%",
+      "grade": null,
+      "effectType": "增益",
+      "target": "我军群体(3人)",
+      "effectConflict": "无",
+      "innateGeneral": "无",
+      "inheritanceSource": "SP公孙瓒",
+      "applicableIcons": "盾牌图标、长枪图标、轮状图标（对应兵种的文字名称未在界面中显示）",
+      "effectText": "战斗中，自身获得先攻但造成伤害降低50%；我军造成或受到普通攻击后有17.5%→35%概率（受统率影响）获得2.5%→5%规避（受统率影响），可叠加8次，持续1回合",
+      "effectTextBase": "战斗中，自身获得先攻但造成伤害降低50%；我军造成或受到普通攻击后有17.5%概率（受统率影响）获得2.5%规避（受统率影响），可叠加8次，持续1回合",
+      "effectTextMax": "战斗中，自身获得先攻但造成伤害降低50%；我军造成或受到普通攻击后有35%概率（受统率影响）获得5%规避（受统率影响），可叠加8次，持续1回合",
+      "levelToggle": {
+        "defaultLink": "满级效果查看",
+        "afterClickLink": "一级效果查看",
+        "note": "默认显示一级数值；点击满级效果查看后显示 17.5%→35% 与 2.5%→5%"
+      },
+      "usageRanking": [
+        "SP皇甫嵩",
+        "SP公孙瓒",
+        "周泰",
+        "程普",
+        "SP吕蒙"
+      ],
+      "rawText": [
+        "战法效果",
+        "战斗中，自身获得先攻但造成伤害降低50%；我军造成或受到普通攻击后有17.5%→35%概率（受统率影响）获得2.5%→5%规避（受统率影响），可叠加8次，持续1回合",
+        "发动概率 100%",
+        "效果冲突 无",
+        "自带武将 无",
+        "传承出处 SP公孙瓒",
+        "适用 [盾牌图标][长枪图标][轮状图标]",
+        "类型 指挥",
+        "效果 增益",
+        "目标 我军群体(3人)",
+        "使用武将排名 SP皇甫嵩 SP公孙瓒 周泰 程普 SP吕蒙"
+      ],
+      "screenshots": [
+        "screenshots/20261229-151940Z-after-click.webp",
+        "screenshots/20261229-152034Z-before-full-click2.webp",
+        "screenshots/20261229-152041Z-after-click.webp"
+      ],
+      "observedAt": "2026-12-29T15:21:04.868Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "战法品质（S/A/B）未在尚书台面板中显示（targets/wiki 记为 S）",
+        "“适用”三个图标对应的兵种文字名称未在界面中显示",
+        "“满级”未标明等级数字；只标明 17.5%→35% / 2.5%→5%"
+      ],
+      "diffFromWiki": [],
+      "wikiComparison": "wiki effectText 的 35% / 5% 与点击“满级效果查看”后的满级数值一致；默认显示的一级值为 17.5% / 2.5%。",
+      "note": "来源：游戏内 好友 → 尚书台 → 问答，查询“不战蚀谋”。全部字段抄自界面；未从 wiki 填值。",
+      "evidenceRun": "20261229-151800Z-admin-probe",
+      "evidenceFile": "extracts/tactics/不战蚀谋.json",
+      "isMissingTarget": true,
+      "entityType": "tactic"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "general",
+      "recordedAt": "2026-12-29T15:28:23.155Z",
+      "name": "SP·卢植-名鉴详情",
+      "title": "SP·卢植（武将详情 · 名鉴）",
+      "source": "武将名鉴 → 总览（汉筛选）→ 武将详情",
+      "nameOnScreen": "SP 卢植",
+      "faction": "汉",
+      "rarity": "5星",
+      "cost": 6,
+      "level": 1,
+      "exp": "0/1",
+      "stamina": "120/120",
+      "obtained": "已招募",
+      "season": null,
+      "stats": {
+        "武力": {
+          "initial": 63,
+          "growth": 1.04
+        },
+        "智力": {
+          "initial": 82,
+          "growth": 2.07
+        },
+        "统率": {
+          "initial": 86,
+          "growth": 2.05
+        },
+        "速度": {
+          "initial": 64,
+          "growth": 0.55
+        },
+        "政治": {
+          "initial": 85,
+          "growth": 1.76
+        },
+        "魅力": {
+          "initial": 81,
+          "growth": 1.65
+        }
+      },
+      "affinity": {
+        "骑兵": "B",
+        "盾兵": "C",
+        "弓兵": "S",
+        "枪兵": "B",
+        "器械": "S",
+        "水军": "C"
+      },
+      "innateTactic": {
+        "name": "国之桢干",
+        "grade": "S",
+        "level": "1",
+        "kind": "指挥",
+        "description": "提升我军统率并获得倒戈和攻心"
+      },
+      "otherTacticSlots": [
+        "未学习",
+        "未学习"
+      ],
+      "tabs": [
+        "详情",
+        "装备",
+        "加点",
+        "军师",
+        "列传"
+      ],
+      "buttons": [
+        "重塑",
+        "传承",
+        "兵书",
+        "形象",
+        "攻略"
+      ],
+      "rawText": [
+        "SP 卢植",
+        "汉",
+        "已招募",
+        "御 6",
+        "等级 1 0/1",
+        "体力 120/120",
+        "兵种适性 骑兵B 盾兵C 弓兵S 枪兵B 器械S 水军C",
+        "武力 63.00 (+1.04)",
+        "智力 82.00 (+2.07)",
+        "统率 86.00 (+2.05)",
+        "速度 64.00 (+0.55)",
+        "政治 85.00 (+1.76)",
+        "魅力 81.00 (+1.65)",
+        "S 国之桢干 等级1 指挥 查看",
+        "提升我军统率并获得倒戈和攻心",
+        "未学习",
+        "未学习"
+      ],
+      "screenshots": [
+        "screenshots/20261229-152752Z-before-click.webp",
+        "screenshots/20261229-152752Z-after-click.webp"
+      ],
+      "observedAt": "2026-12-29T15:28:23.155Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "武将详情未显示赛季字段"
+      ],
+      "note": "名鉴列表筛选 汉 后点击 SP 卢植 行进入详情；数值抄自界面。",
+      "evidenceRun": "20261229-152634Z-general-codex",
+      "evidenceFile": "extracts/generals/SP·卢植-名鉴详情.json",
+      "isMissingTarget": false,
+      "entityType": "general"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "被动",
+      "recordedAt": "2026-12-29T15:53:28.451Z",
+      "name": "修身",
+      "query": "修身",
+      "source": "尚书台",
+      "category": "装备特技",
+      "effectType": "增益",
+      "target": "自己",
+      "rate": "100%",
+      "effectConflict": "无",
+      "carrierText": "特技，珍品级装备可能携带",
+      "inheritanceSource": "无",
+      "applicableIcons": "骑兵/盾兵/弓兵/枪兵/器械（5个图标）",
+      "effectText": "回合结束时，若自身未发动过主动战法，则自身主动战法发动率提升3%（受统率智力较高一项影响），持续1回合",
+      "rawText": [
+        "修身",
+        "战法效果",
+        "回合结束时，若自身未发动过主动战法，则自身主动战法发动率提升3%（受统率智力较高一项影响），持续1回合",
+        "发动概率 100%",
+        "效果冲突 无",
+        "自带武将 特技，珍品级装备可能携带",
+        "传承出处 无",
+        "适用 [骑/盾/弓/枪/器械图标]",
+        "类型 被动",
+        "效果 增益",
+        "目标 自己"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155315Z-answer-xiu-shen-after-vpn-off.webp"
+      ],
+      "observedAt": "2026-12-29T15:53:28.451Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "该卡无“满级效果查看”，只有一个数值文本",
+        "具体装备/专属信息未在本题卡显示（targets meta: 通用特技）"
+      ],
+      "diffFromWiki": [
+        {
+          "field": "effectText",
+          "wiki": "回合结束时，若自身未发动过主动战法，则自身主动战法发动率提升3%（受统率与智力中的较高值影响），持续1回合",
+          "observed": "回合结束时，若自身未发动过主动战法，则自身主动战法发动率提升3%（受统率智力较高一项影响），持续1回合",
+          "note": "含义相同，措辞略有差异；仅记录差异，未改 wiki。"
+        }
+      ],
+      "note": "装备特技可在尚书台用同样关键词问答抓到，与战法同版式，但“自带武将”位置显示携带说明。",
+      "wikiComparison": "与 wiki 核对：效果数值/含义一致，但括号内措辞不同（见 diffFromWiki）。",
+      "verifiedAt": "2026-12-29T15:54:37.581Z",
+      "evidenceRun": "20261229-154222Z-pilot-missing",
+      "evidenceFile": "extracts/equipment/修身.json",
+      "isMissingTarget": true,
+      "entityType": "equipment"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "被动",
+      "recordedAt": "2026-12-29T15:54:08.624Z",
+      "name": "出奇",
+      "query": "出奇",
+      "source": "尚书台",
+      "category": "装备特技",
+      "effectType": "增益",
+      "target": "自己",
+      "rate": "100%",
+      "effectConflict": "无",
+      "carrierText": "特技，珍品级装备可能携带",
+      "exclusivityText": "爪黄飞电专属",
+      "inheritanceSource": "无",
+      "applicableIcons": "骑兵/盾兵/弓兵/枪兵/器械（5个图标）",
+      "effectText": "爪黄飞电专属，战斗前2回合自己获得25点智力",
+      "rawText": [
+        "出奇",
+        "战法效果",
+        "爪黄飞电专属，战斗前2回合自己获得25点智力",
+        "发动概率 100%",
+        "效果冲突 无",
+        "自带武将 特技，珍品级装备可能携带",
+        "传承出处 无",
+        "适用 [骑/盾/弓/枪/器械图标]",
+        "类型 被动",
+        "效果 增益",
+        "目标 自己"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155403Z-answer-chu-qi-vpn-off.webp"
+      ],
+      "observedAt": "2026-12-29T15:54:08.624Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "该卡没有“满级效果查看”"
+      ],
+      "diffFromWiki": null,
+      "note": "关键词命中装备特技；卡面明示专属装备：爪黄飞电。另：雍雅 查询只弹出人名候选 顾雍/简雍，未获得特技卡。",
+      "evidenceRun": "20261229-154222Z-pilot-missing",
+      "evidenceFile": "extracts/equipment/出奇.json",
+      "isMissingTarget": true,
+      "entityType": "equipment"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "被动",
+      "recordedAt": "2026-12-29T15:53:42.793Z",
+      "name": "御策",
+      "query": "御策",
+      "source": "尚书台",
+      "category": "装备特技",
+      "effectType": "增益",
+      "target": "自己",
+      "rate": "100%",
+      "effectConflict": "无",
+      "carrierText": "特技，珍品级装备可能携带",
+      "exclusivityText": "倚天剑专属，曹操装备时",
+      "inheritanceSource": "无",
+      "applicableIcons": "骑兵/盾兵/弓兵/枪兵/器械（5个图标）",
+      "effectText": "倚天剑专属，曹操装备时，每回合提升自身智力，提升值为统率属性的2%",
+      "rawText": [
+        "御策",
+        "战法效果",
+        "倚天剑专属，曹操装备时，每回合提升自身智力，提升值为统率属性的2%",
+        "发动概率 100%",
+        "效果冲突 无",
+        "自带武将 特技，珍品级装备可能携带",
+        "传承出处 无",
+        "适用 [骑/盾/弓/枪/器械图标]",
+        "类型 被动",
+        "效果 增益",
+        "目标 自己"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155337Z-answer-yu-ce.webp"
+      ],
+      "observedAt": "2026-12-29T15:53:42.793Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "该卡没有“满级效果查看”",
+        "具体装备基础属性/获取方式不在本题卡中"
+      ],
+      "diffFromWiki": null,
+      "note": "关键词命中装备特技；卡面明示专属装备与武将：倚天剑、曹操。",
+      "evidenceRun": "20261229-154222Z-pilot-missing",
+      "evidenceFile": "extracts/equipment/御策.json",
+      "isMissingTarget": true,
+      "entityType": "equipment"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "general",
+      "recordedAt": "2026-12-29T15:50:33.410Z",
+      "name": "SP·公孙瓒",
+      "source": "尚书台 · 问答 · 武将卡 · 基础信息",
+      "query": "SP·公孙瓒",
+      "faction": "群",
+      "rarity": "5星",
+      "cost": 6,
+      "season": null,
+      "fields": {
+        "faction": "群",
+        "rarity": "5星",
+        "cost": "6",
+        "season": null,
+        "stats": {
+          "武力": {
+            "initial": 83,
+            "growth": 1.88
+          },
+          "智力": {
+            "initial": 75,
+            "growth": 1.62
+          },
+          "统率": {
+            "initial": 84,
+            "growth": 2.06
+          },
+          "速度": {
+            "initial": 72,
+            "growth": 1.46
+          },
+          "政治": {
+            "initial": 46,
+            "growth": 0.56
+          },
+          "魅力": {
+            "initial": 77,
+            "growth": 1.28
+          }
+        },
+        "affinity": {
+          "骑兵": "S",
+          "盾兵": "C",
+          "弓兵": "S",
+          "枪兵": "C",
+          "器械": "B"
+        },
+        "innateTactic": {
+          "name": "白马镇北"
+        },
+        "inheritedTactic": {
+          "name": "不战蚀谋"
+        },
+        "bonds": [
+          "幽燕故从"
+        ],
+        "advisorTactic": {
+          "name": "肃清贼寇"
+        }
+      },
+      "rawText": [
+        "SP · 公孙瓒",
+        "基础信息",
+        "如何获取",
+        "武将分析",
+        "配点推荐",
+        "阵容搭配",
+        "御 6",
+        "群 SP 1 公孙瓒 ★★★★★",
+        "兵种适性：骑兵S 盾兵C 弓兵S 枪兵C 器械B",
+        "武力 83.00 (+1.88)",
+        "智力 75.00 (+1.62)",
+        "统率 84.00 (+2.06)",
+        "速度 72.00 (+1.46)",
+        "政治 46.00 (+0.56)",
+        "魅力 77.00 (+1.28)",
+        "武将战法 白马镇北",
+        "传承战法 不战蚀谋",
+        "武将缘分 幽燕故从",
+        "军师技 肃清贼寇"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155004Z-gsz-from-clean-home-2.webp"
+      ],
+      "observedAt": "2026-12-29T15:50:33.410Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "赛季字段未在基础信息显示（wiki=PK，界面未验证）"
+      ],
+      "diffFromWiki": [],
+      "wikiComparison": "阵营/星级/统御/六维初始+成长/五兵种适性/战法名/缘分均与 wiki 当前值一致；军师技 肃清贼寇 已看到。",
+      "note": "取自已关闭 VPN 后的成功查询。",
+      "evidenceRun": "20261229-154222Z-pilot-missing",
+      "evidenceFile": "extracts/generals/SP·公孙瓒.json",
+      "isMissingTarget": true,
+      "entityType": "general"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "general",
+      "recordedAt": "2026-12-29T15:50:53.097Z",
+      "name": "SP·潘凤",
+      "source": "尚书台 · 问答 · 武将卡 · 基础信息",
+      "query": "SP·潘凤",
+      "faction": "汉",
+      "rarity": "5星",
+      "cost": 5,
+      "season": null,
+      "fields": {
+        "faction": "汉",
+        "rarity": "5星",
+        "cost": "5",
+        "season": null,
+        "stats": {
+          "武力": {
+            "initial": 77,
+            "growth": 1.71
+          },
+          "智力": {
+            "initial": 4,
+            "growth": 0.14
+          },
+          "统率": {
+            "initial": 56,
+            "growth": 1.4
+          },
+          "速度": {
+            "initial": 68,
+            "growth": 0.31
+          },
+          "政治": {
+            "initial": 14,
+            "growth": 0.14
+          },
+          "魅力": {
+            "initial": 25,
+            "growth": 0.17
+          }
+        },
+        "affinity": {
+          "骑兵": "S",
+          "盾兵": "B",
+          "弓兵": "B",
+          "枪兵": "A",
+          "器械": "C"
+        },
+        "innateTactic": {
+          "name": "奋斧争先"
+        },
+        "inheritedTactic": {
+          "name": "先驱陷阵"
+        },
+        "bonds": []
+      },
+      "rawText": [
+        "SP · 潘凤",
+        "基础信息",
+        "如何获取",
+        "武将分析",
+        "配点推荐",
+        "阵容搭配",
+        "御 5",
+        "汉 SP 1 潘凤 ★★★★★",
+        "兵种适性：骑兵S 盾兵B 弓兵B 枪兵A 器械C",
+        "武力 77.00 (+1.71)",
+        "智力 4.00 (+0.14)",
+        "统率 56.00 (+1.40)",
+        "速度 68.00 (+0.31)",
+        "政治 14.00 (+0.14)",
+        "魅力 25.00 (+0.17)",
+        "武将战法 奋斧争先",
+        "传承战法 先驱陷阵",
+        "武将缘分 无",
+        "军师技 上将未竟"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155042Z-answer-sp-panfeng.webp"
+      ],
+      "observedAt": "2026-12-29T15:50:53.097Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "赛季字段未在基础信息显示（wiki=PK，界面未验证）"
+      ],
+      "diffFromWiki": [],
+      "wikiComparison": "阵营/星级/统御/六维初始+成长/五兵种适性/战法名/缘分均与 wiki 当前值一致；军师技 上将未竟。",
+      "evidenceRun": "20261229-154222Z-pilot-missing",
+      "evidenceFile": "extracts/generals/SP·潘凤.json",
+      "isMissingTarget": true,
+      "entityType": "general"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "general",
+      "recordedAt": "2026-12-29T15:51:15.143Z",
+      "name": "刘焉",
+      "source": "尚书台 · 问答 · 武将卡 · 基础信息",
+      "query": "刘焉",
+      "faction": "汉",
+      "rarity": "5星",
+      "cost": 6,
+      "season": null,
+      "fields": {
+        "faction": "汉",
+        "rarity": "5星",
+        "cost": "6",
+        "season": null,
+        "stats": {
+          "武力": {
+            "initial": 38,
+            "growth": 0.62
+          },
+          "智力": {
+            "initial": 80,
+            "growth": 2.09
+          },
+          "统率": {
+            "initial": 53,
+            "growth": 1.55
+          },
+          "速度": {
+            "initial": 15,
+            "growth": 0.98
+          },
+          "政治": {
+            "initial": 81,
+            "growth": 1.72
+          },
+          "魅力": {
+            "initial": 45,
+            "growth": 0.64
+          }
+        },
+        "affinity": {
+          "骑兵": "C",
+          "盾兵": "C",
+          "弓兵": "S",
+          "枪兵": "C",
+          "器械": "B"
+        },
+        "innateTactic": {
+          "name": "固境恩民"
+        },
+        "inheritedTactic": {
+          "name": "鉴时审势"
+        },
+        "bonds": [],
+        "advisorTactic": {
+          "name": "议立州牧"
+        }
+      },
+      "rawText": [
+        "刘焉",
+        "基础信息",
+        "如何获取",
+        "武将分析",
+        "配点推荐",
+        "阵容搭配",
+        "御 6",
+        "汉 1 刘焉 ★★★★★",
+        "兵种适性：骑兵C 盾兵C 弓兵S 枪兵C 器械B",
+        "武力 38.00 (+0.62)",
+        "智力 80.00 (+2.09)",
+        "统率 53.00 (+1.55)",
+        "速度 15.00 (+0.98)",
+        "政治 81.00 (+1.72)",
+        "魅力 45.00 (+0.64)",
+        "武将战法 固境恩民",
+        "传承战法 鉴时审势",
+        "武将缘分 无",
+        "军师技 议立州牧"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155102Z-answer-liu-yan.webp"
+      ],
+      "observedAt": "2026-12-29T15:51:15.143Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "赛季字段未在基础信息显示（wiki=PK，界面未验证）"
+      ],
+      "diffFromWiki": [],
+      "wikiComparison": "阵营/星级/统御/六维初始+成长/五兵种适性/战法名/缘分均与 wiki 当前值一致；军师技 议立州牧。",
+      "evidenceRun": "20261229-154222Z-pilot-missing",
+      "evidenceFile": "extracts/generals/刘焉.json",
+      "isMissingTarget": true,
+      "entityType": "general"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "主动",
+      "recordedAt": "2026-12-29T15:52:17.820Z",
+      "name": "先驱陷阵",
+      "query": "先驱陷阵",
+      "source": "尚书台",
+      "grade": null,
+      "rate": "40%",
+      "effectType": "兵刃群体",
+      "target": "敌军群体(2人)",
+      "effectConflict": "无",
+      "innateGeneral": "无",
+      "inheritanceSource": "SP潘凤",
+      "applicableIcons": "骑兵/盾兵/弓兵/枪兵/器械（5个图标）",
+      "effectText": "1回合准备，使自身和敌军群体（2人）进入震慑状态，持续2回合；若敌军已存在震慑状态，则对其造成兵刃伤害（伤害率148%→296%）",
+      "effectTextBase": "1回合准备，使自身和敌军群体（2人）进入震慑状态，持续2回合；若敌军已存在震慑状态，则对其造成兵刃伤害（伤害率148%）",
+      "effectTextMax": "1回合准备，使自身和敌军群体（2人）进入震慑状态，持续2回合；若敌军已存在震慑状态，则对其造成兵刃伤害（伤害率296%）",
+      "levelToggle": {
+        "defaultLink": "满级效果查看",
+        "afterClickLink": "一级效果查看"
+      },
+      "usageRanking": [
+        "赵云",
+        "孟获",
+        "董卓",
+        "夏侯惇",
+        "张飞"
+      ],
+      "rawText": [
+        "先驱陷阵",
+        "战法效果",
+        "1回合准备，使自身和敌军群体（2人）进入震慑状态，持续2回合；若敌军已存在震慑状态，则对其造成兵刃伤害（伤害率148%→296%）",
+        "发动概率 40%",
+        "效果冲突 无",
+        "自带武将 无",
+        "传承出处 SP潘凤",
+        "适用 [骑/盾/弓/枪/器械图标]",
+        "类型 主动",
+        "效果 兵刃群体",
+        "目标 敌军群体(2人)",
+        "使用武将排名 赵云 孟获 董卓 夏侯惇 张飞"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155159Z-answer-xianqu-xianzhen.webp",
+        "screenshots/20261229-155207Z-after-click.webp"
+      ],
+      "observedAt": "2026-12-29T15:52:17.820Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "战法品质（S/A/B）未在尚书台面板显示"
+      ],
+      "diffFromWiki": [],
+      "wikiComparison": "wiki effectText 的 296% 与满级值一致；基础显示 148%。",
+      "evidenceRun": "20261229-154222Z-pilot-missing",
+      "evidenceFile": "extracts/tactics/先驱陷阵.json",
+      "isMissingTarget": true,
+      "entityType": "tactic"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "指挥",
+      "recordedAt": "2026-12-29T15:53:05.873Z",
+      "name": "固境恩民",
+      "query": "固境恩民",
+      "source": "尚书台",
+      "grade": null,
+      "rate": "100%",
+      "effectType": "谋略群体",
+      "target": "敌军群体(2人)",
+      "effectConflict": "无",
+      "innateGeneral": "刘焉",
+      "inheritanceSource": "无",
+      "applicableIcons": "骑兵/盾兵/弓兵/枪兵/器械（5个图标）",
+      "effectText": "战斗中，自身获得先攻，且每回合有30%→60%概率（受智力影响）对敌军随机武将造成2-3次谋略伤害（伤害率40%→80%，受智力影响）；自身为主将时，造成伤害后有30%→60%概率（受智力影响）降低随机敌军武将5→10武力和速度（受智力影响），可叠加，持续2回合",
+      "effectTextBase": "战斗中，自身获得先攻，且每回合有30%概率（受智力影响）对敌军随机武将造成2-3次谋略伤害（伤害率40%，受智力影响）；自身为主将时，造成伤害后有30%概率（受智力影响）降低随机敌军武将5武力和速度（受智力影响），可叠加，持续2回合",
+      "effectTextMax": "战斗中，自身获得先攻，且每回合有60%概率（受智力影响）对敌军随机武将造成2-3次谋略伤害（伤害率80%，受智力影响）；自身为主将时，造成伤害后有60%概率（受智力影响）降低随机敌军武将10武力和速度（受智力影响），可叠加，持续2回合",
+      "levelToggle": {
+        "defaultLink": "满级效果查看",
+        "afterClickLink": "一级效果查看",
+        "textOverflow": "长文在固定高度区被截断，需在文本区 drag 向上滚动（win.scroll 会 FOREGROUND_REQUIRED）；切回一级会回到顶部，需再次 drag"
+      },
+      "rawText": [
+        "固境恩民",
+        "战法效果",
+        "战斗中，自身获得先攻，且每回合有30%→60%概率（受智力影响）对敌军随机武将造成2-3次谋略伤害（伤害率40%→80%，受智力影响）；自身为主将时，造成伤害后有30%→60%概率（受智力影响）降低随机敌军武将5→10武力和速度（受智力影响），可叠加，持续2回合",
+        "发动概率 100%",
+        "效果冲突 无",
+        "自带武将 刘焉",
+        "传承出处 无",
+        "适用 [骑/盾/弓/枪/器械图标]",
+        "类型 指挥",
+        "效果 谋略群体",
+        "目标 敌军群体(2人)"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155226Z-answer-gujing-enmin.webp",
+        "screenshots/20261229-155235Z-after-click.webp",
+        "screenshots/20261229-155243Z-after-drag-gujing-text.webp",
+        "screenshots/20261229-155253Z-back-to-base-gujing.webp",
+        "screenshots/20261229-155258Z-base-gujing-tail-after-drag.webp"
+      ],
+      "observedAt": "2026-12-29T15:53:05.873Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "战法品质（S/A/B）未在尚书台面板显示"
+      ],
+      "diffFromWiki": [],
+      "wikiComparison": "wiki effectText 的 60%/80%/10 与满级值一致；基础值 30%/40%/30%/5 通过切换+滚动确认。",
+      "evidenceRun": "20261229-154222Z-pilot-missing",
+      "evidenceFile": "extracts/tactics/固境恩民.json",
+      "isMissingTarget": true,
+      "entityType": "tactic"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "主动",
+      "recordedAt": "2026-12-29T15:51:49.981Z",
+      "name": "奋斧争先",
+      "query": "奋斧争先",
+      "source": "尚书台",
+      "grade": null,
+      "rate": "35%",
+      "effectType": "兵刃单体",
+      "target": "敌军单体",
+      "effectConflict": "无",
+      "innateGeneral": "SP潘凤",
+      "inheritanceSource": "无",
+      "applicableIcons": "骑兵/盾兵/弓兵/枪兵/器械（5个图标）",
+      "effectText": "自身获得1回合破阵状态，并对敌军随机武将造成兵刃伤害（伤害率123%→246%）",
+      "effectTextBase": "自身获得1回合破阵状态，并对敌军随机武将造成兵刃伤害（伤害率123%）",
+      "effectTextMax": "自身获得1回合破阵状态，并对敌军随机武将造成兵刃伤害（伤害率246%）",
+      "levelToggle": {
+        "defaultLink": "满级效果查看",
+        "afterClickLink": "一级效果查看"
+      },
+      "rawText": [
+        "奋斧争先",
+        "战法效果",
+        "自身获得1回合破阵状态，并对敌军随机武将造成兵刃伤害（伤害率123%→246%）",
+        "发动概率 35%",
+        "效果冲突 无",
+        "自带武将 SP潘凤",
+        "传承出处 无",
+        "适用 [骑/盾/弓/枪/器械图标]",
+        "类型 主动",
+        "效果 兵刃单体",
+        "目标 敌军单体"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155123Z-answer-fenfu-zhengxian.webp",
+        "screenshots/20261229-155130Z-after-click.webp"
+      ],
+      "observedAt": "2026-12-29T15:51:49.981Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "战法品质（S/A/B）未在尚书台面板显示",
+        "点击满级后未观察到“使用武将排名”区（本次屏幕未显示）"
+      ],
+      "diffFromWiki": [],
+      "wikiComparison": "wiki effectText 的 246% 与满级值一致；基础显示 123%。",
+      "evidenceRun": "20261229-154222Z-pilot-missing",
+      "evidenceFile": "extracts/tactics/奋斧争先.json",
+      "isMissingTarget": true,
+      "entityType": "tactic"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "被动",
+      "recordedAt": "2026-12-29T15:56:45.348Z",
+      "name": "刚毅",
+      "query": "刚毅",
+      "source": "尚书台",
+      "category": "装备特技",
+      "effectType": "增益",
+      "target": "自己",
+      "rate": "100%",
+      "effectConflict": "无",
+      "carrierText": "特技，珍品级装备可能携带",
+      "inheritanceSource": "无",
+      "applicableIcons": "骑兵/盾兵/弓兵/枪兵/器械（5个图标）",
+      "effectText": "有1%概率不受敌军负面状态影响",
+      "rawText": [
+        "刚毅",
+        "战法效果",
+        "有1%概率不受敌军负面状态影响",
+        "发动概率 100%",
+        "效果冲突 无",
+        "自带武将 特技，珍品级装备可能携带",
+        "传承出处 无",
+        "适用 [骑/盾/弓/枪/器械图标]",
+        "类型 被动",
+        "效果 增益",
+        "目标 自己"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155631Z-shangshutai-after.webp"
+      ],
+      "observedAt": "2026-12-29T15:56:45.348Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "该卡没有“满级效果查看”"
+      ],
+      "diffFromWiki": null,
+      "note": "helper askShangshutai 验证后的第二类额外抓取（装备特技）。",
+      "evidenceRun": "20261229-155532Z-post-pilot",
+      "evidenceFile": "extracts/equipment/刚毅.json",
+      "isMissingTarget": true,
+      "entityType": "equipment"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "general",
+      "recordedAt": "2026-12-29T15:56:20.785Z",
+      "name": "丁原",
+      "source": "尚书台 · 问答 · 武将卡 · 基础信息",
+      "query": "丁原",
+      "faction": "汉",
+      "rarity": "3星",
+      "cost": 3,
+      "season": null,
+      "fields": {
+        "faction": "汉",
+        "rarity": "3星",
+        "cost": "3",
+        "season": null,
+        "stats": {
+          "武力": {
+            "initial": 76,
+            "growth": 1.06
+          },
+          "智力": {
+            "initial": 35,
+            "growth": 0.45
+          },
+          "统率": {
+            "initial": 70,
+            "growth": 0.27
+          },
+          "速度": {
+            "initial": 28,
+            "growth": 0.28
+          },
+          "政治": {
+            "initial": 40,
+            "growth": 0.43
+          },
+          "魅力": {
+            "initial": 74,
+            "growth": 0.2
+          }
+        },
+        "affinity": {
+          "骑兵": "C",
+          "盾兵": "C",
+          "弓兵": "B",
+          "枪兵": "C",
+          "器械": "A"
+        },
+        "innateTactic": {
+          "name": "猛击"
+        },
+        "inheritedTactic": {
+          "name": "猛击"
+        },
+        "bonds": []
+      },
+      "rawText": [
+        "丁原",
+        "基础信息",
+        "如何获取",
+        "御 3",
+        "汉 1 丁原 ★★★",
+        "兵种适性：骑兵C 盾兵C 弓兵B 枪兵C 器械A",
+        "武力 76.00 (+1.06)",
+        "智力 35.00 (+0.45)",
+        "统率 70.00 (+0.27)",
+        "速度 28.00 (+0.28)",
+        "政治 40.00 (+0.43)",
+        "魅力 74.00 (+0.20)",
+        "武将战法 猛击",
+        "传承战法 猛击",
+        "武将缘分 无"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155608Z-shangshutai-after.webp"
+      ],
+      "observedAt": "2026-12-29T15:56:20.785Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "赛季字段未在基础信息显示（wiki=S1，界面未验证）",
+        "没有军师技/配点推荐等 3 星卡不提供的页签"
+      ],
+      "diffFromWiki": [],
+      "wikiComparison": "阵营/星级/统御/六维初始+成长/五兵种适性/自带与传承战法名/缘分（无）与 wiki 当前值一致。",
+      "note": "新 helper askShangshutai 的一键查询实测成功（第二次）。",
+      "evidenceRun": "20261229-155532Z-post-pilot",
+      "evidenceFile": "extracts/generals/丁原.json",
+      "isMissingTarget": true,
+      "entityType": "general"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "主动",
+      "recordedAt": "2026-12-29T15:55:58.026Z",
+      "name": "定军斩将",
+      "query": "定军斩将",
+      "source": "尚书台",
+      "grade": null,
+      "rate": "35%",
+      "effectType": "兵刃群体",
+      "target": "敌军群体(3人)",
+      "effectConflict": "无",
+      "innateGeneral": "SP黄忠",
+      "inheritanceSource": "无",
+      "applicableIcons": "骑兵/盾兵/弓兵/枪兵/器械（5个图标）",
+      "effectText": "准备1回合，对敌军全体造成兵刃伤害（伤害率98%→196%）并使其造成伤害降低16%→32%（受武力影响），持续2回合，随后使我军全体2回合内免疫计穷",
+      "effectTextBase": "准备1回合，对敌军全体造成兵刃伤害（伤害率98%）并使其造成伤害降低16%（受武力影响），持续2回合，随后使我军全体2回合内免疫计穷",
+      "effectTextMax": "准备1回合，对敌军全体造成兵刃伤害（伤害率196%）并使其造成伤害降低32%（受武力影响），持续2回合，随后使我军全体2回合内免疫计穷",
+      "levelToggle": {
+        "defaultLink": "满级效果查看",
+        "afterClickLink": "一级效果查看"
+      },
+      "rawText": [
+        "定军斩将",
+        "战法效果",
+        "准备1回合，对敌军全体造成兵刃伤害（伤害率98%→196%）并使其造成伤害降低16%→32%（受武力影响），持续2回合，随后使我军全体2回合内免疫计穷",
+        "发动概率 35%",
+        "效果冲突 无",
+        "自带武将 SP黄忠",
+        "传承出处 无",
+        "适用 [骑/盾/弓/枪/器械图标]",
+        "类型 主动",
+        "效果 兵刃群体",
+        "目标 敌军群体(3人)"
+      ],
+      "screenshots": [
+        "screenshots/20261229-155545Z-shangshutai-after.webp",
+        "screenshots/20261229-155553Z-after-click.webp"
+      ],
+      "observedAt": "2026-12-29T15:55:58.026Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "战法品质（S/A/B）未在尚书台面板显示"
+      ],
+      "note": "用新 helper askShangshutai 查询；base 后点击满级链接。",
+      "evidenceRun": "20261229-155532Z-post-pilot",
+      "evidenceFile": "extracts/tactics/定军斩将.json",
+      "isMissingTarget": true,
+      "entityType": "tactic"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": null,
+      "recordedAt": "2026-12-29T16:04:13.233Z",
+      "name": "雍雅",
+      "query": "雍雅（尚书台未命中）",
+      "source": "武将装备页 · 长按特技标签 tooltip（袁术 · 深衣）",
+      "category": "装备特技",
+      "effectType": null,
+      "target": "自身",
+      "rate": null,
+      "exclusiveEquipment": "深衣",
+      "effectText": "深衣专属，自身速度降低20%，智力提升3%",
+      "acquisitionNote": "尚書台查“雍雅”只返回人名 顾雍/简雍；库藏有 深衣（袁术持用，特技雍雅，统率+9.37 魅力+3.25）；货布商店·珍奇物资的 考工记注·雍雅 说明：可对防具深衣使用，使用后获得雍雅特技（但是会清除该装备之前所拥有的特技），不会改变其原有属性；价格8考工残卷，限定兑换2/3。仅查看，未购买。",
+      "rawText": [
+        "深衣专属，自身速度降低20%，智力提升3%"
+      ],
+      "screenshots": [
+        "screenshots/20261229-160006Z-after-click.webp",
+        "screenshots/20261229-160211Z-after-click.webp",
+        "screenshots/20261229-160348Z-yongya-longpress-held.webp"
+      ],
+      "observedAt": "2026-12-29T16:04:13.233Z",
+      "confidence": "high",
+      "partial": false,
+      "unresolved": [
+        "tooltip 未显示类型/发动概率/效果分类（wiki字段效果类型=被动，界面未看到）"
+      ],
+      "diffFromWiki": [],
+      "wikiComparison": "tooltip effectText 与 wiki effectText 完全一致。",
+      "note": "攻克：尚书台未返回的装备特技，若角色身上有同款装备，去 库藏→装备 搜装备名（深衣）→展开→查看→武将装备页→长按特技标签。必须按住期间截图。",
+      "evidenceRun": "20261229-155820Z-equipment-fallback",
+      "evidenceFile": "extracts/equipment/雍雅.json",
+      "isMissingTarget": true,
+      "entityType": "equipment"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "equipment",
+      "recordedAt": "2026-12-29T16:02:21.807Z",
+      "name": "考工记注·雍雅（特技书）",
+      "source": "货布商店 → 珍奇物资 → 考工记注·雍雅 详情",
+      "category": "装备特技书",
+      "itemType": "特技书",
+      "title": "考工记注·雍雅",
+      "inventoryCount": 0,
+      "description": "可对防具深衣使用，使用后获得雍雅特技（但是会清除该装备之前所拥有的特技），不会改变其原有属性。",
+      "exchangeLimit": "2/3",
+      "price": "8 考工残卷",
+      "targetEquipment": "深衣",
+      "clearsPreviousTrait": true,
+      "keepsOriginalAttributes": true,
+      "screenshots": [
+        "screenshots/20261229-160156Z-shop-after-drag3.webp",
+        "screenshots/20261229-160211Z-after-click.webp"
+      ],
+      "observedAt": "2026-12-29T16:02:21.807Z",
+      "confidence": "high",
+      "note": "仅查详情，未点购买；此页只有获得方式，未显示雍雅具体数值效果。",
+      "evidenceRun": "20261229-155820Z-equipment-fallback",
+      "evidenceFile": "extracts/equipment/考工记注·雍雅（特技书）.json",
+      "isMissingTarget": false,
+      "entityType": "equipment"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "note",
+      "recordedAt": "2026-12-29T15:34:18.238Z",
+      "name": "alliance-search-郭嘉",
+      "source": "联盟战报搜索",
+      "query": {
+        "generals": [
+          "郭嘉"
+        ],
+        "filters": {
+          "troop": "不限",
+          "outcome": "不限",
+          "scope": "不限"
+        }
+      },
+      "resultCount": null,
+      "visibleRowCount": 2,
+      "resultRows": [
+        {
+          "time": "2026-12-29 23:33:07",
+          "outcome": "败",
+          "battlefield": "空地(1258,1360)",
+          "enemyGenerals": [
+            "郭嘉",
+            "太史慈",
+            "吕布"
+          ],
+          "enemyLevels": [
+            50,
+            50,
+            50
+          ]
+        },
+        {
+          "time": "2026-12-29 23:27:54",
+          "outcome": "败",
+          "battlefield": "1级粮食(1259,1360)",
+          "enemyGenerals": [
+            "郭嘉",
+            "太史慈",
+            "吕布"
+          ],
+          "enemyLevels": [
+            50,
+            50,
+            50
+          ]
+        }
+      ],
+      "screenshots": [
+        "screenshots/20261229-153323Z-after-click.webp",
+        "screenshots/20261229-153351Z-after-click.webp",
+        "screenshots/20261229-153400Z-after-click.webp"
+      ],
+      "observedAt": "2026-12-29T15:34:18.238Z",
+      "confidence": "high",
+      "unresolved": [
+        "界面未显示结果总数/分页计数，resultCount 为 null",
+        "只记录当前屏幕可见的前两条完整战报概要，未打开详细战报",
+        "未逐项抄录玩家名/同盟名，避免不必要的账号隐私信息"
+      ],
+      "note": "验证：同盟战报→搜索→选郭嘉→点搜索→筛选标签+结果卡出现。",
+      "evidenceRun": "20261229-153237Z-alliance-reports",
+      "evidenceFile": "extracts/notes/alliance-search-郭嘉.json",
+      "entityType": "note"
+    }
+  ]
+}

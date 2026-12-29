@@ -145,7 +145,11 @@
         "width": 1722,
         "height": 1002
       },
-      "note": "在战报搜索弹窗选郭嘉并点“搜索”后，弹窗关闭，回到同盟战报列表；右上出现绿色筛选条件“郭嘉,...”+X；列表出现包含郭嘉的战报卡（屏幕前两条：2026-12-29 23:33:07 空地(1258,1360) 我方败、敌方郭嘉/太史慈/吕布均50级；23:27:54 1级粮食(1259,1360) 同样）。未见总数/分页计数。点右上返回直接回主城。"
+      "note": "在战报搜索弹窗选郭嘉并点“搜索”后，弹窗关闭，回到同盟战报列表；右上出现绿色筛选条件“郭嘉,...”+X；列表出现包含郭嘉的战报卡（屏幕前两条：2026-12-29 23:33:07 空地(1258,1360) 我方败、敌方郭嘉/太史慈/吕布均50级；23:27:54 1级粮食(1259,1360) 同样）。未见总数/分页计数。点右上返回直接回主城。 2026-12-30 00:13 追加：选 SP曹操 后结果按“鏖战N场”聚合，卡内列“第N场 胜/平/败”行；点行在原列表展开该场的双方阵容、时间/地点与中央胜负字；再点中央胜/败/平 → 详细战报统计。",
+      "evidenceRuns": [
+        "20261229-153237Z-alliance-reports",
+        "20261229-161357Z-battle-reports-truth"
+      ]
     },
     "more_menu": {
       "label": "主城 · 更多 弹出菜单",
@@ -188,6 +192,24 @@
       "verified": true,
       "evidenceRun": "20261229-155820Z-equipment-fallback",
       "note": "点 考工记注·雍雅 卡片弹详情：库藏0；类型 特技书；介绍“可对防具深衣使用，使用后获得雍雅特技（但是会清除该装备之前所拥有的特技），不会改变其原有属性。”；兑换次数2/3；底部 购买 按钮 消耗8考工残卷（未点！）。此页没有雍雅具体效果；点介绍里的橙色“雍雅”无跳转；点弹窗外空白可关闭。"
+    },
+    "alliance_report_expanded": {
+      "label": "同盟战报 → 结果行展开（单场战报）",
+      "verified": true,
+      "evidenceRun": "20261229-161357Z-battle-reports-truth",
+      "note": "在同盟战报搜索结果点某“第N场 胜/平/败”行 → 原地展开该场：双方武将（存活/阵亡）、等级、红度、剩余兵力、时间、地点与中央大字胜/败/平。点中央大字进入详细战报；点其它行切换。实测：鏖战5场第五场 00:10:23 大汉弓(仅SP曹操969) 对 香香吴骑(30000)；鏖战3场第一场 00:08:59 大汉弓镜像(我方30000 对 守方15569)。"
+    },
+    "battle_detail_stats": {
+      "label": "详细战报 · 统计（总兵力/战果/每将战法行）",
+      "verified": true,
+      "evidenceRun": "20261229-161357Z-battle-reports-truth",
+      "note": "点展开场的中央胜/败/平进入。顶部：双方结果、伤兵、总兵力(现存/入场)、士气；中间：每将等级/红度/兵种适性/兵力 与 各战法 发动/杀敌/救援；底部按钮 统计/详情/图表/显示战法详情✓、分享、收藏（后两者禁点）。总兵力显示的是本场入场值，不一定是30000。可识别残兵局（如0/969 或 15569）。"
+    },
+    "battle_detail_log": {
+      "label": "详细战报 · 详情（逐回合原文）",
+      "verified": true,
+      "evidenceRun": "20261229-161357Z-battle-reports-truth",
+      "note": "在统计页点底部“详情”进入。顶部有 准备、回合一…回合N 标签（实测残兵场仅 准备/回合一；镜像场有 准备/回合一…回合八）；右侧“简略”切换。日志区可向上拖滚动，逐行显示先攻、战法预备、属性增减、普通攻击、伤兵等原文。点右上“返回”回到统计。大量文本需分屏抓取并标注 partial。"
     }
   },
   "edges": [
@@ -567,6 +589,101 @@
       "verified": true,
       "note": "向上拖3次（列表滚动）找到考工记注·雍雅（8考工残卷，限定2/3），点卡片打开详情。未点购买。弹窗外点空白可关闭。",
       "evidenceRun": "20261229-155820Z-equipment-fallback"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:20:35.244Z",
+      "from": "alliance_report_results",
+      "to": "alliance_report_expanded",
+      "action": "click",
+      "targetLabel": "第五场 败",
+      "box": [
+        441,
+        459,
+        151,
+        55
+      ],
+      "screenshotBefore": "screenshots/20261229-161555Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-161555Z-after-click.webp",
+      "verified": true,
+      "note": "点击同盟战报搜索结果某一行，在原列表展开这场对阵与双方存活/剩余/时间；中央胜负字再点开详细统计。",
+      "evidenceRun": "20261229-161357Z-battle-reports-truth"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:20:35.245Z",
+      "from": "alliance_report_expanded",
+      "to": "battle_detail_stats",
+      "action": "click",
+      "targetLabel": "败（我方）",
+      "box": [
+        441,
+        544,
+        128,
+        220
+      ],
+      "screenshotBefore": "screenshots/20261229-161614Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-161614Z-after-click.webp",
+      "verified": true,
+      "note": "点展开行的中央“败”，进入详细战报统计页（有 统计/详情/图表/显示战法详情，可读每将自带战法发动/杀敌/救援与总兵力）。",
+      "evidenceRun": "20261229-161357Z-battle-reports-truth"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:20:35.250Z",
+      "from": "battle_detail_stats",
+      "to": "battle_detail_log",
+      "action": "click",
+      "targetLabel": "详情",
+      "box": [
+        145,
+        928,
+        113,
+        62
+      ],
+      "screenshotBefore": "screenshots/20261229-161635Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-161635Z-after-click.webp",
+      "verified": true,
+      "note": "详细战报→底部“详情”进入逐回合文字页（顶部有 准备/回合一…/简略；战术日志可拖动滚动）。",
+      "evidenceRun": "20261229-161357Z-battle-reports-truth"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:20:35.252Z",
+      "from": "battle_detail_log",
+      "to": "battle_detail_stats",
+      "action": "click",
+      "targetLabel": "返回",
+      "box": [
+        894,
+        52,
+        106,
+        60
+      ],
+      "screenshotBefore": "screenshots/20261229-161804Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-161804Z-after-click.webp",
+      "verified": true,
+      "note": "从详细战报文字页右上角“返回”回到统计页。",
+      "evidenceRun": "20261229-161357Z-battle-reports-truth"
+    },
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-29T16:20:35.253Z",
+      "from": "alliance_report_expanded",
+      "to": "battle_detail_stats",
+      "action": "click",
+      "targetLabel": "平（镜像）",
+      "box": [
+        441,
+        250,
+        128,
+        230
+      ],
+      "screenshotBefore": "screenshots/20261229-161849Z-before-click.webp",
+      "screenshotAfter": "screenshots/20261229-161849Z-after-click.webp",
+      "verified": true,
+      "note": "展开“鏖战3场 第一场 平”后，点中央“平”进入镜像报表统计页。",
+      "evidenceRun": "20261229-161357Z-battle-reports-truth"
     }
   ]
 }
