@@ -119,3 +119,33 @@ test('CUA 截图按真实字节格式命名：WebP 源即使没有扩展名也�
     await fs.rm(tmp, { recursive: true, force: true });
   }
 });
+
+test('askShangshutai：一次调用串起 点击输入 → typeText → 发送 → 保存问答前后截图', async () => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'sgs-cua-ask-test-'));
+  try {
+    const src = path.join(tmp, 'cua-shot.webp');
+    await fs.writeFile(src, Buffer.concat([Buffer.from('RIFF'), Buffer.from([1, 0, 0, 0]), Buffer.from('WEBP')]));
+    const image = { path: src, width: 1722, height: 1002 };
+    const calls = [];
+    const fakeWin = {
+      getScreenshot: async () => image,
+      click: async (target, opts) => { calls.push({ type: 'click', target, opts }); return { dispatched: true }; },
+      typeText: async (text) => { calls.push({ type: 'type', text }); return { dispatched: true }; },
+    };
+    const run = await wf.createRun({ root: tmp, label: 'ask' });
+    const res = await wf.askShangshutai(run, fakeWin, '修身', { waitMs: 1, settleMs: 0 });
+    assert.equal(res.query, '修身');
+    assert.deepEqual(calls.map((c) => c.type), ['click', 'type', 'click']);
+    assert.equal(calls[1].text, '修身');
+    assert.deepEqual(calls[0].target, wf.boxCenter(wf.SHANGSHUTAI_LAYOUT_1722x1002.inputBox));
+    assert.deepEqual(calls[2].target, wf.boxCenter(wf.SHANGSHUTAI_LAYOUT_1722x1002.sendBox));
+    assert.ok(fss.existsSync(path.join(run.dir, res.typed.file)));
+    assert.ok(fss.existsSync(path.join(run.dir, res.after.file)));
+    await assert.rejects(
+      () => wf.askShangshutai(run, { ...fakeWin, getScreenshot: async () => ({ ...image, width: 800, height: 450 }) }, 'x'),
+      /1722x1002/,
+    );
+  } finally {
+    await fs.rm(tmp, { recursive: true, force: true });
+  }
+});

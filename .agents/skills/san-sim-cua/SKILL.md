@@ -14,6 +14,7 @@ description: "Windows DSH 专用：用内置 Computer Use 操作《三国志·�
 - `cua/action-policy.json` — 动作边界；**只读导航 + 可逆动作白名单（当前空）**。
 - `cua/game-map.json` — 公开资料的未验证入口线索和已确认页面图；`knownHints` 不是事实，`pages`/`edges` 才是待积累的真机证据。
 - `cua/targets.json` — 要优先核对的缺失项（87 将 / 132 战法 / 44 特技等）。
+- `references/capabilities.md` — **真机验证过的能力/路径与效率优化（先看）**：尚书台统一查询三类、长文切换+拖拽、名鉴、联盟战报搜索、`askShangshutai` helper。
 - `references/semantic-tree.md`, `references/extraction.md`, `references/evidence.md` — 元素、提取物、证据包格式。
 - `cua/tasks/00_probe.md` 是入口；不要一上来点菜单。
 

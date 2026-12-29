@@ -1,6 +1,6 @@
 # 三战演武录 · 项目交接手册
 
-**最后更新**：2026-12-29 23:42 CST（Asia/Shanghai）
+**最后更新**：2026-12-29 23:58 CST（Asia/Shanghai）
 **仓库**：<https://github.com/odysliu/san_sim>
 **线上站点**：<https://sg.liulesi.cc/>（同站别名 <https://sgs.liulesi.cc/>）
 **当前接力对象**：另一台 Windows 11 x64 机器上的 DSH（用官方 Computer Use 调试/采集游戏）
@@ -13,7 +13,7 @@
 ## 1. 一句话现状
 
 - **第一阶段（已上线、公网验收）**：可逐字段标记/评论的 Wiki + PK 通用战斗模拟器 + 满红大汉弓对五队各 10 场的可复现战报，主站在 <https://sg.liulesi.cc/>。
-- **第二阶段（已入库，真机只读采集已跑通 10/20/30）**：Windows DSH 的 CUA 游戏工作流（项目技能、helper、任务、未验证菜单提示、缺失目标、证据包协议）。2026-12-29 23:10 在 Windows 真机完成两次只读窗口探测；23:18 用户以管理员身份重启 DSH 后权限恢复，完成 好友→尚书台 的实际查询与提取，随后完成 武将→名鉴→武将详情、个人战报→同盟战报→战报搜索→郭嘉结果。已把 10 个页面 / 14 条 verified 边写入 `cua/game-map.json`；`40` 仍未验证，详见 §11。
+- **第二阶段（已入库，真机只读采集已跑通 10/20/30，三类缺失目标 pilot 各 3 项完成）**：Windows DSH 的 CUA 游戏工作流（项目技能、helper、任务、未验证菜单提示、缺失目标、证据包协议）。2026-12-29 23:10 在 Windows 真机完成两次只读窗口探测；23:18 用户以管理员身份重启 DSH 后权限恢复，完成 好友→尚书台 的实际查询与提取，随后完成 武将→名鉴→武将详情、个人战报→同盟战报→战报搜索→郭嘉结果。23:42–23:57 完成缺失目标 pilot：武将/战法/装备特技各 3 项，验证 helper 后又抓 3 项。已把 10 个页面 / 15 条 verified 边写入 `cua/game-map.json`；`40` 仍未验证，详见 §11。
 
 ---
 
@@ -176,7 +176,7 @@ npm start            # 127.0.0.1:8794（需先 build；线上服务已由 Launch
 
 ## 6. 现在尚缺 / 未完成
 
-1. **真机探测、尚书台、武将名鉴、联盟战报搜索已完成**：管理员级 DSH 下 UIA 读到 730 字符窗口壳（无游戏内部控件），截图、点击、typeText 均成功；已验证 城市→好友→尚书台→城市、城市→武将列表→名鉴→SP·卢植详情→返回、城市→个人战报→同盟战报→战报搜索→郭嘉结果→城市（10 页 14 边）。`10_shangshutai` 已取得不战蚀谋/先攻/SP·卢植 三份提取物；`20_general_codex` 已取得武将列表/名鉴筛选/SP·卢植详情；`30` 已验证同盟战报搜索并记录郭嘉搜索条件/可见结果（本地 evidence）。`40` 尚未验证；SP·卢植赛季在所有查看过的页面都未显示，仍未核实。详见 §11。
+1. **真机探测、尚书台、武将名鉴、联盟战报搜索、三类缺失目标 pilot 已完成**：管理员级 DSH 下 UIA 读到 730 字符窗口壳（无游戏内部控件），截图、点击、typeText 均成功；已验证 城市→好友→尚书台→城市、城市→武将列表→名鉴→SP·卢植详情→返回、城市→个人战报→同盟战报→战报搜索→郭嘉结果→城市（10 页 15 边）。`10_shangshutai` 已取得不战蚀谋/先攻/SP·卢植 三份提取物；`20_general_codex` 已取得武将列表/名鉴筛选/SP·卢植详情；`30` 已验证同盟战报搜索；pilot 抓了 武将 SP·公孙瓒/SP·潘凤/刘焉、战法 奋斧争先/先驱陷阵/固境恩民、装备特技 修身/御策/出奇（各3项），验证 helper 后又抓 定军斩将/丁原/刚毅。提取物都在本机 `cua/evidence/`；`40` 尚未验证；SP·卢植赛季在所有查看过的页面都未显示，仍未核实。详见 §11。
 2. **菜单入口待确认**：公开攻略称尚书台在「主城 → 左下角好友 → 尚书台」；武将名鉴在「主城底部 武将 → 左下角名鉴」；联盟战报搜索在「同盟/联盟战报 → 右上角放大镜 → 武将在最多3名 + 兵种/胜负/范围筛选」。当前 UI 可能已改，必须以截图为准。
 3. **字段提取未核对**：五类模板（general/tactic/battle_report/note）尚未和真实界面逐项对照；真机后按 [extraction.md](.agents/skills/san-sim-cua/references/extraction.md) 改。
 4. **没有独立 OCR**：视觉语义树靠模型看截图，尚未接 Windows OCR。高批量识别要后续加。
@@ -231,7 +231,7 @@ npm start            # 127.0.0.1:8794（需先 build；线上服务已由 Launch
 
 ## 9. 下一步（按优先级）
 
-> 2026-12-29 23:42 更新：真机已跑通 `10_shangshutai`、`20_general_codex`、`30_alliance_report_search`，verified 页边写入 `cua/game-map.json`（10 页 14 边）。下一步 `40_battle_detail`（从联盟战报搜索结果点进详细战报）。
+> 2026-12-29 23:58 更新：三类缺失目标 pilot（武将/战法/装备特技各3项）完成，`askShangshutai` helper + `references/capabilities.md` 已新增并验证；验证后又抓 3 项。`cua/game-map.json` 10 页 15 边。下一步：继续用 helper 批量抓其他缺失目标，或做 `40_battle_detail`。
 
 1. **Windows DSH**：`git clone` → 新会话 → 读 `computer-use` + `san-sim-cua` → 跑 `00_probe`（只读）→ 回传 `cua/evidence/<runId>/` 摘要（截图、窗口信息、UIA textLength、候选）。
 2. 根据首次截图：确认/修正 `game-map` 的可见入口与窗口选择；把当前页面元素填进 observations。
@@ -276,3 +276,16 @@ npm start            # 127.0.0.1:8794（需先 build；线上服务已由 Launch
   - 战报搜索弹窗结构：武将结果展示 + 添加武将（最多可搜索3名武将）+ 阵营 全部/魏/蜀/吴/群/汉 头像网格；部队兵种 不限/骑兵/盾兵/弓兵/枪兵；战斗胜负 不限/仅胜利/仅失败/仅战平；战报范围 不限/仅己方/仅敌方；底部 搜索 / 上次搜索条件；右上红X。只有“武将”本次实际选了；其余筛选未逐项点。
   - 未点“全部标记已读”（会改已读状态）；全程只读导航。新增已验证页/边已写入 `cua/game-map.json`：personal_reports → alliance_reports → alliance_report_search → alliance_report_results → city。
 - 下一步：`40_battle_detail`（从同盟战报搜索结果点一条战报的详细入口；注意不要点 分享/再次挑战）。`cua/game-map.json` 只写有真机证据的页/边，未验证的按钮不要提前写进地图。
+
+### 11.1 缺失目标 pilot（2026-12-29 23:42–23:58 CST）
+
+- run：`cua/evidence/20261229-154222Z-pilot-missing/`（18 observations、2 edges、9 extracts）：`extracts/generals/{SP·公孙瓒,SP·潘凤,刘焉}.json`、`extracts/tactics/{奋斧争先,先驱陷阵,固境恩民}.json`、`extracts/equipment/{修身,御策,出奇}.json`。全部只读取自尚书台；与 wiki 当前值核对：3 将的阵营/星级/统御/六维初值+成长/五兵种适性/战法名/缘分一致；3 法的 max 文本一致；装备中 `修身` 的括号措辞和 wiki 略不同（已写 `diffFromWiki`），`出奇/御策` 文本一致。赛季字段仍未在尚书台显示。
+- 三类都可以用**尚书台同一个查询框**：武将卡给六维成长等；战法卡给类型/概率/冲突/自带/传承/适用/效果/目标等（默认一级数值，点「满级效果查看」显示 `a→b`，再点「一级效果查看」切回）；装备特技卡与战法同版式但没有满级链接，`自带武将` 位置显示“特技，珍品级装备可能携带”，文本常含“倚天剑专属，曹操装备时”等。
+- 操作摩擦与优化（已写 `.agents/skills/san-sim-cua/references/capabilities.md`）：
+  - 进入好友面板后**点左下角绿色竖排「尚书台」快捷入口**到干净的「热点」首页，再从底部输入框查询；不要依赖好友会话的旧滚动位置。此后可在同一问答窗口连续查询。
+  - 发送后等约 1.5–2.5 秒再截图；`clickElement(waitMs=900)` 的“即 time” after 可能是旧画面（主城→武将 1–2 秒延迟）；`screenChanged` 可能只是计时器。
+  - 长战法文本（固境恩民）在固定高度区被截断，需在文字区按住向上 drag（如 1050,500→1050,410）；`win.scroll` 会 `FOREGROUND_REQUIRED`、`app.activate` 会 `FOREGROUND_DENIED`；切回一级会回到顶部，需再 drag。`dragToReveal` helper 封装了前后截图。
+  - 有歧义的关键词会弹“您是否想问”：`郭嘉`→郭嘉/SP郭嘉；`雍雅`→人名 顾雍/简雍（没返回装备特技卡，不算免费成功；换词或换入口）。`网络超时，请重新发送` 是该次 VPN 开启造成，**不是数据不存在**；用户关闭 VPN 后同一词条成功。
+- 验证 helper 后的追加 run：`cua/evidence/20261229-155532Z-post-pilot/`（4 observations、1 edge、3 extracts）：`tactics/定军斩将.json`（base 98%/16% → max 196%/32%；主动/35%/兵刃群体/敌军群体3人/自带SP黄忠）、`generals/丁原.json`（汉/3星/御3；骑C盾C弓B枪C器械A；猛击自带+传承；缘分无；3星卡仅 基础信息/如何获取 两页签）、`equipment/刚毅.json`（被动/增益/自己/100%，“有1%概率不受敌军负面状态影响”）。
+- 新 helper（`cua/san_sim_cua.mjs`，有 mock 测试）：`askShangshutai(run, win, query)` 一次完成「截图→点输入→typeText→存已输入→点发送→等待→存答案截图」，返回 before/typed/after 与 images；仍需人看截图，不做 OCR。默认布局只适用于 1722×1002（`SHANGSHUTAI_LAYOUT_1722x1002`），resize 后传 inputBox/sendBox。`dragToReveal(run, win, from, to)` 封装长文 drag。`npm test` 已到 **21/21**。
+- 本轮范围：`cua/targets.json` 的三个结构化词条类（generalTargets / tacticTargets / equipmentTargets）。`dataFlags.missingAvatars`（23）与 `teamsWithMissingFields`（1004）不是词条类，这次没有抓；`40_battle_detail` 也未做。

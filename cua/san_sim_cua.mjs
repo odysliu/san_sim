@@ -267,6 +267,51 @@ export async function clickElement(run, win, box, opts = {}) {
   return out;
 }
 
+/** Relative (0..999) boxes of the verified full-screen 尚书台 layout at screenshot size 1722x1002. */
+export const SHANGSHUTAI_LAYOUT_1722x1002 = Object.freeze({
+  width: 1722, height: 1002,
+  inputBox: [113, 841, 581, 70],
+  sendBox: [755, 840, 116, 70],
+});
+
+/**
+ * One high-level 尚书台 query on an already-open full-screen 尚书台 window:
+ * click input -> typeText -> save typed screenshot -> click 发送 -> wait -> save answer screenshot.
+ * It returns the screenshots for the agent to inspect; it does NOT transcribe or claim the answer is correct.
+ * Default boxes are for a 1722x1002 screenshot; pass inputBox/sendBox explicitly if the window was resized.
+ */
+export async function askShangshutai(run, win, query, { inputBox, sendBox, waitMs = 1700, settleMs = 500, label = 'shangshutai' } = {}) {
+  const pre = await captureScreen(run, win, `${label}-before`);
+  if (!inputBox || !sendBox) {
+    if (pre.screenshot.width !== SHANGSHUTAI_LAYOUT_1722x1002.width || pre.screenshot.height !== SHANGSHUTAI_LAYOUT_1722x1002.height) {
+      throw new Error('askShangshutai defaults are for 1722x1002 screenshots; re-take observation and pass inputBox/sendBox after a resize');
+    }
+    ({ inputBox, sendBox } = SHANGSHUTAI_LAYOUT_1722x1002);
+  }
+  await clickElement(run, win, inputBox, { waitMs: 220 });
+  await win.typeText(String(query));
+  await sleep(250);
+  const typed = await captureScreen(run, win, `${label}-typed`);
+  const sent = await clickElement(run, win, sendBox, { waitMs });
+  if (settleMs > 0) await sleep(settleMs);
+  const after = await captureScreen(run, win, `${label}-after`);
+  return { query, before: pre.screenshot, typed: typed.screenshot, after: after.screenshot,
+    images: { before: pre.image, typed: typed.image, after: after.image }, result: sent.result, screenChanged: sent.screenChanged };
+}
+
+/**
+ * Reveal clipped long 尚书台 effect text. win.scroll / app.activate can fail with FOREGROUND_REQUIRED
+ * in the background; a window-directed drag on the text area works. Coordinates are screenshot pixels
+ * from the screenshot just captured by this helper.
+ */
+export async function dragToReveal(run, win, from, to, { label = 'drag-reveal', settleMs = 350 } = {}) {
+  const before = await captureScreen(run, win, `${label}-before`);
+  const result = await win.drag(from, to);
+  await sleep(settleMs);
+  const after = await captureScreen(run, win, `${label}-after`);
+  return { result, before: before.screenshot, after: after.screenshot };
+}
+
 /** Write report.md and mark the run complete. */
 export async function finalizeRun(run, { summary = '', findings = [], openQuestions = [], next = [] } = {}) {
   const m = await reloadManifest(run);
