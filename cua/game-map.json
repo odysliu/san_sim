@@ -1,13 +1,16 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-29",
-  "verifiedAt": "2026-12-29T23:24:00+08:00",
+  "verifiedAt": "2026-12-29T23:28:00+08:00",
   "status": "partially-verified",
   "warning": "knownHints 来自公开攻略与版本更新说明，不是真机实测。pages/edges 只收录 verified=true 的真机观测（证据在本地 cua/evidence/<runId>/，已被 gitignore）；未验证的控件不要当作已验证。",
   "knownHints": {
     "shangshutai": {
       "label": "尚书台",
-      "hints": ["主城界面 → 左下角「好友」→「尚书台」", "输入武将名、战法名或状态名可查定位、发动条件/目标/持续回合/规则说明"],
+      "hints": [
+        "主城界面 → 左下角「好友」→「尚书台」",
+        "输入武将名、战法名或状态名可查定位、发动条件/目标/持续回合/规则说明"
+      ],
       "status": "unverified-hint",
       "sources": [
         "https://www.700g.com/zixun03/245562.html",
@@ -16,7 +19,11 @@
     },
     "general_codex": {
       "label": "武将名鉴",
-      "hints": ["沙盘主界面底部「武将」→ 武将列表页左下角「名鉴」", "名鉴里有总览/战法/属性等分页；可按阵营、品质、统御、兵种适性、获取状态筛选", "点武将卡可看成长、兵种适性、自带/传承战法"],
+      "hints": [
+        "沙盘主界面底部「武将」→ 武将列表页左下角「名鉴」",
+        "名鉴里有总览/战法/属性等分页；可按阵营、品质、统御、兵种适性、获取状态筛选",
+        "点武将卡可看成长、兵种适性、自带/传承战法"
+      ],
       "status": "unverified-hint",
       "sources": [
         "https://www.zhengrui909.cn/ruizx01/5418.html",
@@ -25,7 +32,12 @@
     },
     "alliance_report_search": {
       "label": "联盟战报搜索（同盟/联盟战报）",
-      "hints": ["同盟/联盟战报 → 右上角放大镜 → 输入武将名", "最多可搜索 3 名武将", "筛选：部队兵种（不限/骑兵/盾兵/弓兵/枪兵）、战斗胜负（不限/仅胜利/仅失败/仅战平）、战报范围（不限/仅己方/仅敌方）", "点搜索；结果里点一条战报看详情"],
+      "hints": [
+        "同盟/联盟战报 → 右上角放大镜 → 输入武将名",
+        "最多可搜索 3 名武将",
+        "筛选：部队兵种（不限/骑兵/盾兵/弓兵/枪兵）、战斗胜负（不限/仅胜利/仅失败/仅战平）、战报范围（不限/仅己方/仅敌方）",
+        "点搜索；结果里点一条战报看详情"
+      ],
       "status": "unverified-hint",
       "sources": [
         "https://news.17173.com/content/07312025/095101781.shtml",
@@ -34,7 +46,10 @@
     },
     "battle_detail": {
       "label": "详细战报",
-      "hints": ["从战报列表点卡片可进入详情；详情入口文字可能为「详细战报」/「战报」/「回放」", "要抄原文与数字；不要把不同按钮当同一个"],
+      "hints": [
+        "从战报列表点卡片可进入详情；详情入口文字可能为「详细战报」/「战报」/「回放」",
+        "要抄原文与数字；不要把不同按钮当同一个"
+      ],
       "status": "unverified-hint",
       "sources": []
     }
@@ -44,7 +59,10 @@
       "label": "沙盘主界面（主城）",
       "verified": true,
       "evidenceRun": "20261229-151800Z-admin-probe",
-      "screenshot": { "width": 1722, "height": 1002 },
+      "screenshot": {
+        "width": 1722,
+        "height": 1002
+      },
       "note": "2026-12-29 真机截图：底部有 任务/武将/战法/政厅/更多/招募，左侧竖排 地图/战报/好友/信件。除“好友”外均未点击验证。UIA 仅有标题栏窗口壳；元素为视觉语义标注。"
     },
     "friends": {
@@ -58,6 +76,36 @@
       "verified": true,
       "evidenceRun": "20261229-151800Z-admin-probe",
       "note": "全屏窗口，右上角红色X关闭后直接回到沙盘主城。右侧有“热点/问答”竖排页签（问答选中）。底部输入框占位“点击输入文字”+“发送”。已查：不战蚀谋（战法卡）、先攻（机制）、SP·卢植（武将卡，含基础信息与如何获取页签）。"
+    },
+    "general_list": {
+      "label": "武将列表",
+      "verified": true,
+      "evidenceRun": "20261229-152634Z-general-codex",
+      "screenshot": {
+        "width": 1722,
+        "height": 1002
+      },
+      "note": "主城底部“武将”后进入（页面切换有延迟，约1-2秒；需再截图确认）。顶部标题 武将、战法点 13万；右上“返回”；6列武将卡网格；底部 筛选 / 名鉴 / 形象商店 / 典藏卡包 / 武将 232/273 / 搜索。"
+    },
+    "general_codex": {
+      "label": "武将名鉴（总览）",
+      "verified": true,
+      "evidenceRun": "20261229-152634Z-general-codex",
+      "screenshot": {
+        "width": 1722,
+        "height": 1002
+      },
+      "note": "武将列表底部“名鉴”打开。页签 总览/战法/属性/军师；列 武将/阵营/等级/统御值/归属/骑兵/盾兵/弓兵/枪兵/器械；底部 筛选 / 求贤 / 武将 258/259；筛选面板有 品质、适性A以上、阵营、统御、类型、获得、动态形象，勾选“汉”后列表 40/40；右上“返回”回武将列表。未见文字搜索框。点击武将行进入 general_detail。"
+    },
+    "general_detail": {
+      "label": "武将详情（从名鉴进入）",
+      "verified": true,
+      "evidenceRun": "20261229-152634Z-general-codex",
+      "screenshot": {
+        "width": 1722,
+        "height": 1002
+      },
+      "note": "名鉴中点击武将行打开。右侧竖排 详情/装备/加点/军师/列传；显示等级/体力/兵种适性（骑兵B 盾兵C 弓兵S 枪兵B 器械S 水军C）/六维与成长/自带战法（S 国之桢干 等级1 指挥）/两格未学习；右上角红色X关闭回 general_codex。未见赛季字段。"
     }
   },
   "edges": [
@@ -66,7 +114,12 @@
       "to": "friends",
       "action": "click",
       "targetLabel": "好友",
-      "box": [8, 860, 98, 60],
+      "box": [
+        8,
+        860,
+        98,
+        60
+      ],
       "verified": true,
       "evidenceRun": "20261229-151800Z-admin-probe",
       "note": "点击城市沙盘左下角竖排“好友”一次，打开好友面板。"
@@ -76,7 +129,12 @@
       "to": "shangshutai",
       "action": "click",
       "targetLabel": "发送",
-      "box": [720, 928, 108, 60],
+      "box": [
+        720,
+        928,
+        108,
+        60
+      ],
       "verified": true,
       "evidenceRun": "20261229-151800Z-admin-probe",
       "note": "在“输入文字(60字)”输入查询词“不战蚀谋”后点“发送”，弹出全屏尚书台问答窗口。后续输入“先攻”“SP·卢植”也返回了对应答案。"
@@ -86,10 +144,105 @@
       "to": "city",
       "action": "click",
       "targetLabel": "关闭",
-      "box": [845, 80, 45, 78],
+      "box": [
+        845,
+        80,
+        45,
+        78
+      ],
       "verified": true,
       "evidenceRun": "20261229-151800Z-admin-probe",
       "note": "点尚书台窗口右上角的红色X，直接回到沙盘主城（好友面板也关闭）。"
+    },
+    {
+      "from": "city",
+      "to": "general_list",
+      "action": "click",
+      "targetLabel": "武将",
+      "box": [
+        323,
+        926,
+        102,
+        64
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-152634Z-general-codex",
+      "note": "点主城底部“武将”进入武将列表。点击后约1-2秒才完成切换；clickElement(waitMs=900) 的即 time afterShot 仍像主城，必须重新截图确认。"
+    },
+    {
+      "from": "general_list",
+      "to": "general_codex",
+      "action": "click",
+      "targetLabel": "名鉴",
+      "box": [
+        204,
+        923,
+        122,
+        60
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-152634Z-general-codex",
+      "note": "点武将列表底部“名鉴”，进入名鉴总览。"
+    },
+    {
+      "from": "general_codex",
+      "to": "general_detail",
+      "action": "click",
+      "targetLabel": "SP 卢植",
+      "box": [
+        186,
+        637,
+        93,
+        58
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-152634Z-general-codex",
+      "note": "名鉴里筛选“汉”（40/40）后，点 SP·卢植 行进入武将详情；关闭详情后行右侧出现“详情”按钮。"
+    },
+    {
+      "from": "general_detail",
+      "to": "general_codex",
+      "action": "click",
+      "targetLabel": "关闭",
+      "box": [
+        880,
+        52,
+        46,
+        76
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-152634Z-general-codex",
+      "note": "点武将详情右上角红色X关闭，回到名鉴列表（汉筛选保留）。"
+    },
+    {
+      "from": "general_codex",
+      "to": "general_list",
+      "action": "click",
+      "targetLabel": "返回",
+      "box": [
+        886,
+        30,
+        102,
+        80
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-152634Z-general-codex",
+      "note": "点名鉴右上角“返回”回到武将列表。"
+    },
+    {
+      "from": "general_list",
+      "to": "city",
+      "action": "click",
+      "targetLabel": "返回",
+      "box": [
+        886,
+        30,
+        102,
+        80
+      ],
+      "verified": true,
+      "evidenceRun": "20261229-152634Z-general-codex",
+      "note": "点武将列表右上角“返回”回到沙盘主城。"
     }
   ]
 }
