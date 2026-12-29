@@ -3,7 +3,7 @@
 《三国志·战略版》非官方玩家研究工具：一边是可逐字段标记/评论的 Wiki，一边是社区拆解模型的确定性战斗沙盘。
 
 - 站点：<https://sgs.liulesi.cc/> · 备用短链：<https://sg.liulesi.cc/>（同一站点）
-- 源码只读镜像（Git dumb HTTP）：<https://sgs.liulesi.cc/git/sangoku-sim.git>
+- 源码只读镜像（Git dumb HTTP）：<https://sgs.liulesi.cc/git/sangoku-sim.git>。克隆用 `git -c http.version=HTTP/1.1 clone https://sg.liulesi.cc/git/sangoku-sim.git`（Cloudflare HTTP/2 上 Git 的 dumb clone 会卡，显式 HTTP/1.1 可通；见 `deploy/DEPLOYMENT.md`）。
 - 首轮战报（5 路 × 10 场）：<https://sgs.liulesi.cc/results>
 - 资料质量与缺口：<https://sgs.liulesi.cc/data>
 - 标记总览：<https://sgs.liulesi.cc/review>

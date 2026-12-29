@@ -42,3 +42,15 @@ curl -sS https://sgs.liulesi.cc/api/health
 - 如隧道重启后公网不可达，先看 `~/.cloudflared/tunnel.err.log` 与 `launchctl print gui/$(id -u)/com.liulesi.dsh-tunnel`。
 - 回退：恢复最近的 `config.yml.bak-sgs-*`，`launchctl kickstart -k`；停服务 `launchctl bootout gui/$(id -u)/com.odys.sangoku-sim`。DNS CNAME 可按需保留/删除。
 - 本机/隧道必须在线。若未来要独立托管，可迁 Cloudflare Workers + D1（需要补权限），数据 JSON 与 server 逻辑可移植。
+
+## 源码只读镜像
+
+裸仓库位于 `public/git/sangoku-sim.git`（构建时随 `public/` 复制到 `dist/git/…`，由同一站点服务）。
+
+```bash
+git -c http.version=HTTP/1.1 clone https://sg.liulesi.cc/git/sangoku-sim.git
+```
+
+- 默认 HTTP/2 的 dumb clone 在 Cloudflare 上会卡在高 CPU（Git 2.54 对照；本地 HTTP/1.1 正常）。显式 `http.version=HTTP/1.1` 公网克隆已实测成功。
+- 每次 `git push origin main` 后执行 `git --git-dir=public/git/sangoku-sim.git update-server-info` 并重新 `vite build`，镜像才会包含最新提交。
+- 这是自托管镜像，不是 GitHub 同步；GitHub OAuth 令牌已失效，未创建 GitHub 仓库。若需 GitHub，请新建空库后 `git remote add gh git@github.com:<user>/sangoku-sim.git && git push gh main`。
