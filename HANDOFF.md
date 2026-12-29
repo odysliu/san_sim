@@ -1,0 +1,249 @@
+# 三战演武录 · 项目交接手册
+
+**最后更新**：2026-12-29 23:01 CST（Asia/Shanghai）
+**仓库**：<https://github.com/odysliu/san_sim>
+**线上站点**：<https://sg.liulesi.cc/>（同站别名 <https://sgs.liulesi.cc/>）
+**当前接力对象**：另一台 Windows 11 x64 机器上的 DSH（用官方 Computer Use 调试/采集游戏）
+
+> 新来的 DSH：先读本文件，再读 `AGENTS.md`，然后在 Windows 上先加载内置 `computer-use` 技能和本项目 `san-sim-cua` 技能，按 `cua/tasks/00_probe.md` 做**不点击**的首次探测。先看，不要先动。
+> 本项目是《三国志·战略版》非官方玩家研究工具，不是发行商产品。
+
+---
+
+## 1. 一句话现状
+
+- **第一阶段（已上线、公网验收）**：可逐字段标记/评论的 Wiki + PK 通用战斗模拟器 + 满红大汉弓对五队各 10 场的可复现战报，主站在 <https://sg.liulesi.cc/>。
+- **第二阶段（已入库，未真机跑）**：Windows DSH 的 CUA 游戏工作流（项目技能、helper、任务、未验证菜单提示、缺失目标、证据包协议）。尚未在 Windows 上真机探测——所以当前没有可信的菜单路径/坐标，所有入口位置都等 Windows DSH 回传截图后再填。
+
+---
+
+## 2. 用户的原始目标
+
+> 创作“三国志战略版”模拟器，模拟不同阵容战斗结果；先搜集所有角色的属性/兵种/兵书/技能/阵容、所有战法、所有宝物与特技；默认 PK 赛季，先不考虑剧本特殊加成；完整模拟战斗机制（指挥/被动/阵法/兵种/主动/突击、增伤/减伤/控制/状态、建筑/士气、技能联动）；先做信息收集与整理工具，整理成外部可访问的 Wiki；每一项有标记/评论区，用户会标出错资料。
+
+第一阶段两个目标：
+1. 可供标记/评论的资料库 Wiki。
+2. 满红大汉弓分别对战满红皇马枪 / 法官盾 / 五谋骑 / 麒麟弓 / 香香吴骑，各 10 场模拟结果，外网可访问。
+
+之后追加：
+3. 代码提交到 <https://github.com/odysliu/san_sim>。
+4. 做 Windows 下自动操作《三国志·战略版》官方 PC 端的工具：能读界面元素/多层菜单，能点尚书台、武将名鉴、联盟战报搜索等入口，采集说明/战报/详细战报；先做基础，真机再迭代。
+
+---
+
+## 3. 已确认的决策（不要重新问）
+
+| 日期 | 问题 | 用户拍板 |
+|---|---|---|
+| 12-29 | 资料口径 | 2026-12 社区快照为底，官方核对；逐条标来源/置信度 |
+| 12-29 | 六套阵容口径 | 我选一套主流顶配并公开锁定，用户可在 Wiki 评论纠错 |
+| 12-29 | 标准战场 | 标准满配：满城建、无九八、士气 100（Lv50、5红、10000兵、满战法/兵书、兵营10；双方统一） |
+| 12-29 | 站点方案 | `sgs.liulesi.cc` 接本机 Node+SQLite，经现有 Cloudflare 隧道 |
+| 12-29 | 评论权限 | 公开读、匿名昵称写（昵称 + 限流 + 浏览器内删除凭据） |
+| 12-29 | 目标客户端 | 官方 PC 桌面客户端 **S3Client.exe**，不是安卓模拟器 |
+| 12-29 | 界面元素路线 | 视觉语义树为主，同时保留一次 UIA 探测（不依赖 UIA） |
+| 12-29 | 桌面工具技术栈 | 先问了 DSH 官方 CUA → 用户最终选 **只做 Windows DSH 的 CUA 工作流**，**不交独立 exe**、不做 Python/C# 桌面程序 |
+| 12-29 | 操作边界 | 只读 + 可逆玩法操作；**可逆玩法要逐类白名单**（当前白名单为空） |
+| 12-29 | 数据回流 | 本地证据包，审后再入库；不自动上传 |
+| 12-29 | 真机联调 | 用户另开 Windows 环境，在 Windows 起另一个 DSH 拉 GitHub 代码来调试修改 |
+
+用户明确不喜欢「没先问就选方案」：选型/关键动作先给选项；本次已经拍板的别反悔，未拍板（如把哪些可逆动作加入白名单）继续问。
+
+---
+
+## 4. 第一阶段：已完成的东西
+
+### 4.1 线上入口
+
+- 首页 <https://sg.liulesi.cc/> / <https://sgs.liulesi.cc/>
+- 首轮战报 <https://sg.liulesi.cc/results>（5 路 × 10 场）
+- 标记总览 <https://sg.liulesi.cc/review>
+- 数据质量 <https://sg.liulesi.cc/data>
+- 模拟器 <https://sg.liulesi.cc/simulator>
+
+> 刚刚新建 `sgs.liulesi.cc` 时这台 Mac 的 DNS 负缓存要等；`sg.liulesi.cc` 是当场验证过的备用短链。公网 1.1.1.1 / 8.8.8.8 能解析两者。
+
+### 4.2 资料量与覆盖
+
+| 类别 | 主快照 | 补充 | 合计 | 可推演/引擎已解析 |
+|---|---:|---:|---:|---:|
+| 武将 | 257 | 23 | 280 | 193 |
+| 战法 | 417 | 50 | 467 | 335 |
+| 装备特技 | 111 | 2 | 113 | 69 |
+| 军师技 | 63 | — | 63 | 不计入本轮模拟 |
+| 推荐阵容 | 1336 | — | 1336 | 131/136 套模板可跑 |
+| 兵书 | 73（sg-web 快照） | — | 73 | 见引擎 |
+| 缘分 | 20（sg-web 快照） | — | 20 | 见引擎 |
+
+- **主快照**：三略库 SLGSIM 陆服简体（sanzhan.slgsim.com，标注 2026-12-02，2026-12-29 采）。每一条保留 `sourceUrl`。
+- **模拟快照**：bestcy/sg-web 2026-12-15（136 模板、73 兵书、20 缘分、73 装备原语等）；引擎 `third_party/sgs-pei-jiang-engine.js`（easychiu/sgs-pei-jiang，10509 行社区拆解）。
+- 合并规则/别名/已知异常/许可风险：见 [docs/SOURCES.md](docs/SOURCES.md)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)、[docs/METHODOLOGY.md](docs/METHODOLOGY.md)。
+
+### 4.3 首轮固定基线
+
+- Lv50、5 红（50级点 + 5红 = 100 自由属性点/将）、每将 10000 兵、满战法、满兵书、兵营 Lv10、城建满（武智统速 +20）、同阵营 3 人 +10%（混编不触发）、士气 100、**无九八、无剧本、无军师技、无装备特技**。
+- 种子 `20261229..20261238`，五路共用；每场可从 `/battle/<battleId>` 看逐回合文字与统计。
+- 无装备特技是统一公平口径，**不等于游戏内真正的“顶配”**；已在页面/`docs/RESULTS.md` 写明。
+- 阵营按三略库 12-02 校正：大汉弓全汉 +10%；皇马枪是混编（SP皇甫嵩汉、SP马超/许攸群）**不触发** +10%。结果 `factionPatches` 有明细。
+- 三处配速代理：大汉弓 SP卢植 +10速（90统）、五谋骑 SP荀彧 +30速（70智）、香香吴骑 孙尚香 +5速（95武）。凌统自带先攻：前3回合凌统先动，第4回合起孙尚香先（种子 20261229 验证）。
+- 判定：8回合未分胜负按剩余兵力判胜（≠歼灭）。页面同时列歼灭次数。社区模型不是官方服务器。
+
+### 4.4 首轮结论
+
+| 对阵 | 大汉弓 : 对手 | 平均余兵 汉/对 | 战损交换 |
+|---|---:|---:|---:|
+| 皇马枪 | 2 : 8 | 24,511 / 26,321 | 0.67 |
+| 法官盾 | 0 : 10 | 18,560 / 27,584 | 0.21 |
+| 五谋骑 | 3 : 7 | 14,788 / 20,027 | 0.66 |
+| 麒麟弓 | 1 : 9 | 13,426 / 24,966 | 0.30 |
+| 香香吴骑 | 5 : 5 | 15,713 / 14,724 | 1.07 |
+| **合计** | **11 : 39** | — | — |
+
+歼灭次数 0 : 2（五谋骑、香香吴骑各被歼灭 1 场）；其余 48 场打满 8 回合后判胜。完整阵容/逐场表见 [docs/RESULTS.md](docs/RESULTS.md)。
+
+### 4.5 站点/工程
+
+- 前端：React 19 + Vite 8（`src/`）。后端：Node HTTP + `node:sqlite`（`server/index.mjs`）；模拟核心 `server/sim-core.mjs`。
+- 评论 API：`/api/comments`（GET/POST）、`/api/comments/summary`、`/api/comments/all`、`/api/comments/export.csv`、`DELETE /api/comments/:id`（需 X-Delete-Token）。
+- 模拟 API：`POST /api/simulate`（6 套锁定 + 131 套可推演模板、红度0-5、兵营0/5/10、场数1-50、种子；默认不含装备）。
+- SQLite：`data/comments.sqlite3`（被 ignore；当前 0 条评论）。评论 API 有 IP 摘要限流、纯文本转义、删除 token。
+- 本机常驻：LaunchAgent `com.odys.sangoku-sim`（plist 在 `deploy/`，**不是**放在 `~/Library/LaunchAgents`，该目录 root 不可写；重启后运行 `deploy/ensure-server.sh`）；Cloudflare 隧道 `dsh` 的 ingress 有 sgs/sg → 127.0.0.1:8794。
+- 只读 Git 镜像（附带，不是 GitHub）：`https://sg.liulesi.cc/git/sangoku-sim.git`；dumb HTTP 通过 Cloudflare HTTP/2 会卡，需 `git -c http.version=HTTP/1.1 clone ...`。
+- GitHub 初始仓库带 **LGPL-2.1 LICENSE** 与一行 README；已把两段历史 merge（commit `de4d3b8`），随后所有提交在此之上。第三方数据/引擎的许可见 `THIRD_PARTY_NOTICES.md`，不等同于 LGPL。
+
+### 4.6 验证与构建
+
+```bash
+npm install
+npm run build        # simulate -> build-data -> build-cua-targets -> vite build
+npm test             # 19 tests（数据 / 模拟 / 评论 API / CUA helper）
+npx tsc --noEmit
+npm start            # 127.0.0.1:8794（需先 build；线上服务已由 LaunchAgent 常驻）
+```
+
+最近一次确认：19/19 tests 通过；`/api/health` `{"ok":true,...}`；`public/data/wiki.json` 与公网内容 sha 一致（2026-12-29 22:30 左右）；本站 Git 镜像与 GitHub 均到 `99ce6ca`（提交本交接文件后会有新 commit，请 `git log -1`）。
+
+---
+
+## 5. 第二阶段：Windows DSH CUA 工作流
+
+### 5.1 路线与边界
+
+- **只做** Windows DSH 的 CUA 工作流；没有独立 Windows GUI/exe。运行时由 Windows DSH 提供 `cua_run_code` 全局 `cua`（或 PTC 模式里的同一个 cua 对象）。
+- 官方 DSH 0.3.0-rc.4 文档：Computer Use 支持 macOS 14+ 与 **Windows 11 x64**，**不支持 WSL**；Windows provider 用 .NET helper + Windows UI Automation；建议 **PTC 模式**；`getApp` 会弹应用授权，拒绝就停；UAC/提权/管理员权限会拦，不能绕；Windows 下没有 `systemInput` 能力。
+- 公开实测（[Xushengqwer/AutoFetch](https://github.com/Xushengqwer/AutoFetch) 的 `docs/TECHNICAL_DEEP_DIVE.md`，2026-10）：S3Client.exe 是 EJOY2DX，窗口类 `EJOY2DX`，仅一个顶层窗口、内部 Win32 子控件为 0、未链接 UIAutomationCore/oleacc → UIA 读不到内部元素。**真机必须用 `probeGame` 复核，不能当既成事实。**
+- 因此：先试 `getAccessibilityTree` 并留证（大概率是窗口壳）；转**视觉语义树**：模型看截图，给每个可见入口写 `label/kind/box[0..999]/confidence/可选parent/clickable` 存入 `observations.jsonl`。不是系统原生无障碍节点，不许这么宣称。
+- **窗口可伸缩、非全屏**：每次截图后点；坐标用 0–999 千分位 + `relative:true`；窗口改变大小就重新截图，旧 box 全部作废。
+- 目前**没有独立 OCR 管道**：语义树是模型视觉读取截图的产物；真要自动批量文字提取，等真机确认后再加 Windows OCR。
+- 数据：`cua/targets.json` 由质量报告生成：87 个武将、132 条战法、44 条特技等未进入模型目标；另有缺头像 23、队伍未注明字段 1004、`SP·卢植` 赛季 S1 可疑。
+- 文档：总说明 [docs/WINDOWS_CUA.md](docs/WINDOWS_CUA.md)；项目 skill `.agents/skills/san-sim-cua/SKILL.md`；参考 `.agents/skills/san-sim-cua/references/{semantic-tree,extraction,evidence}.md`。
+- 本地证据：`cua/evidence/<runId>/`（manifest、probe、screenshots、a11y、observations.jsonl、navigation.edges.jsonl、extracts、report.md）。**该目录被 .gitignore 忽略，不自动上传，不提交截图原包**。要回传用 zip 给用户。
+
+### 5.2 必须修守的安全边界
+
+读 `cua/action-policy.json`（硬规则）：
+- 可无需再确认：只读导航（打开菜单/页签、展开折叠、滚动、筛选、在已确认的搜索框输入关键词、打开详情、回退），截图/探测。
+- **reversibleWhitelist 当前为空**。用户选了“只读 + 可逆玩法操作”，但没逐类点名；要执行扫荡/打野等必须先向用户说明并取得同意后加入白名单，一次只做白名单项。
+- 永远禁止：充值/购买/兑换/花元宝；抽卡/招募；聊天、邮件、好友申请；同盟管理；发兵、出征、驻守、扫荡、打野、征兵、城建升级、委任、战斗结算；删除；输入账号/密码/验证码。
+- 误点风险：宁可停下问用户，不要为了导航去点语义不明的按钮。每次点击前必须当前截图 + 高置信标注；点后看新截图再决定。
+
+### 5.3 Windows 上的启动（给接力 DSH）
+
+1. Windows 11 x64（不是 WSL）有 DSH，游戏 `S3Client.exe` 已登录并打开、窗口可伸缩、未全屏。
+2. 在 Windows DSH 会话里把 cwd 放在克隆的仓库根：
+   ```powershell
+   git clone https://github.com/odysliu/san_sim.git
+   cd san_sim
+   git log -1 --oneline
+   ```
+3. 确认 DSH 的自动电脑操作开启。新开会话让 skill 目录刷新（应看到 `san-sim-cua`）。
+4. 先 `skill("computer-use")`，再 `skill("san-sim-cua")`，读 `cua/tasks/00_probe.md`；按它和 `SKILL.md` 做。
+5. 可直接发这段给 Windows DSH：
+
+   > 请先加载 `computer-use` 和 `san-sim-cua` 技能，按 `cua/tasks/00_probe.md` 做首次只读探测。游戏已经打开，窗口可拉伸。不要点击任何东西；先截图、探测一次 UIA、建立 `cua/evidence` 的 run，把 run 目录和看到的界面元素告诉我。需要应用授权就先问我。
+
+6. 首次 run 只做 `probeGame(cua, run)` → 看一眼截图 → `recordObservation`（可以 elements 为空）→ 不点击。把 `run.dir`、`probe.json` 摘要（窗口 bounds、截图 width/height、UIA textLength）、candidate 列表和观察给用户。
+7. **用户授权 `cua.getApp` 后**再进入菜单：先 10_shangshutai → 20_general_codex → 30_alliance_report_search → 40_battle_detail。顺序可按用户指定调整。
+8. 每次点击后记录 verified 边；只有经过人工复核的真机验证结果才整理进 `cua/game-map.json` 的 `pages`/`edges`。`knownHints` 是公开攻略的未验证提示，**不能写进已确认图**。
+
+### 5.4 交接时要向用户汇报
+
+- 这次 run 目录、runCounts；当前 app/window/尺寸/候选列表；UIA 是否为空；观察到的画面元素（label/kind/box/置信度）；验证过的边；提取原文/字段；unresolved；下一步。
+- 若失败：卡在哪一步，是窗口找不到、授权被拒、UIA 不可用、截图失败、UAC/提权还是别的。不要静默换路。
+- 代码/文档改动用 `git add ... && git commit -m ... && git push github main`；如需更新站内镜像再 `git push origin main`（origin 是本机裸仓库）。证据包不要 add 到 git；不要提交 `data/comments.sqlite3`。
+
+---
+
+## 6. 现在尚缺 / 未完成
+
+1. **真机首次探测未做**：没有当前游戏的真实截图，没有真实 UIA 结果，没有真实窗口尺寸/DPI。所有菜单路径只是提示。
+2. **菜单入口待确认**：公开攻略称尚书台在「主城 → 左下角好友 → 尚书台」；武将名鉴在「主城底部 武将 → 左下角名鉴」；联盟战报搜索在「同盟/联盟战报 → 右上角放大镜 → 武将在最多3名 + 兵种/胜负/范围筛选」。当前 UI 可能已改，必须以截图为准。
+3. **字段提取未核对**：五类模板（general/tactic/battle_report/note）尚未和真实界面逐项对照；真机后按 [extraction.md](.agents/skills/san-sim-cua/references/extraction.md) 改。
+4. **没有独立 OCR**：视觉语义树靠模型看截图，尚未接 Windows OCR。高批量识别要后续加。
+5. **可逆玩法白名单为空**：用户原则同意“只读 + 可逆玩法”，但具体动作还没点名；不要自行填。
+6. **多窗口/多账号**：没有真机数据，`pickGameWindow` 默认取面积最大窗口；若多个窗口需用户确认选哪个。
+7. 第一阶段已知残余：87 将/132 法/44 技未入模型；主/模拟快照不同日（12-02 vs 12-15）；部分兵书/缘分只有社区旧数据；没有装备特技/剧本/军师技；`SP·卢植` 赛季字段 S1 可疑；1004 队有未注明加点/兵书。
+8. **本机 Mac 服务**：重启后若线上挂，运行 `deploy/ensure-server.sh`；DNS 负缓存可先用 `sg.liulesi.cc`；Cloudflare 隧道配置在 `~/.cloudflared/config.yml`（不在 repo 里）。
+9. GitHub token 旧 HTTPS token 失效；已用 SSH 别名 `github-odysliu` 推送成功。若再遇到 push 权限问题，别去找新 token；问用户。
+
+---
+
+## 7. 文件地图（接力先看）
+
+| 路径 | 看点什么 |
+|---|---|
+| `AGENTS.md` | 项目内 agent 的简短硬规则 |
+| `HANDOFF.md` | 本文件：总状态/下一步 |
+| `docs/WINDOWS_CUA.md` | Windows CUA 的方案、限制、启动 |
+| `.agents/skills/san-sim-cua/SKILL.md` | 真正加载的工作流规则 |
+| `.agents/skills/san-sim-cua/references/` | semantic-tree / extraction / evidence |
+| `cua/tasks/00_probe.md` | 首个只读探测 prompt 流程 |
+| `cua/tasks/{10,20,30,40}_*.md` | 尚书台 / 名鉴 / 联盟搜索 / 详细战报 |
+| `cua/san_sim_cua.mjs` | helper（run、probe、截图、相对点击、observation、edge、extract、report） |
+| `cua/action-policy.json` | 只读与可逆玩法硬边界 |
+| `cua/game-map.json` | 未验证 hints + 待填 pages/edges |
+| `cua/targets.json` | 缺失目标清单（87/132/44） |
+| `cua/evidence/.gitkeep` | 证据根目录；其内容 ignore |
+| `docs/RESULTS.md` | 首轮 5×10 表、六套锁定阵容、battleId |
+| `docs/METHODOLOGY.md` | 数值口径、配速代理、阵营校正、引擎边界 |
+| `docs/SOURCES.md` | 来源、别名、已知异常 |
+| `README.md` | 项目总览、运行、路由、第一阶段交付 |
+| `src/`、`server/`、`scripts/`、`tests/` | 网站、API、管线、回归测试 |
+| `public/data/wiki.json`、`public/data/battle-logs/` | 生成的资料与 50 场完整战报 |
+| `data/raw/slgsim-2026-12-02/` | 三略库采集快照 |
+| `data/sources/sg-web-2026-12-15/` | 模拟快照（catalog + engine JSON） |
+| `data/curated/locked-lineups.json` | 锁定六套阵容、来源、baseline、notes |
+
+---
+
+## 8. 提醒 / 不能踩的坑
+
+- 不要把公开攻略的 `knownHints` 当已验证事实；不要凭印象写 `pages/edges`。
+- 不要用固定像素坐标，不要假设窗口尺寸；每个点击前 retake screenshot，再用 `relative:true`。
+- 不要为了“效率”自动连点、批量滚动、跳过 after 截图；`WINDOW_CHANGED`/`STALE_SNAPSHOT`/`SCREENSHOT_REQUIRED` 先重看。`USER_ACTIVE` 就暂停。
+- 不要用内存读取、注入、Hook、抓包、游戏数据文件/缓存分析（AutoFetch 已证伪本地缓存；读内存/抓包是封号红线而且我们不做）。
+- 不要用 `shell` 直接合成鼠标/键盘（Win32 代替 cua）——用户选了 DSH CUA；也不要绕过应用授权。
+- 不要把 `data/comments.sqlite3`、`cua/evidence/*`、`*.log`、`node_modules` 提交。
+- 不要以“已完全模拟官方服务器”宣传；数字是社区模型推演，不等于官方。
+- 开工前先 `git status`；现有改动若不是你做的先停。保留用户的选择和历史；有选型问题先给选项问用户。
+
+---
+
+## 9. 下一步（按优先级）
+
+1. **Windows DSH**：`git clone` → 新会话 → 读 `computer-use` + `san-sim-cua` → 跑 `00_probe`（只读）→ 回传 `cua/evidence/<runId>/` 摘要（截图、窗口信息、UIA textLength、候选）。
+2. 根据首次截图：确认/修正 `game-map` 的可见入口与窗口选择；把当前页面元素填进 observations。
+3. 逐步跑 `10_shangshutai`、`20_general_codex`、`30_alliance_report_search`、`40_battle_detail`；每步只读、保存原文、记录 verified 边。
+4. 用真机返回的原文/差异去对照 `cua/targets.json` 和 wiki 的缺失字段；人工审核后再入库（不是自动导入）。
+5. 真实入口稳定后，再考虑自动批量/OCR/可逆玩法白名单扩展；白名单需用户逐类确认。
+6. 维护者合并前跑 `npm test`、`npm run build`；不要破坏首轮战报的可复现性（种子/锁定阵容/引擎快照 hash 保持原样）。
+
+---
+
+## 10. 当前环境与链接
+
+- 工作目录：`/Users/odys/4-farm/sangoku-sim`（macOS 本机；Windows 端是另一个 clone，不要用此绝对路径作为 Windows 路径）
+- GitHub: <https://github.com/odysliu/san_sim>（`github` remote；本机用 SSH host alias `github-odysliu`）
+- 站点：<https://sg.liulesi.cc/> · <https://sgs.liulesi.cc/>；战报 `/results`；评论 `/review`；数据 `/data`；模拟器 `/simulator`；来源 `/sources`；机制 `/mechanics`
+- 健康检查：`https://sg.liulesi.cc/api/health`（2026-12-29 23:01 CST 查：ok）
+- 代码测试：`npm test` 19/19（2026-12-29 23:0x 的 HEAD `99ce6ca`）；此交接文件提交后的 head 以 `git log -1` 为准。

@@ -12,6 +12,8 @@
 
 > 非官方、非商业研究工具；不是游戏服务器，不保证与游戏内战报逐字一致。资料与模型来自公开社区，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
+> **接手先读**：[HANDOFF.md](HANDOFF.md)（背景、目标、已拍板决策、现状、Windows DSH 下一步）。
+
 ## 第一阶段交付
 
 | 目标 | 落地 |
