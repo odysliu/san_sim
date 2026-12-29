@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from '../router';
 import { useWikiData } from '../store';
-import { Badge, Breadcrumb, Empty, PageHead, SimChip } from '../components/ui';
+import { Badge, Breadcrumb, Empty, PageHead, SimChip, ConfidenceChip } from '../components/ui';
 import { FieldNote, DiscussionButton } from '../comments';
 import { fmtInt } from '../lib';
 
@@ -53,6 +53,7 @@ export function TacticDetail({ id }: { id: string }) {
           <FieldNote entityType="tactic" entityId={t.id} field="grade" label="战法品质" snapshot={t.grade} title={t.name}><Badge tone="gold">{t.grade || '—'} 级</Badge></FieldNote>
           <FieldNote entityType="tactic" entityId={t.id} field="rate" label="发动率" snapshot={t.rate} title={t.name}><span className="tagline">发动率 {t.rate || '—'}</span></FieldNote>
           <SimChip sim={t.sim} />
+          <ConfidenceChip confidence={t.confidence} />
         </div>
         <p className="entity-status-line"><a href={t.sourceUrl} target="_blank" rel="noreferrer" className="inline-link">看原始资料页 ↗</a> · 快照 {t.snapshotDate}</p>
         {t.flags?.length > 0 && <div className="flag-row">{t.flags.map((f:string)=><Badge key={f} tone="gold">{f}</Badge>)}</div>}

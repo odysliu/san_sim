@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from '../router';
 import { useWikiData } from '../store';
-import { Badge, Breadcrumb, Empty, PageHead } from '../components/ui';
+import { Badge, Breadcrumb, Empty, PageHead, ConfidenceChip } from '../components/ui';
 import { DiscussionButton, FieldNote } from '../comments';
 
 function TierBadge({ tier }: { tier?: string }) {
@@ -72,7 +72,7 @@ export function TeamDetail({ id }: { id: string }) {
     <section className="entity-hero compact-hero">
       <div className="entity-copy">
         <div className="eyebrow">推荐阵容 · {t.season} · {t.faction} · {t.troop}兵</div>
-        <h1>{t.name} <TierBadge tier={t.tier} /> <span className="score-inline">{t.score ?? '—'} 分</span></h1>
+        <h1>{t.name} <TierBadge tier={t.tier} /> <span className="score-inline">{t.score ?? '—'} 分</span> <ConfidenceChip confidence={t.confidence} /></h1>
         <p className="team-detail-summary">{t.summary}</p>
         <p className="entity-status-line"><a href={t.sourceUrl} target="_blank" rel="noreferrer" className="inline-link">看三略库原页 ↗</a> · {t.season} · 快照 {t.snapshotDate}</p>
         {t.flags?.length > 0 && <div className="flag-row">{t.flags.map((f:string)=><Badge key={f} tone="gold">{f}</Badge>)}</div>}

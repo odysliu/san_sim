@@ -44,6 +44,11 @@ export function DataQualityPage() {
       </div>
     </section>
     <section className="detail-section">
+      <h2>资料置信度分级</h2>
+      <div className="rule-grid">{(q.confidenceRubric || []).map((c: any) => <div key={c.level}><h3><Badge tone={c.level === 'low' ? 'gold' : 'gray'}>{c.label}</Badge></h3><p>{c.meaning}</p></div>)}</div>
+      <p className="muted small">数字、效果文本、加点与来源均来自公开页面；置信度是来源级标记，不是统计置信区间。凡带「缺漏/待核」提示的字段，请先点开原文或评论核对。</p>
+    </section>
+    <section className="detail-section">
       <h2>已知问题与覆盖边界 <small>{issues.length} 条</small></h2>
       <div className="issue-list">{issues.map((it:any,i:number)=><div className={`issue issue-${it.level}`} key={i}><span className="issue-level">{it.level === 'warn' ? '待注意' : '说明'}</span><div><strong>{it.title}</strong><p>{it.detail}</p></div></div>)}</div>
     </section>

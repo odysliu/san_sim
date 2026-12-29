@@ -9,6 +9,10 @@ export function SimChip({ sim }: { sim: any }) {
   if (!sim) return <Badge tone="gray">无模拟数据</Badge>;
   return sim.supported ? <Badge tone="green">可推演</Badge> : <Badge tone="gray">仅查阅</Badge>;
 }
+export function ConfidenceChip({ confidence }: { confidence: any }) {
+  if (!confidence) return null;
+  return <Badge tone={confidence.level === 'low' ? 'gold' : 'gray'} title={confidence.reason}>{confidence.label}</Badge>;
+}
 export function Avatar({ name, src, size = 52 }: { name: string; src?: string | null; size?: number }) {
   const [broken, setBroken] = useState(false);
   const style = { width: size, height: size } as React.CSSProperties;

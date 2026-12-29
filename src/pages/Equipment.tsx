@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from '../router';
 import { useWikiData } from '../store';
-import { Badge, Breadcrumb, Empty, PageHead, SimChip } from '../components/ui';
+import { Badge, Breadcrumb, Empty, PageHead, SimChip, ConfidenceChip } from '../components/ui';
 import { DiscussionButton, FieldNote } from '../comments';
 
 export function EquipmentPage() {
@@ -50,6 +50,7 @@ export function EquipmentDetail({ id }: { id: string }) {
           <FieldNote entityType="equipment" entityId={e.id} field="slot" label="适配装备" snapshot={e.slot} title={e.name}><span className="tagline">{e.slot || '未注明'}</span></FieldNote>
           <FieldNote entityType="equipment" entityId={e.id} field="exclusive" label="专属武将" snapshot={e.exclusive} title={e.name}><span className="tagline">{e.exclusive || '未注明'}</span></FieldNote>
           <SimChip sim={e.sim} />
+          <ConfidenceChip confidence={e.confidence} />
         </div>
         <p className="entity-status-line"><a href={e.sourceUrl} target="_blank" rel="noreferrer" className="inline-link">看原始资料页 ↗</a> · 快照 {e.snapshotDate}</p>
         {e.flags?.length > 0 && <div className="flag-row">{e.flags.map((f:string)=><Badge key={f} tone="gold">{f}</Badge>)}</div>}
@@ -100,7 +101,7 @@ export function AdvisorDetail({ id }: { id: string }) {
     <Breadcrumb items={[{label:'首页',to:'/'},{label:'军师技',to:'/advisors'},{label:a.name}]} />
     <section className="entity-hero compact-hero"><div className="entity-copy">
       <div className="eyebrow">军师技 · {a.element || '元素未注明'}</div><h1>{a.name}</h1>
-      <div className="entity-meta"><Badge tone="jade">{a.headline || '军师技'}</Badge><span className="tagline">计略点 {a.cost || '—'}</span><span className="tagline">策力 {a.stamina || '—'}</span></div>
+      <div className="entity-meta"><Badge tone="jade">{a.headline || '军师技'}</Badge><span className="tagline">计略点 {a.cost || '—'}</span><span className="tagline">策力 {a.stamina || '—'}</span><ConfidenceChip confidence={a.confidence} /></div>
       <p className="entity-status-line">{a.hero && heroGeneral ? <>对应武将：<Link to={`/generals/${encodeURIComponent(heroGeneral.id)}`} className="inline-link">{a.hero}</Link></> : <>对应武将：{a.hero || '未注明'}</>} · <a href={a.sourceUrl} target="_blank" rel="noreferrer" className="inline-link">看原始资料页 ↗</a></p>
     </div><div className="hero-discuss"><DiscussionButton entityType="advisor" entityId={a.id} entityTitle={a.name} /></div></section>
     <section className="detail-section"><div className="detail-section-head"><span>01</span><h2>完整效果</h2><small>满熟练度文本 · 大世界/行军层，不计入本轮战斗</small></div>

@@ -227,7 +227,7 @@ const teams = slg.teams.map((t) => {
   return {
     id: t.id, name: t.name, tier: t.tier, score: t.score, summary: t.summary,
     season: t.season || '', faction: t.faction || '', troop: t.troop || '',
-    members, sourceUrl: t.sourceUrl, snapshotDate: t.snapshotDate,
+    members, sourceUrl: t.sourceUrl, snapshotDate: t.snapshotDate, origin: 'slgsim',
     flags: (members.length !== 3 ? ['非三将'] : []).concat(
       members.some((m) => !m.points) ? ['加点未注明'] : [],
       members.some((m) => m.bingshu.length < 3) ? ['兵书未注明'] : []
@@ -448,6 +448,20 @@ const dataQuality = {
   },
 };
 function pct(a, b) { return b ? Math.round(a * 1000 / b) / 10 : 0; }
+
+// Human-readable confidence labels are deliberately coarse; provenance remains
+// the first-class evidence. A field with a flag should be treated as 待核.
+for (const kind of ['generals', 'tactics', 'equipment', 'advisors', 'teams']) {
+  for (const x of { generals, tactics, equipment, advisors, teams }[kind]) {
+    x.confidence = x.origin === 'sg-web-supplement'
+      ? { level: 'low', label: '补充占位', reason: '来自 sg-web 2026-12-15 快照补充；可能是旧值/占位（尤其属性为0的武将），需以原文核对。' }
+      : { level: 'medium', label: '公开整理', reason: '来自三略库 2026-12-02 公开简体页面；未与官方客户端逐项复核。具体来源见 sourceUrl 与字段标记。' };
+  }
+}
+dataQuality.confidenceRubric = [
+  { level: 'medium', label: '公开整理', meaning: '来自三略库主快照，有原页链接、可追溯；不代表官方服务器校验证实。' },
+  { level: 'low', label: '补充占位', meaning: '来自旧模拟快照的补漏条目，可能为旧值、缺失或0值占位，优先点开原页/评论区复核。' },
+];
 
 const primitiveCounts = {};
 for (const t of engineTacticsParsed) for (const e of (t.effects || [])) {

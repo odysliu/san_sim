@@ -27,6 +27,7 @@ test('实体 ID 唯一且核心字段存在', () => {
   }
   for (const g of wiki.generals) {
     assert.ok(g.sourceUrl && g.origin, `缺少来源：${g.name}`);
+    assert.ok(g.confidence && ['medium','low'].includes(g.confidence.level), `缺少置信度：${g.name}`);
     assert.equal(Object.keys(g.stats || {}).length, 6, `${g.name} 六维不齐`);
     assert.ok(g.affinity && g.faction, `${g.name} 缺阵营/适性`);
   }

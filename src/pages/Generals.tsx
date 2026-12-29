@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useRouter } from '../router';
 import { useWikiData } from '../store';
-import { Avatar, Badge, Breadcrumb, Empty, FactionTag, PageHead, SimChip } from '../components/ui';
+import { Avatar, Badge, Breadcrumb, Empty, FactionTag, PageHead, SimChip, ConfidenceChip } from '../components/ui';
 import { DiscussionButton as Discussion, FieldNote } from '../comments';
 import { fmtNum, fmtInt, shortDate } from '../lib';
 
@@ -65,6 +65,7 @@ export function GeneralDetail({ id }: { id: string }) {
           <FieldNote entityType="general" entityId={g.id} field="cost" label="统御" snapshot={`统御 ${g.cost}`} title={g.name}><span className="tagline">统御 {g.cost}</span></FieldNote>
           <FieldNote entityType="general" entityId={g.id} field="season" label="赛季" snapshot={String(g.season)} title={g.name}><span className="tagline">赛季 {g.season}</span></FieldNote>
           <SimChip sim={g.sim} />
+          <ConfidenceChip confidence={g.confidence} />
         </div>
         <p className="entity-status-line">{g.sim?.supported ? <>可进入当前社区战斗模型（引擎键 {g.sim.engineName}）。</> : <>当前仅可在 Wiki 查阅，引擎未收录或未支持。</>} <a href={g.sourceUrl} target="_blank" rel="noreferrer" className="inline-link">看原始资料页 ↗</a></p>
         {g.flags?.length > 0 && <div className="flag-row">{g.flags.map((f: string) => <Badge key={f} tone="gold">{f}</Badge>)}</div>}
