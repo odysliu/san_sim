@@ -167,7 +167,7 @@ function serveStatic(req, res, url) {
   if (!f) { res.writeHead(400); return res.end('bad path'); }
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
   if (!fs.existsSync(f) || !fs.statSync(f).isFile()) {
-    if (req.method === 'GET' && !path.extname(url.pathname) && !url.pathname.startsWith('/data/')) f = path.join(DIST, 'index.html');
+    if (req.method === 'GET' && !path.extname(url.pathname) && !url.pathname.startsWith('/data/') && !url.pathname.startsWith('/git/')) f = path.join(DIST, 'index.html');
     else { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('404'); }
   }
   const stat = fs.statSync(f); const ext = path.extname(f).toLowerCase(); const base = path.basename(f);
