@@ -246,6 +246,67 @@ export async function captureScreen(run, win, label = 'screen') {
   return { image, screenshot };
 }
 
+/**
+ * Capture a long battle-log pane in ONE pass.
+ *
+ * The 详细战报 log scrolls continuously across round tabs and ends with a
+ * fixed bottom screen (two identical captures in a row).  This helper saves
+ * overlapping frames until two consecutive images are identical and writes
+ * an ordered capture manifest, so OCR can stitch without per-round clicks or
+ * hand-maintained filenames.
+ *
+ * The caller must open 详细战报, choose 详细/简略, and position the log at the
+ * first line to capture.  Use `beforeClicks` for read-only navigation (for
+ * example the 准备/回合一 tab); each click is [xPixels, yPixels] or
+ * {point:[x,y], waitMs}.  Coordinates are pixels in the current screenshot.
+ */
+export async function captureLogSequence(run, win, {
+  label = 'battle-log',
+  beforeClicks = [],
+  scrollCalls = 3,
+  scrollPoint = [900, 820],
+  waitBetweenScrollsMs = 100,
+  settleMs = 300,
+  maxFrames = 160,
+  stableFramesToStop = 1,
+  scrollDeltaLines = -10,
+} = {}) {
+  let width = 0, height = 0;
+  for (const c of beforeClicks) {
+    const point = Array.isArray(c) ? c : c.point;
+    if (!Array.isArray(point) || point.length !== 2) throw new Error('beforeClicks entries need [x,y] pixels');
+    await win.click([Math.round(point[0]), Math.round(point[1])], { useSystemInput: true });
+    await sleep(c.waitMs ?? 900);
+  }
+  const frames = [];
+  let prevSha = '';
+  let same = 0;
+  let stopReason = 'max-frames';
+  for (let i = 0; i < maxFrames; i++) {
+    const shot = await captureScreen(run, win, `${label}-${String(i).padStart(3, '0')}`);
+    const { file, width: w, height: h, sha256 } = shot.screenshot;
+    width = w; height = h;
+    frames.push({ index: i, file, sha256, at: nowIso() });
+    same = sha256 === prevSha ? same + 1 : 0;
+    prevSha = sha256;
+    if (same >= stableFramesToStop) { stopReason = 'stable-screen'; break; }
+    for (let k = 0; k < scrollCalls; k++) {
+      await win.scroll({ x: scrollPoint[0], y: scrollPoint[1], deltaLinesX: 0, deltaLinesY: scrollDeltaLines });
+      await sleep(waitBetweenScrollsMs);
+    }
+    await sleep(settleMs);
+  }
+  const manifest = {
+    schemaVersion: SCHEMA_VERSION, label, capturedAt: nowIso(), window: { width, height },
+    options: { scrollCalls, scrollPoint, scrollDeltaLines, waitBetweenScrollsMs, settleMs, maxFrames, stableFramesToStop },
+    frames, uniqueFrames: new Set(frames.map((f) => f.sha256)).size, stopReason,
+  };
+  const manifestFile = `${label}-capture.json`;
+  await writeJson(path.join(run.dir, manifestFile), manifest);
+  await addManifestFile(run, manifestFile);
+  return { ...manifest, manifestFile };
+}
+
 /** Click a basis-point point (rounded ints). Caller must have a fresh screenshot. */
 export async function clickNormalized(win, x, y, { waitMs = 650, ...opts } = {}) {
   const xi = Math.round(Number(x)), yi = Math.round(Number(y));

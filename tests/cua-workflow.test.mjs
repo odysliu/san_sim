@@ -171,3 +171,33 @@ test('holdToReveal：按下后等 holdMs，在松开前截图，并在 finally �
     await fs.rm(tmp, { recursive: true, force: true });
   }
 });
+
+test('captureLogSequence：连续滚到相同底屏即停，并按顺序写 manifest', async () => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'sgs-cua-logseq-test-'));
+  try {
+    const a = path.join(tmp, 'frame-a.png');
+    const b = path.join(tmp, 'frame-b.png');
+    await fs.writeFile(a, Buffer.from('frame-a'));
+    await fs.writeFile(b, Buffer.from('frame-b'));
+    let scrolls = 0;
+    const fakeWin = {
+      getScreenshot: async () => ({ path: scrolls === 0 ? a : b, width: 1722, height: 1005 }),
+      scroll: async () => { scrolls++; return { dispatched: true }; },
+      click: async () => ({ dispatched: true }),
+    };
+    const run = await wf.createRun({ root: tmp, label: 'logseq' });
+    const res = await wf.captureLogSequence(run, fakeWin, {
+      label: 'truth-test-log', scrollCalls: 2, waitBetweenScrollsMs: 0, settleMs: 0, maxFrames: 10,
+    });
+    assert.equal(res.frames.length, 3);
+    assert.equal(res.uniqueFrames, 2);
+    assert.equal(res.stopReason, 'stable-screen');
+    assert.equal(scrolls, 4);
+    assert.ok(fss.existsSync(path.join(run.dir, res.manifestFile)));
+    for (const f of res.frames) assert.ok(fss.existsSync(path.join(run.dir, f.file)));
+    const manifest = JSON.parse(await fs.readFile(path.join(run.dir, res.manifestFile), 'utf8'));
+    assert.deepEqual(manifest.frames.map((f) => f.index), [0, 1, 2]);
+  } finally {
+    await fs.rm(tmp, { recursive: true, force: true });
+  }
+});

@@ -504,7 +504,7 @@
     {
       "schemaVersion": 1,
       "kind": "battle_report",
-      "recordedAt": "2026-12-31T01:12:03+08:00",
+      "recordedAt": "2026-12-31T01:17:01+08:00",
       "name": "truth-20261230-003_dahangong-vs-wumouqi-30000",
       "title": "五谋骑（防守） vs 大汉弓（进攻）·双方各30000入场·8回合平",
       "battleId": null,
@@ -2449,6 +2449,14 @@
         "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-171021Z-truth003-r1-luzhi-hold2.webp",
         "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170927Z-truth003-r1-caocao-hold2.webp",
         "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170348Z-truth003-stats.webp"
+      ],
+      "diffFromWiki": [
+        {
+          "path": "teamsA[0].attributes.魅力 / growth.魅力",
+          "game": "196.88 (+2.12)",
+          "wiki": "156.21 (+1.29; level50 / growth, slgsim 2026-12-02)",
+          "action": "保留游戏预览值，不用wiki回填；其余五将六维/成长均与wiki一致。原因未核实（可能为版本/皮肤/藏品差异），不擅自解释。"
+        }
       ]
     }
   ],
@@ -2472,5 +2480,5 @@
     ]
   },
   "initialCapturedAt": "2026-12-30T00:19:22+08:00",
-  "updatedAt": "2026-12-31T01:12:03+08:00"
+  "updatedAt": "2026-12-31T01:17:01+08:00"
 }
