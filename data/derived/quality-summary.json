@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:47:47.821Z",
+  "generatedAt": "2026-12-30T17:58:14.939Z",
   "counts": {
     "generals": 280,
     "tactics": 468,
@@ -50,7 +50,7 @@
     "advisors": 63,
     "teams": 1336
   },
-  "wikiBytes": 4160901,
+  "wikiBytes": 4163751,
   "results": {
     "matchups": 5,
     "battles": 50

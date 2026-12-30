@@ -209,21 +209,21 @@ test('真实同盟战报摘录带版本信息、双方阵容/统计与 comparati
   assert.ok(c.unresolved.length > 0);
 });
 
-test('2026-12-31 五谋臣缘分+鉴时审势/五谋试试入引擎后：4 胜 8 负 38 平，主将阵亡提前结束', () => {
+test('2026-12-31 五谋臣+鉴时审势/五谋试试+离月/承天靖世修复后：4 胜 5 负 41 平，主将阵亡提前结束', () => {
   const res = wiki.results;
   assert.equal(res.schemaVersion, 2);
-  assert.deepEqual({ winsA: res.overall.winsA, winsB: res.overall.winsB, draws: res.overall.draws }, { winsA: 4, winsB: 8, draws: 38 });
-  assert.equal(res.overall.winRateA, 8); assert.equal(res.overall.drawRate, 76);
+  assert.deepEqual({ winsA: res.overall.winsA, winsB: res.overall.winsB, draws: res.overall.draws }, { winsA: 4, winsB: 5, draws: 41 });
+  assert.equal(res.overall.winRateA, 8); assert.equal(res.overall.drawRate, 82);
   assert.equal(res.redAdvance.perRedAtLv50, 0.03); assert.equal(res.redAdvance.onlyIfBingshu, true);
   const all = res.matchups.flatMap((m) => m.battles);
   const decisive = all.filter((b) => b.endReason === 'main_general_dead');
-  assert.equal(decisive.length, 12);
+  assert.equal(decisive.length, 9);
   assert.ok(decisive.every((b) => b.mainDeathSide !== null && b.mainDeathSide !== 'both'));
   const draw = all.filter((b) => b.winner === 'D');
-  assert.equal(draw.length, 38);
+  assert.equal(draw.length, 41);
   assert.ok(draw.every((b) => b.rounds === 8 && b.mainDeathSide === null));
-  const early = all.find((b) => b.id === 'dahan-vs-wumouqi--20261236');
-  assert.equal(early.winner, 'B'); assert.equal(early.rounds, 6); assert.equal(early.mainDeathSide, 'A'); assert.equal(early.remainA, 8913);
+  const early = all.find((b) => b.id === 'dahan-vs-wumouqi--20261230');
+  assert.equal(early.winner, 'B'); assert.equal(early.rounds, 5); assert.equal(early.mainDeathSide, 'A'); assert.equal(early.remainA, 1171);
   const by = Object.fromEntries(res.matchups.map((m) => [m.id, m.summary]));
   assert.deepEqual(by['dahan-vs-xiangxiangwuqi'] && [by['dahan-vs-xiangxiangwuqi'].winsA, by['dahan-vs-xiangxiangwuqi'].draws, by['dahan-vs-xiangxiangwuqi'].winsB], [4, 4, 2]);
   assert.deepEqual(by['dahan-vs-huangma'] && [by['dahan-vs-huangma'].winsA, by['dahan-vs-huangma'].draws, by['dahan-vs-huangma'].winsB], [0, 10, 0]);

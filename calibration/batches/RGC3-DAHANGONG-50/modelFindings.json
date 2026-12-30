@@ -107,10 +107,69 @@
       ],
       "actualQuoteRef": "真值统计首屏：SP貂蝉离月 发动1/杀敌6727/救援5655；SP卢植国之桢干 救援1283；SP曹操承天靖世 杀敌7544；SP郭嘉经天纬地 杀敌11365",
       "hypothesis": "离月 overflowStrike 伤害口径被低估（tactics_parsed 标 _est:true, overflowDiv=10000占位）；B方国之桢干/承天靖世贡献也偏低；A方经天纬地伤害偏高",
+      "changedFiles": [
+        "third_party/sgs-pei-jiang-engine.js",
+        "data/curated/engine-tactics-supplement.json",
+        "server/sim-core.mjs",
+        "scripts/simulate.mjs"
+      ],
+      "tests": "npm test 43/43; iter-02/iter-03 同种子重跑",
+      "status": "partially-fixed",
+      "confidence": "medium（统计对照强，但尚未取得离月内部公式的权威原文/样本反解）",
+      "fixNote": "iter-02修 healedFor evtTarget（离月减伤）；iter-03实现承天靖世统率防御并修正untilRound确定性。G3/G5在iter-03通过；G4每将余兵仅A郭嘉/B曹操/B卢植失败。",
+      "evidence": [
+        "truth统计：SP貂蝉离月 6727杀敌/5655救援",
+        "游戏内战法预览：离月、承天靖世、经天纬地"
+      ]
+    },
+    {
+      "findingId": "RGC3-F07",
+      "symptom": "离月减伤段 who:\"eventTarget\" 不生效：healedFor 调用 applyEffects 未传 evtTarget，致 dests=[]，B方少掉最多5层×3%×(受智力)减伤",
+      "gate": "G4每将余兵/G3总余兵",
+      "evidenceCaseIds": [
+        "RGC3-DHG-002"
+      ],
+      "actualQuoteRef": "truth-003 统计首屏：SP貂蝉离月 救援5655；游戏战法预览：友军受到治疗时40%概率使受到伤害降低3%可叠5次持续2回合",
+      "hypothesis": "evtTarget 缺失使离月减伤静默失效；补 evtTarget:hurt 后 trace 出现减伤+7%(×2.18)行",
+      "changedFiles": [
+        "third_party/sgs-pei-jiang-engine.js"
+      ],
+      "tests": "npm test 43/43; trace 示例种子出现13条离月减伤",
+      "status": "fixed",
+      "confidence": "high（机制+日志+门禁改善）"
+    },
+    {
+      "findingId": "RGC3-F08",
+      "symptom": "承天靖世「自身为主将时前3回合我军受到谋略伤害有35%概率可被统率属性降低」未建模（旧引擎 _todo 误判为缺固定百分比）",
+      "gate": "G4每将余兵/G5总伤害",
+      "evidenceCaseIds": [
+        "RGC3-DHG-002"
+      ],
+      "actualQuoteRef": "游戏内只读战法预览（2026-12-31 17:54）：同上原文；truth-003 中SP曹操为主将",
+      "hypothesis": "35%概率把谋略伤害的防御属性从智力替换为统率，而不是固定减伤；新增 intelDefAsCommand 原语（untilRound/rate），通过 curated patch 加效果",
+      "changedFiles": [
+        "third_party/sgs-pei-jiang-engine.js",
+        "data/curated/engine-tactics-supplement.json",
+        "server/sim-core.mjs",
+        "scripts/simulate.mjs"
+      ],
+      "tests": "npm test 43/43; trace含3条主将保护，经天纬地首次命中卢植104(统率防御) vs 787(智力防御)",
+      "status": "fixed",
+      "confidence": "high"
+    },
+    {
+      "findingId": "RGC3-F09",
+      "symptom": "RGC3-DHG-002 三轮后仍只有G4每将余兵失败，结案NOT_CONVERGED",
+      "gate": "G4每将余兵",
+      "evidenceCaseIds": [
+        "RGC3-DHG-002"
+      ],
+      "actualQuoteRef": "iter-03 metrics：A郭嘉实际6776 vs 中位8917(+2141>2000)；B曹操9298 vs 5653.5；B卢植7685 vs 4256.5；B貂蝉8618 vs 6996.5(通过)",
+      "hypothesis": "B方桃园结义团队累计溢出治疗缩放未建模（_todo），A方谋略伤害仍偏高；需逐行first-divergence和更多样本",
       "changedFiles": [],
-      "tests": "已跑 iter-01 N=2000；尚未修",
+      "tests": "iter-03 N=2000",
       "status": "open",
-      "confidence": "medium（统计对照强，但尚未取得离月内部公式的权威原文/样本反解）"
+      "confidence": "medium"
     }
   ],
   "note": "W-RGC3-50 执行后填写。每项：findingId, symptom, gate, evidenceCaseIds, actualQuoteRef, hypothesis, changedFiles, tests, status, confidence。"

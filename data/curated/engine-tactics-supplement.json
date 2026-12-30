@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdAt": "2026-12-31",
-  "description": "RGC-3 truth-003 新发现的两个学习战法。效果文本取自游戏内只读「战法预览」截图（不是从 wiki 推荐配置回填），用现有引擎原语建模；不修改上游 tactics_parsed.json 快照。鉴时审势取自 SP·荀彧预览，五谋试试取自 SP·荀攸预览并标明[推演]。",
+  "description": "RGC-3 truth-003 新发现的两个学习战法。效果文本取自游戏内只读「战法预览」截图（不是从 wiki 推荐配置回填），用现有引擎原语建模；不修改上游 tactics_parsed.json 快照。鉴时审势取自 SP·荀彧预览，五谋试试取自 SP·荀攸预览并标明[推演]。 另含 patches：为引擎既有战法补游戏内确认的缺失段。",
   "entries": [
     {
       "wikiName": "鉴时审势",
@@ -52,7 +52,13 @@
       "quality": "S",
       "cat": "ACTIVE",
       "src": "INHERITANCE",
-      "troopLimit": ["CAVALRY", "SHIELD", "BOW", "SPEAR", "SIEGE"],
+      "troopLimit": [
+        "CAVALRY",
+        "SHIELD",
+        "BOW",
+        "SPEAR",
+        "SIEGE"
+      ],
       "effectText": "使敌我主将造成伤害降低5%（受智力影响），并使我军全体主动战法发动率提升5%（受智力影响），可叠加，持续1-2回合",
       "gameEvidence": {
         "run": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail",
@@ -103,8 +109,16 @@
       "quality": "S",
       "cat": "ACTIVE",
       "src": "CUSTOM",
-      "tags": ["推演"],
-      "troopLimit": ["CAVALRY", "SHIELD", "BOW", "SPEAR", "SIEGE"],
+      "tags": [
+        "推演"
+      ],
+      "troopLimit": [
+        "CAVALRY",
+        "SHIELD",
+        "BOW",
+        "SPEAR",
+        "SIEGE"
+      ],
       "effectText": "80%概率为敌方速度最高单体施加缴械状态，持续1回合；为我方兵力最低单体恢复兵力（治疗率100%，受智力影响）；对敌方兵力最低单体造成谋略伤害（伤害率88%，受智力影响）",
       "gameEvidence": {
         "run": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail",
@@ -113,6 +127,28 @@
         "observedText": "主动 50%；80%概率为敌方速度最高单体施加缴械状态，持续1回合；为我方兵力最低单体恢复兵力（治疗率100%，受智力影响）；对敌方兵力最低单体造成谋略伤害（伤害率88%，受智力影响）"
       },
       "_note": "truth-003 荀攸第二学习战法，界面标注[推演]，2026-12-31 只读打开荀攸战法预览的「查看」取得完整效果文本；不来自 wiki。引擎卡面「每回合概率释放战斗效果」即主动50%发动，效果按原文三段建模。"
+    }
+  ],
+  "patches": [
+    {
+      "wikiName": "承天靖世",
+      "nameZh": "承天靖世",
+      "addEffects": [
+        {
+          "k": "intelDefAsCommand",
+          "who": "ally",
+          "dur": 3,
+          "chance": 0.35,
+          "ifLeader": true,
+          "_note": "RGC-3 truth-003 iter-03：游戏内只读战法预览原文最后一句「自身为主将时，战斗前3回合我军受到谋略伤害有35%概率可被统率属性降低」。这是35%概率改用统率作为谋略防御属性的属性替换，不是固定百分比减伤；e.chance=0.35在每次谋略伤害时掷骰，e.ifLeader要求施放者(SP曹操)为主将，dur:3=前3回合。旧 tactics_parsed._todo 误判为「缺减免基础百分比」，本轮由游戏原文/战报反推为防御属性替换。"
+        }
+      ],
+      "gameEvidence": {
+        "run": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail",
+        "screenshot": "screenshots/20261230-175436Z-truth003-chengtian-jingshi-detail-bottom.webp",
+        "preview": "screenshots/20261230-175426Z-truth003-caocao-preview-chengtian.webp",
+        "observedText": "自身为主将时，战斗前3回合我军受到谋略伤害有35%概率可被统率属性降低"
+      }
     }
   ]
 }

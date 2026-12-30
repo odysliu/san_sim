@@ -2571,7 +2571,58 @@
         "identityCheck": "A杀敌23092 = B损失4399 + B救援18693；B杀敌22715 = A损失8652 + A救援14063；每将损失=10000-余兵；本场伤兵合计与总结页(A3106/B1153)一致。",
         "conclusion": "统计页「杀敌」为造成的伤害口径（含随后被治疗的部分）；G5/G6 的合计口径可按双方六将 普攻杀敌+战法杀敌 与 救援 求和。"
       },
-      "statisticsPageRecordedAt": "2026-12-31T01:40:26+08:00"
+      "statisticsPageRecordedAt": "2026-12-31T01:40:26+08:00",
+      "tacticDetailReadings": [
+        {
+          "general": "SP·荀彧",
+          "tactic": "鉴时审势",
+          "type": "主动",
+          "rate": "55%",
+          "level": 10,
+          "text": "使敌我主将造成伤害降低5%（受智力影响），并使我军全体主动战法发动率提升5%（受智力影响），可叠加，持续1-2回合",
+          "screenshot": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail/screenshots/20261230-174114Z-truth003-jianshi-shenshi-detail.webp"
+        },
+        {
+          "general": "荀攸",
+          "tactic": "五谋试试",
+          "type": "主动",
+          "rate": "50%",
+          "level": 10,
+          "tags": [
+            "推演"
+          ],
+          "text": "80%概率为敌方速度最高单体施加缴械状态，持续1回合；为我方兵力最低单体恢复兵力（治疗率100%，受智力影响）；对敌方兵力最低单体造成谋略伤害（伤害率88%，受智力影响）",
+          "screenshot": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail/screenshots/20261230-174059Z-truth003-wumou-shishi-detail.webp"
+        },
+        {
+          "general": "SP·貂蝉",
+          "tactic": "离月",
+          "type": "指挥",
+          "rate": "100%",
+          "level": 10,
+          "text": "战斗中，自身受到治疗时，有40%概率（受智力影响）治疗友军单体（治疗率68%，受智力影响），每回合最多触发5次；友军受到治疗时，有40%概率（受智力和魅力影响）使其受到伤害降低3%（受智力影响），可叠加5次，持续2回合；第3回合起，自身行动后对敌军单体造成谋略伤害（伤害率68%，受自身造成溢出治疗量影响，触发后重置累计进度）",
+          "screenshot": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail/screenshots/20261230-175110Z-truth003-liyue-detail-text-drag.webp"
+        },
+        {
+          "general": "SP·曹操",
+          "tactic": "承天靖世",
+          "type": "指挥",
+          "rate": "100%",
+          "level": 10,
+          "text": "战斗中，每回合开始时有12%概率（受统率影响）威慑敌军全体，持续1回合；每回合结束时对敌军（2-3人）造成谋略伤害（伤害率10%+10%*威慑次数，受统率差影响，无视防御）；我军受到高于最大兵力6%的伤害时，有12%概率（受统率影响）威慑随机敌军；自身为主将时，战斗前3回合我军受到谋略伤害有35%概率可被统率属性降低",
+          "screenshot": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail/screenshots/20261230-175436Z-truth003-chengtian-jingshi-detail-bottom.webp"
+        },
+        {
+          "general": "SP·郭嘉",
+          "tactic": "经天纬地",
+          "type": "指挥",
+          "rate": "100%",
+          "level": 10,
+          "text": "战斗中，我军全体发动主动战法或突击战法时，自身有70%概率（受智力影响）会对敌军单体发动谋略攻击（伤害率100%，受智力影响），若由自身触发，则额外有50%概率使我军群体（2人）获得10%攻心，持续2回合，可叠加3次攻心值；自身为主将时，攻心效果提高至20%",
+          "screenshot": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail/screenshots/20261230-175205Z-truth003-jingtian-weidi-detail.webp"
+        }
+      ],
+      "tacticDetailRun": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail"
     }
   ],
   "comparisonGuidance": [
@@ -2594,5 +2645,5 @@
     ]
   },
   "initialCapturedAt": "2026-12-30T00:19:22+08:00",
-  "updatedAt": "2026-12-31T01:17:01+08:00"
+  "updatedAt": "2026-12-31"
 }

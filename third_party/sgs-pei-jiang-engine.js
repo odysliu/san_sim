@@ -1010,6 +1010,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
       // HEAL_TROOP_C 常數註解); 建構時 troop 尚未受戰鬥影響, 此處快照即「開戰準備階段兵力」。
       this.healBase = this.troop * HEAL_TROOP_C;
       this.silence = 0; this.disarm = 0; this.insight = 0; this.first = 0;  // 控制細分: 計窮/繳械/洞察(免控) + 先攻(優先行動, 剩餘回合數)
+      this.intelDefAsCommand = null;  // 承天靖世主将条款：{untilRound, rate}，谋略伤害按概率改用统率防御
       this.chaos = 0;                              // 批12 ModeF: 混亂(不鎖行動, 但普攻/單體主動戰法改為敵我不分隨機選目標), 剩餘回合數
       // 英雄命世/柳沁·杯弓蛇影: 恐懼 —— 與混亂完全不同。持有者「造成傷害或施加控制時」
       // 依 fearFailBase(預設20%)/若處於潰逃|叛逃則 fearFailFlee(預設40%) 機率失敗(本文)。
@@ -2469,7 +2470,12 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
     // 「屬性(統率/智力)帶來的減傷」(即本行 def=0), 不無視陣法/指揮技/兵書等其餘減傷來源
     // (mitig, 見下方——過去 forcePierce 誤把 mit 也一併歸零, 實測證實目標的減傷(圍師必闕壓制/
     // 密計誅逆猶豫/分而疾戰等)在破陣傷害下仍然生效, 見 calibration_anchors.json pierce_dmg_20260729)。
-    const def = forcePierce ? 0 : (kind === "intel" ? dst.eff("intel") : dst.eff("command"));
+    // 承天靖世（SP曹操主将，前3回合，35%概率）：受到谋略伤害时改用统率作为防御属性。
+    // 这是属性替换，不是固定百分比减伤；只影响此次伤害的 def，且仍遵守 forcePierce 的既有语义。
+    const useCommandDef = kind === "intel" && !forcePierce && dst.intelDefAsCommand
+      && (dst.intelDefAsCommand.untilRound == null || CUR_R <= dst.intelDefAsCommand.untilRound)
+      && rnd() < dst.intelDefAsCommand.rate;
+    const def = forcePierce ? 0 : (kind === "intel" ? (useCommandDef ? dst.eff("command") : dst.eff("intel")) : dst.eff("command"));
     const troopSqrt = Math.sqrt(Math.max(0, troop));
     let base = Math.max(DMG_A * troopSqrt + DMG_B * (atk - def), DMG_FLOOR * troopSqrt) * coef;
     base *= counterMult(src.ttype, dst.ttype);     // 克制: 隊伍兵種 vs 隊伍兵種
@@ -4756,7 +4762,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
             else holder.hitFlags.add(e);
             if (TRACE) lg(`【${holder.side}】${holder.nm} 戰法【${t.nameZh}】效果（受到治療觸發）發動`);
             statFire(holder, t.nameZh);  // 批107
-            applyEffects(holder, hurt, { effects: [e], kind: t.kind || "phys", nameZh: t.nameZh }, al, en, { rateChecked: true, reactive: true, healAmt: actual });
+            applyEffects(holder, hurt, { effects: [e], kind: t.kind || "phys", nameZh: t.nameZh }, al, en, { rateChecked: true, reactive: true, healAmt: actual, evtTarget: hurt });
           }
         }
       }
@@ -4809,7 +4815,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
             holder.hitFlags.add(e);
             if (TRACE) lg(`【${holder.side}】${holder.nm} 戰法【${t.nameZh}】效果（自身造成治療觸發）發動`);
             statFire(holder, t.nameZh);  // 批107
-            applyEffects(holder, hurt, { effects: [e], kind: t.kind || "phys", nameZh: t.nameZh }, al, en, { rateChecked: true, reactive: true, healAmt: actual });
+            applyEffects(holder, hurt, { effects: [e], kind: t.kind || "phys", nameZh: t.nameZh }, al, en, { rateChecked: true, reactive: true, healAmt: actual, evtTarget: hurt });
           }
         }
         // 兵書批177: onDealHealBs —— 造成治療後（援其必攻等), 對稱onDealBs(dealtDamage方向,
@@ -4831,7 +4837,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
             if (rnd() >= evRate) continue;
             holder.hitFlags.add(e);
             if (TRACE) lg(`【${holder.side}】${holder.nm}〔兵書·${e._bsNm || "兵書"}〕（自身造成治療觸發）`);
-            applyEffects(holder, hurt, { effects: [e], kind: "phys" }, al, en, { rateChecked: true, reactive: true, healAmt: actual });
+            applyEffects(holder, hurt, { effects: [e], kind: "phys" }, al, en, { rateChecked: true, reactive: true, healAmt: actual, evtTarget: hurt });
           }
         }
       }
@@ -7157,6 +7163,18 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
         ? e.durMin + Math.floor(rnd() * (e.durMax - e.durMin + 1))
         : e.dur;
       for (const u of dests) {
+        // RGC-3 iter-03: 承天靖世主将条款 —— 前3回合我军受到谋略伤害时，35%概率改用统率作为防御属性。
+        if (k === "intelDefAsCommand") {
+          const _rate = Math.max(0, Math.min(1, e.chance ?? 0.35));
+          // 承天靖世是准备阶段施加的指挥效果，"前3回合" = 回合1..3；不依赖此刻
+          // CUR_R（fight 之间不保证归零，会令同种子复现漂移）。本效果当前只用于准备阶段。
+          const _until = e.dur ?? 3;
+          if (!u.intelDefAsCommand || _until >= (u.intelDefAsCommand.untilRound || 0)) {
+            u.intelDefAsCommand = { untilRound: _until, rate: _rate };
+          }
+          if (TRACE) lg(`　▸ ${u.nm} 主将保护：前${e.dur ?? 3}回合受到谋略伤害时，${Math.round(_rate * 100)}%概率改用统率作为防御属性`);
+          continue;
+        }
         // 批A(11筆高嚴重重建): k==="amp"+e.stackKey —— 對稱既有k==="stat"+e.stackKey(批42/43,
         // exploitLayers per-target疊層), 補上amp的per-target疊層變體。密計誅逆「使敵軍單體
         // (隨機)造成的最終傷害降低15%,持續2回合,最多疊加3次」——疊層對象是「被隨機選中的那個

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "iteration": 2,
+  "engineSha": "52c478a981374289c237118f92f5a28ac4e85af092d34591839fe43b3dceb3cb",
+  "inputHash": "c44e1a9d26cb06344b074a6cbf77d86969e3c585c31f87699415333019f11ea1",
+  "seedBlockId": "rgc3-block-20261230-2000",
+  "nSamples": 2000,
+  "result": "FAIL",
+  "pass": false,
+  "gates": {
+    "input": true,
+    "outcome": true,
+    "rounds": true,
+    "totalRemain": false,
+    "damage": false,
+    "healing": true,
+    "mechanisms": true,
+    "perUnit": false
+  },
+  "metrics": {
+    "n": 2000,
+    "sameOutcomeSamples": 1356,
+    "outcomeProbability": 0.678,
+    "actualOutcome": "D",
+    "simulatedOutcomeRates": {
+      "A": 0.322,
+      "B": 0,
+      "D": 0.678
+    },
+    "roundsMedian": 8,
+    "actualRounds": 8,
+    "remainMedian": 40562.5,
+    "actualRemainTotal": 46949,
+    "totalRemainError": 6386.5,
+    "damageMedian": 53332,
+    "actualDamage": 45807,
+    "healMedian": 33488,
+    "actualHeal": 32756,
+    "unitErrors": [
+      {
+        "side": "A",
+        "name": "SP·荀彧",
+        "actual": 6894,
+        "median": 8622,
+        "tolerance": 2000,
+        "error": 1728,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "SP·郭嘉",
+        "actual": 6776,
+        "median": 8799,
+        "tolerance": 2000,
+        "error": 2023,
+        "pass": false
+      },
+      {
+        "side": "A",
+        "name": "荀攸",
+        "actual": 7678,
+        "median": 8474.5,
+        "tolerance": 2000,
+        "error": 796.5,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·曹操",
+        "actual": 9298,
+        "median": 5541,
+        "tolerance": 2000,
+        "error": 3757,
+        "pass": false
+      },
+      {
+        "side": "B",
+        "name": "SP·貂蝉",
+        "actual": 8618,
+        "median": 7129,
+        "tolerance": 2000,
+        "error": 1489,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·卢植",
+        "actual": 7685,
+        "median": 3755.5,
+        "tolerance": 2000,
+        "error": 3929.5,
+        "pass": false
+      }
+    ]
+  },
+  "summary": {
+    "n": 2000,
+    "outcomeRates": {
+      "A": 0.322,
+      "B": 0,
+      "D": 0.678
+    },
+    "rounds": {
+      "median": 8,
+      "p05": 5,
+      "p95": 8
+    },
+    "remainTotal": {
+      "median": 39511,
+      "p05": 29343.7,
+      "p95": 46918.7
+    },
+    "totalKills": {
+      "median": 52796,
+      "p05": 36489.4,
+      "p95": 64399.25
+    },
+    "totalHeals": {
+      "median": 31503,
+      "p05": 17520.6,
+      "p95": 41083.8
+    },
+    "units": [
+      {
+        "side": "A",
+        "name": "SP·荀彧",
+        "remainMedian": 9009,
+        "remainP05": 6096.85,
+        "remainP95": 9825.15,
+        "killsMedian": 615,
+        "healsMedian": 2826.5
+      },
+      {
+        "side": "A",
+        "name": "SP·郭嘉",
+        "remainMedian": 9205,
+        "remainP05": 6201.4,
+        "remainP95": 10000,
+        "killsMedian": 34658.5,
+        "healsMedian": 1064
+      },
+      {
+        "side": "A",
+        "name": "荀攸",
+        "remainMedian": 9012.5,
+        "remainP05": 5657.2,
+        "remainP95": 9997,
+        "killsMedian": 5195,
+        "healsMedian": 3674.5
+      },
+      {
+        "side": "B",
+        "name": "SP·曹操",
+        "remainMedian": 3386,
+        "remainP05": 0,
+        "remainP95": 8625.599999999999,
+        "killsMedian": 8716.5,
+        "healsMedian": 1352.5
+      },
+      {
+        "side": "B",
+        "name": "SP·貂蝉",
+        "remainMedian": 6642.5,
+        "remainP05": 0,
+        "remainP95": 9652.55,
+        "killsMedian": 1539,
+        "healsMedian": 16129
+      },
+      {
+        "side": "B",
+        "name": "SP·卢植",
+        "remainMedian": 3457.5,
+        "remainP05": 0,
+        "remainP95": 8553.15,
+        "killsMedian": 1063,
+        "healsMedian": 5334
+      }
+    ]
+  },
+  "diagnosis": {
+    "summary": "iter-01 根因修复后仍 FAIL：G0/G1/G2/G6/G7通过；G3总余兵(误差6386.5>6000)、G5总伤害(误差7525>6871)、G4每将余兵(A郭嘉、B曹操、B卢植)失败。离月减伤生效使三将余兵略升，方向正确但幅度不足。",
+    "fixApplied": "离月 mitig 段 who:eventTarget 依赖 healedFor 传入 evtTarget；补 evtTarget:hurt 后 trace 出现离月 7%/层(2回合)减伤行13次。",
+    "nextCandidateRootCause": "B方承天靖世的主将条款（前3回合受谋略伤害35%概率改用统率作防御属性）在引擎数据 _todo 中未建模；游戏原文已由只读查看取得。iter-03 只修此根因。"
+  },
+  "patchRef": "RGC3-F07：healedFor 缺少 evtTarget:hurt，离月减伤段 who:\"eventTarget\" 解析为空；third_party/sgs-pei-jiang-engine.js"
+}

@@ -131,4 +131,12 @@ test('truth-003 新口径集成：两条新战法与五谋臣缘分可映射，�
   assert.ok(txt.includes('五謀試試'));
   assert.ok(txt.includes('鑒時審勢'));
   assert.ok(txt.includes('繳械'));
+  assert.ok(txt.includes('主将保护'));
+  // 离月的减伤段 who:"eventTarget" 必须由 healedFor 传入 evtTarget，才能作用到受治疗者。
+  const lines = r.log.map((x) => x.t || '');
+  let liyueMitig = false;
+  for (let i = 0; i < lines.length - 1; i++) {
+    if (lines[i].includes('離月') && lines[i].includes('效果') && lines[i + 1].includes('減傷+')) { liyueMitig = true; break; }
+  }
+  assert.ok(liyueMitig, '离月减伤段应作用到受治疗者');
 });

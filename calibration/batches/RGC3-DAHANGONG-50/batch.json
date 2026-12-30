@@ -34,9 +34,9 @@
     "candidateScanned": 2,
     "accepted": 2,
     "extracted": 2,
-    "iterationsRun": 1,
+    "iterationsRun": 3,
     "pass": 0,
-    "notConverged": 0,
+    "notConverged": 1,
     "blockedInput": 1,
     "usableCount": 1
   },
@@ -55,18 +55,23 @@
       "caseId": "RGC3-DHG-002",
       "reportKey": "2026-12-30 21:42:45|校场(1445,1257)|荀彧/郭嘉/荀攸|SP貂蝉/SP卢植/SP曹操|平",
       "time": "2026-12-30 21:42:45",
-      "status": "iterating",
+      "status": "not_converged",
       "selection": "calibration/cases/RGC3-DHG-002/selection.json",
       "usable": true,
       "ledger": "calibration/ledger.jsonl",
       "input": "calibration/cases/RGC3-DHG-002/input.json",
       "iterations": [
-        "calibration/cases/RGC3-DHG-002/iter-01.json"
+        "calibration/cases/RGC3-DHG-002/iter-01.json",
+        "calibration/cases/RGC3-DHG-002/iter-02.json",
+        "calibration/cases/RGC3-DHG-002/iter-03.json"
       ],
-      "iter01": "FAIL"
+      "iter01": "FAIL",
+      "iter02": "FAIL",
+      "iter03": "FAIL→NOT_CONVERGED (confirmation)",
+      "ledgerEngineSha": "52646c86296f16c66fd0448d0b7f1f52a30c0b65ac0fddc968a4e83e70afb002"
     }
   ],
   "modelFindings": [],
-  "notes": "RGC-3 新口径（2026-12-31）：军师跳过、装备基础数值忽略、加点不可用以回合1长按属性面板替代；装备特技必须记录。001 旧口径 blocked_input；002 已完整输入并完成 iter-01 基线（2000场 FAIL：G3/G4/G5不过）。补充了鉴时审势/五谋试试、五谋臣缘分、9个装备特技和统计页 G5/G6 合计；下一轮只查一个根因。",
+  "notes": "RGC-3 新口径（2026-12-31）：001 blocked_input；002 已完成三轮（iter-01 FAIL；iter-02 修离月 evtTarget 后 FAIL；iter-03 修承天靖世统率防御后仅G4每将余兵失败）→ NOT_CONVERGED，冻结。总余兵与总伤害已进入门禁。下一份候选继续按时间倒序取。",
   "updatedAt": "2026-12-31"
 }

@@ -48,9 +48,15 @@ engineGenerals = engineGenerals.map((g) => {
   return g;
 });
 
+const tacticsSupDoc = read(R('data/curated/engine-tactics-supplement.json'));
+const tacticPatches = tacticsSupDoc.patches || [];
 const tacticsParsed = [
-  ...read(path.join(engineDir, 'tactics_parsed.json')),
-  ...read(R('data/curated/engine-tactics-supplement.json')).entries,
+  ...read(path.join(engineDir, 'tactics_parsed.json')).map((t) => {
+    const patches = tacticPatches.filter((p) => p.nameZh === t.nameZh || p.wikiName === t.nameZh);
+    if (!patches.length) return t;
+    return { ...t, effects: [...(t.effects || []), ...patches.flatMap((p) => p.addEffects || [])] };
+  }),
+  ...(tacticsSupDoc.entries || []),
 ];
 const bingshuParsed = read(path.join(engineDir, 'bingshu_parsed.json'));
 const bondsParsed = [

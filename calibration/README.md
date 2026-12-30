@@ -8,10 +8,12 @@
 - 执行入口（Windows DSH）：`cua/tasks/50_calibration_loop.md`。
 - 旧的 `NEXT_TASKS.md` 数据收集任务仍有效；新的校准算法先做「输入适配」再跑全字段战报。
 
-- 首批批任务：`batches/RGC3-DAHANGONG-50/`（**50 份大汉弓组合战报**，W-RGC3-50，当前 queued）；任务书 `cua/tasks/51_batch_50_dahangong.md`。
+- 首批批任务：`batches/RGC3-DAHANGONG-50/`（**50 份大汉弓组合战报**，W-RGC3-50，进行中）；任务书 `cua/tasks/51_batch_50_dahangong.md`。
 - Phase 0 输入适配起点：`adapt.mjs` 的 `calibrationInputToFightArgs(input, wiki)` — 将任意三将的武将名/学习战法/兵书/加点/红度/`startTroops` 映射为引擎参数；缺字段与仍不支持字段（未知战法/特技、军师等）明确进 `errors`/`unsupportedInputs`，不从 wiki 偷偷补。引擎 `fight/trace/simulate` 已加尾端 `startTroopsA/startTroopsB` 可选数组（默认每将10000）。`tests/calibration-adapt.test.mjs` 覆盖。
 - Phase 0 采样层：`runner.mjs` 的 `runCalibrationSeeds(input, wiki, seeds)` 用固定种子逐场调 `SGZ.fight`（collectStats=true），返回 `outcome/rounds/remain*/units[].rows` 与暂定合计，`makeSeedBlock()` 生成同案三轮共用种子块；`summarizeSamples()` 给分布中位数/5–95 分位与各将余兵/杀敌/救援汇总，`sha256Json()`/`readEngineSha()` 供 iter 记录。`tests/calibration-runner.test.mjs` 已用 2 个种子跑通；`iter-0i.json` 落盘、G0–G7 主流程与 ledger 组装仍是下一步。
 - 迭代记录：`iteration-record.mjs` 的 `buildIterationRecord()` 调 `runCalibrationSeeds` + `evaluateGates` 生成 `iter-0i` 对象（engineSha/inputHash/seedBlockId/nSamples/gates/metrics/summary/diagnosis/patchRef/result），`writeIterationRecord()` 落盘；输入不完整返回 `result:'BLOCKED_INPUT'` 且 `gates:null`。`appendLedgerEntry()` 只是 ledger 追加的格式工具，正式写出须等人工给出 case 结论。
 - 2026-12-31 新口径：`members[].round1Panel` 可替代 `alloc`（四维 `武力/统率/智力/速度` 或 `force/intel/command/speed`），由引擎在**第1回合开头（全局广播效果之后、行动顺序排序之前）**锚定，并按当前 `mods` 乘区反解差额；truth-003 trace 的回合1顺序因此与真值一致。`equipment[]` 的 `{name,special}` 映射为引擎 `eq[]`，未支持的特技仍显式记 `unsupportedInputs`。军师跳过的字段不要填非空 advisor。
 - `data/curated/engine-tactics-supplement.json`、`engine-equipment-supplement.json`、`engine-bonds-supplement.json`：分别补 鉴时审势/五谋试试（游戏内只读战法预览原文）、9个装备特技、五谋臣缘分；由 `server/sim-core.mjs` 和 `scripts/simulate.mjs` 注入 buildPool，`scripts/build-data.mjs` 把战法/装备标为可模拟，不修改上游快照。
 - 2026-12-31 truth-003 统计页补齐 G5/G6：`actual.totalKills = 双方六将（普攻杀敌+战法杀敌）之和`，`actual.totalHeals = 双方六将救援之和`；恒等式与截图见 `calibration/cases/RGC3-DHG-002/input.json.actual.statisticsPage`。
+- 引擎机制修复：`healedFor()` 在 reactive applyEffects 时传入 `evtTarget:hurt`（离月减伤段 who:eventTarget 不再为空）；新增 `intelDefAsCommand` 效果与 curated `patches`（承天靖世主将条款：前3回合受谋略伤害35%概率改用统率作防御属性，`untilRound=e.dur` 不依赖残留 CUR_R）。
+- `RGC3-DHG-002`（truth-003）三轮结束：iter-01 FAIL，iter-02（离月修复）FAIL，iter-03（承天靖世修复）仅 G4 每将余兵失败 → **NOT_CONVERGED**，冻结输入与种子；ledger/batch/modelFindings 已记录。G3/G5/G6 已进入门禁且 iter-03 通过。

@@ -211,7 +211,8 @@ calibration/
 > - 首轮面板是“该将回合开始、尚未行动”的观察值，不是原始自由加点页；G0 应继续保留 `unresolved`，盲测时不改阈值。
 > - 补充数据：`data/curated/engine-tactics-supplement.json` 已按游戏内只读战法预览原文补 鉴时审势（主动55%；敌我主将伤害-5%受智力；我军全体主动率+5%受智力；可叠；1-2回合，引擎新增 durMin/durMax）与 五谋试试（推演；主动50%；80%缴械敌方速度最高1回合；治疗我方兵力最低100%；敌方兵力最低88%谋略伤害）。`engine-equipment-supplement.json` 补9个装备特技；`engine-bonds-supplement.json` 补五谋臣（4.5%奇谋、前2回合先攻）。三个文件由 server/simulate 注入 buildPool，wiki 只把可模拟项标 supported。
 > - G5/G6 口径（truth-003 统计页六将汇总）：`totalKills = 双方六将（普攻杀敌+战法杀敌）之和`；`totalHeals = 双方六将救援之和`。2026-12-31 truth-003 得 A 23092/14063、B 22715/18693，合计 45807/32756。
-> - **RGC3-DHG-002（truth-003）iter-01 基线**：N=2000 固定种子块；`FAIL`，G0/G1/G2/G6/G7通过，G3总余兵/G4每将余兵/G5总伤害失败；下一轮待验证根因=离月 overflowStrike 伤害口径及其他SP指挥战法贡献低估。详见 `calibration/cases/RGC3-DHG-002/report.md`。
+> - **RGC3-DHG-002（truth-003）三轮结论**：iter-01 基线 `FAIL`（G3/G4/G5不过）；iter-02 修 `healedFor()` 未传 `evtTarget:hurt` 导致离月减伤段（who:eventTarget）静默失效；iter-03 依据游戏原文实现承天靖世主将条款（前3回合受谋略伤害35%概率改用统率作防御属性，新原语 `intelDefAsCommand` + curated `patches`）。iter-03 后 G0/G1/G2/G3/G5/G6/G7 全过，仅 G4 每将余兵失败（A郭嘉/B曹操/B卢植超容差），按三轮上限结案 **NOT_CONVERGED**；修正 untilRound 不依赖残留 CUR_R 后同种子 confirmation 仍 FAIL。详见 `calibration/cases/RGC3-DHG-002/report.md`。
+> - 下一轮候选根因：桃园结义「伤害及治疗受我军累计溢出治疗量影响，触发后重置累计进度」（引擎 `_todo` 未建模，且缺团队级公式锚点）；A 方谋略伤害仍偏高。
 
 ## 10. 结束时要交付
 
