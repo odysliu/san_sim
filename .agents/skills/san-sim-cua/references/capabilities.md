@@ -58,6 +58,13 @@ run `20261229-161357Z-battle-reports-truth`，产物 `data/curated/battle-truth-
 4. **详细战报→详情（逐回合原文）**：点统计页底部「详情」→ 标题「详细战报」，顶部 `准备 / 回合一 / 回合二…回合N` 标签（实测残兵场只 `准备/回合一`—第一回合即主将兵力0；镜像场有 回合八）。标题右侧「简略」。日志是大段可滚动文字，用 `dragToReveal` 从列表区约 (900,850)→(900,300) 逐屏拖，重复到 hash 不变即到底。记录了 `准备`、关键回合、结束行；长文只能标 `partial:true`，不要假装逐字完整。顶部「返回」回统计页，再返回回列表。
 5. **保存真值/版本**：`data/curated/battle-truth-reports.json` 保存两场（001 大汉弓对香香吴骑的鏖战残兵第五场：我方只 SP曹操 969 入场，敌方 30000，败；002 大汉弓镜像：我方 30000、守方 15569，8回合平）。每场带 `versionContext`: `capturedAt`、窗口标题 `三国志·战略版 电脑模拟器 1394.1942`、`clientVersionToken:1394.1942`、战报时间、当时所见的 12月2日维护公告标题、以及数据快照日期。窗口标题只能叫**窗口版本标记**，不当官方补丁号。两场都标 `comparative:false`，不能直接当 50 场满兵基线。`build-data.mjs` 将其作为 `wiki.battleTruthReports` 与 `dataQuality.battleTruth` 暴露。
 
+### 2.3 RGC-3 全字段入口（2026-12-30 晚实测，run `20261230-134435Z-rgc3-ui-3general`）
+
+- **前台是硬前提**：管理员级 DSH + 游戏窗口在 Windows 前台。后台 `win.click` 可能返回 dispatched:true 但游戏无反应；`app.activate()` 可能 FOREGROUND_DENIED。先让用户把游戏窗口切前台，再用 `{useSystemInput:true}`。坐标必须用 `normalized:true`（不再接受 `relative:true`）。
+- **三将筛选**：同盟战报→搜索→汉 tab；鼠标滚轮在网格区滚动（如 `win.scroll({x:900,y:520,deltaLinesX:0,deltaLinesY:-6})`，前台可滚动）可找到 SP卢植/SP貂蝉。依次选 SP貂蝉→SP曹操→SP卢植，顶部出现 3 chips→底部搜索。详见 `calibration/notes/2026-12-30-field-entry-observations.md`。
+- **战法全量**：统计页**取消勾选**「显示战法详情」→ 每将显示3个战法名（自带+2学习）；勾选状态只见自带统计（发动/杀敌/救援）。点武将卡→「武将预览」可看等级/适性/六维/战法等级。
+- **兵书**：武将预览底部「兵书」按钮可打开，能读该将兵书名称。**装备/加点** tab 在预览中提示“无法使用此功能”；**军师** tab 显示“暂无开放”。装备名+特技改读：统计页→详情→左侧「装备」过滤。预览可见的 2% 文案不能直接证明 50 级实际增幅（W-P1-10 仍在核）。
+
 ## 3. 效率优化（pilot 后归纳）
 
 - **一键查询 helper**：`wf.askShangshutai(run, win, query)`（见 `cua/san_sim_cua.mjs`）。它把「载入前截图 → 点输入框 → typeText → 存已输入截图 → 点发送 → 等待 → 存答案截图」一次完成；返回值给出 `before/typed/after` 截图路径，**仍然要求你看截图核对**，不做 OCR、不自动声称正确。默认相对 box 只适用于 1722×1002 截图；窗口 resize 后传 `inputBox/sendBox`。
