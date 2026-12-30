@@ -507,7 +507,7 @@ if (battleTruth) {
     capturedAt: battleTruth.capturedAt,
     reports: battleTruth.reports?.length || 0,
     comparativeReports: (battleTruth.reports || []).filter((r) => r.comparative === true).length,
-    note: '真实同盟战报摘录。truth-001/002 仍非双方满兵同条件（comparative=false）；2026-12-31 新增 truth-20261230-003（五谋骑 vs 大汉弓，双方各30000入场，8回合平，comparative=true），其 roundsText 为官方“简略”视图全量并经六将末次兵力回对。完整逐将配置仍待 W-P0-02。',
+    note: '真实同盟战报摘录。truth-001/002 仍非双方满兵同条件（comparative=false）；2026-12-31 新增 truth-20261230-003（五谋骑 vs 大汉弓，双方各30000入场，8回合平，comparative=true），其 roundsText 为官方“简略”视图全量并经六将末次兵力回对。W-P0-02 已按用户2026-12-31口径补齐六将结构化配置（加点→回合1长按面板，points=null；军师跳过；装备特技保留）；红度A=5/3/4、B=5/5/5。',
   };
 }
 function pct(a, b) { return b ? Math.round(a * 1000 / b) / 10 : 0; }

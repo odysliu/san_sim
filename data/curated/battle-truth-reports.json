@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "联盟战报真值摘录 · 大汉弓相关（截至 2026-12-31，3 场）",
-  "description": "从官方 PC 客户端“同盟战报 → 只看同盟 → 搜索”中只读打开的真实战报。truth-001/002为残兵或机制样本（comparative=false）；truth-003为2026-12-30 21:42:45 的一条独立战报（结果页独立大卡片，非鏖战分组）：五谋骑（我方防守）对大汉弓（敌方进攻），双方各3将、每将10000、合计各30000入场，均50级且头像5星，8回合双方主将存活，结果平，comparative=true。truth-003按官方“简略”视图完整读取8回合，48个武将行动回合与统计页末次兵力已核对；详细buff/配置结构化留W-P0-02。",
+  "description": "从官方 PC 客户端“同盟战报 → 只看同盟 → 搜索”中只读打开的真实战报。truth-001/002为残兵或机制样本（comparative=false）；truth-003为2026-12-30 21:42:45 的一条独立战报（结果页独立大卡片，非鏖战分组）：A五谋骑（SP·荀彧/SP·郭嘉/荀攸，骑S，红度5/3/4，我方防守）对B大汉弓（SP·貂蝉/SP·卢植/SP·曹操，弓S，红度5/5/5，敌方进攻），均50级、各3将×10000＝30000入场；8回合双方主将存活，结果平，comparative=true。truth-003已按本场预览/兵书/装备筛选/回合1长按面板补齐W-P0-02六将结构化配置（军师跳过；装备特技保留；加点以回合1面板替代）；roundsText为官方简略视图全量700行，未含详细视图逐条buff。",
   "capturedAt": "2026-12-31T00:40:46+08:00",
   "versionContext": {
     "clientWindowTitle": "三国志·战略版 电脑模拟器 1394.1942",
@@ -504,7 +504,7 @@
     {
       "schemaVersion": 1,
       "kind": "battle_report",
-      "recordedAt": "2026-12-31T00:57:29+08:00",
+      "recordedAt": "2026-12-31T01:12:03+08:00",
       "name": "truth-20261230-003_dahangong-vs-wumouqi-30000",
       "title": "五谋骑（防守） vs 大汉弓（进攻）·双方各30000入场·8回合平",
       "battleId": null,
@@ -532,7 +532,7 @@
         {
           "side": "A",
           "relation": "我方（防守）",
-          "name": "荀彧",
+          "name": "SP·荀彧",
           "level": 50,
           "redStars": 5,
           "troop": "骑",
@@ -548,14 +548,110 @@
               "kills": 0,
               "heals": 0
             }
-          ]
+          ],
+          "logName": "荀彧",
+          "isSP": true,
+          "faction": "魏",
+          "cost": 7,
+          "stamina": "120/120",
+          "aptitudes": {
+            "骑": "S",
+            "盾": "B",
+            "弓": "A",
+            "枪": "A",
+            "器械": "C",
+            "水军": "S"
+          },
+          "attributes": {
+            "武力": 30.66,
+            "智力": 223.87,
+            "统率": 152.16,
+            "速度": 110.98,
+            "政治": 230.3,
+            "魅力": 196.88
+          },
+          "growth": {
+            "武力": 0.34,
+            "智力": 2.63,
+            "统率": 1.84,
+            "速度": 1.02,
+            "政治": 2.7,
+            "魅力": 2.12
+          },
+          "learnedTactics": [
+            "鉴时审势",
+            "刮骨疗毒"
+          ],
+          "tactics": [
+            {
+              "name": "机鉴先识",
+              "level": 10,
+              "type": "指挥",
+              "source": "innate"
+            },
+            {
+              "name": "鉴时审势",
+              "level": 10,
+              "type": "主动",
+              "source": "learned"
+            },
+            {
+              "name": "刮骨疗毒",
+              "level": 9,
+              "type": "主动",
+              "source": "learned"
+            }
+          ],
+          "bingshuSchool": "始计",
+          "bingshu": [
+            "三军之众",
+            "统军",
+            "锤炼"
+          ],
+          "equipment": [
+            {
+              "name": "亮金龙鳞甲",
+              "special": "躲闪"
+            },
+            {
+              "name": "月牙戟",
+              "special": "石肤"
+            },
+            {
+              "name": "白龙",
+              "special": "无畏"
+            }
+          ],
+          "equipmentNote": "truth-003准备日志与详情装备筛选均只显示3件带特技装备；第4装备槽未取得，见unresolved。",
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 64.42,
+            "统率": 318.45,
+            "智力": 561.78,
+            "速度": 169.82,
+            "状态": [
+              "警戒—荀彧【机鉴先识】",
+              "攻心—郭嘉【经天纬地】",
+              "先攻—荀彧【五谋臣】"
+            ],
+            "screenshot": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170824Z-truth003-r1-xunyu-hold.webp"
+          },
+          "evidence": {
+            "preview": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170358Z-truth003-xunyu-preview.webp",
+            "bingshu": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170404Z-truth003-xunyu-bingshu.webp",
+            "round1": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170824Z-truth003-r1-xunyu-hold.webp"
+          },
+          "points": null,
+          "pointsNote": "武将预览的加点页不可用；按用户2026-12-31口径，以回合日志长按的本将回合面板替代；见round1Panel。",
+          "redStarsNote": "由truth-003本场预览头像下5个星标中橙红色（已进阶）数量读取。"
         },
         {
           "side": "A",
           "relation": "我方（防守）",
-          "name": "郭嘉",
+          "name": "SP·郭嘉",
           "level": 50,
-          "redStars": 5,
+          "redStars": 3,
           "troop": "骑",
           "troopRank": "S",
           "position": "副将",
@@ -569,14 +665,112 @@
               "kills": 11365,
               "heals": 902
             }
-          ]
+          ],
+          "logName": "郭嘉",
+          "isSP": true,
+          "faction": "魏",
+          "cost": 6,
+          "stamina": "120/120",
+          "aptitudes": {
+            "骑": "S",
+            "盾": "A",
+            "弓": "S",
+            "枪": "B",
+            "器械": "B",
+            "水军": "S"
+          },
+          "attributes": {
+            "武力": 26.27,
+            "智力": 225.36,
+            "统率": 176.69,
+            "速度": 133.47,
+            "政治": 137.9,
+            "魅力": 119.65
+          },
+          "growth": {
+            "武力": 0.23,
+            "智力": 2.64,
+            "统率": 1.81,
+            "速度": 1.03,
+            "政治": 1.1,
+            "魅力": 0.85
+          },
+          "learnedTactics": [
+            "夺魂挟魄",
+            "上兵伐谋"
+          ],
+          "tactics": [
+            {
+              "name": "经天纬地",
+              "level": 10,
+              "type": "指挥",
+              "source": "innate"
+            },
+            {
+              "name": "夺魂挟魄",
+              "level": 10,
+              "type": "主动",
+              "source": "learned"
+            },
+            {
+              "name": "上兵伐谋",
+              "level": 10,
+              "type": "主动",
+              "source": "learned"
+            }
+          ],
+          "bingshuSchool": "作战",
+          "bingshu": [
+            "奇正相生",
+            "文韬",
+            "执锐"
+          ],
+          "equipment": [
+            {
+              "name": "兽面连环铠",
+              "special": "刚毅"
+            },
+            {
+              "name": "铁脊蛇矛",
+              "special": "符咒"
+            },
+            {
+              "name": "罗绮香囊",
+              "special": "明朗"
+            },
+            {
+              "name": "卷毛赤兔马",
+              "special": "雄姿"
+            }
+          ],
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 60.34,
+            "统率": 270.83,
+            "智力": 527.69,
+            "速度": 204.83,
+            "状态": [
+              "先攻—荀彧【五谋臣】",
+              "警戒—荀彧【机鉴先识】"
+            ],
+            "screenshot": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170721Z-truth003-r1-guojia-hold.webp"
+          },
+          "evidence": {
+            "preview": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170431Z-truth003-guojia-preview.webp",
+            "bingshu": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170433Z-truth003-guojia-bingshu.webp",
+            "round1": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170721Z-truth003-r1-guojia-hold.webp"
+          },
+          "points": null,
+          "pointsNote": "武将预览的加点页不可用；按用户2026-12-31口径，以回合日志长按的本将回合面板替代；见round1Panel。",
+          "redStarsNote": "由truth-003本场预览头像下5个星标中橙红色（已进阶）数量读取。"
         },
         {
           "side": "A",
           "relation": "我方（防守）",
           "name": "荀攸",
           "level": 50,
-          "redStars": 5,
+          "redStars": 4,
           "troop": "骑",
           "troopRank": "S",
           "position": "副将",
@@ -590,7 +784,111 @@
               "kills": 2271,
               "heals": 0
             }
-          ]
+          ],
+          "logName": "荀攸",
+          "isSP": false,
+          "faction": "魏",
+          "cost": 6,
+          "stamina": "120/120",
+          "aptitudes": {
+            "骑": "S",
+            "盾": "B",
+            "弓": "S",
+            "枪": "C",
+            "器械": "B",
+            "水军": "S"
+          },
+          "attributes": {
+            "武力": 34.82,
+            "智力": 209.64,
+            "统率": 158.75,
+            "速度": 82.32,
+            "政治": 130.63,
+            "魅力": 133.0
+          },
+          "growth": {
+            "武力": 0.18,
+            "智力": 2.36,
+            "统率": 1.75,
+            "速度": 0.68,
+            "政治": 0.87,
+            "魅力": 1.0
+          },
+          "learnedTactics": [
+            "灵机一动",
+            "五谋试试"
+          ],
+          "tactics": [
+            {
+              "name": "十二奇策",
+              "level": 10,
+              "type": "主动",
+              "source": "innate"
+            },
+            {
+              "name": "灵机一动",
+              "level": 10,
+              "type": "主动",
+              "source": "learned"
+            },
+            {
+              "name": "五谋试试",
+              "level": 10,
+              "type": "主动",
+              "source": "learned",
+              "tags": [
+                "推演"
+              ]
+            }
+          ],
+          "bingshuSchool": "始计",
+          "bingshu": [
+            "三军之众",
+            "统军",
+            "锤炼"
+          ],
+          "equipment": [
+            {
+              "name": "斩马刀",
+              "special": "妖气"
+            },
+            {
+              "name": "斩马刀",
+              "special": "幽影"
+            },
+            {
+              "name": "乌云踏雪",
+              "special": "倔强"
+            },
+            {
+              "name": "金丝软甲",
+              "special": "灵动"
+            }
+          ],
+          "equipmentNote": "装备筛选日志连续两条同名【斩马刀】，分别带[妖气]、[幽影]；按界面原样保留两条，不合并、不猜改。",
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 67.01,
+            "统率": 281.71,
+            "智力": 428.79,
+            "速度": 176.07,
+            "状态": [
+              "先攻—荀彧【五谋臣】",
+              "警戒—荀彧【机鉴先识】",
+              "攻心—郭嘉【经天纬地】",
+              "抵御—荀攸【灵动】"
+            ],
+            "screenshot": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170802Z-truth003-r1-xunyou-hold.webp"
+          },
+          "evidence": {
+            "preview": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170425Z-truth003-xunyou-preview.webp",
+            "bingshu": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170427Z-truth003-xunyou-bingshu.webp",
+            "round1": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170802Z-truth003-r1-xunyou-hold.webp"
+          },
+          "points": null,
+          "pointsNote": "武将预览的加点页不可用；按用户2026-12-31口径，以回合日志长按的本将回合面板替代；见round1Panel。",
+          "redStarsNote": "由truth-003本场预览头像下5个星标中橙红色（已进阶）数量读取。"
         }
       ],
       "teamsB": [
@@ -613,7 +911,108 @@
               "kills": 6727,
               "heals": 5655
             }
-          ]
+          ],
+          "logName": "貂蝉",
+          "isSP": true,
+          "faction": "汉",
+          "cost": 6,
+          "stamina": "120/120",
+          "aptitudes": {
+            "骑": "B",
+            "盾": "C",
+            "弓": "S",
+            "枪": "C",
+            "器械": "C",
+            "水军": "S"
+          },
+          "attributes": {
+            "武力": 48.05,
+            "智力": 179.98,
+            "统率": 112.61,
+            "速度": 93.17,
+            "政治": 104.2,
+            "魅力": 225.32
+          },
+          "growth": {
+            "武力": 0.45,
+            "智力": 2.02,
+            "统率": 1.89,
+            "速度": 0.33,
+            "政治": 0.8,
+            "魅力": 2.68
+          },
+          "learnedTactics": [
+            "勠力同心",
+            "深藏若虚"
+          ],
+          "tactics": [
+            {
+              "name": "离月",
+              "level": 10,
+              "type": "指挥",
+              "source": "innate"
+            },
+            {
+              "name": "勠力同心",
+              "level": 10,
+              "type": "主动",
+              "source": "learned"
+            },
+            {
+              "name": "深藏若虚",
+              "level": 10,
+              "type": "被动",
+              "source": "learned"
+            }
+          ],
+          "bingshuSchool": "始计",
+          "bingshu": [
+            "三军之众",
+            "久战",
+            "统军"
+          ],
+          "equipment": [
+            {
+              "name": "深衣",
+              "special": "雍雅"
+            },
+            {
+              "name": "月牙戟",
+              "special": "符咒"
+            },
+            {
+              "name": "孙子兵法",
+              "special": "回元"
+            },
+            {
+              "name": "翻羽",
+              "special": "雄姿"
+            }
+          ],
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 94.87,
+            "统率": 540.64,
+            "智力": 514.19,
+            "速度": 113.42,
+            "状态": [
+              "免疫—曹操【先登死士】",
+              "攻心—貂蝉【久战】",
+              "攻心—卢植【国之桢干】",
+              "倒戈—貂蝉【久战】",
+              "倒戈—卢植【国之桢干】"
+            ],
+            "screenshot": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170949Z-truth003-r1-diaochan-hold3.webp"
+          },
+          "evidence": {
+            "preview": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170438Z-truth003-diaochan-preview.webp",
+            "bingshu": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170440Z-truth003-diaochan-bingshu.webp",
+            "round1": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170949Z-truth003-r1-diaochan-hold3.webp"
+          },
+          "points": null,
+          "pointsNote": "武将预览的加点页不可用；按用户2026-12-31口径，以回合日志长按的本将回合面板替代；见round1Panel。",
+          "redStarsNote": "由truth-003本场预览头像下5个星标中橙红色（已进阶）数量读取。"
         },
         {
           "side": "B",
@@ -634,7 +1033,110 @@
               "kills": 0,
               "heals": 1283
             }
-          ]
+          ],
+          "logName": "卢植",
+          "isSP": true,
+          "faction": "汉",
+          "cost": 6,
+          "stamina": "120/120",
+          "aptitudes": {
+            "骑": "B",
+            "盾": "C",
+            "弓": "S",
+            "枪": "B",
+            "器械": "S",
+            "水军": "S"
+          },
+          "attributes": {
+            "武力": 113.96,
+            "智力": 183.43,
+            "统率": 186.45,
+            "速度": 90.95,
+            "政治": 171.24,
+            "魅力": 161.85
+          },
+          "growth": {
+            "武力": 1.04,
+            "智力": 2.07,
+            "统率": 2.05,
+            "速度": 0.55,
+            "政治": 1.76,
+            "魅力": 1.65
+          },
+          "learnedTactics": [
+            "雁行阵",
+            "刚柔并济"
+          ],
+          "tactics": [
+            {
+              "name": "国之桢干",
+              "level": 10,
+              "type": "指挥",
+              "source": "innate"
+            },
+            {
+              "name": "雁行阵",
+              "level": 10,
+              "type": "阵法",
+              "source": "learned"
+            },
+            {
+              "name": "刚柔并济",
+              "level": 10,
+              "type": "指挥",
+              "source": "learned"
+            }
+          ],
+          "bingshuSchool": "始计",
+          "bingshu": [
+            "三军之众",
+            "久战",
+            "统军"
+          ],
+          "equipment": [
+            {
+              "name": "吞天麒麟甲",
+              "special": "活力"
+            },
+            {
+              "name": "七星宝刀",
+              "special": "妖气"
+            },
+            {
+              "name": "的卢",
+              "special": "护主"
+            },
+            {
+              "name": "青囊书",
+              "special": "长健"
+            }
+          ],
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 204.51,
+            "统率": 777.06,
+            "智力": 277.63,
+            "速度": 150.7,
+            "状态": [
+              "攻心—卢植【久战】",
+              "攻心—卢植【国之桢干】",
+              "倒戈—卢植【国之桢干】",
+              "倒戈—卢植【久战】",
+              "免疫—卢植【刚柔并济】",
+              "免疫—曹操【先登死士】",
+              "缴械—荀攸【五谋试试】"
+            ],
+            "screenshot": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-171021Z-truth003-r1-luzhi-hold2.webp"
+          },
+          "evidence": {
+            "preview": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170444Z-truth003-luzhi-preview.webp",
+            "bingshu": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170446Z-truth003-luzhi-bingshu.webp",
+            "round1": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-171021Z-truth003-r1-luzhi-hold2.webp"
+          },
+          "points": null,
+          "pointsNote": "武将预览的加点页不可用；按用户2026-12-31口径，以回合日志长按的本将回合面板替代；见round1Panel。",
+          "redStarsNote": "由truth-003本场预览头像下5个星标中橙红色（已进阶）数量读取。"
         },
         {
           "side": "B",
@@ -655,7 +1157,108 @@
               "kills": 7544,
               "heals": 0
             }
-          ]
+          ],
+          "logName": "曹操",
+          "isSP": true,
+          "faction": "汉",
+          "cost": 7,
+          "stamina": "120/120",
+          "aptitudes": {
+            "骑": "S",
+            "盾": "A",
+            "弓": "S",
+            "枪": "A",
+            "器械": "B",
+            "水军": "S"
+          },
+          "attributes": {
+            "武力": 137.17,
+            "智力": 186.06,
+            "统率": 231.3,
+            "速度": 96.34,
+            "政治": 185.14,
+            "魅力": 191.06
+          },
+          "growth": {
+            "武力": 1.33,
+            "智力": 1.94,
+            "统率": 2.7,
+            "速度": 0.66,
+            "政治": 1.86,
+            "魅力": 1.94
+          },
+          "learnedTactics": [
+            "桃园结义",
+            "先登死士"
+          ],
+          "tactics": [
+            {
+              "name": "承天靖世",
+              "level": 10,
+              "type": "指挥",
+              "source": "innate"
+            },
+            {
+              "name": "桃园结义",
+              "level": 10,
+              "type": "指挥",
+              "source": "learned"
+            },
+            {
+              "name": "先登死士",
+              "level": 10,
+              "type": "兵种",
+              "source": "learned"
+            }
+          ],
+          "bingshuSchool": "始计",
+          "bingshu": [
+            "三军之众",
+            "久战",
+            "统军"
+          ],
+          "equipment": [
+            {
+              "name": "倚天剑",
+              "special": "御策"
+            },
+            {
+              "name": "孟德新书",
+              "special": "治军"
+            },
+            {
+              "name": "的卢",
+              "special": "护主"
+            },
+            {
+              "name": "吞天麒麟甲",
+              "special": "活力"
+            }
+          ],
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 215.18,
+            "统率": 890.79,
+            "智力": 303.2,
+            "速度": 150.65,
+            "状态": [
+              "免疫—曹操【先登死士】",
+              "攻心—卢植【国之桢干】",
+              "攻心—曹操【久战】",
+              "倒戈—曹操【久战】",
+              "倒戈—卢植【国之桢干】"
+            ],
+            "screenshot": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170927Z-truth003-r1-caocao-hold2.webp"
+          },
+          "evidence": {
+            "preview": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170450Z-truth003-caocao-preview.webp",
+            "bingshu": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170452Z-truth003-caocao-bingshu.webp",
+            "round1": "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170927Z-truth003-r1-caocao-hold2.webp"
+          },
+          "points": null,
+          "pointsNote": "武将预览的加点页不可用；按用户2026-12-31口径，以回合日志长按的本将回合面板替代；见round1Panel。",
+          "redStarsNote": "由truth-003本场预览头像下5个星标中橙红色（已进阶）数量读取。"
         }
       ],
       "summaryStats": {
@@ -1604,7 +2207,7 @@
         "allFinalTroopsMatchStatsPage": true
       },
       "comparative": true,
-      "comparability": "双方各3将、均50级且头像下5星；入场每将10000、双方合计各30000；A骑兵S、B弓兵S。8回合后双方主将存活，结果平，满足双方入场满兵的 comparative 条件。该场为结果列表中的独立大卡片，非鏖战分组。限制：完整逐条兵书/装备/加点待W-P0-02；roundsText为官方简略视图全量，不含详细视图每条属性/buff预备行。",
+      "comparability": "双方各3将、均50级；A五谋骑（SP·荀彧5红/SP·郭嘉3红/荀攸4红，骑S），B大汉弓（SP·貂蝉5红/SP·卢植5红/SP·曹操5红，弓S）；入场每将10000、合计各30000；8回合后双方主将存活，结果平。满足双方入场满兵的 comparative 条件；红度不完全对等（A=5/3/4，B=5/5/5），已如实记录。该场为结果列表独立大卡片，非鏖战分组。限制：roundsText为官方简略视图全量，不含详细视图逐条属性/buff预备行；SP·荀彧仅见3件带特技装备，第4槽未取得；W-P0-02其他字段见teamsA/teamsB。",
       "searchQuery": {
         "mode": "同盟战报搜索（只看同盟）→汉（滚轮）→依次选 SP貂蝉/SP曹操/SP卢植 → 搜索",
         "selectedGenerals": [
@@ -1797,9 +2400,12 @@
         "界面未显示战报编号 battleId。",
         "roundsText 为官方“简略”视图完整文本（8回合48行动回合，末屏“平局！”）；不含“详细”视图逐条属性/状态预备行，不应用于逐条buff顺序校准。",
         "统计首屏即使勾选“显示战法详情”也只显示每将第一行战法（发动/杀敌/救援）；其余战法、兵书、装备特技统计未展开；totalKills/totalHeals 合计口径未定，本报告不擅自合计。",
-        "逐将完整配置（六维/成长/战法等级/兵书/装备特技/加点/兵书红度等）留 W-P0-02；本报告只从统计/结果页抄了等级、星级、兵种适性、位置、入场/余兵与首行战法统计；preparationLog 中可见装备与战法/兵书加成文字但未结构化。",
+        "SP·荀彧的装备筛选与准备日志均只显示3件带特技装备（亮金龙鳞甲[躲闪]、月牙戟[石肤]、白龙[无畏]）；第4装备槽未取得，未猜填。",
+        "荀攸的装备筛选/准备日志连续出现两条同名【斩马刀】，分别带[妖气]、[幽影]；按画面原样保留两条，同名原因未进一步核实。",
+        "加点页在武将预览中被禁用（无法使用此功能）；按用户2026-12-31口径以回合1长按面板替代并记 round1Panel；points=null。该面板是回合一开始、尚未行动的当前值（含已生效状态/加成），不等同于原始自由加点分配。",
+        "逐回合属性面板本轮只录了六将的回合一；回合二至回合八尚未逐将长按，后续若需逐回合状态明细再补。",
         "700行回合文本由本地 RapidOCR 批处理并以相邻截屏对齐还原；专名和括号已校对，六将末次兵力与统计页六项全部一致，但未人工逐行复核每个数值。",
-        "按用户2026-12-31口径：军师信息跳过；装备基础数值忽略（体现在逐回合属性面板），装备特技名仍保留在准备日志。"
+        "按用户2026-12-31口径：军师信息跳过；装备基础数值忽略（体现在回合1/逐回合武将属性面板）；装备特技名已按本场装备筛选/准备日志记录。"
       ],
       "resultContext": {
         "displayedAs": "同盟战报搜索结果中的独立大卡片",
@@ -1810,14 +2416,47 @@
           "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-165638Z-wp001-series-scroll-up-2.webp"
         ]
       },
-      "resultListRecheckAt": "2026-12-31T00:56:38+08:00"
+      "resultListRecheckAt": "2026-12-31T00:56:38+08:00",
+      "configurationStatus": "complete_per_2026-12-31口径_with_unresolved",
+      "configurationObservedAt": "2026-12-31T01:10:00+08:00",
+      "configurationRead": "来自truth-003本场：点开六将预览读六维/成长/适性/3战法等级与类型；逐将兵书页；详情-准备-装备筛选读全部装备特技；回合一日志逐将长按读当前面板。未用001配置替代。",
+      "redStarsReading": "truth-003六将预览底部5个星标中橙红色（已进阶）数量：A SP·荀彧5、SP·郭嘉3、荀攸4；B SP·貂蝉5、SP·卢植5、SP·曹操5。",
+      "pointsMethod": {
+        "points": null,
+        "substitute": "round1Panel（回合一开始、尚未行动的面板值）",
+        "note": "加点页在预览中不可用；按用户2026-12-31口径用回合日志长按面板替代。"
+      },
+      "bingshuAdvancePanelText": "武将每进阶1次，可使自身造成的伤害及治疗提高2%，受到的伤害降低2%（truth-003六将兵书页左栏原文；引擎当前用3%，W-P1-10待核）",
+      "configurationScreenshots": [
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170358Z-truth003-xunyu-preview.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170404Z-truth003-xunyu-bingshu.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170431Z-truth003-guojia-preview.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170433Z-truth003-guojia-bingshu.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170425Z-truth003-xunyou-preview.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170427Z-truth003-xunyou-bingshu.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170438Z-truth003-diaochan-preview.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170440Z-truth003-diaochan-bingshu.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170444Z-truth003-luzhi-preview.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170446Z-truth003-luzhi-bingshu.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170450Z-truth003-caocao-preview.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170452Z-truth003-caocao-bingshu.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170646Z-truth003-equipment-top.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170702Z-truth003-equipment-bottom2.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170721Z-truth003-r1-guojia-hold.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170802Z-truth003-r1-xunyou-hold.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170824Z-truth003-r1-xunyu-hold.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170949Z-truth003-r1-diaochan-hold3.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-171021Z-truth003-r1-luzhi-hold2.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170927Z-truth003-r1-caocao-hold2.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170348Z-truth003-stats.webp"
+      ]
     }
   ],
   "comparisonGuidance": [
     "truth-20261230-001：可研究“承天靖世/刚柔并济”预备、先攻、弓腰姬被威慑失效、肉身铁壁增伤40.54%、普通攻击969击溃等行为链；不可拿来做30000满兵胜率校准。",
     "truth-20261230-002：可用于8回合镜像对局的人群/伤害/治疗统计头部、自带战法发动次数与战果奖励；守方入场只有15569，不能当双方满兵平局基准。",
-    "truth-20261230-003：双方各30000入场的8回合平局，现在可作为 comparative=true 的满兵基准；A=荀彧/郭嘉/荀攸（骑S），B=SP貂蝉/SP卢植/SP曹操（弓S），均50级且5星。它是独立战报大卡片（非“鏖战4场”分组；该分组是结果列表中其后的另一组）；使用逐回合文本时注意是官方“简略”视图，未含详细buff行。",
-    "作为50场标准满配的1:1真值，truth-003补齐了双方满兵条件；但兵书/装备/加点等完整配置仍需W-P0-02，后续对照应先确认配置差异再归因。"
+    "truth-20261230-003：双方各30000入场的8回合平局，可作为 comparative=true 的满兵基准；A=五谋骑（SP·荀彧/SP·郭嘉/荀攸，骑S，红度5/3/4），B=大汉弓（SP·貂蝉/SP·卢植/SP·曹操，弓S，红度5/5/5），均50级。它是独立战报大卡片（非“鏖战4场”分组）。红度不完全对等，做精确伤害对照时需保留该差异；roundsText为官方“简略”视图全量，未含详细buff行。",
+    "truth-003现已按用户2026-12-31口径补齐W-P0-02逐将字段：本人预览六维/成长/适性/战法等级、兵书3节点（另记兵书系）、装备名+特技、回合1长按面板；points=null（加点页不可用，以回合1面板替代）。军师跳过、装备白值为用户明确豁免。"
   ],
   "sourceEvidence": {
     "run": "cua/evidence/20261229-161357Z-battle-reports-truth",
@@ -1833,5 +2472,5 @@
     ]
   },
   "initialCapturedAt": "2026-12-30T00:19:22+08:00",
-  "updatedAt": "2026-12-31T00:57:29+08:00"
+  "updatedAt": "2026-12-31T01:12:03+08:00"
 }

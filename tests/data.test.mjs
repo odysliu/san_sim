@@ -169,10 +169,30 @@ test('真实同盟战报摘录带版本信息、双方阵容/统计与 comparati
   assert.equal(c.summaryStats.remainB, 25601);
   assert.equal(c.summaryStats.woundedA, 3106);
   assert.equal(c.summaryStats.woundedB, 1153);
-  assert.deepEqual(c.teamsA.map((g) => g.name), ['荀彧', '郭嘉', '荀攸']);
+  assert.deepEqual(c.teamsA.map((g) => g.name), ['SP·荀彧', 'SP·郭嘉', '荀攸']);
   assert.deepEqual(c.teamsB.map((g) => g.name), ['SP·貂蝉', 'SP·卢植', 'SP·曹操']);
+  assert.deepEqual(c.teamsA.map((g) => g.redStars), [5, 3, 4]);
+  assert.deepEqual(c.teamsB.map((g) => g.redStars), [5, 5, 5]);
   assert.deepEqual(c.teamsA.map((g) => g.initialTroops), [10000, 10000, 10000]);
   assert.deepEqual(c.teamsB.map((g) => g.initialTroops), [10000, 10000, 10000]);
+  // W-P0-02：truth-003 自身预览/兵书/装备筛选/回合1长按面板的结构化配置。
+  for (const g of [...c.teamsA, ...c.teamsB]) {
+    assert.equal(g.learnedTactics.length, 2);
+    assert.equal(g.tactics.length, 3);
+    assert.ok(g.bingshuSchool);
+    assert.equal(g.bingshu.length, 3);
+    assert.ok(g.equipment.length >= 3);
+    assert.equal(g.points, null);
+    assert.equal(g.round1Panel.round, 1);
+    assert.ok(Number.isFinite(g.round1Panel.武力));
+    assert.ok(g.evidence.preview && g.evidence.bingshu && g.evidence.round1);
+  }
+  assert.deepEqual(c.teamsA[0].learnedTactics, ['鉴时审势', '刮骨疗毒']);
+  assert.deepEqual(c.teamsA[1].learnedTactics, ['夺魂挟魄', '上兵伐谋']);
+  assert.deepEqual(c.teamsA[1].bingshu, ['奇正相生', '文韬', '执锐']);
+  assert.equal(c.teamsA[0].equipment.length, 3);
+  assert.equal(c.configurationScreenshots.length, 21);
+  assert.match(c.bingshuAdvancePanelText, /2%/);
   assert.equal(c.partial, false);
   assert.equal(c.roundsTextPartial, false);
   assert.equal(c.roundsText.length, 700);

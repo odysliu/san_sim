@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T00:57:05+08:00",
+  "updatedAt": "2026-12-31T01:12:31+08:00",
   "from": "main-dsh (macOS)",
   "to": "windows-dsh / next main-dsh",
-  "sourceState": "after c2ebf57 + rule/bingshu rerun (4-4-42) + 2026-12-31 W-P0-01 comparative truth-20261230-003",
-  "oneLine": "W-P0-01 已完成：truth-20261230-003（双方各30000、8回合平、comparative:true、完整简略日志700行）。当前最高优先级：W-RGC3-50（50份大汉弓战报）；W-P0-02 逐将完整配置仍待做。",
+  "sourceState": "after c2ebf57 + rule/bingshu rerun (4-4-42) + 2026-12-31 W-P0-01 comparative truth-20261230-003 + W-P0-02 full per-general config",
+  "oneLine": "W-P0-01/W-P0-02 已完成：truth-20261230-003（双方各30000、8回合平、comparative:true、完整简略日志700行、六将配置与回合1长按面板）。当前最高优先级：W-RGC3-50（50份大汉弓战报）。",
   "answers": {
     "whatReceived": "20 pages / 28 verified edges; 19 visual observations; 15 matched wiki entities; 3 real alliance battle reports — truth-001/002 comparative:false, truth-20261230-003 comparative:true (both 30000, 8-round draw, official simplified log 700 lines + prep 172 lines, final troops match stats page); W-P0-01 evidence and local RapidOCR/stitch pipeline; equipment fallback & long-press helper; game client 1394.1942; admin-level CUA required and worked.",
     "enoughToOperate": true,
     "enoughToCalibrate": false,
-    "whyNot": "W-P0-01 now supplies one 30000-vs-30000 comparative baseline (truth-20261230-003, full 8-round draw). Still missing: W-P0-02 complete per-general configuration (learned tactics, bingshu, equipment+specials, points/round attributes, red/levels verified per team), totalKills/totalHeals aggregation, and detailed-view buff ordering; W-RGC3-50 remains largely unprocessed (1 BLOCKED_INPUT, 0 usable in batch)."
+    "whyNot": "W-P0-01/02 now supply a 30000-vs-30000 comparative baseline and its full per-general config (truth-20261230-003), under the user 2026-12-31口径 (points replaced by round1 long-press panel; advisors/equipment base values waived). Still open for calibration: concise log is official simplified view without detailed buff ordering; only round1 panels for all six; totalKills/totalHeals aggregation; SP荀彧 4th equipment slot unknown; W-RGC3-50 remains largely unprocessed (1 BLOCKED_INPUT, 0 usable in batch)."
   },
   "lowConfidence": {
     "definition": "wiki confidence level low = 补充占位（sg-web 旧模拟快照补的条目；不是三略库主快照）。它们从没被真机核对过。",
@@ -2770,12 +2770,36 @@
       "owner": "windows-dsh",
       "title": "补齐一场战报的完整阵容配置",
       "why": "001/002只录了部分或只有 selfTactic，不能确认模拟输入是否相同。",
-      "action": "从战报/详情/阵容页抄：双方3将、主将、2个学习战法名、3兵书、加点、红度/等级、装备与全部特技、军师技；看不到的写 unresolved。要逐项截图。",
-      "accept": "同一 report 的 teamsA/teamsB 每将含 learnedTactics[2]、bingshu[3]、equipment[]、points、level、redStars；confidence 与 unresolved。",
+      "action": "从战报/详情/阵容页抄：双方3将、主将、2个学习战法名、3兵书、加点、红度/等级、装备与全部特技、军师技；看不到的写 unresolved。要逐项截图。（口径更新 2026-12-31：军师跳过；装备白值忽略但特技保留；加点→回合日志长按属性面板。）",
+      "accept": "同一 report 的 teamsA/teamsB 每将含 learnedTactics[2]、bingshu[3]、equipment[]、points、level、redStars；confidence 与 unresolved。（按用户2026-12-31口径：points可为null并用round1Panel替代；军师/装备白值非必需。）",
       "depends": [
         "W-P0-01"
       ],
-      "status": "todo"
+      "status": "done",
+      "completedAt": "2026-12-31T01:12:31+08:00",
+      "resolution": "2026-12-31 完成（truth-003，同W-P0-01同一场）：六将结构化为teamsA/teamsB；每人level/redStars/isSP/faction/cost/stamina/position/aptitudes/attributes/growth/learnedTactics[2]/tactics[3]/bingshuSchool/bingshu[3]/equipment[]/points/round1Panel/evidence。按用户2026-12-31口径：军师跳过；装备白值忽略但特技保留；加点页不可用以回合1长按面板替代（points:null）。红度按本场预览复读A=5/3/4（SP荀彧/SP郭嘉/荀攸）、B=5/5/5，更正此前全部5红。未决：SP荀彧仅见3件带特技装备、荀攸有两条同名斩马刀、只录回合1六将面板。",
+      "evidence": {
+        "report": "truth-20261230-003_dahangong-vs-wumouqi-30000",
+        "configurationScreenshots": 21,
+        "round1Panels": 6,
+        "points": null,
+        "redStars": {
+          "A": [
+            5,
+            3,
+            4
+          ],
+          "B": [
+            5,
+            5,
+            5
+          ]
+        },
+        "learnedTactics": true,
+        "bingshu": true,
+        "equipmentSpecials": 23,
+        "note": "truth-003自身预览/兵书/装备筛选/回合1长按；截图在本地evidence run。"
+      }
     },
     {
       "id": "W-P0-03",
@@ -2804,19 +2828,6 @@
       "status": "done",
       "doneAt": "2026-12-30 11:40 CST",
       "resolution": "已改引擎（主将阵亡即结束/8回合平）并用原种子重跑50场=1胜7负42平；测试25/25。旧11:39废弃。"
-    },
-    {
-      "id": "W-P0-04",
-      "priority": "P0",
-      "owner": "main-dsh",
-      "title": "按真实规则修模拟器：主将死即结束，8回合无主将死=平；重算50场",
-      "why": "旧引擎只判全员灭，且剩兵选胜；11:39 会误导。",
-      "action": "修改 fight 结束条件/结果结构；重跑并出新报告；保留旧结果与 game-rule-reclassification 对照。",
-      "accept": "50场结果字段明确胜/负/平；旧11:39保留为“旧引擎判胜”；不把1:7:42当已重跑新结果。",
-      "depends": [
-        "W-P0-03"
-      ],
-      "status": "todo"
     },
     {
       "id": "W-P1-01",
@@ -3017,7 +3028,8 @@
     "completed": [
       "M-P0-04",
       "M-P1-03",
-      "W-P0-01"
+      "W-P0-01",
+      "W-P0-02"
     ],
     "newResult": {
       "winsA": 4,
@@ -3043,6 +3055,7 @@
     "topTask": "W-RGC3-50",
     "batchCreated": "calibration/batches/RGC3-DAHANGONG-50/batch.json",
     "latestTruth": "truth-20261230-003_dahangong-vs-wumouqi-30000",
-    "wp001Tests": "npm test 37/37; npm run typecheck pass"
+    "wp001Tests": "npm test 37/37; npm run typecheck pass",
+    "wp002": "done 2026-12-31"
   }
 }
