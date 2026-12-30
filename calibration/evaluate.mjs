@@ -42,13 +42,19 @@ export function evaluateGates(actual, sims, cfg = LOOP_CONFIG) {
   const damageMed = median(use.map((s) => s.totalKills));
   const healMed = median(use.map((s) => s.totalHeals));
 
+  const num = (v) => v != null && Number.isFinite(Number(v));
+  // G5/G6 aggregation is an open calibration question (see 2026-12-30 notes).
+  // Missing totals must fail the gate, not be compared as 0.
   const gates = {
     input: Number(actual.completeness ?? 1) >= g.inputCompleteness,
     outcome: p >= g.outcomeProbabilityMin,
-    rounds: roundMed != null && Math.abs(actual.rounds - roundMed) <= g.roundTolerance,
-    totalRemain: Math.abs(actual.remainTotal - remainMed) <= g.totalRemainRelTolerance * Math.max(1, actual.startTotal),
-    damage: Math.abs(actual.totalKills - damageMed) <= Math.max(g.damageRelTolerance * Math.max(1, actual.totalKills), g.damageAbsFloor ?? 500),
-    healing: Math.abs(actual.totalHeals - healMed) <= Math.max(g.healingRelTolerance * Math.max(1, actual.totalHeals), g.healingAbsFloor ?? 500),
+    rounds: num(actual.rounds) && roundMed != null && Math.abs(Number(actual.rounds) - roundMed) <= g.roundTolerance,
+    totalRemain: num(actual.remainTotal) && num(actual.startTotal) && remainMed != null
+      && Math.abs(Number(actual.remainTotal) - remainMed) <= g.totalRemainRelTolerance * Math.max(1, Number(actual.startTotal)),
+    damage: num(actual.totalKills) && damageMed != null
+      && Math.abs(Number(actual.totalKills) - damageMed) <= Math.max(g.damageRelTolerance * Math.max(1, Number(actual.totalKills)), g.damageAbsFloor ?? 500),
+    healing: num(actual.totalHeals) && healMed != null
+      && Math.abs(Number(actual.totalHeals) - healMed) <= Math.max(g.healingRelTolerance * Math.max(1, Number(actual.totalHeals)), g.healingAbsFloor ?? 500),
     mechanisms: Number(actual.mechanismCoverage ?? 0) >= g.keyMechanismCoverage,
   };
 

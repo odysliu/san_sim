@@ -47,6 +47,9 @@ test('RGC-3 门禁：匹配分布时通过；结果或总余兵偏出阈值时�
   assert.equal(wrongRemain.gates.totalRemain, false);
   const missingUnit = evaluateGates({ ...actual, units: [] }, sims);
   assert.equal(missingUnit.gates.perUnit, false);
+  const missingDamage = evaluateGates({ ...actual, totalKills: null, totalHeals: undefined }, sims);
+  assert.equal(missingDamage.gates.damage, false);
+  assert.equal(missingDamage.gates.healing, false);
 });
 
 test('RGC-3 文档与任务入口存在', () => {
