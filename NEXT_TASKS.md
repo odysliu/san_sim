@@ -2,7 +2,7 @@
 
 > **2026-12-30 起的新主线**：模拟校准按 [docs/CALIBRATION_LOOP.md](docs/CALIBRATION_LOOP.md) 的 RGC-3 算法执行（每份战报最多3轮）。Windows 执行入口 [cua/tasks/50_calibration_loop.md](cua/tasks/50_calibration_loop.md)。下面的数据收集清单仍有效，但「怎么用战报优化模型」以 RGC-3 为准。
 
-**更新**：2026-12-30 上午（Asia/Shanghai）
+**更新**：2026-12-31 凌晨（Asia/Shanghai）
 **审阅基线**：Windows DSH 的 `c2ebf57`（已 pull 到此工作区）
 **机器可读版**：`cua/next-tasks.json`（含全部低置信名单、未解析项、剩余目标名单、假设与验收）
 **差距分析**：[docs/BATTLE_GAP_ANALYSIS.md](docs/BATTLE_GAP_ANALYSIS.md)
@@ -11,12 +11,14 @@
 
 > **2026-12-30 11:55 状态更新（main DSH）**：`M-P0-04` 已完成（真实胜负规则），随后补入 **兵书进阶红度**（50级每红3%；伤害按红度差、治疗按自身红度，详见 [docs/RED_STAR_ADVANCE.md](docs/RED_STAR_ADVANCE.md)）。同种子重跑50场：**4胜4负42平**（8场提前结束，8场副将仍有兵）。`data/derived/results.json`、`docs/RESULTS.md`、首页与结果页已全部更新；旧11:39废弃，旧事后分类归档 `data/archive/game-rule-reclassification-pre-fix.json`。下面 §4、§7 的旧“事后”表述是修规前记录；剩余任务仍是先取同条件真实战报。
 
+> **2026-12-31 状态更新（Windows DSH）**：**W-P0-01 完成**。`truth-20261230-003_dahangong-vs-wumouqi-30000` 已写入 `data/curated/battle-truth-reports.json`：2026-12-30 21:42:45、校场(1445,1257)，五谋骑（防守）对大汉弓（进攻），双方各3将×10000＝**30000 vs 30000**，8回合平；`comparative:true`。`roundsText` 为官方“简略”视图**全量700行**（8回合、48个武将行动回合，末屏“平局！”），`preparationLog` 172行；六将末次兵力与统计页6项全部一致。采集/OCR/对齐证据在本地 `cua/evidence/20261230-134435Z-rgc3-ui-3general`（截图不入库），反思见 `calibration/notes/2026-12-31-wp001-reading-reflections.md`。下一步是 W-P0-02 的逐将完整配置；W-RGC3-50 仍只正式落盘1份 BLOCKED_INPUT（`usableCount=0`）。
+
 ## 0. 先看这四行
 
 - 昨晚已证明 **CUA 工作流能走通**：20 页/28 verified 边、19 条游戏内观察、5/5/5 个实体与 wiki 对上、详细战报路径走通。
-- **但还不能用于「对比模拟的实际情况」**：2 条真实战报 `comparative:false`（001 是 969 vs 30000 的残兵；002 是 30000 vs 15569）。
+- **现在有1条双方满兵基准**：3 条真实战报中，001/002 仍 `comparative:false`（001 是 969 vs 30000 的残兵；002 是 30000 vs 15569）；**003 为双方各30000入场、8回合平的 `comparative:true`**，可作为 W-P0-01 基准（官方简略视图全量，详细buff/完整配置仍待 W-P0-02）。
 - **已修的最大口径错误**：主将阵亡即分胜负，8 回合双方主将活着＝平。旧引擎「全员死才结束，否则按剩余兵力判胜」已撤销，50场按新规则**用原种子重跑**，再加兵书进阶红度后＝**4胜4负42平**（原 11:39 废弃）。
-- 当前首要任务改为 **W-RGC3-50**：按 RGC-3 跑 50 份大汉弓组合战报并修漏洞（见下）。旧 P0 取同条件战报仍在；红度后的 4:4:42 是模拟结果，不是真实校准。
+- 当前首要任务仍是 **W-RGC3-50**：按 RGC-3 跑 50 份大汉弓组合战报并修漏洞（见下）。W-P0-01 已补上双方满兵基准；W-P0-02 完整配置仍未完成；红度后的 4:4:42 是模拟结果，不是真实校准。
 
 ## 当前最高优先级 · W-RGC3-50（2026-12-30 新增）
 
@@ -35,11 +37,12 @@
 
 ### P0 —— 没有这些，不能比较
 
-- [ ] **W-P0-01 取双方入场满兵的“同条件”真实战报**
+- [x] **W-P0-01 取双方入场满兵的“同条件”真实战报 — 2026-12-31 完成**
   - 目标：从同盟战报搜索逐条打开，找**双方各 30000 入场**、**不是鏖战残兵**、**第一场/独立遭遇**的战报；先取任意一路能对上的（优先 大汉弓 vs 皇马枪 / 法官盾），至少 1 条 `comparative:true`。
   - 不要：拿 `鏖战N场` 的第 N 场残兵充当满兵样本；不要把“我方30000、对方残兵”算 `comparative`。
   - 验收：`battle-truth-reports.json` 新增 report：`comparative:true`、`startTroopsA=30000`、`startTroopsB=30000`、`outcome/resultBySide`、`rounds`、`time`、完整 `roundsText`、`screenshots`、`confidence`、`unresolved`。
   - 依赖：无。
+  - 已完成：`truth-20261230-003_dahangong-vs-wumouqi-30000`；`time=2026-12-30 21:42:45`，`startTroopsA/B=30000`，`remainA/B=21348/25601`，`woundedA/B=3106/1153`，`outcome=平`、`rounds=8`、`comparative:true`、`roundsTextPartial:false`、`confidence=high`。详见 `data/curated/battle-truth-reports.json` 和 `calibration/notes/2026-12-31-wp001-reading-reflections.md`。
 
 - [ ] **W-P0-02 补齐一条战报的完整配置**（最好和 W-P0-01 同一场）
   - 对双方 3 将逐人：学习战法 2 个、兵书 3 本、加点、等级/红度、兵种适性、装备栏与全部特技、军师技（若页面有）、主将是谁。

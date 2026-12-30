@@ -125,11 +125,11 @@ test('游戏内真机观测已写入资料库，带来源/时间/原文，并保
   assert.ok(wiki.sources.some((s) => s.id === 'game-client-2026-12-29'));
 });
 
-test('真实同盟战报摘录带版本信息、双方阵容/统计，并标注可比性限制', () => {
+test('真实同盟战报摘录带版本信息、双方阵容/统计与 comparative 满兵基准', () => {
   const truth = read('data/curated/battle-truth-reports.json');
-  assert.equal(wiki.battleTruthReports.length, 2);
-  assert.equal(wiki.dataQuality.battleTruth.comparativeReports, 0);
-  const [a, b] = [...truth.reports].sort((x, y) => x.name.localeCompare(y.name));
+  assert.equal(wiki.battleTruthReports.length, 3);
+  assert.equal(wiki.dataQuality.battleTruth.comparativeReports, 1);
+  const [a, b, c] = [...truth.reports].sort((x, y) => x.name.localeCompare(y.name));
   assert.equal(a.name, 'truth-20261230-001_dahangong-vs-shaixiangwuqi');
   assert.equal(a.time, '2026-12-30 00:10:23');
   assert.equal(a.outcome, '败');
@@ -148,12 +148,45 @@ test('真实同盟战报摘录带版本信息、双方阵容/统计，并标注�
   assert.equal(b.summaryStats.startTroopsB, 15569);
   assert.equal(b.summaryStats.remainA, 18456);
   assert.equal(b.comparative, false);
-  for (const r of truth.reports) {
+  for (const r of [a, b]) {
     assert.equal(r.versionContext.clientVersionToken, '1394.1942');
     assert.match(r.versionContext.clientWindowTitle, /电脑模拟器 1394\.1942/);
     assert.match(r.versionContext.capturedAt, /^2026-12-30T00:19:22\+08:00$/);
     assert.ok(r.partial, '逐回合/战法均有 partial 标记');
   }
+  // 2026-12-31 W-P0-01：双方各 30000 入场的 comparative 真值。
+  assert.equal(c.name, 'truth-20261230-003_dahangong-vs-wumouqi-30000');
+  assert.equal(c.time, '2026-12-30 21:42:45');
+  assert.equal(c.comparative, true);
+  assert.equal(c.outcome, '平');
+  assert.deepEqual(c.resultBySide, { A: '平', B: '平' });
+  assert.equal(c.rounds, 8);
+  assert.equal(c.teamSeries, null);
+  assert.match(c.resultContext.series, /非鏖战/);
+  assert.equal(c.summaryStats.startTroopsA, 30000);
+  assert.equal(c.summaryStats.startTroopsB, 30000);
+  assert.equal(c.summaryStats.remainA, 21348);
+  assert.equal(c.summaryStats.remainB, 25601);
+  assert.equal(c.summaryStats.woundedA, 3106);
+  assert.equal(c.summaryStats.woundedB, 1153);
+  assert.deepEqual(c.teamsA.map((g) => g.name), ['荀彧', '郭嘉', '荀攸']);
+  assert.deepEqual(c.teamsB.map((g) => g.name), ['SP·貂蝉', 'SP·卢植', 'SP·曹操']);
+  assert.deepEqual(c.teamsA.map((g) => g.initialTroops), [10000, 10000, 10000]);
+  assert.deepEqual(c.teamsB.map((g) => g.initialTroops), [10000, 10000, 10000]);
+  assert.equal(c.partial, false);
+  assert.equal(c.roundsTextPartial, false);
+  assert.equal(c.roundsText.length, 700);
+  assert.equal(c.preparationLog.length, 172);
+  assert.equal(c.roundsText[0], '【第一回合】');
+  assert.equal(c.roundsText.at(-1), '平局！');
+  assert.equal(c.roundsText.filter((line) => /行动回合/.test(line)).length, 48);
+  assert.equal(c.roundLogChecks.allFinalTroopsMatchStatsPage, true);
+  assert.equal(c.versionContext.capturedAt, '2026-12-31T00:40:46+08:00');
+  assert.equal(c.versionContext.clientVersionToken, '1394.1942');
+  assert.match(c.versionContext.captureMethod, /RapidOCR/);
+  assert.equal(new Set(c.screenshots).size, c.screenshots.length);
+  assert.ok(c.screenshots.every((p) => p.startsWith('cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/')));
+  assert.ok(c.unresolved.length > 0);
 });
 
 test('2026-12-30 规则修正+兵书进阶红度后：4 胜 4 负 42 平，主将阵亡提前结束', () => {

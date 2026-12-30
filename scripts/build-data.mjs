@@ -507,7 +507,7 @@ if (battleTruth) {
     capturedAt: battleTruth.capturedAt,
     reports: battleTruth.reports?.length || 0,
     comparativeReports: (battleTruth.reports || []).filter((r) => r.comparative === true).length,
-    note: '真实同盟战报摘录。当前两场均非双方满兵同条件（comparative=false），只可用于机制/日志对照，不能直接当 50 场标准基线真值。',
+    note: '真实同盟战报摘录。truth-001/002 仍非双方满兵同条件（comparative=false）；2026-12-31 新增 truth-20261230-003（五谋骑 vs 大汉弓，双方各30000入场，8回合平，comparative=true），其 roundsText 为官方“简略”视图全量并经六将末次兵力回对。完整逐将配置仍待 W-P0-02。',
   };
 }
 function pct(a, b) { return b ? Math.round(a * 1000 / b) / 10 : 0; }
