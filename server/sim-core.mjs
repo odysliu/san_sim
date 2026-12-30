@@ -47,6 +47,12 @@ export function initSim(wiki) {
     read(path.join(d, 'bonds_parsed.json')), read(path.join(d, 'equips_parsed.json')), read(path.join(d, 'season_modifiers.json'))).POOL;
 }
 
+/** RGC-3 runner access to the same initialized engine snapshot used by the site. */
+export function getSimContext(wiki) {
+  initSim(wiki);
+  return { SGZ, POOL };
+}
+
 function localize(text) {
   let s = cc(String(text ?? ''));
   for (const [a, b] of pairsSorted || []) if (s.includes(a)) s = s.split(a).join(b);
@@ -145,7 +151,10 @@ export function simulateRequest(wiki, { a, b, count = 5, seedStart = 20261229, i
     }
     battles.push(row);
   }
-  const avgA = sumA / n, avgB = sumB / n; const lossA = 30000 - avgA, lossB = 30000 - avgB;
+  const avgA = sumA / n, avgB = sumB / n;
+  const startTotalA = Array.isArray(a.startTroops) ? a.startTroops.reduce((s, v) => s + Math.max(0, Number(v) || 0), 0) : 30000;
+  const startTotalB = Array.isArray(b.startTroops) ? b.startTroops.reduce((s, v) => s + Math.max(0, Number(v) || 0), 0) : 30000;
+  const lossA = startTotalA - avgA, lossB = startTotalB - avgB;
   return {
     ok: true, seedStart: start, count: n, a: { id: A.id, name: A.name, shortName: A.shortName, kind: A.kind, troop: A.troop, campLv: A.campLv, members: A.members },
     b: { id: B.id, name: B.name, shortName: B.shortName, kind: B.kind, troop: B.troop, campLv: B.campLv, members: B.members },
