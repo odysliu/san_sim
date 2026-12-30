@@ -132,7 +132,7 @@ export function simulateRequest(wiki, { a, b, count = 5, seedStart = 20261229, i
   for (let i = 0; i < n; i++) {
     const seed = start + i;
     const raw = seeded(seed, () => SGZ.trace(POOL, aa.names, bb.names, aa.troop, bb.troop, aa.bs, bb.bs, aa.eq, bb.eq, aa.add, bb.add, aa.inh, bb.inh,
-      null, aa.camp, bb.camp, aa.red, bb.red));
+      null, aa.camp, bb.camp, aa.red, bb.red, Array.isArray(a.startTroops) ? a.startTroops : null, Array.isArray(b.startTroops) ? b.startTroops : null));
     const winner = raw.winner === 'A' || raw.winner === 'B' || raw.winner === 'D' ? raw.winner : 'D';
     if (winner === 'A') winsA++; else if (winner === 'B') winsB++; else draws++;
     sumA += raw.remainA; sumB += raw.remainB; sumR += raw.rounds;

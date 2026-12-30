@@ -25,6 +25,8 @@
   // START_TROOP恆為10000(單一兵力池常數, 無「可攜帶最大兵力」與「當下兵力」之分), 6%=600
   // 本身已遠大於100下限, 下限條款只在極端自訂規模才會生效, 此處仍照原文寫出以求精確。
   const BLOCK_CONSUME_THRESHOLD = Math.max(START_TROOP * 0.06, 100);
+  // 2026-12-30 RGC-3 Phase 0: per-unit start troop pool (defaults to the old 10000).
+  const maxTroopOf = (u) => (u && u.maxTroop != null ? u.maxTroop : START_TROOP);
   // 批159(禁近似戰役chunk1 pass2, 丹陽兵資源池機制, user/統籌裁決2026-08-04「機制精確建,
   // 兌換係數用單一具名常數承載+_todo註明待戰報樣本」): 「每回合開始前, 根據上一回合我軍
   // 全體造成的兵刃傷害獲得一定比例丹陽兵」——日版wiki(agy查證, scratchpad/
@@ -993,14 +995,14 @@
     }
     return n;
   }
-  class Unit {
-    constructor(g, ttype, bsName, eqName, add, inherit, season, teamFactions, campLv, isCampHolder, teamApts, leaderType, teamInnateTypes) {
+class Unit {
+constructor(g, ttype, bsName, eqName, add, inherit, season, teamFactions, campLv, isCampHolder, teamApts, leaderType, teamInnateTypes, startTroop = START_TROOP) {
       // 批63(控制狀態per-instance結構重構, user裁決「控制族也要重構,全建令照做」): 必須是
       // 建構子第一件事——下面this.stun=0等賦值會立刻觸發下方set stun()等setter讀取this._ctrl。
       // 見class尾端get/set accessor pair群組的大段註解(對稱sgz.py _make_ctrl_property()
       // 模組層級註解, 兩處文字對應)。
       this._ctrl = {};
-      this.g = g; this.ttype = ttype; this.troop = START_TROOP; this.stun = 0;
+this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop)); this.troop = this.maxTroop; this.stun = 0;
       this.redStars = 0; this.hasBingshu = false;   // 兵书进阶加成用，由 fight() 按 redA/redB 参数填
       this.campLv = campLv || 0;                   // 批36: 兵種營等級(0~10, 隊伍級, 見 fight() 呼叫端), 0=不啟用(向後相容既有全部呼叫點)
       // 批33: healBase —— 準備階段鎖定的治療基準兵力快照(troop×HEAL_TROOP_C), 供指揮/兵種/
@@ -2221,7 +2223,7 @@
       if (this.stack && (this.stack.stackPer || "round") === "cast") this.stack.n = Math.min(this.stack.max, this.stack.n + 1);
     }
     // 批16: hpPct —— 自身兵力百分比(troop/START_TROOP), 供 when.hpBelow/hpAbove 檢查
-    get hpPct() { return this.troop / START_TROOP; }
+    get hpPct() { return this.troop / Math.max(1, this.maxTroop); }
     // 批24 D2: amp(dmgType) —— dmgType 傳入時只加總該類型(或未宣告類型)的 amp 加成; decay
     // 目前無 dmgType 概念(全庫暫無「僅對特定傷害類型decay」的戰法), 維持無條件全額計入, 與
     // 呼叫端的 dmgType 過濾無關(不受影響, 向後相容)。批28 B3: isNormal(可選) —— 過濾 normalOnly
@@ -2291,7 +2293,7 @@
       // 金額治療(受傷兵池/START_TROOP上限雙重夾住, 沿用heal效果既有相同clamp慣例)。
       if (this.regens.length) {
         for (const rg of this.regens) {
-          const actual = Math.max(0, Math.min(rg[0], this.wounded, START_TROOP - this.troop));
+        const actual = Math.max(0, Math.min(rg[0], this.wounded, this.maxTroop - this.troop));
           this.troop += actual; this.wounded -= actual;
           // 批115: healOverflowAccum累計(regen逐tick版, 對稱k=="heal"分支同名累計, 見其註解)
           // —— rg[0]是本次tick「原本想回復」的量, actual是傷兵池/滿編clamp後的實得量, 差值
@@ -2752,7 +2754,7 @@
     // 頻率(低傷害的普攻/持續傷害也會誤耗掉寶貴的警戒層數)。用本次「格擋前原始傷害」dmg
     // 與 BLOCK_CONSUME_THRESHOLD(=START_TROOP×6%, 下限100)比較, 未達門檻則不消耗、不減傷,
     // 照常全額打進去(與抵禦/警戒完全跳過同義)。
-    if (dst.block.length && dmg > BLOCK_CONSUME_THRESHOLD) {
+    if (dst.block.length && dmg > Math.max(maxTroopOf(dst) * 0.06, 100)) {
       // 批G: 傳入本次傷害類型kind, 只消耗未限定類型或類型相符的格擋層(見consumeBlock docstring);
       // TRACE用的殘餘層數b改為consumeBlock內部消耗後的那一筆(第一筆符合dmgType條件者), 而非
       // 恆定讀取block[0](dmgType過濾後可能消耗到非索引0的格擋層)。
@@ -2883,7 +2885,7 @@
         const hc = dst.dmgShare.healCaster;
         const healAmt = dmg * dst.dmgShare.healPct * advanceHealMult(hc);
         const before = hc.troop;
-        hc.troop = Math.min(START_TROOP, hc.troop + healAmt);
+        hc.troop = Math.min(maxTroopOf(hc), hc.troop + healAmt);
         statHeal(hc, "連環計", hc.troop - before);
         if (TRACE && hc.troop - before >= 1) lg(`　▸ ${hc.nm} 鐵鎖連環回饋 +${Math.round(hc.troop - before)}`);
       }
@@ -2909,7 +2911,7 @@
         // 批123: dmgType 過濾(經天攻心「造成謀略傷害時」); 未帶=全類型(倒戈零回歸)
         if (_ls.dmgType && _ls.dmgType !== kind) continue;
         const before = src.troop;
-        src.troop = Math.min(START_TROOP, src.troop + dmg * _ls.val * givenMult * advanceHealMult(src));
+        src.troop = Math.min(maxTroopOf(src), src.troop + dmg * _ls.val * givenMult * advanceHealMult(src));
         statHeal(src, _ls.srcName || "攻心/倒戈", src.troop - before);  // 批107
         if (TRACE && src.troop - before >= 1) lg(`　▸ ${src.nm} 倒戈回復 +${Math.round(src.troop - before)}（來源:${_ls.srcName || "?"}）`);
       }
@@ -2954,7 +2956,7 @@
           // (虎衛軍), 依反擊者(gu)自身當下已損失兵力比例(0~1, 對稱既有hpPct/START_TROOP慣例)
           // 線性縮放本次反擊coef, 上限為lossScaleMax(如0.4=最多+40%)。省略此欄位時 gCoef 就是
           // 原本的 g.coef(向後相容, 零回歸)。
-          const gCoef = g.lossScaleMax ? (g.coef ?? 1) * (1 + Math.max(0, Math.min(1, (START_TROOP - gu.troop) / START_TROOP)) * g.lossScaleMax) : (g.coef ?? 1);
+          const gCoef = g.lossScaleMax ? (g.coef ?? 1) * (1 + Math.max(0, Math.min(1, (maxTroopOf(gu) - gu.troop) / Math.max(1, maxTroopOf(gu)))) * g.lossScaleMax) : (g.coef ?? 1);
           const gd = damage(gu, src, gCoef, gk);
           src.troop -= gd; src.wounded += gd * woundedRate(CUR_R);
           fireSelfReactive(src, "dmgThreshold", bumpDmgAccum(src, gd));  // 禁近似令-批L
@@ -4049,7 +4051,7 @@
           if (recv.alive && !recv.healblock) {
             const hcoefH = (h.coef ?? 0.5) * (h.scale ? scaleOf(tgt, h.scale) : 1);
             const want = hcoefH * (tgt.troop * HEAL_TROOP_C) * advanceHealMult(tgt);
-            const actual = Math.max(0, Math.min(want, recv.wounded, START_TROOP - recv.troop));
+        const actual = Math.max(0, Math.min(want, recv.wounded, maxTroopOf(recv) - recv.troop));
             const before = recv.troop;
             recv.troop += actual; recv.wounded -= actual;
             if (TRACE && recv.troop - before >= 1) lg(`　▸ ${tgt.nm} 觸發即將受擊治療(preAttack) → ${recv.nm} +${Math.round(recv.troop - before)}`);
@@ -4072,7 +4074,7 @@
     // 普攻目標)的損兵比例(0~1連續)動態算出這一下的真實倍率, 未帶此加成的既有全部單位
     // (_atlMax恆為0)乘數維持1, 零回歸。
     const _atlMax = u.addbonus("ampTargetLossMax", u.normalKindOverride || "phys", true);
-    const _atlMult = (_atlMax > 0 && tgt) ? (1 + Math.max(0, Math.min(1, (START_TROOP - tgt.troop) / START_TROOP)) * _atlMax) : 1;
+      const _atlMult = (_atlMax > 0 && tgt) ? (1 + Math.max(0, Math.min(1, (maxTroopOf(tgt) - tgt.troop) / Math.max(1, maxTroopOf(tgt)))) * _atlMax) : 1;
     if (u.alive) { hit(u, tgt, (u.normalCoefOverride ?? 1.0) * _atlMult, u.normalKindOverride || "phys", true, onHit, onDeal, undefined, undefined, undefined, "普攻"); statFire(u, "普攻"); }  // 批76: normalKindOverride(見Unit建構式)——深謀遠慮「普攻轉為謀略傷害」, 未設定時維持"phys"(零回歸); 批89: normalCoefOverride——同上補上傷害率倍率, 未設定時維持1.0基準(零回歸); 批107: srcTag="普攻"+發動計數; 批167: ×_atlMult(鴟苕鳳姿目標損兵動態縮放, 見上方)
     // 批106: 主攻擊本體這一下普攻instance觸發一次弓腰姬類「普攻前」rider(見fireNormalAtkRiders()定義)
     if (u.alive) fireNormalAtkRiders(u, al, fo, onHit, onDeal);
@@ -4252,7 +4254,7 @@
               const passLeader167 = !t.targetLossScaleIfLeader || isLeaderCtx(caster, cAl);
               const passHp167 = t.targetLossScaleIfTargetHpBelow == null || tgt.hpPct < t.targetLossScaleIfTargetHpBelow;
               if (passLeader167 && passHp167) {
-                const lostPct167 = Math.max(0, Math.min(1, (START_TROOP - tgt.troop) / START_TROOP));
+          const lostPct167 = Math.max(0, Math.min(1, (maxTroopOf(tgt) - tgt.troop) / Math.max(1, maxTroopOf(tgt))));
                 coefFinal167 = coefEff165 * (1 + lostPct167 * t.targetLossScaleMax);
               }
             }
@@ -4553,7 +4555,7 @@
         const ehDmg = hit(atk, v, ehCoef, ehKind, false, onHit, onDeal, undefined, undefined, !!eh.forcePierce, t.nameZh);
         if (eh.lifesteal && ehDmg > 0 && atk.alive) {
           const before = atk.troop;
-          atk.troop = Math.min(START_TROOP, atk.troop + ehDmg * eh.lifesteal * advanceHealMult(atk));
+        atk.troop = Math.min(maxTroopOf(atk), atk.troop + ehDmg * eh.lifesteal * advanceHealMult(atk));
           if (TRACE && atk.troop - before >= 1) lg(`　▸ ${atk.nm} extraHits倒戈回復 +${Math.round(atk.troop - before)}`);
         }
       }
@@ -4952,7 +4954,7 @@
   // 「自身累計受...傷害」是「這個單位自己實際承受的傷害總量」的忠實累加, 不遺漏任何結算路徑。
   function bumpDmgAccum(u, amt) {
     if (!u || !u.alive || !(amt > 0)) return 0;
-    const thr = START_TROOP * 0.07;
+      const thr = maxTroopOf(u) * 0.07;
     const before = u.dmgAccum || 0;
     u.dmgAccum = before + amt;
     return Math.floor(u.dmgAccum / thr) - Math.floor(before / thr);
@@ -5888,9 +5890,9 @@
           // (治療率20%→40%, 受已損兵力影響)」的修飾對象是該次治療本身, 遊戲慣例此措辭指
           // 受療者傷勢(對稱「傷勢越重補越多」的急救型設計), 已於tactics_parsed.json _note揭露
           // 此判讀。實際回復仍受既有wounded傷兵池/滿編雙重clamp(見下方actual計算), 不變。
-          const perWant = e.ofMissingTroop ? (e.coef ?? 0.8) * Math.max(0, START_TROOP - hurt.troop) : poolWant;
+      const perWant = e.ofMissingTroop ? (e.coef ?? 0.8) * Math.max(0, maxTroopOf(hurt) - hurt.troop) : poolWant;
           const want = shared ? remain * boostMult : perWant * boostMult;
-          const actual = Math.max(0, Math.min(want, hurt.wounded, START_TROOP - hurt.troop));
+      const actual = Math.max(0, Math.min(want, hurt.wounded, maxTroopOf(hurt) - hurt.troop));
           hurt.troop += actual; hurt.wounded -= actual;
           // 批115新原語: healOverflowAccum累計 —— want(本次原本想回復的量)減actual(傷兵池已空
           // 或目標已滿編clamp後實際回復的量)之差=本次「浪費掉」的治療量, 累加到caster(施療者
@@ -8569,7 +8571,7 @@
     }
   }
 
-  function fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats, redA = null, redB = null) {  // 2026-12-30: redA/redB = 每将0..5红度数组（尾端可选，未传=0，不改变旧调用）
+  function fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats, redA = null, redB = null, startTroopsA = null, startTroopsB = null) {  // 2026-12-30: redA/redB = 每将0..5红度数组；startTroopsA/B 每将起始兵（可选，尾端新增）
     troopA = troopA || teamTroop(POOL, teamA);
     troopB = troopB || teamTroop(POOL, teamB);
     bsA = bsA || teamA.map(n => defaultBingshu(POOL[n]));
@@ -8598,8 +8600,8 @@
     // 陣列, 對稱factionsA/aptsA的per-member形狀, 供gate.innateTypes==="allSame"使用)。
     const innateTypesA = teamA.map(n => (POOL[n].tactic || {}).type);
     const innateTypesB = teamB.map(n => (POOL[n].tactic || {}).type);
-    const A = teamA.map((n, i) => Object.assign(new Unit(POOL[n], troopA, bsA[i], eqA[i], addA[i], inhA[i], seasonModsFor(POOL, POOL[n], i, teamA, scenario), factionsA, campLvA, i === holderIdxA, aptsA, leaderTypeA, innateTypesA), { nm: n, side: "我" }));
-    const B = teamB.map((n, i) => Object.assign(new Unit(POOL[n], troopB, bsB[i], eqB[i], addB[i], inhB[i], seasonModsFor(POOL, POOL[n], i, teamB, scenario), factionsB, campLvB, i === holderIdxB, aptsB, leaderTypeB, innateTypesB), { nm: n, side: "敵" }));
+    const A = teamA.map((n, i) => Object.assign(new Unit(POOL[n], troopA, bsA[i], eqA[i], addA[i], inhA[i], seasonModsFor(POOL, POOL[n], i, teamA, scenario), factionsA, campLvA, i === holderIdxA, aptsA, leaderTypeA, innateTypesA, (startTroopsA?.[i] != null ? Math.max(0, Number(startTroopsA[i])) : START_TROOP)), { nm: n, side: "我" }));
+    const B = teamB.map((n, i) => Object.assign(new Unit(POOL[n], troopB, bsB[i], eqB[i], addB[i], inhB[i], seasonModsFor(POOL, POOL[n], i, teamB, scenario), factionsB, campLvB, i === holderIdxB, aptsB, leaderTypeB, innateTypesB, (startTroopsB?.[i] != null ? Math.max(0, Number(startTroopsB[i])) : START_TROOP)), { nm: n, side: "敵" }));
     for (let i = 0; i < A.length; i++) A[i].redStars = Math.max(0, Math.min(5, Number(redA && redA[i]) || 0));
     for (let i = 0; i < B.length; i++) B[i].redStars = Math.max(0, Math.min(5, Number(redB && redB[i]) || 0));
     // 批163(禁近似戰役chunk5 pass2, 潛龍陣A1): 「副將可以觸發戰法的主將效果」—— 隊伍若持有
@@ -10426,11 +10428,11 @@
     return { winner: "D", rounds: ROUNDS, endReason: "draw_after_8", mainDeathSide: null, remainA: ta, remainB: tb, stats: _statsReport() };
   }
 
-  function trace(POOL, teamA, teamB, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, redA = null, redB = null) {
+  function trace(POOL, teamA, teamB, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, redA = null, redB = null, startTroopsA = null, startTroopsB = null) {
     TRACE = []; CUR_R = 0; CUR_PHASE = "broadcast"; CUR_ACTOR = null;   // 跑一場並記錄事件日誌
     // 批107: trace()恆為單場診斷用途, collectStats:true零感知效能成本(相較聯賽simulate()動輒
     // 千萬場), 附加stats(對戰列表結構化統計)+TRACE文字尾部「═══ 對戰列表 ═══」區塊。
-    const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, true, redA, redB);
+    const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, true, redA, redB, startTroopsA, startTroopsB);
     const log = TRACE; TRACE = null;
     // 遊戲式戰報批: 從log(單一事實來源, 每單位行動輪起點的etype:"start"事件)派生
     // roundOrder[r]=[依序單位名](需求2: 左側行動順序欄)與statsSnapshot[r][unit]=素質快照
@@ -10449,7 +10451,7 @@
   // matchmaker.js/gen_ladder_report.js等聯賽批量呼叫皆未傳此參數, 預設undefined/false, 零
   // 額外開銷) —— true時額外累積N場per單位per來源統計並取平均, 供跟遊戲單場對照或看期望值
   // (見batch107效能量測: 1000場開關耗時差)。
-  function simulate(POOL, teamA, teamB, n = 2000, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, opt = {}, redA = null, redB = null) {
+  function simulate(POOL, teamA, teamB, n = 2000, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, opt = {}, redA = null, redB = null, startTroopsA = null, startTroopsB = null) {
     let a = 0, b = 0, d = 0, rs = 0;          // 2026-12-30 真机规则：主将阵亡分胜负，8回合双方主将活着=平。
     // 批117: 戰損比一級指標(user判準: 「幻神的意思當然是戰損比優秀」——幻神vs一般T0的區別是
     // 交換比, 非單純名次) —— remainASum/remainBSum逐場累加fight()回傳的remainA/remainB(各邊
@@ -10457,13 +10459,13 @@
     // START_TROOP(讀模組常數×實際傳入的teamA/teamB長度, 不硬編30000——Unit建構子恆以
     // START_TROOP起始, 見fight()內 new Unit(...) 呼叫, 全部n場對同一組teamA/teamB恆定不變)。
     let remainASum = 0, remainBSum = 0;
-    const startTroopA = teamA.length * START_TROOP, startTroopB = teamB.length * START_TROOP;
+    const startTroopA = Array.isArray(startTroopsA) ? startTroopsA.reduce((s, v) => s + Math.max(0, Number(v) || 0), 0) : teamA.length * START_TROOP, startTroopB = Array.isArray(startTroopsB) ? startTroopsB.reduce((s, v) => s + Math.max(0, Number(v) || 0), 0) : teamB.length * START_TROOP;
     const collectStats = !!opt.collectStats;
     // 統計累積: Map<單位名, Map<來源tag, {fires,dmg,heal}>> —— 以「單位名」而非side分組(A/B
     // 陣營每場對局身分固定不變, 名字即唯一鍵), 逐場加總後除以n取平均(見迴圈尾端)。
     const statAcc = collectStats ? new Map() : null;
     for (let i = 0; i < n; i++) {
-      const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats, redA, redB);
+      const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats, redA, redB, startTroopsA, startTroopsB);
       if (r.winner === "A") a++; else if (r.winner === "B") b++; else d++;
       rs += r.rounds;
       remainASum += r.remainA; remainBSum += r.remainB;

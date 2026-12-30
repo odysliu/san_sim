@@ -203,6 +203,8 @@ calibration/
 
 **每轮开始时若 `inputSupport` 有未覆盖字段**：把它作为 `INPUT_GAP` 记录，不把它偷换成默认值；这也是下一次优化的题目。第一批应先完成上面的输入适配，再跑一份全字段的 case。
 
+> **2026-12-30 晚 Phase 0 进展**：`SGZ.fight/trace/simulate` 已加尾端可选 `startTroopsA/startTroopsB`（每将数组，默认仍 10000；0=开局空槽），旧调用结果不变（tests 34/34）。`calibration/adapt.mjs` 已能映射任意三将的武将名、学习战法、兵书、加点、红度、startTroops；装备/军师/属性面板仍显式 `unsupportedInputs`，不从 wiki 偷补。引擎实战模拟 runner 尚未接上。
+
 ## 10. 结束时要交付
 
 一份可复查的 case：`PASS@i` 或 `NOT_CONVERGED` + 哪3个根因 + 改了哪些文件 + 每条证据原文/截图 + 全部 gate 数值 + 剩余风险。另有一条更新到 `calibration/ledger.jsonl`。不要只说“优化得差不多了”。

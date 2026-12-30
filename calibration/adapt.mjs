@@ -100,7 +100,7 @@ export function calibrationInputToFightArgs(input, wiki) {
       }));
       if (!Number.isFinite(Number(m.redStars)) || Number(m.redStars) < 0 || Number(m.redStars) > 5) errors.push(`${who}:redStars must be 0..5`);
       red.push(Number(m.redStars));
-      if (!Number.isFinite(Number(m.startTroops)) || Number(m.startTroops) <= 0) errors.push(`${who}:startTroops missing/invalid`);
+      if (!Number.isFinite(Number(m.startTroops)) || Number(m.startTroops) < 0) errors.push(`${who}:startTroops missing/invalid`);
       // Equipment mapping is intentionally strict: SGZ.equips() is keyed by type·name;
       // this adapter needs the explicit observed equipment name, not a wiki recommendation.
       if (Array.isArray(m.equipment) && m.equipment.length) unsupportedInputs.push(`${who}:equipment(${m.equipment.length})`);
@@ -116,8 +116,7 @@ export function calibrationInputToFightArgs(input, wiki) {
 }
 
 /**
- * The current SGZ.fight/simulate API takes fixed per-member START_TROOP=10000.
- * Until the engine accepts per-unit starts, cases with any non-default start
- * must be blocked rather than silently simulated as full troops.
+ * SGZ.fight/trace/simulate now take optional tail arrays startTroopsA/startTroopsB
+ * (default 10000 per unit). 0 is a valid dead-at-start slot.
  */
-export function startTroopsSupportedInEngine() { return false; }
+export function startTroopsSupportedInEngine() { return true; }

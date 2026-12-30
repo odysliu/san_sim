@@ -68,3 +68,11 @@ test('兵书进阶红度：同红伤害差项为0；5红打0红出现×1.150，0
   const down = simulateRequest(wiki, { a: { lineupId: 'duel-dahangong', redStars: 0, campLv: 10 }, b: { lineupId: 'duel-huangma', redStars: 5, campLv: 10 }, count: 1, seedStart: 20261229, includeLogs: true }).battles[0];
   assert.ok(down.log.some((x) => x.t.includes('兵书进阶加成') && x.t.includes('×0.850')));
 });
+
+test('startTroops 可选尾端数组：每将初始兵可少于10000（0=开局空槽）', () => {
+  const req = { a: { lineupId: 'duel-dahangong', redStars: 5, campLv: 10 }, b: { lineupId: 'duel-huangma', redStars: 5, campLv: 10 }, count: 1, seedStart: 20261229, includeLogs: false };
+  const full = simulateRequest(wiki, req).battles[0];
+  const weak = simulateRequest(wiki, { ...req, a: { ...req.a, startTroops: [10000, 0, 0] } }).battles[0];
+  assert.ok(weak.remainA <= 10000, `remainA=${weak.remainA}`);
+  assert.ok(full.remainA > weak.remainA, `${full.remainA} vs ${weak.remainA}`);
+});
