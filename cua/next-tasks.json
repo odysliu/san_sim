@@ -2706,7 +2706,8 @@
       "why": "当前 comparativeReports=0；没有同条件样本就无法谈校准。",
       "action": "同盟战报搜索（按武将）→逐条查看双方起始兵力/是否鏖战→至少先拿 1 场“大汉弓骨架”对皇马枪/法官盾/五谋骑/麒麟弓/香香吴骑中任一，双方合计各30000且全员未残。最优先是 大汉弓vs皇马枪、vs法官盾；镜像也可做。",
       "accept": "battle-truth-reports 新增 report 带 comparative:true；startTroopsA/B=30000；time、双方阵容、结果、完整逐回合；screenshots 指针；标明搜索条件。",
-      "depends": []
+      "depends": [],
+      "status": "todo"
     },
     {
       "id": "W-P0-02",
@@ -2718,7 +2719,8 @@
       "accept": "同一 report 的 teamsA/teamsB 每将含 learnedTactics[2]、bingshu[3]、equipment[]、points、level、redStars；confidence 与 unresolved。",
       "depends": [
         "W-P0-01"
-      ]
+      ],
+      "status": "todo"
     },
     {
       "id": "W-P0-03",
@@ -2728,7 +2730,21 @@
       "why": "已由001/002和官方文支撑，影响最大；需要多个样本避免特例。",
       "action": "找 ≥3 场“主将0、副将仍有兵→败”和 ≥2 场“8回合无人主将阵亡、余兵有差→平”；记录截图/原文。",
       "accept": "每条有 battleName/时间/结果原文/主将及余兵；写进 notes 或 truth；不要用残兵局推断数值。",
-      "depends": []
+      "depends": [],
+      "status": "todo"
+    },
+    {
+      "id": "M-P0-04",
+      "priority": "P0",
+      "owner": "main-dsh",
+      "title": "按真实规则改模拟器并重新出报告",
+      "why": "旧引擎只判全员灭，且剩兵选胜；11:39 会误导。",
+      "action": "改 fight 结束条件（主将死即败，8回合双主将活=平）与结果字段；重跑并出新报告，旧结果保留并可审计。",
+      "accept": "新测试覆盖主将先死/8回合平/双方主将死；结果区分游戏胜负平与旧引擎判胜；不把1:7:42冒称新跑。",
+      "depends": [
+        "W-P0-03"
+      ],
+      "status": "todo"
     },
     {
       "id": "W-P0-04",
@@ -2740,7 +2756,8 @@
       "accept": "50场结果字段明确胜/负/平；旧11:39保留为“旧引擎判胜”；不把1:7:42当已重跑新结果。",
       "depends": [
         "W-P0-03"
-      ]
+      ],
+      "status": "todo"
     },
     {
       "id": "W-P1-01",
@@ -2752,7 +2769,8 @@
       "accept": "report 新增 `preparationHighlightsFull` 或笔记；写明与 engine baseline 的差值；并指出哪些来源未被模型覆盖。",
       "depends": [
         "W-P0-01"
-      ]
+      ],
+      "status": "todo"
     },
     {
       "id": "W-P1-02",
@@ -2762,7 +2780,8 @@
       "why": "引擎数据8-11，主库12-02，客户端1394.1942；可能有旧数值。",
       "action": "用尚书台查大汉弓等六套阵容用到的战法（满级开关）和装备特技，优先 桃园结义/刚柔并济/承天靖世/雁行阵/先登死士/深藏若虚/勠力同心/离月/当锋摧决/速乘其利 等；对比 wiki effectTextMax 与当前游戏。",
       "accept": "每条有当前全文、基础/满级数值、与 wiki diff；若一致也要记。",
-      "depends": []
+      "depends": [],
+      "status": "todo"
     },
     {
       "id": "W-P1-03",
@@ -2772,7 +2791,8 @@
       "why": "这些全是 sg-web 旧补充占位，不是三略主库；用户明确要求包含低置信项。",
       "action": "按 next-tasks.json.lowConfidence 名单；先挑 5星/战斗/有名字相关的；尚书台可查；对不上或查不到要记录，不编造。",
       "accept": "每条新增 gameObservation/ ref，或不存在的证明；更新仍待核名单；不动 confidence 原语义除非有证据。",
-      "depends": []
+      "depends": [],
+      "status": "todo"
     },
     {
       "id": "W-P1-04",
@@ -2782,7 +2802,8 @@
       "why": "赛季/品质/装备类型等缺失影响字段可信度。",
       "action": "先从已截屏/名鉴筛选/列传等找；找不到就标记“界面不显示”并注明试了什么；重点 SP·卢植赛季。",
       "accept": "unresolved 不静默消失，每条有结论/证据。",
-      "depends": []
+      "depends": [],
+      "status": "todo"
     },
     {
       "id": "W-P1-05",
@@ -2792,7 +2813,8 @@
       "why": "真机验证后仍差 83 将 / 127 法条目 / 39 特技（目标是 entry，按名字去重126法）。",
       "action": "先 5星将 22、战斗类战法 95（主动53/指挥20/被动10/突击6/阵法6）、通用特技14+兵种适性4；内政/3星等低优先。不要为了凑数只查名字。",
       "accept": "每条有原文、字段、截图；更新 targets backlog；无证据的留 todo。",
-      "depends": []
+      "depends": [],
+      "status": "todo"
     },
     {
       "id": "W-P1-06",
@@ -2804,7 +2826,8 @@
       "accept": "新增 report fields：roundsText 完整（或明确缺哪几段/截图），stats each unit full；`partial:false` when complete.",
       "depends": [
         "W-P0-01"
-      ]
+      ],
+      "status": "todo"
     },
     {
       "id": "W-P1-07",
@@ -2816,7 +2839,8 @@
       "accept": "一对差异记录（至少2条）与原始截图。",
       "depends": [
         "W-P0-02"
-      ]
+      ],
+      "status": "todo"
     },
     {
       "id": "W-P1-08",
@@ -2826,7 +2850,20 @@
       "why": "真值已提供 wounded/morale/rewards，但只是单场；模型没 wounded 口径。",
       "action": "记每将 initialTroops、remaining、wounded；确认同回合 wounded 公式；记录 士气 实际值和“造成伤害不变”等文字；确认每将初始兵是不是都10000。",
       "accept": "report 中 summaryStats 和每将以下字段齐全；与 wiki 算式比对。",
-      "depends": []
+      "depends": [],
+      "status": "todo"
+    },
+    {
+      "id": "W-P1-09",
+      "priority": "P1",
+      "owner": "windows-dsh",
+      "title": "查清楚“实际队伍是不是锁定的那套顶配”",
+      "why": "001 孙尚香带的是裸衣血战+虎踞鹰扬，旧锁定是裸衣血战+百骑劫营；001 SP曹操只确认到承天靖世、刚柔并济（没见到桃园结义）。不能拿不同输入比模型。",
+      "action": "在同条件样本里逐项对照 locked-lineups：主将、学习战法、兵书、加点、装备；不同就写 diffFromLocked。",
+      "accept": "新增 diffFromLocked；确认实际 6 队是否与锁定输入相同（或把差异单独列出）。",
+      "depends": [
+        "W-P0-02"
+      ]
     },
     {
       "id": "W-P2-01",
@@ -2836,7 +2873,21 @@
       "why": "做全量准确度，不是当前校准阻塞。",
       "action": "继续查低星将、内政战法、头像/赛季字段、1004队缺加点/兵书等。",
       "accept": "逐条可溯源，用 wiki 评论/数据更新；无证据留空。",
-      "depends": []
+      "depends": [],
+      "status": "todo"
+    },
+    {
+      "id": "W-P2-02",
+      "priority": "P2",
+      "owner": "windows-dsh",
+      "title": "取得 battleId 与更多同条件历史样本",
+      "why": "目前无battleId；一条同条件样本不足以谈胜率。",
+      "action": "继续搜同条件战报，同一路凑3-5条；若界面能显示编号就记录。",
+      "accept": "truth 增补样本；标明系列/场次/可比性。",
+      "depends": [
+        "W-P0-01"
+      ],
+      "status": "todo"
     },
     {
       "id": "M-P1-01",
@@ -2846,7 +2897,24 @@
       "why": "保留历史可审计：原锁算、事后规则重分类、真实可比报告分开。",
       "action": "在 wiki/data 页加“真值：0 comparative”指示；更新 README 口径并链接本清单/分析；以后新 truth 单独可筛选。",
       "accept": "docs/README links; no silent rewrite of 11:39; page shows 1:7:42 posthoc + 0 comparative.",
-      "depends": []
+      "depends": [],
+      "status": "done",
+      "doneIn": "c3a1450"
+    },
+    {
+      "id": "M-P1-02",
+      "priority": "P1",
+      "owner": "main-dsh",
+      "title": "新 truth 到齐后：同输入对照并逐项定位，再改引擎参数",
+      "why": "先证据后调参，不能为凑实际战报改数字。",
+      "action": "按同条件完整输入在引擎复现；逐项对比结果、逐回合、伤害/治疗/触发；差异归因后再调。",
+      "accept": "每一步回归测试、commit/push；差异记录可证伪。",
+      "depends": [
+        "W-P0-01",
+        "W-P0-02",
+        "M-P0-04"
+      ],
+      "status": "todo"
     }
   ],
   "minimumComparableReportChecklist": [
