@@ -3,7 +3,11 @@
   "batchId": "RGC3-DAHANGONG-50",
   "createdAt": "2026-12-30",
   "status": "running",
-  "targetLineup": ["SP·曹操", "SP·卢植", "SP·貂蝉"],
+  "targetLineup": [
+    "SP·曹操",
+    "SP·卢植",
+    "SP·貂蝉"
+  ],
   "targetCount": 50,
   "algorithm": "docs/CALIBRATION_LOOP.md (RGC-3)",
   "taskFile": "cua/tasks/51_batch_50_dahangong.md",
@@ -11,7 +15,13 @@
     "route": "同盟战报 → 战报搜索 → 武将选这三人（最多3名）→ 部队兵种/战斗胜负/战报范围均不限 → 搜索",
     "eligible": "任意一方三名武将正好是 SP·曹操 / SP·卢植 / SP·貂蝉 的完整战报（不要求该方是攻方；不要求红度、装备、士气、胜负固定）。若双方都是大汉弓，任取一侧为 A 并在 input 记录另一方也是同队。",
     "order": "结果按时间倒序扫，每条符合条件且未用（去重 reportKey）的取用；不得看完模拟结果再换。",
-    "rejectReasons": ["重复", "三将不全", "无详细战报/逐回合不完整", "输入字段读不全", "此前已判 NOT_CONVERGED 且无新证据"],
+    "rejectReasons": [
+      "重复",
+      "三将不全",
+      "无详细战报/逐回合不完整",
+      "输入字段读不全",
+      "此前已判 NOT_CONVERGED 且无新证据"
+    ],
     "wantDistinct": 50
   },
   "perReport": {
@@ -20,9 +30,27 @@
     "reportIdPrefix": "RGC3-DHG-",
     "startsAt": 1
   },
-  "progress": {"candidateScanned": 2, "accepted": 1, "extracted": 0, "iterationsRun": 0, "pass": 0, "notConverged": 0, "blockedInput": 0},
+  "progress": {
+    "candidateScanned": 2,
+    "accepted": 1,
+    "extracted": 1,
+    "iterationsRun": 0,
+    "pass": 0,
+    "notConverged": 0,
+    "blockedInput": 1,
+    "usableCount": 0
+  },
   "cases": [
-    {"caseId": "RGC3-DHG-001", "reportKey": "2026-12-30 21:42:54|校场(1445,1257)|荀彧/荀攸/郭嘉|SP貂蝉/SP卢植/SP曹操|胜", "time": "2026-12-30 21:42:54", "status": "collecting", "selection": "calibration/cases/RGC3-DHG-001/selection.json"}
+    {
+      "caseId": "RGC3-DHG-001",
+      "reportKey": "2026-12-30 21:42:54|校场(1445,1257)|荀彧/荀攸/郭嘉|SP貂蝉/SP卢植/SP曹操|胜",
+      "time": "2026-12-30 21:42:54",
+      "status": "blocked_input",
+      "selection": "calibration/cases/RGC3-DHG-001/selection.json",
+      "usable": false,
+      "ledger": "calibration/ledger.jsonl",
+      "input": "calibration/cases/RGC3-DHG-001/input.json"
+    }
   ],
   "modelFindings": [],
   "notes": "这是排队中的批次，尚未执行。只有 Windows DSH 实际读到并记录后的数字才能写入 progress/cases。状态：queued → running → done | blocked。"

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "iteration": 1,
+  "engineSha": "fc729f58f39a3a2a3ee5d60a87033847c5c8bf54e8a7c8fa88396435a816af69",
+  "inputHash": "f0991e134ea9a6b8c554923574fd73b10bc584add666475b3e4ab80b2664a308",
+  "seedBlockId": "rgc3-block-20261230-2000",
+  "result": "BLOCKED_INPUT",
+  "gates": null,
+  "diagnosis": {
+    "blocker": "INPUT_GAP",
+    "errors": [
+      "A[1] 荀攸: tactic not mapped: 鉴时审势",
+      "A[1] 荀攸: tactic not mapped: 破阵三十四"
+    ],
+    "unsupportedInputs": [
+      "A[0] 荀彧:equipment(4)",
+      "A[0] 荀彧:attributes-panel",
+      "A[0] 荀彧:alloc",
+      "A[1] 荀攸:equipment(4)",
+      "A[1] 荀攸:attributes-panel",
+      "A[1] 荀攸:alloc",
+      "A[2] 郭嘉:equipment(4)",
+      "A[2] 郭嘉:attributes-panel",
+      "A[2] 郭嘉:alloc",
+      "B[0] SP·曹操:equipment(4)",
+      "B[0] SP·曹操:attributes-panel",
+      "B[0] SP·曹操:alloc",
+      "B[1] SP·貂蝉:equipment(4)",
+      "B[1] SP·貂蝉:attributes-panel",
+      "B[1] SP·貂蝉:alloc",
+      "B[2] SP·卢植:equipment(4)",
+      "B[2] SP·卢植:attributes-panel",
+      "B[2] SP·卢植:alloc"
+    ]
+  }
+}

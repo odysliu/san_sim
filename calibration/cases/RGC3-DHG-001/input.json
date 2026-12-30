@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RGC3-DHG-001",
+  "batchId": "RGC3-DAHANGONG-50",
+  "status": "incomplete_blocked_input",
+  "lineup": [
+    "SP·曹操",
+    "SP·卢植",
+    "SP·貂蝉"
+  ],
+  "time": "2026-12-30 21:42:54",
+  "location": "校场(1445,1257)",
+  "versionContext": {
+    "runId": "20261230-134435Z-rgc3-ui-3general",
+    "clientWindowTitle": "三国志·战略版 电脑模拟器 1394.1942",
+    "clientVersionToken": "1394.1942",
+    "capturedAt": "2026-12-30T23:53:40+08:00",
+    "observedAt": "2026-12-30T23:53:40+08:00..2026-12-31T00:02:00+08:00",
+    "noticeSeenInGame": "《三国志·战略版》12月2日维护更新公告（尚书台-热点，早前同会话所见）"
+  },
+  "actual": {
+    "outcome": "A",
+    "rounds": 2,
+    "endReason": "main_general_death",
+    "mainDeathSide": "B",
+    "startTotal": 21816,
+    "remainTotal": 21606,
+    "totalKills": null,
+    "totalHeals": null,
+    "units": [
+      {
+        "side": "A",
+        "name": "荀彧",
+        "startTroops": 9210,
+        "remainTroops": 9061
+      },
+      {
+        "side": "A",
+        "name": "荀攸",
+        "startTroops": 4791,
+        "remainTroops": 4791
+      },
+      {
+        "side": "A",
+        "name": "郭嘉",
+        "startTroops": 7815,
+        "remainTroops": 7754
+      },
+      {
+        "side": "B",
+        "name": "SP·曹操",
+        "startTroops": 5918,
+        "remainTroops": 0
+      },
+      {
+        "side": "B",
+        "name": "SP·貂蝉",
+        "startTroops": 4131,
+        "remainTroops": 3114
+      },
+      {
+        "side": "B",
+        "name": "SP·卢植",
+        "startTroops": 5851,
+        "remainTroops": 4113
+      }
+    ],
+    "woundedTotals": {
+      "A": 87,
+      "B": 4756
+    },
+    "morale": {
+      "A": 95.8,
+      "B": 107.2
+    },
+    "rewardText": [
+      "同盟经验+520",
+      "战功+1040",
+      "门阀声望+73",
+      "木材+61",
+      "铁矿+61",
+      "粮食+123"
+    ],
+    "rawTacticStats": [
+      {
+        "name": "荀彧",
+        "tactic": "机鉴先识",
+        "activations": 1,
+        "kills": 0,
+        "heals": 0
+      },
+      {
+        "name": "荀攸",
+        "tactic": "十二奇策",
+        "activations": 0,
+        "kills": 0,
+        "heals": 0
+      },
+      {
+        "name": "郭嘉",
+        "tactic": "经天纬地",
+        "activations": 7,
+        "kills": 4833,
+        "heals": 241
+      },
+      {
+        "name": "SP貂蝉",
+        "tactic": "离月",
+        "activations": 1,
+        "kills": 0,
+        "heals": 732
+      },
+      {
+        "name": "SP卢植",
+        "tactic": "国之桢干",
+        "activations": 1,
+        "kills": 0,
+        "heals": 0
+      },
+      {
+        "name": "SP曹操",
+        "tactic": "承天靖世",
+        "activations": 1,
+        "kills": 486,
+        "heals": 0
+      }
+    ],
+    "totalKillsAggregation": null,
+    "totalHealsAggregation": null,
+    "mechanismCoverage": null,
+    "completeness": 0,
+    "endingQuote": "攻击方主将[曹操]兵力为0，无法再战，防守方胜利！"
+  },
+  "sides": {
+    "A": {
+      "affiliation": "defender",
+      "troopType": "骑",
+      "morale": 95.8,
+      "members": [
+        {
+          "name": "荀彧",
+          "position": 0,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "innateTactic": "机鉴先识",
+          "learnedTactics": [
+            "灵机一动",
+            "戮力同心"
+          ],
+          "bingshu": [
+            "三军之众",
+            "统军",
+            "锤炼"
+          ],
+          "equipment": [
+            {
+              "name": "丈八蛇矛",
+              "special": "妖气"
+            },
+            {
+              "name": "金丝软甲",
+              "special": "灵动"
+            },
+            {
+              "name": "孙子兵法",
+              "special": "回元"
+            },
+            {
+              "name": "翻羽",
+              "special": "雄姿"
+            }
+          ],
+          "alloc": null,
+          "startTroops": 9210,
+          "wounded": null,
+          "advisor": null,
+          "aptitudes": [
+            "骑S",
+            "盾B",
+            "弓A",
+            "枪A",
+            "器械C",
+            "水军S"
+          ],
+          "attributes": {
+            "武力": 30.66,
+            "智力": 223.87,
+            "统率": 152.16,
+            "速度": 110.98,
+            "政治": 230.3,
+            "魅力": 196.88
+          },
+          "growth": {
+            "武力": 0.34,
+            "智力": 2.63,
+            "统率": 1.84,
+            "速度": 1.02,
+            "政治": 2.7,
+            "魅力": 2.12
+          },
+          "remainTroops": 9061
+        },
+        {
+          "name": "荀攸",
+          "position": 1,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "innateTactic": "十二奇策",
+          "learnedTactics": [
+            "鉴时审势",
+            "破阵三十四"
+          ],
+          "bingshu": [
+            "示敌以弱",
+            "速战",
+            "百战"
+          ],
+          "equipment": [
+            {
+              "name": "丈八蛇矛",
+              "special": "妖气"
+            },
+            {
+              "name": "金丝软甲",
+              "special": "灵动"
+            },
+            {
+              "name": "青囊书",
+              "special": "长健"
+            },
+            {
+              "name": "白鹄",
+              "special": "雄姿"
+            }
+          ],
+          "alloc": null,
+          "startTroops": 4791,
+          "wounded": null,
+          "advisor": null,
+          "aptitudes": [
+            "骑S",
+            "盾B",
+            "弓S",
+            "枪C",
+            "器械B",
+            "水军S"
+          ],
+          "attributes": {
+            "武力": 34.82,
+            "智力": 209.64,
+            "统率": 158.75,
+            "速度": 82.32,
+            "政治": 130.63,
+            "魅力": 133
+          },
+          "growth": {
+            "武力": 0.18,
+            "智力": 2.36,
+            "统率": 1.75,
+            "速度": 0.68,
+            "政治": 0.87,
+            "魅力": 1
+          },
+          "remainTroops": 4791
+        },
+        {
+          "name": "郭嘉",
+          "position": 2,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "innateTactic": "经天纬地",
+          "learnedTactics": [
+            "夺魂挟魄",
+            "当锋摧决"
+          ],
+          "bingshu": [
+            "奇正相生",
+            "文韬",
+            "藏刀"
+          ],
+          "equipment": [
+            {
+              "name": "爪黄飞电",
+              "special": "出奇"
+            },
+            {
+              "name": "七星宝刀",
+              "special": "符咒"
+            },
+            {
+              "name": "金丝软甲",
+              "special": "灵动"
+            },
+            {
+              "name": "五岳真形图",
+              "special": "暴躁"
+            }
+          ],
+          "alloc": null,
+          "startTroops": 7815,
+          "wounded": null,
+          "advisor": null,
+          "aptitudes": [
+            "骑S",
+            "盾A",
+            "弓S",
+            "枪B",
+            "器械B",
+            "水军S"
+          ],
+          "attributes": {
+            "武力": 26.27,
+            "智力": 225.36,
+            "统率": 176.69,
+            "速度": 133.47,
+            "政治": 137.9,
+            "魅力": 119.65
+          },
+          "growth": {
+            "武力": 0.23,
+            "智力": 2.64,
+            "统率": 1.81,
+            "速度": 1.03,
+            "政治": 1.1,
+            "魅力": 0.85
+          },
+          "remainTroops": 7754
+        }
+      ],
+      "buildingBuffs": null
+    },
+    "B": {
+      "affiliation": "attacker",
+      "troopType": "弓",
+      "morale": 107.2,
+      "members": [
+        {
+          "name": "SP·曹操",
+          "position": 0,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "innateTactic": "承天靖世",
+          "learnedTactics": [
+            "桃园结义",
+            "先登死士"
+          ],
+          "bingshu": [
+            "三军之众",
+            "久战",
+            "统军"
+          ],
+          "equipment": [
+            {
+              "name": "倚天剑",
+              "special": "御策"
+            },
+            {
+              "name": "孟德新书",
+              "special": "治军"
+            },
+            {
+              "name": "的卢",
+              "special": "护主"
+            },
+            {
+              "name": "吞天麒麟甲",
+              "special": "活力"
+            }
+          ],
+          "alloc": null,
+          "startTroops": 5918,
+          "wounded": null,
+          "advisor": null,
+          "aptitudes": [
+            "骑S",
+            "盾A",
+            "弓S",
+            "枪A",
+            "器械B",
+            "水军S"
+          ],
+          "attributes": {
+            "武力": 137.17,
+            "智力": 186.06,
+            "统率": 231.3,
+            "速度": 96.34,
+            "政治": 185.14,
+            "魅力": 191.06
+          },
+          "growth": {
+            "武力": 1.33,
+            "智力": 1.94,
+            "统率": 2.7,
+            "速度": 0.66,
+            "政治": 1.86,
+            "魅力": 1.94
+          },
+          "remainTroops": 0
+        },
+        {
+          "name": "SP·貂蝉",
+          "position": 1,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "innateTactic": "离月",
+          "learnedTactics": [
+            "戮力同心",
+            "深藏若虚"
+          ],
+          "bingshu": [
+            "三军之众",
+            "久战",
+            "统军"
+          ],
+          "equipment": [
+            {
+              "name": "深衣",
+              "special": "雍雅"
+            },
+            {
+              "name": "月牙戟",
+              "special": "符咒"
+            },
+            {
+              "name": "孙子兵法",
+              "special": "回元"
+            },
+            {
+              "name": "翻羽",
+              "special": "雄姿"
+            }
+          ],
+          "alloc": null,
+          "startTroops": 4131,
+          "wounded": null,
+          "advisor": null,
+          "aptitudes": [
+            "骑B",
+            "盾C",
+            "弓S",
+            "枪C",
+            "器械C",
+            "水军S"
+          ],
+          "attributes": {
+            "武力": 48.05,
+            "智力": 179.98,
+            "统率": 112.61,
+            "速度": 93.17,
+            "政治": 104.2,
+            "魅力": 225.32
+          },
+          "growth": {
+            "武力": 0.45,
+            "智力": 2.02,
+            "统率": 1.89,
+            "速度": 0.33,
+            "政治": 0.8,
+            "魅力": 2.68
+          },
+          "remainTroops": 3114
+        },
+        {
+          "name": "SP·卢植",
+          "position": 2,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "innateTactic": "国之桢干",
+          "learnedTactics": [
+            "雁行阵",
+            "刚柔并济"
+          ],
+          "bingshu": [
+            "三军之众",
+            "久战",
+            "统军"
+          ],
+          "equipment": [
+            {
+              "name": "吞天麒麟甲",
+              "special": "活力"
+            },
+            {
+              "name": "七星宝刀",
+              "special": "妖气"
+            },
+            {
+              "name": "的卢",
+              "special": "护主"
+            },
+            {
+              "name": "青囊书",
+              "special": "长健"
+            }
+          ],
+          "alloc": null,
+          "startTroops": 5851,
+          "wounded": null,
+          "advisor": null,
+          "aptitudes": [
+            "骑B",
+            "盾C",
+            "弓S",
+            "枪B",
+            "器械S",
+            "水军S"
+          ],
+          "attributes": {
+            "武力": 113.96,
+            "智力": 183.43,
+            "统率": 186.45,
+            "速度": 90.95,
+            "政治": 171.24,
+            "魅力": 161.85
+          },
+          "growth": {
+            "武力": 1.04,
+            "智力": 2.07,
+            "统率": 2.05,
+            "速度": 0.55,
+            "政治": 1.76,
+            "魅力": 1.65
+          },
+          "remainTroops": 4113
+        }
+      ],
+      "buildingBuffs": null
+    }
+  },
+  "evidence": {
+    "runId": "20261230-134435Z-rgc3-ui-3general",
+    "screenshots": [
+      "candidate1-214254-stats",
+      "candidate1-detail-log",
+      "candidate1-round2-end",
+      "candidate1-4previews-sheet",
+      "candidate1-xunyu-bingshu",
+      "candidate1-xunyou-bingshu",
+      "candidate1-diachan-bingshu",
+      "candidate1-guojia-bingshu",
+      "candidate1-luzhi-bingshu",
+      "candidate1-caocao-bingshu",
+      "candidate1-equipment-filter",
+      "candidate1-equipment-mid"
+    ],
+    "extractedAt": "2026-12-30T23:53:40+08:00..2026-12-31T00:02:00+08:00",
+    "confidence": "high_for_read_fields"
+  },
+  "unresolved": [
+    "alloc(加点) not readable: 武将预览中 equipment/加点 tabs say 无法使用此功能; no per-unit free-point allocation",
+    "军师 not readable: 军师 page shows 暂无开放",
+    "装备基础数值/强化等级 not read; only 4 equipment[special] lines per general from detail log",
+    "完整准备回合后半段未转写；未取得全部加成明细",
+    "完整逐回合原文未逐字转写（仅读了回合2末尾/首屏重要片段）",
+    "每将 wounded 分项不可见，仅全队合计伤兵",
+    "breakthrough: 破阵三十四带[推演]标记；资料库可能无该战法映射",
+    "副将槽位顺序按画面顺序推定（B: 曹操主 top-level, 貂蝉/卢植按画面从左到右），未独立确认"
+  ],
+  "inputSupport": {
+    "mapGen": true,
+    "mapTactics": "partial (破阵三十四可能未映射)",
+    "mapBingshu": true,
+    "mapAttributes": "observed but adapter does not use (needs alloc)",
+    "alloc": false,
+    "equipment": false,
+    "advisor": false,
+    "startTroops": true,
+    "morale": "observed",
+    "buildingBuffs": false,
+    "fullLogs": false
+  },
+  "inputHashNote": "filled only visible fields; not gate-ready"
+}
