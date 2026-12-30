@@ -47,8 +47,10 @@
   - 验收：`teamsA/teamsB` 每将都有完整字段；截图或原文与每个值对应；`confidence` 与实际。
   - 依赖：W-P0-01。
 
-- [ ] **W-P0-03 用多场战报复核胜负规则**
-  - 找 ≥3 场「主将 0、副将仍有兵 → 败」；≥2 场「8 回合双方主将均活、余兵有差 → 平」。记录原文行/截图。
+- [x] **W-P0-03 用多场战报复核胜负规则 — 用户已确认，无需复核（2026-12-30 21:41 CST）**
+  - **用户明确确认**：“主将阵亡、副将仍有兵→败”“8 回合双方主将均活、余兵有差→平”两条均正确；本项不再安排多场复核。
+  - 历史依据（仅留档）：`truth-001` 主将阵亡立即败；`truth-002` 8 回合，A 18456>B 10226 仍为平。规则已由 M-P0-04 入引擎（2026-12-30 11:40）。
+  - 原计划（已取消）：找 ≥3 场「主将 0、副将仍有兵 → 败」；≥2 场「8 回合双方主将均活、余兵有差 → 平」。记录原文行/截图。
   - 已知：`truth-001` 主将阵亡立即败；`truth-002` 8 回合，A 18456>B 10226 仍为平。
   - 验收：证据加入 truth/notes；`NEXT_TASKS` 勾选并写结论。
   - 依赖：无。
@@ -135,7 +137,7 @@
 
 1. 在 Windows clone 的 repo `git pull github main`（git remote：`github` 指向 odysliu/san_sim）。
 2. 新会话先读根目录 `HANDOFF.md` → 本文件 `NEXT_TASKS.md` → `docs/BATTLE_GAP_ANALYSIS.md`；再加载 `computer-use` 和 `san-sim-cua`。
-3. 从 **W-P0-03**（多场规则复核，成本最低）或 **W-P0-01** 开始，保持 `cua/action-policy.json`；只读导航；不要点分享/回放/购买/再次挑战。
+3. 从 **W-P0-01** 开始（W-P0-03 已按用户 2026-12-30 确认关闭，无需多场复核），保持 `cua/action-policy.json`；只读导航；不要点分享/回放/购买/再次挑战。
 4. 完成一条：改 `data/curated/battle-truth-reports.json` 或追加 observation（保留 rawText/screenshot/置信度）；在 `cua/next-tasks.json` 里把 `status` 改 `done` 并附证据指针；跑 `npm test`；`git add/commit && git push github main`。
 5. 复用自己的 Windows DSH：权限必须与 S3Client 同级（管理员）；UIA 只有窗口壳；每点击前重新截图，点击后确认（有1–2秒延迟）。
 6. 交接时回报：`run.dir`、新增报告与文件、`npm test`、未完成/卡点。

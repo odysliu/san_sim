@@ -63,6 +63,9 @@ test('W-RGC3-50 任务已登记在交接清单与 50 份大汉弓批次文件', 
   assert.ok(next.includes('W-RGC3-50'));
   const json = JSON.parse(fs.readFileSync(path.join(ROOT, 'cua/next-tasks.json'), 'utf8'));
   assert.ok(json.tasks.some((t) => t.id === 'W-RGC3-50' && t.targetCount === 50));
+  const ruleCheck = json.tasks.find((t) => t.id === 'W-P0-03');
+  assert.equal(ruleCheck.status, 'done');
+  assert.match(ruleCheck.resolution, /用户确认/);
   const batch = JSON.parse(fs.readFileSync(path.join(ROOT, 'calibration/batches/RGC3-DAHANGONG-50/batch.json'), 'utf8'));
   assert.equal(batch.batchId, 'RGC3-DAHANGONG-50');
   assert.equal(batch.status, 'queued');
