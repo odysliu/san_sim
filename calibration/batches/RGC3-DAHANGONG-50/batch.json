@@ -32,12 +32,12 @@
   },
   "progress": {
     "candidateScanned": 2,
-    "accepted": 1,
-    "extracted": 1,
+    "accepted": 2,
+    "extracted": 2,
     "iterationsRun": 0,
     "pass": 0,
     "notConverged": 0,
-    "blockedInput": 1,
+    "blockedInput": 2,
     "usableCount": 0
   },
   "cases": [
@@ -50,8 +50,19 @@
       "usable": false,
       "ledger": "calibration/ledger.jsonl",
       "input": "calibration/cases/RGC3-DHG-001/input.json"
+    },
+    {
+      "caseId": "RGC3-DHG-002",
+      "reportKey": "2026-12-30 21:42:45|校场(1445,1257)|荀彧/郭嘉/荀攸|SP貂蝉/SP卢植/SP曹操|平",
+      "time": "2026-12-30 21:42:45",
+      "status": "blocked_input",
+      "selection": "calibration/cases/RGC3-DHG-002/selection.json",
+      "usable": false,
+      "ledger": "calibration/ledger.jsonl",
+      "input": "calibration/cases/RGC3-DHG-002/input.json"
     }
   ],
   "modelFindings": [],
-  "notes": "这是排队中的批次，尚未执行。只有 Windows DSH 实际读到并记录后的数字才能写入 progress/cases。状态：queued → running → done | blocked。"
+  "notes": "RGC-3 新口径（2026-12-31）：军师跳过、装备基础数值忽略、加点不可用以回合1长按属性面板替代；装备特技必须记录。RGC3-DHG-001 为旧口径 blocked_input；RGC3-DHG-002 已按新口径抄全，当前因 鉴时审势/五谋试试 两个战法未映射而 BLOCKED_INPUT。",
+  "updatedAt": "2026-12-31"
 }

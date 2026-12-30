@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "batchId": "RGC3-DAHANGONG-50",
+  "caseId": "RGC3-DHG-002",
+  "lineup": [
+    "SP·曹操",
+    "SP·卢植",
+    "SP·貂蝉"
+  ],
+  "createdAt": "2026-12-31",
+  "searchQuery": {
+    "mode": "同盟战报搜索（只看同盟）→汉（滚轮）→依次选 SP貂蝉/SP曹操/SP卢植 → 搜索",
+    "selectedGenerals": [
+      "SP貂蝉",
+      "SP曹操",
+      "SP卢植"
+    ],
+    "filters": {
+      "部队兵种": "不限",
+      "战斗胜负": "不限",
+      "战报范围": "不限"
+    },
+    "resultPick": "结果页中 2026-12-30 21:42:45、平、双方各10000×3 的一条"
+  },
+  "candidateRows": [
+    {
+      "rank": 1,
+      "time": "2026-12-30 21:42:54",
+      "location": "校场(1445,1257)",
+      "sides": "左/我方防守 50 五谋骑 荀彧/荀攸/郭嘉；右/敌方进攻 50 大汉弓 SP貂蝉/SP卢植/SP曹操",
+      "result": "胜",
+      "troops": "我方 21606/21816，伤兵 87，士气 95.8；敌方 7227/15900，伤兵 4756，士气 107.2",
+      "accepted": false,
+      "why": "已作为 RGC3-DHG-001 取用（残兵局、当时 blocked_input）；同一 reportKey 不重复取用。"
+    },
+    {
+      "rank": 2,
+      "time": "2026-12-30 21:42:45",
+      "location": "校场(1445,1257)",
+      "sides": "左/我方防守 50 五谋骑 SP·荀彧/SP·郭嘉/荀攸；右/敌方进攻 50 大汉弓 SP·貂蝉/SP·卢植/SP·曹操（主将曹操）",
+      "result": "平",
+      "troops": "我方 21348/30000，伤兵 3106，士气 108.6；敌方 25601/30000，伤兵 1153，士气 107.2",
+      "accepted": true,
+      "why": "按时间倒序第2份（第1份已被001使用）；目标三将齐全、可打开完整详细战报（统计/准备/回合一~八），双方各30000满兵、8回合平；本场为结果列表独立大卡片，非鏖战分组。"
+    }
+  ],
+  "picked": {
+    "caseId": "RGC3-DHG-002",
+    "reportKey": "2026-12-30 21:42:45|校场(1445,1257)|荀彧/郭嘉/荀攸|SP貂蝉/SP卢植/SP曹操|平",
+    "time": "2026-12-30 21:42:45",
+    "reason": "按固定规则取时间倒序下一条未用的完整大汉弓战报；该场 truth-003 的输入配置已按 2026-12-31 新口径逐场读取。"
+  },
+  "source": {
+    "truthReport": "truth-20261230-003_dahangong-vs-wumouqi-30000",
+    "title": "五谋骑（防守） vs 大汉弓（进攻）·双方各30000入场·8回合平",
+    "recordedAt": "2026-12-31T01:17:01+08:00",
+    "source": "同盟战报 → 只看同盟 → 三将搜索 → 结果列表（独立大卡片） → 2026-12-30 21:42:45 平 → 统计 → 详情 → 右上角切换“简略”后从准备连续滚动到回合八末“平局！”",
+    "resultContext": {
+      "displayedAs": "同盟战报搜索结果中的独立大卡片",
+      "series": "非鏖战分组",
+      "adjacentRecords": "同对手21:42:54为下一条独立战报（truth-20261230-001）；其下方“鏖战4场”是该列表下一组折叠记录，组内玩家组合不同，不属本场。",
+      "evidenceScreenshots": [
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-165626Z-wp001-series-result-list-top.webp",
+        "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-165638Z-wp001-series-scroll-up-2.webp"
+      ]
+    },
+    "comparative": true,
+    "comparability": "双方各3将、均50级；A五谋骑（SP·荀彧5红/SP·郭嘉3红/荀攸4红，骑S），B大汉弓（SP·貂蝉5红/SP·卢植5红/SP·曹操5红，弓S）；入场每将10000、合计各30000；8回合后双方主将存活，结果平。满足双方入场满兵的 comparative 条件；红度不完全对等（A=5/3/4，B=5/5/5），已如实记录。该场为结果列表独立大卡片，非鏖战分组。限制：roundsText为官方简略视图全量，不含详细视图逐条属性/buff预备行；SP·荀彧仅见3件带特技装备，第4槽未取得；W-P0-02其他字段见teamsA/teamsB。"
+  },
+  "status": "collecting",
+  "screenshots": [
+    "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-170348Z-truth003-stats.webp",
+    "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-134601Z-three-general-results.webp",
+    "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-163303Z-wp001-stats.webp"
+  ],
+  "unresolved": [
+    "鉴时审势：truth-003 SP·荀彧第二学习战法；wiki 有三略库词条（主动55%，效果文本见 wiki），但引擎 tactics_parsed 无此战法 → INPUT_GAP，输入保留原字段不丢弃。",
+    "五谋试试：truth-003 荀攸第二学习战法，界面标注[推演]；当前 wiki / slgsim raw / 引擎快照均无该词条；效果文本未取得 → INPUT_GAP（疑似龙舆争衡剧本自定义推演战法，未核实）。",
+    "SP·荀彧的装备筛选与准备日志只显示3件带特技装备（亮金龙鳞甲[躲闪]、月牙戟[石肤]、白龙[无畏]）；第4装备槽未取得，未猜填。",
+    "荀攸的装备筛选/准备日志连续出现两条同名【斩马刀】，分别带[妖气]、[幽影]；按画面原样保留两条，不合并。",
+    "统计首屏每将只显示第一行战法；totalKills/totalHeals 合计口径未定，本输入保留 null，不擅自合计。",
+    "按用户2026-12-31新口径：军师跳过（advisor=null）；装备基础数值忽略（已体现在回合1长按面板）；加点页不可用，以 round1Panel 替代（points=null）。",
+    "round1Panel 只记录回合一开始、尚未行动的面板；回合2~8尚未逐将长按。",
+    "roundsText 为官方简略视图全量（700行）+准备172行，未人工逐行复核每个数值。",
+    "B 界面视觉顺序为 SP·貂蝉/SP·卢植/SP·曹操；输入按主将优先重排为 SP·曹操/SP·貂蝉/SP·卢植，position=0/1/2。"
+  ]
+}

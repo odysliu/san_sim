@@ -1,7 +1,22 @@
 {
   "schemaVersion": 1,
   "batchId": "RGC3-DAHANGONG-50",
-  "status": "not-started",
-  "findings": [],
+  "status": "collecting",
+  "findings": [
+    {
+      "findingId": "RGC3-F01",
+      "symptom": "truth-003 两个学习战法未映射：鉴时审势（wiki词条 sim=null）、五谋试试（界面[推演]，wiki/raw/引擎均无词条）；iter-01 BLOCKED_INPUT",
+      "gate": "G0 输入 / G7 机制（INPUT_GAP）",
+      "evidenceCaseIds": [
+        "RGC3-DHG-002"
+      ],
+      "actualQuoteRef": "data/curated/battle-truth-reports.json truth-20261230-003: teamsA[0].learnedTactics=[\"鉴时审势\",\"刮骨疗毒\"]; teamsA[2].learnedTactics=[\"灵机一动\",\"五谋试试\"]; roundsText 第23行「[荀攸]发动战法【五谋试试】」",
+      "hypothesis": "引擎 tactics_parsed 2026-12-15 快照缺少鉴时审势；五谋试试为剧本[推演]自定义战法，公开快照未收录，需游戏内效果原文后才能建模",
+      "changedFiles": [],
+      "tests": "npm test 41/41（当前基线；尚未实现修复）",
+      "status": "open",
+      "confidence": "鉴时审势 high（三略库2026-12-02词条）；五谋试试 low-medium（仅从日志见伤害与缴械，效果文本未取得）"
+    }
+  ],
   "note": "W-RGC3-50 执行后填写。每项：findingId, symptom, gate, evidenceCaseIds, actualQuoteRef, hypothesis, changedFiles, tests, status, confidence。"
 }

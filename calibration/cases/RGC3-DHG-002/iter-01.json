@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "iteration": 1,
+  "engineSha": "55720b13e7663837b125e802a73f71fa32494a997e0379b8d84a189d4391b4ad",
+  "inputHash": "ada32910e46ebbaf90ef68aab70dd293949f3f9fc456bff7cd391f78e6cd027d",
+  "seedBlockId": "rgc3-block-20261230-2000",
+  "result": "BLOCKED_INPUT",
+  "gates": null,
+  "diagnosis": {
+    "summary": "truth-003 的两个学习战法尚未被引擎支持：鉴时审势（wiki有三略库词条、引擎无数据）、五谋试试（界面[推演]，wiki/raw/引擎快照均无词条，效果文本未取得）。输入本身已按2026-12-31新口径抄全并保留原字段，未静默丢弃。",
+    "nextRead": "需补 鉴时审势 的引擎效果数据，并从游戏/原文取得 五谋试试 的效果说明后再进入模拟。",
+    "blocker": "INPUT_GAP",
+    "errors": [
+      "A[0] SP·荀彧: tactic not mapped: 鉴时审势",
+      "A[2] 荀攸: tactic not mapped: 五谋试试"
+    ],
+    "unsupportedInputs": []
+  }
+}

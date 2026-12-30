@@ -40,3 +40,17 @@ test('iteration record: 映射完整时生成 gates/metrics/summary/hash；缺�
   assert.equal(b.result, 'BLOCKED_INPUT');
   assert.equal(b.gates, null);
 });
+
+test('iteration record: 观察到的战法未映射归类 INPUT_GAP，并保留复核备注', () => {
+  const bad = structuredClone(input);
+  bad.sides.A.members[0].learnedTactics = ['不存在的战法', '先登死士'];
+  bad.actual = { outcome: 'D', rounds: 8, startTotal: 60000, remainTotal: 40000, totalKills: 1, totalHeals: 1, completeness: 1, mechanismCoverage: 1,
+    units: [] };
+  const r = buildIterationRecord({ iteration: 1, input: bad, wiki, seedBlock, diagnosis: { summary: '待读原战法文本', nextRead: '游戏战法详情' } });
+  assert.equal(r.result, 'BLOCKED_INPUT');
+  assert.equal(r.gates, null);
+  assert.equal(r.diagnosis.blocker, 'INPUT_GAP');
+  assert.equal(r.diagnosis.summary, '待读原战法文本');
+  assert.equal(r.diagnosis.nextRead, '游戏战法详情');
+  assert.ok(r.diagnosis.errors.some((e) => e.includes('tactic not mapped')));
+});

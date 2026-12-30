@@ -15,7 +15,13 @@ export function buildIterationRecord({ iteration, input, wiki, seedBlock, diagno
   const run = runCalibrationSeeds(input, wiki, seedBlock.seeds);
   const base = { schemaVersion: 1, iteration, engineSha: engineSha || readEngineSha(), inputHash, seedBlockId };
   if (!run.ok) {
-    return { ...base, result: 'BLOCKED_INPUT', gates: null, diagnosis: { blocker: run.unsupportedInputs?.length ? 'INPUT_GAP' : 'INPUT_INVALID', errors: run.errors, unsupportedInputs: run.unsupportedInputs } };
+    // A field that is observed but not mapped by the engine is an INPUT_GAP, not
+    // an invalid report.  Keep operator diagnosis notes alongside the machine
+    // errors so a blocked case records what evidence is needed next.
+    const mappingGap = run.errors?.some((e) => /not mapped|not supported|unsupported/i.test(String(e)));
+    const blocker = run.unsupportedInputs?.length || mappingGap ? 'INPUT_GAP' : 'INPUT_INVALID';
+    return { ...base, result: 'BLOCKED_INPUT', gates: null,
+      diagnosis: { ...(diagnosis || {}), blocker, errors: run.errors, unsupportedInputs: run.unsupportedInputs } };
   }
   if (!input.actual) return { ...base, result: 'BLOCKED_INPUT', gates: null, diagnosis: { blocker: 'NO_ACTUAL' } };
   const ev = evaluateGates(input.actual, run.samples);
