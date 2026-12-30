@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runCalibrationSeeds, makeSeedBlock } from '../calibration/runner.mjs';
+import { runCalibrationSeeds, makeSeedBlock, summarizeSamples, sha256Json, readEngineSha } from '../calibration/runner.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const wiki = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/wiki.json'), 'utf8'));
@@ -33,6 +33,12 @@ test('runner: 2 个固定种子走通 SGZ.fight，返回 outcome/rounds/units �
   assert.deepEqual(runCalibrationSeeds(input, wiki, seeds).samples, a.samples);
   const block = makeSeedBlock({ count: 3, base: 100 });
   assert.deepEqual(block.seeds, [100, 101, 102]);
+  const sum = summarizeSamples(a.samples);
+  assert.equal(sum.n, 2);
+  assert.equal(sum.units.length, 6);
+  assert.ok(sum.rounds.median >= 1 && sum.rounds.median <= 8);
+  assert.match(sha256Json(input), /^[0-9a-f]{64}$/);
+  assert.match(readEngineSha(), /^[0-9a-f]{64}$/);
 });
 
 test('runner: 缺 alloc 等输入缺项返回 BLOCKED_INPUT，不模拟', () => {
