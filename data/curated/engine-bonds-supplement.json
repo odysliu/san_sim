@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-31",
+  "description": "truth-003 五谋骑对手实际发动、但 sg-web 2026-12-15 bonds_parsed.json 未收录的缘分「五谋臣」。只注入引擎，不改上游快照。",
+  "entries": [
+    {
+      "name": "五謀臣",
+      "generals": ["SP 荀彧", "SP 郭嘉", "荀攸", "賈詡", "程昱"],
+      "triggerCount": 3,
+      "effects": [
+        {
+          "k": "critUp",
+          "who": "ally",
+          "val": 0.045,
+          "dur": 99,
+          "dmgType": "intel",
+          "_note": "公开资料与官方2024-05-21平衡性调整：我军全体获得4.5%奇谋（全程）。truth-003 的 log 未逐条打印奇谋数值，仅有缘分发动与先攻施加。"
+        },
+        {
+          "k": "first",
+          "who": "ally",
+          "dur": 2,
+          "_note": "官方调整：我军全体战斗开始后前2回合获得先手（先攻）。truth-003 preparationLog 第50-53行：荀彧发动五谋臣，荀彧/郭嘉/荀攸均获得先攻。"
+        }
+      ],
+      "effectText": "我军全体获得4.5%奇谋，并使我军全体战斗开始后前2回合获得先攻。",
+      "source": "truth-003 preparationLog（先攻）+ 官方2024-05-21公告/公开资料（4.5%奇谋、前2回合先攻）",
+      "confidence": "先攻 high（本场准备日志）；奇谋数值 medium-high（公开资料，未在本场统计中直接读数）"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "caseId": "RGC3-DHG-002",
   "batchId": "RGC3-DAHANGONG-50",
-  "status": "collected",
+  "status": "ready_for_iteration",
   "lineup": [
     "SP·曹操",
     "SP·卢植",
@@ -29,10 +29,10 @@
     "mainDeathSide": null,
     "startTotal": 60000,
     "remainTotal": 46949,
-    "totalKills": null,
-    "totalHeals": null,
-    "totalKillsAggregation": null,
-    "totalHealsAggregation": null,
+    "totalKills": 45807,
+    "totalHeals": 32756,
+    "totalKillsAggregation": "双方六将（普攻杀敌+战法杀敌）求和。与「对方损失+对方救援」逐方恒等：A杀敌23092=B损失4399+B救援18693；B杀敌22715=A损失8652+A救援14063。",
+    "totalHealsAggregation": "双方六将「救援」求和：A 14063 + B 18693 = 32756。",
     "units": [
       {
         "side": "A",
@@ -42,8 +42,10 @@
         "redStars": 5,
         "startTroops": 10000,
         "remainTroops": 6894,
-        "kills": null,
-        "heals": null
+        "kills": 720,
+        "heals": 6079,
+        "loss": 3106,
+        "wounded": 1359
       },
       {
         "side": "A",
@@ -53,8 +55,10 @@
         "redStars": 3,
         "startTroops": 10000,
         "remainTroops": 6776,
-        "kills": null,
-        "heals": null
+        "kills": 18066,
+        "heals": 902,
+        "loss": 3224,
+        "wounded": 1665
       },
       {
         "side": "A",
@@ -64,8 +68,10 @@
         "redStars": 4,
         "startTroops": 10000,
         "remainTroops": 7678,
-        "kills": null,
-        "heals": null
+        "kills": 4306,
+        "heals": 7082,
+        "loss": 2322,
+        "wounded": 82
       },
       {
         "side": "B",
@@ -75,8 +81,10 @@
         "redStars": 5,
         "startTroops": 10000,
         "remainTroops": 9298,
-        "kills": null,
-        "heals": null
+        "kills": 12390,
+        "heals": 1525,
+        "loss": 702,
+        "wounded": 0
       },
       {
         "side": "B",
@@ -86,8 +94,10 @@
         "redStars": 5,
         "startTroops": 10000,
         "remainTroops": 8618,
-        "kills": null,
-        "heals": null
+        "kills": 8084,
+        "heals": 11227,
+        "loss": 1382,
+        "wounded": 454
       },
       {
         "side": "B",
@@ -97,8 +107,10 @@
         "redStars": 5,
         "startTroops": 10000,
         "remainTroops": 7685,
-        "kills": null,
-        "heals": null
+        "kills": 2241,
+        "heals": 5941,
+        "loss": 2315,
+        "wounded": 699
       }
     ],
     "woundedTotals": {
@@ -160,9 +172,85 @@
       "威望 +462"
     ],
     "endingQuote": "平局！",
-    "mechanismCoverage": null,
+    "mechanismCoverage": 1,
     "completeness": 1,
-    "completenessNote": "按2026-12-31新口径：六将属性/红度/战法等级/兵书/装备特技/回合1面板/入场兵力/士气/兵种营/城建/阵营均已记录；军师跳过、装备白值忽略；unresolved保留原文未决项（含2个引擎未支持战法），未静默丢字段。"
+    "completenessNote": "按2026-12-31新口径：六将属性/红度/战法等级/兵书/装备特技/回合1面板/入场兵力/士气/兵种营/城建/阵营均已记录；军师跳过、装备白值忽略；unresolved保留原文未决项（含2个引擎未支持战法），未静默丢字段。",
+    "statisticsPage": {
+      "run": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail",
+      "screenshot": "screenshots/20261230-174026Z-truth003-stats-per-general.webp",
+      "observedAt": "2026-12-31T01:40:26+08:00",
+      "columns": [
+        "武将",
+        "普攻杀敌",
+        "战法杀敌",
+        "救援",
+        "损失",
+        "本场伤兵",
+        "累计伤兵"
+      ],
+      "perGeneral": {
+        "SP·荀彧": {
+          "普攻杀敌": 720,
+          "战法杀敌": 0,
+          "救援": 6079,
+          "损失": 3106,
+          "本场伤兵": 1359,
+          "累计伤兵": 1359
+        },
+        "SP·郭嘉": {
+          "普攻杀敌": 922,
+          "战法杀敌": 17144,
+          "救援": 902,
+          "损失": 3224,
+          "本场伤兵": 1665,
+          "累计伤兵": 1665
+        },
+        "荀攸": {
+          "普攻杀敌": 707,
+          "战法杀敌": 3599,
+          "救援": 7082,
+          "损失": 2322,
+          "本场伤兵": 82,
+          "累计伤兵": 82
+        },
+        "SP·曹操": {
+          "普攻杀敌": 2104,
+          "战法杀敌": 10286,
+          "救援": 1525,
+          "损失": 702,
+          "本场伤兵": 0,
+          "累计伤兵": 0
+        },
+        "SP·卢植": {
+          "普攻杀敌": 2241,
+          "战法杀敌": 0,
+          "救援": 5941,
+          "损失": 2315,
+          "本场伤兵": 699,
+          "累计伤兵": 699
+        },
+        "SP·貂蝉": {
+          "普攻杀敌": 1357,
+          "战法杀敌": 6727,
+          "救援": 11227,
+          "损失": 1382,
+          "本场伤兵": 454,
+          "累计伤兵": 454
+        }
+      },
+      "identityCheck": "A杀敌合计23092 = B损失4399 + B救援18693；B杀敌合计22715 = A损失8652 + A救援14063；每将损失=10000-余兵；本场伤兵合计 A3106/B1153 与总结页一致。",
+      "note": "统计页按武将给出的本场汇总；此前只读了统计首屏每将首行战法，现补全总杀敌/救援并解决G5/G6合计口径。"
+    },
+    "keyMechanisms": [
+      "五谋臣→全体奇谋+前2回合先攻（荀彧发动，荀彧/郭嘉/荀攸获得先攻）",
+      "鉴时审势→敌我主将造成伤害降低5%（受智力），我军全体主动战法发动率提升5%（受智力），可叠加，持续1-2回合",
+      "五谋试试→80%对敌方速度最高单体缴械1回合；为我方兵力最低单体治疗100%（受智力）；对敌方兵力最低单体谋略伤害88%（受智力）",
+      "机鉴先识→警戒；经天纬地→谋略追击/攻心；十二奇策→移除增益并提高主动发动率",
+      "离月/国之桢干/承天靖世（SP貂蝉/SP卢植/SP曹操自带；治疗/减伤、攻心/倒戈等）",
+      "先登死士→免疫与缴械；桃园结义/雁行阵/刚柔并济/深藏若虚/刮骨疗毒/夺魂挟魄/上兵伐谋/灵机一动",
+      "装备特技：躲闪/刚毅/明朗/雄姿/倔强/雍雅/护主/御策/治军/符咒/妖气/幽影/灵动/回元/长健/活力等"
+    ],
+    "mechanismCoverageNote": "按truth-003准备日志/回合文本中能指名道姓的机制核对；截至2026-12-31：新增五谋臣缘分、两条缺失战法(鉴时审势/五谋试试)、9个装备特技后，trace 均出现相应效果/状态名。尚无逐行first-divergence复核，保留在报告诊断中。"
   },
   "sides": {
     "A": {
@@ -1016,11 +1104,8 @@
     "configurationStatus": "complete_per_2026-12-31口径_with_unresolved"
   },
   "unresolved": [
-    "鉴时审势：truth-003 SP·荀彧第二学习战法；wiki 有三略库词条（主动55%，效果文本见 wiki），但引擎 tactics_parsed 无此战法 → INPUT_GAP，输入保留原字段不丢弃。",
-    "五谋试试：truth-003 荀攸第二学习战法，界面标注[推演]；当前 wiki / slgsim raw / 引擎快照均无该词条；效果文本未取得 → INPUT_GAP（疑似龙舆争衡剧本自定义推演战法，未核实）。",
     "SP·荀彧的装备筛选与准备日志只显示3件带特技装备（亮金龙鳞甲[躲闪]、月牙戟[石肤]、白龙[无畏]）；第4装备槽未取得，未猜填。",
     "荀攸的装备筛选/准备日志连续出现两条同名【斩马刀】，分别带[妖气]、[幽影]；按画面原样保留两条，不合并。",
-    "统计首屏每将只显示第一行战法；totalKills/totalHeals 合计口径未定，本输入保留 null，不擅自合计。",
     "按用户2026-12-31新口径：军师跳过（advisor=null）；装备基础数值忽略（已体现在回合1长按面板）；加点页不可用，以 round1Panel 替代（points=null）。",
     "round1Panel 只记录回合一开始、尚未行动的面板；回合2~8尚未逐将长按。",
     "roundsText 为官方简略视图全量（700行）+准备172行，未人工逐行复核每个数值。",
@@ -1028,23 +1113,47 @@
   ],
   "inputSupport": {
     "mapGen": true,
-    "mapTactics": "partial：鉴时审势、五谋试试未映射（本轮 INPUT_GAP）",
+    "mapTactics": "true（鉴时审势/五谋试试已由 curated 补充映射）",
     "mapBingshu": true,
-    "mapAttributes": "round1Panel → 引擎 firstTurnStats（首轮行动前锚定）",
+    "mapAttributes": "round1Panel → 引擎 firstTurnStats（回合1开头、广播后排序前锚定；按mods反解差额）",
     "alloc": "新口径以 round1Panel 替代；旧 alloc 不再必需",
     "equipment": "仅装备特技映射 eq；9个 truth-003 特技已加入 curated supplement；装备白值按新口径忽略",
     "advisor": "按2026-12-31口径跳过（null）",
     "startTroops": true,
-    "morale": "已记录；双方准备日志均为“造成伤害不变”，引擎当前不接收 morale 参数，按不影响伤害处理",
+    "morale": "已记录；双方准备日志均为“造成伤害不变”，引擎当前不接收 morale 参数",
     "buildingBuffs": "原文已整段保存；引擎按同级 campLv（B=10 弓兵营）与首轮面板锚定体现",
     "campLv": {
       "A": 0,
       "B": 10
     },
-    "fullLogs": "truth-003 roundsText 700行/准备172行（官方简略视图）；本 input 仅引用 truthReport，不重复粘贴",
+    "bonds": "五谋臣由 curated engine-bonds-supplement 注入（4.5%奇谋、前2回合先攻）",
+    "fullLogs": "truth-003 roundsText 700行/准备172行（官方简略视图）；本 input 引用 truthReport，不重复粘贴",
     "redStars": true,
     "bingshu": true,
-    "learnedTactics": "partial（见 mapTactics）"
+    "learnedTactics": true,
+    "G5G6": "统计页六将汇总已补；totalKills/totalHeals非null"
   },
-  "inputHashNote": "filled from truth-003 own-battle configuration; 2 unsupported tactics remain INPUT_GAP; no wiki recommendation backfill"
+  "inputHashNote": "filled from truth-003 own-battle configuration; 2026-12-31 resolved two tactic INPUT_GAPs, G5/G6 totals, 五谋臣 bond and round1 order",
+  "resolvedAfterInput": [
+    {
+      "item": "鉴时审势（SP·荀彧第二学习战法）",
+      "resolution": "2026-12-31 游戏内只读「战法预览」取得完整文本（主动55%；敌我主将造成伤害降低5%受智力；我军全体主动发动率+5%受智力；可叠加；持续1-2回合）。已加入 data/curated/engine-tactics-supplement.json 并映射。",
+      "evidence": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail/screenshots/20261230-174114Z-truth003-jianshi-shenshi-detail.webp"
+    },
+    {
+      "item": "五谋试试（荀攸第二学习战法，界面[推演]）",
+      "resolution": "2026-12-31 游戏内只读打开荀攸战法预览的「查看」：主动50%；80%缴械敌方速度最高单体1回合；治疗我方兵力最低单体100%受智力；对敌方兵力最低单体谋略伤害88%受智力。已加入 curated 战法补充并映射。",
+      "evidence": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail/screenshots/20261230-174059Z-truth003-wumou-shishi-detail.webp"
+    },
+    {
+      "item": "totalKills/totalHeals 合计口径",
+      "resolution": "truth-003 统计页六将汇总：A杀敌23092、救援14063；B杀敌22715、救援18693；合计杀敌45807、救援32756。已写入 actual 与 units。",
+      "evidence": "cua/evidence/20261230-174026Z-rgc3-truth003-stats-detail/screenshots/20261230-174026Z-truth003-stats-per-general.webp"
+    },
+    {
+      "item": "五谋臣缘分与首轮行动顺序",
+      "resolution": "五谋臣(全体4.5%奇谋、前2回合先攻)加入 curated bond；首轮面板锚点移至回合1开头、排序之前，并按 mods 乘区反解差额。trace 首回合顺序为 郭嘉→荀攸→荀彧→卢植→曹操→貂蝉，与truth-003一致。",
+      "evidence": "truth-003 roundsText 回合1行动顺序；本 input 的 round1Panel"
+    }
+  ]
 }

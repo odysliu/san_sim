@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batchId": "RGC3-DAHANGONG-50",
-  "status": "collecting",
+  "status": "in-progress",
   "findings": [
     {
       "findingId": "RGC3-F01",
@@ -12,10 +12,105 @@
       ],
       "actualQuoteRef": "data/curated/battle-truth-reports.json truth-20261230-003: teamsA[0].learnedTactics=[\"鉴时审势\",\"刮骨疗毒\"]; teamsA[2].learnedTactics=[\"灵机一动\",\"五谋试试\"]; roundsText 第23行「[荀攸]发动战法【五谋试试】」",
       "hypothesis": "引擎 tactics_parsed 2026-12-15 快照缺少鉴时审势；五谋试试为剧本[推演]自定义战法，公开快照未收录，需游戏内效果原文后才能建模",
+      "changedFiles": [
+        "data/curated/engine-tactics-supplement.json",
+        "scripts/build-data.mjs",
+        "server/sim-core.mjs",
+        "scripts/simulate.mjs",
+        "third_party/sgs-pei-jiang-engine.js"
+      ],
+      "tests": "npm test 43/43; typecheck pass",
+      "status": "fixed",
+      "confidence": "鉴时审势 high（三略库2026-12-02词条）；五谋试试 low-medium（仅从日志见伤害与缴械，效果文本未取得）",
+      "evidence": [
+        "truth-003 SP·荀彧战法预览 鉴时审势 55%/5%/1-2回合",
+        "truth-003 荀攸战法预览 五谋试试 主动50%/缴械80%/治疗100%/伤害88%"
+      ],
+      "fixNote": "鉴时审势与五谋试试均由游戏内只读战法预览取得原文；加入 curated 战法补充和引擎 durMin/durMax 支持，wiki 映射为可运行。"
+    },
+    {
+      "findingId": "RGC3-F02",
+      "symptom": "truth-003 出现的9个装备特技不在旧引擎快照：躲闪/刚毅/明朗/雄姿/倔强/雍雅/护主/御策/治军",
+      "gate": "G0输入/G7机制(INPUT_GAP)",
+      "evidenceCaseIds": [
+        "RGC3-DHG-002"
+      ],
+      "actualQuoteRef": "truth-003 teamsA/teamsB equipment[]; preparationLog 逐条装备特技行",
+      "hypothesis": "旧 sg-web equips_parsed 快照缺9个特技；用既有引擎原语补充不修改上游",
+      "changedFiles": [
+        "data/curated/engine-equipment-supplement.json",
+        "server/sim-core.mjs",
+        "scripts/simulate.mjs",
+        "scripts/build-data.mjs"
+      ],
+      "tests": "npm test 43/43",
+      "status": "fixed",
+      "confidence": "high（文本来自slgsim 2026-12-02/游戏准备日志）"
+    },
+    {
+      "findingId": "RGC3-F03",
+      "symptom": "truth-003 五谋骑准备日志发动【五谋臣】并给荀彧/郭嘉/荀攸先攻，引擎缺该缘分导致首回合行动顺序错误",
+      "gate": "G7机制 / G2行动顺序",
+      "evidenceCaseIds": [
+        "RGC3-DHG-002"
+      ],
+      "actualQuoteRef": "truth-003 preparationLog 第50-53行：[荀彧]发动战法【五谋臣】→荀彧/郭嘉/荀攸的「先攻」效果已施加；truth 回合1顺序 郭嘉→荀攸→荀彧→卢植→曹操→貂蝉",
+      "hypothesis": "旧 bonds_parsed 无五谋臣；补 curated bond：全体4.5%奇谋+前2回合先攻",
+      "changedFiles": [
+        "data/curated/engine-bonds-supplement.json",
+        "server/sim-core.mjs",
+        "scripts/simulate.mjs"
+      ],
+      "tests": "npm test 43/43; trace 回合1顺序与truth一致",
+      "status": "fixed",
+      "confidence": "先攻 high；奇谋数值 medium-high（官方公告/公开资料）"
+    },
+    {
+      "findingId": "RGC3-F04",
+      "symptom": "面板锚点直接加flat差额会被mods乘区再次放大（如兵书文韬智力%）；且锚点在各将行动时才做，首回合排序仍用未锚定速度",
+      "gate": "G0输入/G2回合/G4每将余兵",
+      "evidenceCaseIds": [
+        "RGC3-DHG-002"
+      ],
+      "actualQuoteRef": "truth-003 六将 round1Panel；truth 回合1顺序",
+      "hypothesis": "锚点应移到回合1开头（广播后、排序前），并按当前mods反解差额",
+      "changedFiles": [
+        "third_party/sgs-pei-jiang-engine.js"
+      ],
+      "tests": "npm test 43/43; trace六将首轮面板取整一致、顺序一致",
+      "status": "fixed",
+      "confidence": "high"
+    },
+    {
+      "findingId": "RGC3-F05",
+      "symptom": "旧统计首屏每将只显示第一行战法，G5/G6 totalKills/totalHeals 合计口径未定，actual为null导致门禁无法判断",
+      "gate": "G5总伤害/G6总治疗",
+      "evidenceCaseIds": [
+        "RGC3-DHG-002"
+      ],
+      "actualQuoteRef": "truth-003 统计页六将汇总截图(20261230-174026Z-truth003-stats-per-general.webp)：A杀敌23092/救援14063；B杀敌22715/救援18693",
+      "hypothesis": "统计页「杀敌」是伤害口径，合计=双方六将普攻杀敌+战法杀敌；救援合计=六将救援",
+      "changedFiles": [
+        "data/curated/battle-truth-reports.json",
+        "calibration/cases/RGC3-DHG-002/input.json"
+      ],
+      "tests": "truth-003 input actual.totalKills=45807,totalHeals=32756；恒等式核对通过",
+      "status": "resolved",
+      "confidence": "high"
+    },
+    {
+      "findingId": "RGC3-F06",
+      "symptom": "iter-01基线：A五谋骑余兵/伤害被高估，B大汉弓余兵明显被低估；G3总余兵/G4每将余兵/G5总伤害失败",
+      "gate": "G3/G4/G5",
+      "evidenceCaseIds": [
+        "RGC3-DHG-002"
+      ],
+      "actualQuoteRef": "真值统计首屏：SP貂蝉离月 发动1/杀敌6727/救援5655；SP卢植国之桢干 救援1283；SP曹操承天靖世 杀敌7544；SP郭嘉经天纬地 杀敌11365",
+      "hypothesis": "离月 overflowStrike 伤害口径被低估（tactics_parsed 标 _est:true, overflowDiv=10000占位）；B方国之桢干/承天靖世贡献也偏低；A方经天纬地伤害偏高",
       "changedFiles": [],
-      "tests": "npm test 41/41（当前基线；尚未实现修复）",
+      "tests": "已跑 iter-01 N=2000；尚未修",
       "status": "open",
-      "confidence": "鉴时审势 high（三略库2026-12-02词条）；五谋试试 low-medium（仅从日志见伤害与缴械，效果文本未取得）"
+      "confidence": "medium（统计对照强，但尚未取得离月内部公式的权威原文/样本反解）"
     }
   ],
   "note": "W-RGC3-50 执行后填写。每项：findingId, symptom, gate, evidenceCaseIds, actualQuoteRef, hypothesis, changedFiles, tests, status, confidence。"

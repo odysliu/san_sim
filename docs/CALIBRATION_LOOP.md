@@ -206,9 +206,12 @@ calibration/
 > **2026-12-30 晚 Phase 0 进展**：`SGZ.fight/trace/simulate` 已加尾端可选 `startTroopsA/startTroopsB`（每将数组，默认仍 10000；0=开局空槽），旧调用结果不变（tests 34/34）。`calibration/adapt.mjs` 已能映射任意三将的武将名、学习战法、兵书、加点、红度、startTroops；装备/军师/属性面板仍显式 `unsupportedInputs`，不从 wiki 偷补。引擎实战模拟 runner 尚未接上。
 
 > **2026-12-31 RGC-3 新口径适配**：按用户指示，加点页不可用时改读回合日志长按面板、装备基础数值忽略但装备特技保留、军师跳过。
-> - `SGZ.fight/trace/simulate` 尾端新增可选 `firstTurnStatsA/firstTurnStatsB`（每将 `{force,intel,command,speed}` 数组）。`fight` 在每个单位**首轮第一次行动前**把观察面板四维锚定到当前值（只追加 9999 回合的差额 statAdd；之后回合正常结算增减益）。未传时旧行为完全不变。
+> - `SGZ.fight/trace/simulate` 尾端新增可选 `firstTurnStatsA/firstTurnStatsB`（每将 `{force,intel,command,speed}` 数组）。`fight` 在**第1回合开头（全局广播效果之后、行动顺序排序之前）**把六将四维锚定到观察面板（追加 9999 回合的差额 statAdd，并按当前 `mods` 乘区反解，避免兵书/战法百分比再次放大）；之后回合正常结算增减益。未传时旧行为完全不变。truth-003 的首回合顺序因此与真值一致。
 > - `calibration/adapt.mjs` 接受 `members[].round1Panel`（中文/英文四维皆可）作为 `alloc` 的替代；有面板时允许 `alloc` 为空。旧 `alloc` 输入继续兼容。`equipment[]` 现在按 `{name,special}` 映射为引擎 `eq[]`；引擎或 wiki 尚未支持的 特技 仍写 `unsupportedInputs`，不会静默省略。
 > - 首轮面板是“该将回合开始、尚未行动”的观察值，不是原始自由加点页；G0 应继续保留 `unresolved`，盲测时不改阈值。
+> - 补充数据：`data/curated/engine-tactics-supplement.json` 已按游戏内只读战法预览原文补 鉴时审势（主动55%；敌我主将伤害-5%受智力；我军全体主动率+5%受智力；可叠；1-2回合，引擎新增 durMin/durMax）与 五谋试试（推演；主动50%；80%缴械敌方速度最高1回合；治疗我方兵力最低100%；敌方兵力最低88%谋略伤害）。`engine-equipment-supplement.json` 补9个装备特技；`engine-bonds-supplement.json` 补五谋臣（4.5%奇谋、前2回合先攻）。三个文件由 server/simulate 注入 buildPool，wiki 只把可模拟项标 supported。
+> - G5/G6 口径（truth-003 统计页六将汇总）：`totalKills = 双方六将（普攻杀敌+战法杀敌）之和`；`totalHeals = 双方六将救援之和`。2026-12-31 truth-003 得 A 23092/14063、B 22715/18693，合计 45807/32756。
+> - **RGC3-DHG-002（truth-003）iter-01 基线**：N=2000 固定种子块；`FAIL`，G0/G1/G2/G6/G7通过，G3总余兵/G4每将余兵/G5总伤害失败；下一轮待验证根因=离月 overflowStrike 伤害口径及其他SP指挥战法贡献低估。详见 `calibration/cases/RGC3-DHG-002/report.md`。
 
 ## 10. 结束时要交付
 

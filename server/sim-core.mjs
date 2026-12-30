@@ -44,8 +44,12 @@ export function initSim(wiki) {
     return w?.faction ? { ...g, faction: w.faction } : g;
   });
   const equipmentSupplement = read(R('data/curated/engine-equipment-supplement.json')).entries;
-  POOL = SGZ.buildPool(generics, read(path.join(d, 'tactics_parsed.json')), read(path.join(d, 'bingshu_parsed.json')),
-    read(path.join(d, 'bonds_parsed.json')),
+  const tacticsSupplement = read(R('data/curated/engine-tactics-supplement.json')).entries;
+  const bondsSupplement = read(R('data/curated/engine-bonds-supplement.json')).entries;
+  POOL = SGZ.buildPool(generics,
+    [...read(path.join(d, 'tactics_parsed.json')), ...tacticsSupplement],
+    read(path.join(d, 'bingshu_parsed.json')),
+    [...read(path.join(d, 'bonds_parsed.json')), ...bondsSupplement],
     [...read(path.join(d, 'equips_parsed.json')), ...equipmentSupplement],
     read(path.join(d, 'season_modifiers.json'))).POOL;
 }

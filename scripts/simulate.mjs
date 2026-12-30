@@ -48,9 +48,15 @@ engineGenerals = engineGenerals.map((g) => {
   return g;
 });
 
-const tacticsParsed = read(path.join(engineDir, 'tactics_parsed.json'));
+const tacticsParsed = [
+  ...read(path.join(engineDir, 'tactics_parsed.json')),
+  ...read(R('data/curated/engine-tactics-supplement.json')).entries,
+];
 const bingshuParsed = read(path.join(engineDir, 'bingshu_parsed.json'));
-const bondsParsed = read(path.join(engineDir, 'bonds_parsed.json'));
+const bondsParsed = [
+  ...read(path.join(engineDir, 'bonds_parsed.json')),
+  ...read(R('data/curated/engine-bonds-supplement.json')).entries,
+];
 const equipsParsed = [
   ...read(path.join(engineDir, 'equips_parsed.json')),
   ...read(R('data/curated/engine-equipment-supplement.json')).entries,

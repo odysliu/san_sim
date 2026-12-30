@@ -34,11 +34,11 @@
     "candidateScanned": 2,
     "accepted": 2,
     "extracted": 2,
-    "iterationsRun": 0,
+    "iterationsRun": 1,
     "pass": 0,
     "notConverged": 0,
-    "blockedInput": 2,
-    "usableCount": 0
+    "blockedInput": 1,
+    "usableCount": 1
   },
   "cases": [
     {
@@ -55,14 +55,18 @@
       "caseId": "RGC3-DHG-002",
       "reportKey": "2026-12-30 21:42:45|校场(1445,1257)|荀彧/郭嘉/荀攸|SP貂蝉/SP卢植/SP曹操|平",
       "time": "2026-12-30 21:42:45",
-      "status": "blocked_input",
+      "status": "iterating",
       "selection": "calibration/cases/RGC3-DHG-002/selection.json",
-      "usable": false,
+      "usable": true,
       "ledger": "calibration/ledger.jsonl",
-      "input": "calibration/cases/RGC3-DHG-002/input.json"
+      "input": "calibration/cases/RGC3-DHG-002/input.json",
+      "iterations": [
+        "calibration/cases/RGC3-DHG-002/iter-01.json"
+      ],
+      "iter01": "FAIL"
     }
   ],
   "modelFindings": [],
-  "notes": "RGC-3 新口径（2026-12-31）：军师跳过、装备基础数值忽略、加点不可用以回合1长按属性面板替代；装备特技必须记录。RGC3-DHG-001 为旧口径 blocked_input；RGC3-DHG-002 已按新口径抄全，当前因 鉴时审势/五谋试试 两个战法未映射而 BLOCKED_INPUT。",
+  "notes": "RGC-3 新口径（2026-12-31）：军师跳过、装备基础数值忽略、加点不可用以回合1长按属性面板替代；装备特技必须记录。001 旧口径 blocked_input；002 已完整输入并完成 iter-01 基线（2000场 FAIL：G3/G4/G5不过）。补充了鉴时审势/五谋试试、五谋臣缘分、9个装备特技和统计页 G5/G6 合计；下一轮只查一个根因。",
   "updatedAt": "2026-12-31"
 }

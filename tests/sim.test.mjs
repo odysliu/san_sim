@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { simulateRequest, getSimContext } from '../server/sim-core.mjs';
+import { calibrationInputToFightArgs } from '../calibration/adapt.mjs';
+import { withSeed } from '../calibration/runner.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const wiki = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/wiki.json'), 'utf8'));
 
@@ -82,14 +84,51 @@ test('首回合面板锚点：首轮行动起点使用观察到的四维（新�
   const en = (name) => wiki.generals.find((g) => g.name === name).sim.engineName;
   const teamA = ['SP·曹操', 'SP·卢植', 'SP·貂蝉'].map(en);
   const teamB = ['SP·荀彧', 'SP·郭嘉', '荀攸'].map(en);
-  const panelsA = [{ force: 999, intel: 888, command: 777, speed: 666 }, null, null];
+  const panelsA = [
+    { force: 99, intel: 88, command: 77, speed: 100 },
+    { force: 98, intel: 87, command: 76, speed: 99 },
+    { force: 97, intel: 86, command: 75, speed: 98 },
+  ];
+  // 五谋臣让 B 方获得先攻；给 B 方不同的面板速度，验证锚点在排序之前生效。
+  const panelsB = [
+    { force: 199, intel: 288, command: 377, speed: 666 },
+    { force: 198, intel: 287, command: 376, speed: 665 },
+    { force: 197, intel: 286, command: 375, speed: 664 },
+  ];
   // trace(POOL, teamA, teamB, troopA, troopB, bsA, bsB, eqA, eqB, addA, addB,
   //       inhA, inhB, scenario, campLvA, campLvB, redA, redB, startTroopsA,
   //       startTroopsB, firstTurnStatsA, firstTurnStatsB)
-  const r = SGZ.trace(POOL, teamA, teamB,
+  const r = withSeed(20261230, () => SGZ.trace(POOL, teamA, teamB,
     null, null, null, null, null, null, null, null, null, null, null,
-    0, 0, null, null, [10000, 10000, 10000], [10000, 10000, 10000], panelsA, null);
-  const snap = r.statsSnapshot?.['1']?.[teamA[0]];
+    0, 0, null, null, [10000, 10000, 10000], [10000, 10000, 10000], panelsA, panelsB));
+  // 第一个行动者尚未受到任何增减益，其快照应精确等于回合1长按面板。
+  assert.equal(r.roundOrder['1'][0], teamB[0]);
+  const snap = r.statsSnapshot?.['1']?.[teamB[0]];
   assert.deepEqual({ force: snap.force, intel: snap.intel, command: snap.command, speed: snap.speed },
-    { force: 999, intel: 888, command: 777, speed: 666 });
+    panelsB[0]);
+});
+
+test('truth-003 新口径集成：两条新战法与五谋臣缘分可映射，回合1顺序/面板锚点一致', () => {
+  const input = JSON.parse(fs.readFileSync(path.join(ROOT, 'calibration/cases/RGC3-DHG-002/input.json'), 'utf8'));
+  const m = calibrationInputToFightArgs(input, wiki);
+  assert.equal(m.ok, true, JSON.stringify({ errors: m.errors, unsupported: m.unsupportedInputs }));
+  assert.ok(m.A.inh[0].includes('鑒時審勢'));
+  assert.ok(m.A.inh[2].includes('五謀試試'));
+  const { SGZ, POOL } = getSimContext(wiki);
+  const a = m.A, b = m.B;
+  const r = withSeed(2026123000, () => SGZ.trace(POOL, a.names, b.names, a.troop, b.troop, a.bs, b.bs, a.eq, b.eq,
+    a.add, b.add, a.inh, b.inh, null, a.camp, b.camp, a.red, b.red, a.startTroops, b.startTroops, a.firstTurnStats, b.firstTurnStats));
+  assert.deepEqual(r.roundOrder['1'], ['SP 郭嘉', '荀攸', 'SP 荀彧', 'SP 盧植', 'SP 曹操', 'SP 貂蟬']);
+  // 只有第一位行动者在行动前未受任何增减益，其快照应精确等于回合1长按面板；
+  // 后面的荀攸/荀彧会合法受到灵机一动等队友增益，不再要求等于回合起点面板。
+  const first = r.roundOrder['1'][0], fi = a.names.indexOf(first);
+  assert.ok(fi >= 0, first);
+  for (const k of ['force', 'intel', 'command', 'speed']) {
+    assert.equal(r.statsSnapshot['1'][first][k], Math.round(a.firstTurnStats[fi][k]), `${first} ${k}`);
+  }
+  const txt = (r.log || []).map((x) => x.t || '').join('\n');
+  assert.ok(txt.includes('五謀臣'));
+  assert.ok(txt.includes('五謀試試'));
+  assert.ok(txt.includes('鑒時審勢'));
+  assert.ok(txt.includes('繳械'));
 });

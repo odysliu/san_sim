@@ -7150,6 +7150,12 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
       const casterStatSnap = e.addOfCasterStat != null
         ? { force: caster.eff("force"), intel: caster.eff("intel"), command: caster.eff("command"), speed: caster.eff("speed"), charm: caster.eff("charm") || 0 }  // 批165: charm併入eff()通用讀法
         : null;
+      // RGC-3 2026-12-31: e.durMin/e.durMax —— 「持續1-2回合」這類隨機整數持續時間。
+      // 只在兩者皆提供時擲一次骰，整個效果的所有目標共用本次結果；既有 e.dur 資料
+      // 完全不經過這條分支（零回歸）。目前消費端是 amp/rateup（鑑時審勢）。
+      const durEff = (e.durMin != null && e.durMax != null)
+        ? e.durMin + Math.floor(rnd() * (e.durMax - e.durMin + 1))
+        : e.dur;
       for (const u of dests) {
         // 批A(11筆高嚴重重建): k==="amp"+e.stackKey —— 對稱既有k==="stat"+e.stackKey(批42/43,
         // exploitLayers per-target疊層), 補上amp的per-target疊層變體。密計誅逆「使敵軍單體
@@ -7182,8 +7188,8 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
             // 疊層計數(上方u.ampLayers.set)本身不受阻擋影響, 只有這次實際套用被機率擋下
             // (對稱下方非stackKey分支同一取捨)。
             if (who === "enemy" && perStack !== 0 && gangyiBlocks(u)) { if (TRACE) lg(gangyiBlockMsg(u, perStack > 0 ? "易傷疊層" : "降傷疊層")); }
-            else if (who === "enemy" && perStack > 0) u.pushAdd("mitig", -totalVal, e.dur, dtSrc, udFlags);
-            else u.pushAdd("amp", totalVal, e.dur, dtSrc, udFlags);
+            else if (who === "enemy" && perStack > 0) u.pushAdd("mitig", -totalVal, durEff, dtSrc, udFlags);
+            else u.pushAdd("amp", totalVal, durEff, dtSrc, udFlags);
             // 禁近似令-批K: e.stackId(dynamic_coef_from_counter族) —— 同時把本次疊層數寫進
             // 字串鍵索引 u.ampLayersById[stackId], 供另一個獨立效果(k==="settle"+e.perStackFrom,
             // 見其消費端)跨效果讀取「這個目標身上, 這個具名疊層計數器目前疊了幾層」, 解決
@@ -7237,8 +7243,8 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
           // 改推入獨立"ampTargetLossMax"通道(消費見doNormalAttack()普攻主段, 讀取當次攻擊
           // 目標的損兵比例動態縮放), 不進一般"amp"通道(那裡只吃caster自身固定值, 無法表達
           // 「受目標損失兵力影響」)。
-          else if (e.scaleByTargetLoss) u.pushAdd("ampTargetLossMax", v, e.dur, dtSrc, udFlags, ms);
-          else who === "enemy" && v > 0 ? u.pushAdd("mitig", -v, e.dur, dtSrc, udFlags, ms) : u.pushAdd("amp", v, e.dur, dtSrc, udFlags, ms);
+          else if (e.scaleByTargetLoss) u.pushAdd("ampTargetLossMax", v, durEff, dtSrc, udFlags, ms);
+          else who === "enemy" && v > 0 ? u.pushAdd("mitig", -v, durEff, dtSrc, udFlags, ms) : u.pushAdd("amp", v, durEff, dtSrc, udFlags, ms);
         }
         // 禁近似令-批K: k==="dmgShare"(engine_wiring_gaps_misc族) —— 「使其任一目標受到傷害時
         // 會回饋X%傷害給其他敵軍」的傷害轉嫁給隊友機制(連環計), 消費端見 hit() 內 dst.dmgShare
@@ -8464,7 +8470,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
           // 1.5%→3%主動戰法發動率,可疊加4次(若麴義統領則5次)」, val用負值表達「降低」(見
           // damage()呼叫端fight()主迴圈的addbonusFor("rateup",...)對任意來源的rateup adds
           // 一視同仁加總, 負值天然表達debuff方向, 無需另立新k)。
-          u.pushAdd("rateup", rv, e.dur, rSrc, flags, resolveMaxStack(caster, e, allies));
+          u.pushAdd("rateup", rv, durEff, rSrc, flags, resolveMaxStack(caster, e, allies));
           // 批83: rateup 可附帶 skipPrep —— 錦囊妙計「+100% 自帶主動且有 X% 跳過1回合準備」。
           // 與 rateup 同一次觸發/同一目標; skipPrepRate 為附加子判定(主將可用 skipPrepRateLeader)。
           if (e.skipPrepRate != null || e.skipPrep) {
@@ -9768,6 +9774,33 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
       // 前), 使本回合稍早(其實是「上一輪」, 因本呼叫在r迴圈頂端)授予、未被消耗的計時格擋
       // 在此清理, 不影響本回合稍後才要新授予的全新格擋(見該函式docstring時序推導)。
       expireTimedBlocks([...A, ...B]);
+      // RGC-3 2026-12-31：新口径的「回合一开始、尚未行动」面板是该回合的起点状态。
+      // 必须在行动顺序排序之前把六将四维锚定到观察值，否则首回合排序仍会用未锚定的速度
+      // （truth-003 实测速度顺序 郭嘉>荀攸>荀彧、卢植>曹操>貂蝉）。锚定只发生在第1回合
+      // 开头一次；之后谁先行动产生的增减益都按正常时序叠加，不再被锚点重置。
+      if (r === 1) {
+        for (const [units, panels] of [[A, firstTurnStatsA], [B, firstTurnStatsB]]) {
+          if (!Array.isArray(panels)) continue;
+          for (let i = 0; i < units.length; i++) {
+            const u = units[i], panel = panels[i];
+            if (!u || !u.alive || !panel || typeof panel !== "object") continue;
+            for (const stat of ["force", "intel", "command", "speed"]) {
+              const target = Number(panel[stat]);
+              if (!Number.isFinite(target)) continue;
+              // eff() = (base + statAdds) * mods + stack；直接 push 差额会被 mods 再乘一次
+              // （例如兵书文韬的智力百分比）。按当前乘区反解差额，并处理武力/智力互换的 swap。
+              const key = (u.swap && (stat === "force" || stat === "intel"))
+                ? (stat === "force" ? "intel" : "force") : stat;
+              let mult = 1;
+              for (const m of u.mods) {
+                if ((m[0] === key || m[0] === "all") && !u.suppressed(m[3], m[4])) mult *= m[1];
+              }
+              const delta = (target - u.eff(stat)) / (mult || 1);
+              if (Math.abs(delta) > 1e-9) u.pushStatAdd(key, delta, 9999, "面板锚定");
+            }
+          }
+        }
+      }
       // 行動順序: 先攻(first)優先於速度; 同速平手隨機(先打亂再穩定排序, 修 A 隊固定先手偏差)
       // 批18: 遇襲(ambush, 先攻的反面/遲緩) —— 三檔 effFirst: 只有先攻→最先(1); 先攻+遇襲同時
       // 存在→抵消, 視為普通(0, 按速度排); 只有遇襲→排最後(-1, 遇襲者之間仍按速度排)。
@@ -9788,23 +9821,6 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
         // 回合」的比較基準, 取代全局CUR_R(user權威規則: 「回合」對持有者自身的漸進/計數機制
         // =該持有者自己的行動輪)。
         u.ownRound += 1;
-        // RGC-3 新口径（用户2026-12-31）：加点页不可用、装备基础数值忽略，改由回合日志长按面板
-        // 读取本将「回合开始、尚未行动」的四维。只锚定该单位首轮第一次行动前这一刻：
-        // 观察面板已经包含装备/城建/已生效状态，因此用永久statAdd补足到观察值；之后
-        // 的增删益仍按原时序继续作用。未提供面板的调用（站点、旧测试）完全不受影响。
-        if (u.ownRound === 1) {
-          const _panelSide = u.side === "我" ? A : B;
-          const _panels = u.side === "我" ? firstTurnStatsA : firstTurnStatsB;
-          const _panel = Array.isArray(_panels) ? _panels[_panelSide.indexOf(u)] : null;
-          if (_panel && typeof _panel === "object") {
-            for (const _stat of ["force", "intel", "command", "speed"]) {
-              const _target = Number(_panel[_stat]);
-              if (!Number.isFinite(_target)) continue;
-              const _delta = _target - u.eff(_stat);
-              if (Math.abs(_delta) > 1e-9) u.pushStatAdd(_stat, _delta, 9999, "面板锚定");
-            }
-          }
-        }
         // 遊戲式戰報批: 行動段起點標記, 帶當下素質快照(供UI hover/點選面板顯示, 需求3)。
         if (TRACE) lg(`【${u.side}】${u.nm} 開始行動（第${u.ownRound}輪）`, {
           etype: "start",

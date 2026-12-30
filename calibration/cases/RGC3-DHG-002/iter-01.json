@@ -1,19 +1,252 @@
 {
   "schemaVersion": 1,
   "iteration": 1,
-  "engineSha": "55720b13e7663837b125e802a73f71fa32494a997e0379b8d84a189d4391b4ad",
-  "inputHash": "ada32910e46ebbaf90ef68aab70dd293949f3f9fc456bff7cd391f78e6cd027d",
+  "engineSha": "82cbf33b3c32eb03a07e8518ffb3770890909bee68899b84627ea6b9c87dd934",
+  "inputHash": "c44e1a9d26cb06344b074a6cbf77d86969e3c585c31f87699415333019f11ea1",
   "seedBlockId": "rgc3-block-20261230-2000",
-  "result": "BLOCKED_INPUT",
-  "gates": null,
+  "nSamples": 2000,
+  "result": "FAIL",
+  "pass": false,
+  "gates": {
+    "input": true,
+    "outcome": true,
+    "rounds": true,
+    "totalRemain": false,
+    "damage": false,
+    "healing": true,
+    "mechanisms": true,
+    "perUnit": false
+  },
+  "metrics": {
+    "n": 2000,
+    "sameOutcomeSamples": 1257,
+    "outcomeProbability": 0.6285,
+    "actualOutcome": "D",
+    "simulatedOutcomeRates": {
+      "A": 0.3715,
+      "B": 0,
+      "D": 0.6285
+    },
+    "roundsMedian": 8,
+    "actualRounds": 8,
+    "remainMedian": 39861,
+    "actualRemainTotal": 46949,
+    "totalRemainError": 7088,
+    "damageMedian": 54150,
+    "actualDamage": 45807,
+    "healMedian": 33750,
+    "actualHeal": 32756,
+    "unitErrors": [
+      {
+        "side": "A",
+        "name": "SP·荀彧",
+        "actual": 6894,
+        "median": 8608,
+        "tolerance": 2000,
+        "error": 1714,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "SP·郭嘉",
+        "actual": 6776,
+        "median": 8813,
+        "tolerance": 2000,
+        "error": 2037,
+        "pass": false
+      },
+      {
+        "side": "A",
+        "name": "荀攸",
+        "actual": 7678,
+        "median": 8546,
+        "tolerance": 2000,
+        "error": 868,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·曹操",
+        "actual": 9298,
+        "median": 5322,
+        "tolerance": 2000,
+        "error": 3976,
+        "pass": false
+      },
+      {
+        "side": "B",
+        "name": "SP·貂蝉",
+        "actual": 8618,
+        "median": 6945,
+        "tolerance": 2000,
+        "error": 1673,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·卢植",
+        "actual": 7685,
+        "median": 2987,
+        "tolerance": 2000,
+        "error": 4698,
+        "pass": false
+      }
+    ]
+  },
+  "summary": {
+    "n": 2000,
+    "outcomeRates": {
+      "A": 0.3715,
+      "B": 0,
+      "D": 0.6285
+    },
+    "rounds": {
+      "median": 8,
+      "p05": 5,
+      "p95": 8
+    },
+    "remainTotal": {
+      "median": 38632.5,
+      "p05": 28919.85,
+      "p95": 46667.2
+    },
+    "totalKills": {
+      "median": 53365,
+      "p05": 36439.85,
+      "p95": 65049.45
+    },
+    "totalHeals": {
+      "median": 31174.5,
+      "p05": 17003.45,
+      "p95": 41125.35
+    },
+    "units": [
+      {
+        "side": "A",
+        "name": "SP·荀彧",
+        "remainMedian": 9052.5,
+        "remainP05": 6094.5,
+        "remainP95": 9848.1,
+        "killsMedian": 625,
+        "healsMedian": 2750
+      },
+      {
+        "side": "A",
+        "name": "SP·郭嘉",
+        "remainMedian": 9271,
+        "remainP05": 6224.55,
+        "remainP95": 10000,
+        "killsMedian": 35298,
+        "healsMedian": 1092.5
+      },
+      {
+        "side": "A",
+        "name": "荀攸",
+        "remainMedian": 9082.5,
+        "remainP05": 5512.55,
+        "remainP95": 10000,
+        "killsMedian": 5220.5,
+        "healsMedian": 3611
+      },
+      {
+        "side": "B",
+        "name": "SP·曹操",
+        "remainMedian": 2781,
+        "remainP05": 0,
+        "remainP95": 8579.15,
+        "killsMedian": 8579,
+        "healsMedian": 1347.5
+      },
+      {
+        "side": "B",
+        "name": "SP·貂蝉",
+        "remainMedian": 6220.5,
+        "remainP05": 0,
+        "remainP95": 9648.15,
+        "killsMedian": 1516,
+        "healsMedian": 15933.5
+      },
+      {
+        "side": "B",
+        "name": "SP·卢植",
+        "remainMedian": 2499,
+        "remainP05": 0,
+        "remainP95": 8527.699999999999,
+        "killsMedian": 980,
+        "healsMedian": 5329
+      }
+    ]
+  },
   "diagnosis": {
-    "summary": "truth-003 的两个学习战法尚未被引擎支持：鉴时审势（wiki有三略库词条、引擎无数据）、五谋试试（界面[推演]，wiki/raw/引擎快照均无词条，效果文本未取得）。输入本身已按2026-12-31新口径抄全并保留原字段，未静默丢弃。",
-    "nextRead": "需补 鉴时审势 的引擎效果数据，并从游戏/原文取得 五谋试试 的效果说明后再进入模拟。",
-    "blocker": "INPUT_GAP",
-    "errors": [
-      "A[0] SP·荀彧: tactic not mapped: 鉴时审势",
-      "A[2] 荀攸: tactic not mapped: 五谋试试"
-    ],
-    "unsupportedInputs": []
-  }
+    "summary": "基线 FAIL（N=2000）。G0输入、G1结果、G2回合、G6治疗、G7机制通过；G3总余兵、G5总伤害、G4每将余兵失败。",
+    "keyMetrics": {
+      "actualOutcome": "D",
+      "simulatedOutcomeRates": {
+        "A": 0.3715,
+        "B": 0,
+        "D": 0.6285
+      },
+      "actualRemainTotal": 46949,
+      "simRemainMedianAmongD": 39861,
+      "remainError": 7088,
+      "actualDamage": 45807,
+      "simDamageMedianAmongD": 54150,
+      "actualHeal": 32756,
+      "simHealMedianAmongD": 33750,
+      "unitErrors": [
+        {
+          "side": "A",
+          "name": "SP·荀彧",
+          "actual": 6894,
+          "simMedian": 8608,
+          "tolerance": 2000,
+          "pass": true
+        },
+        {
+          "side": "A",
+          "name": "SP·郭嘉",
+          "actual": 6776,
+          "simMedian": 8813,
+          "tolerance": 2000,
+          "pass": false
+        },
+        {
+          "side": "A",
+          "name": "荀攸",
+          "actual": 7678,
+          "simMedian": 8546,
+          "tolerance": 2000,
+          "pass": true
+        },
+        {
+          "side": "B",
+          "name": "SP·曹操",
+          "actual": 9298,
+          "simMedian": 5322,
+          "tolerance": 2000,
+          "pass": false
+        },
+        {
+          "side": "B",
+          "name": "SP·貂蝉",
+          "actual": 8618,
+          "simMedian": 6945,
+          "tolerance": 2000,
+          "pass": true
+        },
+        {
+          "side": "B",
+          "name": "SP·卢植",
+          "actual": 7685,
+          "simMedian": 2987,
+          "tolerance": 2000,
+          "pass": false
+        }
+      ]
+    },
+    "candidateRootCause": "B方(大汉弓)自带战法贡献被低估是最大缺口：truth统计首屏 SP貂蝉「离月」= 发动1次/杀敌6727/救援5655；引擎示例种子(2026123000) 离月只打出伤害1216、治疗5313。另 SP卢植「国之桢干」实际救援1283 vs 引擎示例174；SP曹操「承天靖世」实际杀敌7544 vs 引擎示例4440。结果 B 方三将模拟余兵中位数约 5322/6945/2987 vs 实际 9298/8618/7685。另一侧 A SP郭嘉「经天纬地」实际杀敌11365 vs 引擎示例27087，仍需排查（可能是B方减伤未生效或A方追击伤害过高）。",
+    "nextRootCause": "优先排查「离月」的伤害分量：引擎 tactics_parsed 的 overflowStrike 仍标 _est:true、overflowDiv=10000 为占位；truth-003 离月实际伤害6727，是B方最大的单一缺口。iter-02 只修这一个根因（先从战报/卡面取证据），不调输入、不换种子；若无足够证据则记 NOT_CONVERGED 并保留差距报告。",
+    "iterationStatus": "awaiting iter-02 root-cause fix"
+  },
+  "patchRef": null
 }

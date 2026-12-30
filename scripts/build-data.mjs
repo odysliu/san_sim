@@ -34,6 +34,7 @@ const engineBonds = read(R(SG, 'engine/bonds_parsed.json'));
 const engineBingshu = read(R(SG, 'engine/bingshu_parsed.json'));
 const engineEquips = read(R(SG, 'engine/equips_parsed.json'));
 const engineEquipSupplement = read(R('data/curated/engine-equipment-supplement.json')).entries;
+const engineTacticSupplement = read(R('data/curated/engine-tactics-supplement.json')).entries;
 const engineTacticsParsed = read(R(SG, 'engine/tactics_parsed.json'));
 const gameObservations = exists(R('data/curated/game-client-observations.json'))
   ? read(R('data/curated/game-client-observations.json')) : null;
@@ -179,6 +180,44 @@ for (const sg of catalog.tactics) {
       sourceName: sg.name, sourceKind: sg.kind, sourceQuality: sg.quality, troopLimit: sg.troopLimit || [],
       effectType: sg.effectType || null, effectTarget: sg.effectTarget || null, conflictsWith: sg.conflictsWith || [] } : null,
     flags: ['模拟快照补充', ...(sg.simSupported ? [] : ['引擎未支持']), ...(sg.effectText ? [] : ['缺效果文本'])],
+  });
+}
+
+// RGC-3 curated tactic supplement (2026-12-31): truth-003's two learned
+// tactics. 鉴时审势 exists in the slgsim wiki but not in the engine snapshot;
+// 五谋试试 is a game-client 推演 tactic absent from both public snapshots.
+// Both effect texts were read from the game's read-only 战法预览, not from
+// wiki recommendations. Mark runnable support and add the missing row.
+const tacticSupplementByName = new Map(engineTacticSupplement.map((x) => [norm(x.wikiName), x]));
+for (const t of tactics) {
+  const sp = tacticSupplementByName.get(norm(t.name));
+  if (!sp) continue;
+  t.sim = {
+    supported: true, engineName: sp.nameZh, sourceName: sp.wikiName,
+    sourceKind: sp.type, sourceQuality: sp.quality, troopLimit: sp.troopLimit || [],
+    effectType: null, effectTarget: null, conflictsWith: [],
+    simulationSource: 'data/curated/engine-tactics-supplement.json',
+  };
+  t.flags = (t.flags || []).filter((f) => f !== '模拟快照无此战法' && f !== '引擎未支持');
+}
+for (const sp of engineTacticSupplement) {
+  if (tactics.some((t) => norm(t.name) === norm(sp.wikiName))) continue;
+  tactics.push({
+    id: `curated-tactic-${encodeURIComponent(sp.wikiName)}`,
+    name: sp.wikiName, origin: 'curated', source: 'game-client', sourceUrl: '',
+    snapshotDate: '2026-12-31',
+    kind: sp.type === 'active' ? '主动' : (sp.type || ''),
+    grade: sp.quality, rate: `${Math.round((sp.rate ?? 0) * 100)}%`,
+    tags: sp.tags || [], special: false, effectText: sp.effectText || '',
+    sourceKind: '推演', inheritedFrom: [],
+    sim: {
+      supported: true, engineName: sp.nameZh, sourceName: sp.wikiName,
+      sourceKind: sp.type, sourceQuality: sp.quality, troopLimit: sp.troopLimit || [],
+      effectType: null, effectTarget: null, conflictsWith: [],
+      simulationSource: 'data/curated/engine-tactics-supplement.json',
+    },
+    gameEvidence: sp.gameEvidence || null,
+    flags: ['游戏内观测补充'],
   });
 }
 
@@ -440,8 +479,13 @@ const counts = {
   base: { generals: slg.generals.length, tactics: slg.tactics.length, equipment: slg.equipment.length, advisors: slg.advisors.length, teams: slg.teams.length },
   supplement: {
     generals: generals.filter((g) => g.origin === 'sg-web-supplement').length,
-    tactics: tactics.filter((t) => t.origin === 'sg-web-supplement').length,
+    tactics: tactics.filter((t) => t.origin === 'sg-web-supplement' || t.origin === 'curated').length,
     equipment: equipment.filter((e) => e.origin === 'sg-web-supplement').length,
+  },
+  curated: {
+    generals: generals.filter((g) => g.origin === 'curated').length,
+    tactics: tactics.filter((t) => t.origin === 'curated').length,
+    equipment: equipment.filter((e) => e.origin === 'curated').length,
   },
 };
 const byFaction = {}; for (const g of generals) byFaction[g.faction] = (byFaction[g.faction] || 0) + 1;

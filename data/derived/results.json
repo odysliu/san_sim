@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T03:27:55.861Z",
+  "generatedAt": "2026-12-30T17:47:47.612Z",
   "engine": "sgs-pei-jiang JS engine via bestcy/sg-web (community model, not official)",
-  "engineSha256": "ab767b29e786c78a81659c8be5ba8ef190c7bd205c3ba374c8f61f45dfe96a0e",
+  "engineSha256": "2b57ea098b539dbf0a02402edd3c616c54bed588a4808b9f8bd1df38b8a34ac1",
   "baseline": {
     "id": "pk-standard-lv50-red5-full",
     "label": "PK 通用 · 标准满配演武",
@@ -672,34 +672,34 @@
       "summary": {
         "n": 10,
         "winsA": 0,
-        "winsB": 1,
-        "draws": 9,
+        "winsB": 5,
+        "draws": 5,
         "winRateA": 0,
-        "winRateB": 10,
-        "drawRate": 90,
-        "avgRounds": 7.9,
-        "avgRemainA": 16083,
-        "avgRemainB": 20673,
-        "avgLossA": 13917,
-        "avgLossB": 9327,
-        "exchangeRatio": 0.67,
-        "maxRemainA": 25100,
-        "minRemainA": 7065
+        "winRateB": 50,
+        "drawRate": 50,
+        "avgRounds": 7.7,
+        "avgRemainA": 12959,
+        "avgRemainB": 24439,
+        "avgLossA": 17041,
+        "avgLossB": 5561,
+        "exchangeRatio": 0.33,
+        "maxRemainA": 19852,
+        "minRemainA": 2197
       },
       "battles": [
         {
           "id": "dahan-vs-wumouqi--20261229",
           "matchupId": "dahan-vs-wumouqi",
           "seed": 20261229,
-          "winner": "D",
-          "winnerName": "平局",
-          "loserName": null,
-          "outcomeLabel": "平",
-          "endReason": "draw_after_8",
-          "mainDeathSide": null,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "负",
+          "endReason": "main_general_dead",
+          "mainDeathSide": "A",
           "rounds": 8,
-          "remainA": 25100,
-          "remainB": 11920
+          "remainA": 17155,
+          "remainB": 25945
         },
         {
           "id": "dahan-vs-wumouqi--20261230",
@@ -712,8 +712,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 17762,
-          "remainB": 15621
+          "remainA": 19780,
+          "remainB": 18671
         },
         {
           "id": "dahan-vs-wumouqi--20261231",
@@ -726,8 +726,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 22058,
-          "remainB": 21335
+          "remainA": 19852,
+          "remainB": 21008
         },
         {
           "id": "dahan-vs-wumouqi--20261232",
@@ -740,41 +740,13 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 14148,
-          "remainB": 20556
+          "remainA": 17053,
+          "remainB": 24543
         },
         {
           "id": "dahan-vs-wumouqi--20261233",
           "matchupId": "dahan-vs-wumouqi",
           "seed": 20261233,
-          "winner": "D",
-          "winnerName": "平局",
-          "loserName": null,
-          "outcomeLabel": "平",
-          "endReason": "draw_after_8",
-          "mainDeathSide": null,
-          "rounds": 8,
-          "remainA": 16144,
-          "remainB": 23551
-        },
-        {
-          "id": "dahan-vs-wumouqi--20261234",
-          "matchupId": "dahan-vs-wumouqi",
-          "seed": 20261234,
-          "winner": "D",
-          "winnerName": "平局",
-          "loserName": null,
-          "outcomeLabel": "平",
-          "endReason": "draw_after_8",
-          "mainDeathSide": null,
-          "rounds": 8,
-          "remainA": 16573,
-          "remainB": 16682
-        },
-        {
-          "id": "dahan-vs-wumouqi--20261235",
-          "matchupId": "dahan-vs-wumouqi",
-          "seed": 20261235,
           "winner": "B",
           "winnerName": "五谋骑",
           "loserName": "大汉弓",
@@ -782,13 +754,27 @@
           "endReason": "main_general_dead",
           "mainDeathSide": "A",
           "rounds": 7,
-          "remainA": 7065,
-          "remainB": 22253
+          "remainA": 5597,
+          "remainB": 27047
         },
         {
-          "id": "dahan-vs-wumouqi--20261236",
+          "id": "dahan-vs-wumouqi--20261234",
           "matchupId": "dahan-vs-wumouqi",
-          "seed": 20261236,
+          "seed": 20261234,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "负",
+          "endReason": "main_general_dead",
+          "mainDeathSide": "A",
+          "rounds": 8,
+          "remainA": 17013,
+          "remainB": 23240
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261235",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261235,
           "winner": "D",
           "winnerName": "平局",
           "loserName": null,
@@ -796,8 +782,22 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 11665,
-          "remainB": 24528
+          "remainA": 18455,
+          "remainB": 24216
+        },
+        {
+          "id": "dahan-vs-wumouqi--20261236",
+          "matchupId": "dahan-vs-wumouqi",
+          "seed": 20261236,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "负",
+          "endReason": "main_general_dead",
+          "mainDeathSide": "A",
+          "rounds": 6,
+          "remainA": 8913,
+          "remainB": 27064
         },
         {
           "id": "dahan-vs-wumouqi--20261237",
@@ -810,22 +810,22 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 21969,
-          "remainB": 23647
+          "remainA": 3576,
+          "remainB": 27610
         },
         {
           "id": "dahan-vs-wumouqi--20261238",
           "matchupId": "dahan-vs-wumouqi",
           "seed": 20261238,
-          "winner": "D",
-          "winnerName": "平局",
-          "loserName": null,
-          "outcomeLabel": "平",
-          "endReason": "draw_after_8",
-          "mainDeathSide": null,
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "负",
+          "endReason": "main_general_dead",
+          "mainDeathSide": "A",
           "rounds": 8,
-          "remainA": 8347,
-          "remainB": 26641
+          "remainA": 2197,
+          "remainB": 25044
         }
       ]
     },
@@ -1168,11 +1168,11 @@
   ],
   "overall": {
     "winsA": 4,
-    "winsB": 4,
-    "draws": 42,
+    "winsB": 8,
+    "draws": 38,
     "winRateA": 8,
-    "winRateB": 8,
-    "drawRate": 84,
+    "winRateB": 16,
+    "drawRate": 76,
     "note": "5路×10场=50场；每路共用同一组10个种子。游戏规则：一方主将兵力归零即败；8回合结束双方主将均存活=平。不再按剩余兵力判胜。"
   },
   "notes": [
