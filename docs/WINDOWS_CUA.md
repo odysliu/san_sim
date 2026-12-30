@@ -1,5 +1,7 @@
 # Windows DSH CUA 工作流（第二阶段入口）
 
+> **2026-12-30：当前要做什么以根目录 [NEXT_TASKS.md](../NEXT_TASKS.md) 为准**（P0：先取双方入场各 30000 的同条件战报；低置信名单见 `cua/next-tasks.json`）。本文是路线与启动说明。
+
 这是用户 2026-12-29 选的方案：**不交独立 exe，只做 Windows DSH 的 CUA 工作流**。它用 DSH 内置 Computer Use 在官方 PC 客户端里做只读探测与采集，产出本地证据包；等真机跑过再迭代菜单。
 
 ## 为什么不是 UIA 直接读

@@ -8,6 +8,9 @@
 > 新来的 DSH：先读本文件，再读 `AGENTS.md`，然后在 Windows 上先加载内置 `computer-use` 技能和本项目 `san-sim-cua` 技能，按 `cua/tasks/00_probe.md` 做**不点击**的首次探测。先看，不要先动。
 > 本项目是《三国志·战略版》非官方玩家研究工具，不是发行商产品。
 
+
+> **2026-12-30 09:30 最新审阅（main DSH）**：Windows 昨晚的 7 个提交已 pull（`c2ebf57`）。结论：CUA 菜单/真机抽查跑通，但两场真值都 `comparative:false`，还不足以校准模拟。**已确认旧引擎胜负规则错位**：游戏主将阵亡即分胜负、8 回合双方主将活着=平；旧引擎是全员死才 kill、否则按余兵选判胜。旧 50 场按主将存亡**事后重分类**为 1 胜 7 负 42 平（不是重跑）。**下一步先读 [NEXT_TASKS.md](NEXT_TASKS.md) 与 [docs/BATTLE_GAP_ANALYSIS.md](docs/BATTLE_GAP_ANALYSIS.md)**；§9 旧“下一步”已被 NEXT_TASKS 取代。机器清单：`cua/next-tasks.json`；最新 `npm test` 25/25。
+
 ---
 
 ## 1. 一句话现状
@@ -230,6 +233,8 @@ npm start            # 127.0.0.1:8794（需先 build；线上服务已由 Launch
 ---
 
 ## 9. 下一步（按优先级）
+
+> **2026-12-30：本节已被 [NEXT_TASKS.md](NEXT_TASKS.md) 取代。** 以那份为准。
 
 > 2026-12-30 00:12 更新：`雍雅` 等尚书台未命中的装备特技，可从 主城更多→库藏→装备→搜索装备名→查看→武将装备页→**长按特技标签**（按住1.3秒，按住时截图）取得 tooltip；替代路径已写入 `references/capabilities.md` 与 `game-map`（17页23边）。`holdToReveal` helper 已实测。下一步：继续用 helper 抓更多缺失目标，或做 `40_battle_detail`。
 

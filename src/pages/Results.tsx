@@ -42,7 +42,7 @@ function MatchupBlock({ m, active }: { m: any; active?: boolean }) {
 }
 
 export function ResultsPage({ matchupId }: { matchupId?: string }) {
-  const data = useWikiData(); const res = data.results;
+  const data = useWikiData(); const res = data.results; const gr = data.gameRuleReclassification;
   if (!res) return <div className="page"><PageHead title="战报尚未生成" /></div>;
   const active = matchupId ? res.matchups.find((m: any) => m.id === matchupId) : null;
   if (matchupId && !active) return <div className="page"><PageHead title="找不到这一路战报" subtitle="返回总览看全部五路。" /><Link to="/results" className="ghost-btn">返回战报总览</Link></div>;
@@ -58,6 +58,9 @@ export function ResultsPage({ matchupId }: { matchupId?: string }) {
       <div><strong>判胜 ≠ 歼灭。</strong>引擎在 8 回合未分胜负时按剩余兵力判胜。下方同时列出歼灭次数，表格里也标了每场是“歼灭”还是“判胜/判负”。</div>
       <div className="notice-stat"><span>总判胜</span><b>{res.overall.winsA} : {res.overall.winsB}</b><span>大汉弓 : 对手</span></div>
     </div>
+    {gr && <div className="notice notice-gold">
+      <strong>按游戏规则复核：</strong>游戏内主将阵亡即分胜负，8 回合双方主将都活着是“平”。把同一批 50 场模拟的终局按此规则事后归类，是 <b>{gr.total.winsA} 胜 {gr.total.winsB} 负 {gr.total.draws} 平</b>，不是重跑；上面 {res.overall.winsA}:{res.overall.winsB} 只是引擎的“剩余兵力判胜”。其中 {gr.leaderDeaths.length} 场有主将阵亡，{gr.leaderDeaths.filter((x: any) => !x.engineKill).length} 场主将已死但副将仍有兵，旧引擎还继续打满了 8 回合。详见 <a href="https://github.com/odysliu/san_sim/blob/main/docs/BATTLE_GAP_ANALYSIS.md" target="_blank" rel="noreferrer">战斗差距复核 ↗</a>。
+    </div>}
     <div className="notice notice-gold">
       <strong>阵营按三略库 2026-12-02 快照校正：</strong>SP曹操、SP卢植、SP貂蝉属汉；SP皇甫嵩属汉，而皇马枪的 SP马超、许攸属群，因此本轮皇马枪是混编、<b>不触发</b>同阵营三人 +10%。旧模拟快照的“群”记录在开战前已改正，战报第 2 行可以看到“混编无阵营加成”。
     </div>

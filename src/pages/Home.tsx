@@ -42,7 +42,7 @@ export function Home() {
                   </Link>
                 );
               })}
-              <div className="hero-result-foot">左侧为判胜场数，按引擎判定；<Link to="/results">逐场看余兵与战报 →</Link></div>
+              <div className="hero-result-foot">左侧为引擎“剩余兵力判胜”数，不是游戏胜/负（游戏 8 回合未倒主将=平）；<Link to="/results">逐场看余兵与战报 →</Link></div>
             </div>
           ) : <p className="muted">战报尚未生成。</p>}
         </aside>

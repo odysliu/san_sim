@@ -14,6 +14,8 @@
 
 > **接手先读**：[HANDOFF.md](HANDOFF.md)（背景、目标、已拍板决策、现状、Windows DSH 下一步）。
 
+> **2026-12-30 复核后**：请读 [NEXT_TASKS.md](NEXT_TASKS.md)（跨 DSH 任务清单，P0 先取双方满兵的同条件真实战报）与 [docs/BATTLE_GAP_ANALYSIS.md](docs/BATTLE_GAP_ANALYSIS.md)（“模拟 vs 实际差得远”的规则/样本/假设复核）。旧 50 场的 `11:39` 只是旧引擎按余兵“判胜”，不是游戏胜/负；按游戏规则事后重分类是 **1胜7负42平**，不是重跑。
+
 ## 第一阶段交付
 
 | 目标 | 落地 |
@@ -32,7 +34,7 @@
 | 大汉弓 vs 香香吴骑 | 5 | 5 | 15,713 / 14,724 | 1.07 |
 | **合计** | **11** | **39** |  |  |
 
-未发生歼灭的场次，引擎按 8 回合结束时的剩余兵力判胜；页面同时单列歼灭次数，不把“判胜”说成歼灭。
+未发生歼灭的场次，旧引擎按 8 回合结束时的剩余兵力判胜；页面同时单列歼灭次数，不把“判胜”说成歼灭。**注意：游戏内规则是主将阵亡即分胜负、8回合双方主将都活=平，不是按剩余兵力判胜。** 旧 50 场按主将存亡事后重分类为 1 胜 7 负 42 平（详见 [BATTLE_GAP_ANALYSIS.md](docs/BATTLE_GAP_ANALYSIS.md)）。
 
 
 ## 第二阶段 · Windows DSH CUA 工作流
@@ -63,7 +65,7 @@
 npm install
 npm run build          # 重跑 50 场 → 合并资料 → vite build
 npm start              # http://127.0.0.1:8794 （需先 build）
-npm test               # 24 项数据/模拟/评论/CUA helper/真机战报资料 回归测试
+npm test               # 25 项数据/模拟/评论/CUA helper/真机战报资料/规则复核 回归测试
 npm run typecheck
 ```
 

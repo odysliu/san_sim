@@ -30,6 +30,8 @@ const slg = {
 const catalog = read(R(SG, 'catalog.json'));
 const lockedDoc = read(R('data/curated/locked-lineups.json'));
 const results = exists(R('data/derived/results.json')) ? read(R('data/derived/results.json')) : null;
+const gameRuleReclassification = exists(R('data/derived/game-rule-reclassification.json'))
+  ? read(R('data/derived/game-rule-reclassification.json')) : null;
 const engineBonds = read(R(SG, 'engine/bonds_parsed.json'));
 const engineBingshu = read(R(SG, 'engine/bingshu_parsed.json'));
 const engineEquips = read(R(SG, 'engine/equips_parsed.json'));
@@ -554,7 +556,7 @@ const wiki = {
   sources, generals, tactics, equipment, advisors, teams, bingshu, bonds, simLineups,
   scenarios: catalog.scenarios, formulaDoc: catalog.formulaDoc, anchorsSummary: catalog.anchorsSummary,
   lockedDuel: { baseline: lockedDoc.baseline, teams: lockedTeams },
-  results, headToHead, dataQuality, mechanicsMeta,
+  results, headToHead, gameRuleReclassification, dataQuality, mechanicsMeta,
   gameObservations: gameObservations?.observations || [],
   battleTruthReports: battleTruth?.reports || [],
 };

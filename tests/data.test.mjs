@@ -150,3 +150,15 @@ test('真实同盟战报摘录带版本信息、双方阵容/统计，并标注�
     assert.ok(r.partial, '逐回合/战法均有 partial 标记');
   }
 });
+
+test('按主将存亡对旧50场事后重分类：1胜7负42平，不是重跑，且6场主将死后副将仍有兵', () => {
+  assert.ok(wiki.gameRuleReclassification);
+  assert.deepEqual(wiki.gameRuleReclassification.total, { winsA: 1, winsB: 7, draws: 42 });
+  assert.equal(wiki.gameRuleReclassification.leaderDeaths.length, 8);
+  assert.equal(wiki.gameRuleReclassification.leaderDeaths.filter((x) => !x.engineKill).length, 6);
+  assert.equal(wiki.gameRuleReclassification.excluded.neitherMainDead, 42);
+  assert.ok(wiki.gameRuleReclassification.note.includes('不是重跑'));
+  const by = Object.fromEntries(wiki.gameRuleReclassification.byMatchup.map((m) => [m.id, m]));
+  assert.deepEqual(by['dahan-vs-xiangxiangwuqi'], { id: 'dahan-vs-xiangxiangwuqi', title: '大汉弓 vs 香香吴骑', winsA: 1, winsB: 3, draws: 6 });
+  assert.deepEqual(by['dahan-vs-huangma'], { id: 'dahan-vs-huangma', title: '大汉弓 vs 皇马枪', winsA: 0, winsB: 0, draws: 10 });
+});

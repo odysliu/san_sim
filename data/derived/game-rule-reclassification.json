@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T01:34:52.002Z",
+  "method": "posthoc-classification-of-same-simulated-end-states",
+  "note": "不是重跑。游戏规则：主将兵力为0即败（即使副将仍有兵）；8回合双方主将都活着＝平。旧引擎不管主将、会打满8回合，并按剩余兵力选判胜方。这里只读取旧模拟的终局统计把同一批50场按游戏规则重新归类。6 场主将已死但仍有副将存活：旧引擎还继续走完了后续回合；因此这不是修正后的模型重跑结果，只是差异量级证明。",
+  "totalOriginalEngine": {
+    "winsA": 11,
+    "winsB": 39,
+    "killsA": 0,
+    "killsB": 2
+  },
+  "total": {
+    "winsA": 1,
+    "winsB": 7,
+    "draws": 42
+  },
+  "byMatchup": [
+    {
+      "id": "dahan-vs-huangma",
+      "title": "大汉弓 vs 皇马枪",
+      "winsA": 0,
+      "winsB": 0,
+      "draws": 10
+    },
+    {
+      "id": "dahan-vs-faguandun",
+      "title": "大汉弓 vs 法官盾",
+      "winsA": 0,
+      "winsB": 0,
+      "draws": 10
+    },
+    {
+      "id": "dahan-vs-wumouqi",
+      "title": "大汉弓 vs 五谋骑",
+      "winsA": 0,
+      "winsB": 1,
+      "draws": 9
+    },
+    {
+      "id": "dahan-vs-qilin",
+      "title": "大汉弓 vs 麒麟弓",
+      "winsA": 0,
+      "winsB": 3,
+      "draws": 7
+    },
+    {
+      "id": "dahan-vs-xiangxiangwuqi",
+      "title": "大汉弓 vs 香香吴骑",
+      "winsA": 1,
+      "winsB": 3,
+      "draws": 6
+    }
+  ],
+  "leaderDeaths": [
+    {
+      "battleId": "dahan-vs-wumouqi--20261235",
+      "seed": 20261235,
+      "mainA": "SP·曹操",
+      "mainB": "SP·荀彧",
+      "remainMainA": 0,
+      "remainMainB": 7984,
+      "otherTroopsA": 0,
+      "otherTroopsB": 13015,
+      "ruleResult": "B",
+      "engineWinner": "B",
+      "engineKill": true
+    },
+    {
+      "battleId": "dahan-vs-qilin--20261229",
+      "seed": 20261229,
+      "mainA": "SP·曹操",
+      "mainB": "姜维",
+      "remainMainA": 0,
+      "remainMainB": 9236,
+      "otherTroopsA": 9030,
+      "otherTroopsB": 18011,
+      "ruleResult": "B",
+      "engineWinner": "B",
+      "engineKill": false
+    },
+    {
+      "battleId": "dahan-vs-qilin--20261232",
+      "seed": 20261232,
+      "mainA": "SP·曹操",
+      "mainB": "姜维",
+      "remainMainA": 0,
+      "remainMainB": 9632,
+      "otherTroopsA": 12543,
+      "otherTroopsB": 18400,
+      "ruleResult": "B",
+      "engineWinner": "B",
+      "engineKill": false
+    },
+    {
+      "battleId": "dahan-vs-qilin--20261233",
+      "seed": 20261233,
+      "mainA": "SP·曹操",
+      "mainB": "姜维",
+      "remainMainA": 0,
+      "remainMainB": 8810,
+      "otherTroopsA": 8507,
+      "otherTroopsB": 18147,
+      "ruleResult": "B",
+      "engineWinner": "B",
+      "engineKill": false
+    },
+    {
+      "battleId": "dahan-vs-xiangxiangwuqi--20261231",
+      "seed": 20261231,
+      "mainA": "SP·曹操",
+      "mainB": "周泰",
+      "remainMainA": 8147,
+      "remainMainB": 0,
+      "otherTroopsA": 18895,
+      "otherTroopsB": 8549,
+      "ruleResult": "A",
+      "engineWinner": "A",
+      "engineKill": false
+    },
+    {
+      "battleId": "dahan-vs-xiangxiangwuqi--20261232",
+      "seed": 20261232,
+      "mainA": "SP·曹操",
+      "mainB": "周泰",
+      "remainMainA": 0,
+      "remainMainB": 5721,
+      "otherTroopsA": 0,
+      "otherTroopsB": 13329,
+      "ruleResult": "B",
+      "engineWinner": "B",
+      "engineKill": true
+    },
+    {
+      "battleId": "dahan-vs-xiangxiangwuqi--20261236",
+      "seed": 20261236,
+      "mainA": "SP·曹操",
+      "mainB": "周泰",
+      "remainMainA": 0,
+      "remainMainB": 5162,
+      "otherTroopsA": 13670,
+      "otherTroopsB": 16831,
+      "ruleResult": "B",
+      "engineWinner": "B",
+      "engineKill": false
+    },
+    {
+      "battleId": "dahan-vs-xiangxiangwuqi--20261237",
+      "seed": 20261237,
+      "mainA": "SP·曹操",
+      "mainB": "周泰",
+      "remainMainA": 0,
+      "remainMainB": 5757,
+      "otherTroopsA": 16336,
+      "otherTroopsB": 16497,
+      "ruleResult": "B",
+      "engineWinner": "B",
+      "engineKill": false
+    }
+  ],
+  "excluded": {
+    "bothMainDead": 0,
+    "neitherMainDead": 42
+  }
+}
