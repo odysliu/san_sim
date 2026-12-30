@@ -88,7 +88,8 @@ export function runCalibrationSeeds(input, wiki, seeds) {
   const samples = [];
   for (const seed of seeds) {
     const raw = withSeed(seed, () => SGZ.fight(POOL, a.names, a.troop, b.names, b.troop, a.bs, b.bs, a.eq, b.eq,
-      a.add, b.add, a.inh, b.inh, null, a.camp, b.camp, true, a.red, b.red, a.startTroops, b.startTroops));
+      a.add, b.add, a.inh, b.inh, null, a.camp, b.camp, true, a.red, b.red, a.startTroops, b.startTroops,
+      a.firstTurnStats, b.firstTurnStats));
     const units = [];
     let totalKills = 0, totalHeals = 0;
     for (const s of raw.stats || []) {

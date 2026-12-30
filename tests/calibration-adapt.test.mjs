@@ -53,3 +53,34 @@ test('adapt: 缺失/不支持字段不静默填 wiki，而是 errors / unsupport
   assert.ok(r.unsupportedInputs.some((e) => e.includes('equipment')));
   assert.ok(r.unsupportedInputs.some((e) => e.includes('advisor')));
 });
+
+test('adapt: 新口径 round1Panel 可替代 alloc，并把面板四维传给引擎首轮锚点', () => {
+  const x = baseInput();
+  for (const side of ['A', 'B']) {
+    for (const m of x.sides[side].members) {
+      delete m.alloc;
+      m.round1Panel = { round: 1, 武力: 100, 统率: 110, 智力: 120, 速度: 130 };
+    }
+  }
+  const r = calibrationInputToFightArgs(x, wiki);
+  assert.equal(r.ok, true, JSON.stringify({ e: r.errors, u: r.unsupportedInputs }));
+  assert.deepEqual(r.A.firstTurnStats[0], { force: 100, intel: 120, command: 110, speed: 130 });
+  assert.deepEqual(r.B.firstTurnStats[2], { force: 100, intel: 120, command: 110, speed: 130 });
+  assert.deepEqual(r.A.add[0], {});
+});
+
+test('adapt: 装备按特技映射到引擎 eq；引擎不支持的 特技 显式记 INPUT_GAP', () => {
+  const x = baseInput();
+  x.sides.A.members[0].equipment = [
+    { name: '白龙', special: '无畏' },
+    { name: '亮金龙鳞甲', special: '石肤' },
+  ];
+  let r = calibrationInputToFightArgs(x, wiki);
+  assert.equal(r.ok, true, JSON.stringify({ e: r.errors, u: r.unsupportedInputs }));
+  assert.deepEqual(r.A.eq[0], ['無畏', '石膚']);
+
+  x.sides.A.members[1].equipment = [{ name: '七星宝刀', special: '躲闪' }];
+  r = calibrationInputToFightArgs(x, wiki);
+  assert.equal(r.ok, false);
+  assert.ok(r.unsupportedInputs.some((e) => e.includes('equipment-special') && e.includes('躲闪')));
+});

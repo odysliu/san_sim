@@ -205,6 +205,11 @@ calibration/
 
 > **2026-12-30 晚 Phase 0 进展**：`SGZ.fight/trace/simulate` 已加尾端可选 `startTroopsA/startTroopsB`（每将数组，默认仍 10000；0=开局空槽），旧调用结果不变（tests 34/34）。`calibration/adapt.mjs` 已能映射任意三将的武将名、学习战法、兵书、加点、红度、startTroops；装备/军师/属性面板仍显式 `unsupportedInputs`，不从 wiki 偷补。引擎实战模拟 runner 尚未接上。
 
+> **2026-12-31 RGC-3 新口径适配**：按用户指示，加点页不可用时改读回合日志长按面板、装备基础数值忽略但装备特技保留、军师跳过。
+> - `SGZ.fight/trace/simulate` 尾端新增可选 `firstTurnStatsA/firstTurnStatsB`（每将 `{force,intel,command,speed}` 数组）。`fight` 在每个单位**首轮第一次行动前**把观察面板四维锚定到当前值（只追加 9999 回合的差额 statAdd；之后回合正常结算增减益）。未传时旧行为完全不变。
+> - `calibration/adapt.mjs` 接受 `members[].round1Panel`（中文/英文四维皆可）作为 `alloc` 的替代；有面板时允许 `alloc` 为空。旧 `alloc` 输入继续兼容。`equipment[]` 现在按 `{name,special}` 映射为引擎 `eq[]`；引擎或 wiki 尚未支持的 特技 仍写 `unsupportedInputs`，不会静默省略。
+> - 首轮面板是“该将回合开始、尚未行动”的观察值，不是原始自由加点页；G0 应继续保留 `unresolved`，盲测时不改阈值。
+
 ## 10. 结束时要交付
 
 一份可复查的 case：`PASS@i` 或 `NOT_CONVERGED` + 哪3个根因 + 改了哪些文件 + 每条证据原文/截图 + 全部 gate 数值 + 剩余风险。另有一条更新到 `calibration/ledger.jsonl`。不要只说“优化得差不多了”。

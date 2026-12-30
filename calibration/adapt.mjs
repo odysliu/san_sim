@@ -35,7 +35,25 @@ export function buildCalibrationLookup(wiki) {
   for (const b of wiki.bingshu || []) {
     if (b.name && b.engineKey) bingshu.set(normName(b.name), b.engineKey);
   }
-  return { generals, tactics, bingshu };
+  // wiki.equipment rows are 装备特技 (name=特技名, slot=可附着装备名或通用).
+  // The engine expects those 特技 names in eq[]; an unsupported 特技 stays an
+  // explicit INPUT_GAP instead of being silently omitted.
+  const equipment = new Map();
+  const putSpecial = (key, val) => {
+    const prev = equipment.get(key);
+    if (!prev || (!prev.engineName && val.engineName)) equipment.set(key, val);
+  };
+  for (const e of wiki.equipment || []) {
+    if (!e?.name) continue;
+    const v = {
+      special: e.name,
+      slot: e.slot || '',
+      engineName: e.sim?.supported && e.sim.engineName ? e.sim.engineName : null,
+    };
+    putSpecial(`special:${normName(e.name)}`, v);
+    if (e.slot) putSpecial(`slot:${normName(e.slot)}|special:${normName(e.name)}`, v);
+  }
+  return { generals, tactics, bingshu, equipment };
 }
 
 function toEngineAlloc(alloc, addUnsupported, who) {
@@ -52,6 +70,27 @@ function toEngineAlloc(alloc, addUnsupported, who) {
     out[ek] = n;
   }
   return out;
+}
+
+function panelFromObject(p) {
+  if (!p || typeof p !== 'object') return null;
+  const pick = (...vals) => vals.find((v) => v !== null && v !== undefined && v !== '');
+  const force = pick(p.force, p['武力']);
+  const intel = pick(p.intel, p['智力']);
+  const command = pick(p.command, p['统率']);
+  const speed = pick(p.speed, p['速度']);
+  if ([force, intel, command, speed].some((v) => v === undefined)) return null;
+  const out = { force: Number(force), intel: Number(intel), command: Number(command), speed: Number(speed) };
+  return Object.values(out).every(Number.isFinite) ? out : null;
+}
+
+/**
+ * 新口径的“加点替代”：回合日志长按面板给出的本将四维。
+ * 优先 round1Panel；兼容旧字段 attributes（可能仍来自面板观察）。
+ * 仅四维都有限才返回；不把缺失字段默认为 0。
+ */
+function panelFromMember(m) {
+  return panelFromObject(m.round1Panel) || panelFromObject(m.attributes);
 }
 
 /**
@@ -74,7 +113,7 @@ export function calibrationInputToFightArgs(input, wiki) {
     const troop = TROOP_ENGINE[tkey];
     if (!troop) errors.push(`sides.${sideKey}.troopType invalid: ${tkey}`);
     if (side.morale == null) errors.push(`sides.${sideKey}.morale missing`);
-    const names = [], bs = [], eq = [], add = [], inh = [], red = [];
+    const names = [], bs = [], eq = [], add = [], inh = [], red = [], panels = [];
     for (let i = 0; i < members.length; i++) {
       const m = members[i] || {};
       const who = `${sideKey}[${i}] ${m.name || '?'}`;
@@ -103,14 +142,40 @@ export function calibrationInputToFightArgs(input, wiki) {
       if (!Number.isFinite(Number(m.startTroops)) || Number(m.startTroops) < 0) errors.push(`${who}:startTroops missing/invalid`);
       // Equipment mapping is intentionally strict: SGZ.equips() is keyed by type·name;
       // this adapter needs the explicit observed equipment name, not a wiki recommendation.
-      if (Array.isArray(m.equipment) && m.equipment.length) unsupportedInputs.push(`${who}:equipment(${m.equipment.length})`);
       if (m.advisor != null) unsupportedInputs.push(`${who}:advisor`);
-      if (m.attributes != null) unsupportedInputs.push(`${who}:attributes-panel`);
-      add.push(toEngineAlloc(m.alloc, unsupportedInputs, who));
-      eq.push(null);
+      // 新口径：加点页不可用时，round1Panel（长按的回合一开始、尚未行动的面板）
+      // 可替代 alloc；引擎会在该将首轮第一次行动前用这个观察四维锚定。旧输入仍可
+      // 用 alloc；若两者都没有，仍显式记 INPUT_GAP，绝不悄悄按零加点。
+      const panel = panelFromMember(m);
+      if (m.round1Panel != null && !panelFromObject(m.round1Panel)) {
+        errors.push(`${who}:round1Panel must contain finite 武力/统率/智力/速度`);
+      }
+      panels.push(panel);
+      if (panel) {
+        const allocObj = m.alloc && typeof m.alloc === 'object' && Object.keys(m.alloc).length
+          ? toEngineAlloc(m.alloc, unsupportedInputs, who) : {};
+        add.push(allocObj);
+      } else {
+        add.push(toEngineAlloc(m.alloc, unsupportedInputs, who));
+      }
+      const eqNames = [];
+      for (const item of Array.isArray(m.equipment) ? m.equipment : []) {
+        if (!item || typeof item !== 'object' || !item.special) continue;
+        const spKey = normName(item.special);
+        const exact = lookup.equipment.get(`slot:${normName(item.name || '')}|special:${spKey}`);
+        const generic = lookup.equipment.get(`special:${spKey}`);
+        const hit = exact?.engineName ? exact : (generic?.engineName ? generic : (exact || generic));
+        if (hit?.engineName) {
+          if (!eqNames.includes(hit.engineName)) eqNames.push(hit.engineName);
+        } else {
+          unsupportedInputs.push(`${who}:equipment-special(${item.name || '?'}[${item.special}])`);
+        }
+      }
+      eq.push(eqNames.length ? eqNames : null);
     }
     out[sideKey] = { names, troop: troop || null, bs, eq, add, inh, camp: Number(side.campLv ?? 0), red,
-      startTroops: members.map((m) => Number(m.startTroops)), morale: Number(side.morale) };
+      startTroops: members.map((m) => Number(m.startTroops)), morale: Number(side.morale),
+      firstTurnStats: panels };
   }
   return { ok: errors.length === 0 && unsupportedInputs.length === 0, errors, unsupportedInputs, A: out.A, B: out.B };
 }

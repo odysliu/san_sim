@@ -8571,7 +8571,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
     }
   }
 
-  function fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats, redA = null, redB = null, startTroopsA = null, startTroopsB = null) {  // 2026-12-30: redA/redB = 每将0..5红度数组；startTroopsA/B 每将起始兵（可选，尾端新增）
+  function fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats, redA = null, redB = null, startTroopsA = null, startTroopsB = null, firstTurnStatsA = null, firstTurnStatsB = null) {  // 2026-12-30: redA/redB = 每将0..5红度数组；startTroopsA/B 每将起始兵（可选，尾端新增）；firstTurnStatsA/B = 新口径RGC-3首轮长按属性面板（可选，按单位首轮行动前锚定）
     troopA = troopA || teamTroop(POOL, teamA);
     troopB = troopB || teamTroop(POOL, teamB);
     bsA = bsA || teamA.map(n => defaultBingshu(POOL[n]));
@@ -9788,6 +9788,23 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
         // 回合」的比較基準, 取代全局CUR_R(user權威規則: 「回合」對持有者自身的漸進/計數機制
         // =該持有者自己的行動輪)。
         u.ownRound += 1;
+        // RGC-3 新口径（用户2026-12-31）：加点页不可用、装备基础数值忽略，改由回合日志长按面板
+        // 读取本将「回合开始、尚未行动」的四维。只锚定该单位首轮第一次行动前这一刻：
+        // 观察面板已经包含装备/城建/已生效状态，因此用永久statAdd补足到观察值；之后
+        // 的增删益仍按原时序继续作用。未提供面板的调用（站点、旧测试）完全不受影响。
+        if (u.ownRound === 1) {
+          const _panelSide = u.side === "我" ? A : B;
+          const _panels = u.side === "我" ? firstTurnStatsA : firstTurnStatsB;
+          const _panel = Array.isArray(_panels) ? _panels[_panelSide.indexOf(u)] : null;
+          if (_panel && typeof _panel === "object") {
+            for (const _stat of ["force", "intel", "command", "speed"]) {
+              const _target = Number(_panel[_stat]);
+              if (!Number.isFinite(_target)) continue;
+              const _delta = _target - u.eff(_stat);
+              if (Math.abs(_delta) > 1e-9) u.pushStatAdd(_stat, _delta, 9999, "面板锚定");
+            }
+          }
+        }
         // 遊戲式戰報批: 行動段起點標記, 帶當下素質快照(供UI hover/點選面板顯示, 需求3)。
         if (TRACE) lg(`【${u.side}】${u.nm} 開始行動（第${u.ownRound}輪）`, {
           etype: "start",
@@ -10428,11 +10445,11 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
     return { winner: "D", rounds: ROUNDS, endReason: "draw_after_8", mainDeathSide: null, remainA: ta, remainB: tb, stats: _statsReport() };
   }
 
-  function trace(POOL, teamA, teamB, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, redA = null, redB = null, startTroopsA = null, startTroopsB = null) {
+  function trace(POOL, teamA, teamB, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, redA = null, redB = null, startTroopsA = null, startTroopsB = null, firstTurnStatsA = null, firstTurnStatsB = null) {
     TRACE = []; CUR_R = 0; CUR_PHASE = "broadcast"; CUR_ACTOR = null;   // 跑一場並記錄事件日誌
     // 批107: trace()恆為單場診斷用途, collectStats:true零感知效能成本(相較聯賽simulate()動輒
     // 千萬場), 附加stats(對戰列表結構化統計)+TRACE文字尾部「═══ 對戰列表 ═══」區塊。
-    const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, true, redA, redB, startTroopsA, startTroopsB);
+    const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, true, redA, redB, startTroopsA, startTroopsB, firstTurnStatsA, firstTurnStatsB);
     const log = TRACE; TRACE = null;
     // 遊戲式戰報批: 從log(單一事實來源, 每單位行動輪起點的etype:"start"事件)派生
     // roundOrder[r]=[依序單位名](需求2: 左側行動順序欄)與statsSnapshot[r][unit]=素質快照
@@ -10451,7 +10468,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
   // matchmaker.js/gen_ladder_report.js等聯賽批量呼叫皆未傳此參數, 預設undefined/false, 零
   // 額外開銷) —— true時額外累積N場per單位per來源統計並取平均, 供跟遊戲單場對照或看期望值
   // (見batch107效能量測: 1000場開關耗時差)。
-  function simulate(POOL, teamA, teamB, n = 2000, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, opt = {}, redA = null, redB = null, startTroopsA = null, startTroopsB = null) {
+  function simulate(POOL, teamA, teamB, n = 2000, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, opt = {}, redA = null, redB = null, startTroopsA = null, startTroopsB = null, firstTurnStatsA = null, firstTurnStatsB = null) {
     let a = 0, b = 0, d = 0, rs = 0;          // 2026-12-30 真机规则：主将阵亡分胜负，8回合双方主将活着=平。
     // 批117: 戰損比一級指標(user判準: 「幻神的意思當然是戰損比優秀」——幻神vs一般T0的區別是
     // 交換比, 非單純名次) —— remainASum/remainBSum逐場累加fight()回傳的remainA/remainB(各邊
@@ -10465,7 +10482,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
     // 陣營每場對局身分固定不變, 名字即唯一鍵), 逐場加總後除以n取平均(見迴圈尾端)。
     const statAcc = collectStats ? new Map() : null;
     for (let i = 0; i < n; i++) {
-      const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats, redA, redB, startTroopsA, startTroopsB);
+      const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats, redA, redB, startTroopsA, startTroopsB, firstTurnStatsA, firstTurnStatsB);
       if (r.winner === "A") a++; else if (r.winner === "B") b++; else d++;
       rs += r.rounds;
       remainASum += r.remainA; remainBSum += r.remainB;

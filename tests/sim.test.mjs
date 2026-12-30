@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { simulateRequest } from '../server/sim-core.mjs';
+import { simulateRequest, getSimContext } from '../server/sim-core.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const wiki = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/wiki.json'), 'utf8'));
 
@@ -75,4 +75,21 @@ test('startTroops 可选尾端数组：每将初始兵可少于10000（0=开局�
   const weak = simulateRequest(wiki, { ...req, a: { ...req.a, startTroops: [10000, 0, 0] } }).battles[0];
   assert.ok(weak.remainA <= 10000, `remainA=${weak.remainA}`);
   assert.ok(full.remainA > weak.remainA, `${full.remainA} vs ${weak.remainA}`);
+});
+
+test('首回合面板锚点：首轮行动起点使用观察到的四维（新口径替代加点页）', () => {
+  const { SGZ, POOL } = getSimContext(wiki);
+  const en = (name) => wiki.generals.find((g) => g.name === name).sim.engineName;
+  const teamA = ['SP·曹操', 'SP·卢植', 'SP·貂蝉'].map(en);
+  const teamB = ['SP·荀彧', 'SP·郭嘉', '荀攸'].map(en);
+  const panelsA = [{ force: 999, intel: 888, command: 777, speed: 666 }, null, null];
+  // trace(POOL, teamA, teamB, troopA, troopB, bsA, bsB, eqA, eqB, addA, addB,
+  //       inhA, inhB, scenario, campLvA, campLvB, redA, redB, startTroopsA,
+  //       startTroopsB, firstTurnStatsA, firstTurnStatsB)
+  const r = SGZ.trace(POOL, teamA, teamB,
+    null, null, null, null, null, null, null, null, null, null, null,
+    0, 0, null, null, [10000, 10000, 10000], [10000, 10000, 10000], panelsA, null);
+  const snap = r.statsSnapshot?.['1']?.[teamA[0]];
+  assert.deepEqual({ force: snap.force, intel: snap.intel, command: snap.command, speed: snap.speed },
+    { force: 999, intel: 888, command: 777, speed: 666 });
 });
