@@ -2863,7 +2863,8 @@
       "accept": "新增 diffFromLocked；确认实际 6 队是否与锁定输入相同（或把差异单独列出）。",
       "depends": [
         "W-P0-02"
-      ]
+      ],
+      "status": "todo"
     },
     {
       "id": "W-P2-01",
