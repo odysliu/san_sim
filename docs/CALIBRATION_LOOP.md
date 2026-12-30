@@ -1,6 +1,6 @@
 # RGC-3：用一份真实联盟战报做三轮闭环校准（完整算法）
 
-**版本 1 · 2026-12-30** · 机器阈值：`calibration/loop.config.json` · 执行任务：`cua/tasks/50_calibration_loop.md` · 比较器：`calibration/evaluate.mjs`
+**版本 1 · 2026-12-30** · 机器阈值：`calibration/loop.config.json` · 执行任务：`cua/tasks/50_calibration_loop.md` · 首批 50 份大汉弓批任务：`cua/tasks/51_batch_50_dahangong.md` · 比较器：`calibration/evaluate.mjs`
 
 > 这取代靠“列缺失项→一次性补资料→凭感觉调参”的旧优化办法。现在每份战报都是一个有输入的测试用例：**CUA 选战报 → 抄全输入 → 模拟 → 与详细战报比较 → 修一个根因 → 再模拟**，每份战报最多循环 3 次。目标是让模拟的**分布**能覆盖真实战报，而不是精确复现某一次的随机数。
 

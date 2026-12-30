@@ -12,7 +12,7 @@
 
 > 非官方、非商业研究工具；不是游戏服务器，不保证与游戏内战报逐字一致。资料与模型来自公开社区，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-> **接手先读**：[HANDOFF.md](HANDOFF.md)（背景、目标、已拍板决策、现状、Windows DSH 下一步）。新的模拟校准主算法：[docs/CALIBRATION_LOOP.md](docs/CALIBRATION_LOOP.md)（RGC-3）。
+> **接手先读**：[HANDOFF.md](HANDOFF.md)（背景、目标、已拍板决策、现状、Windows DSH 下一步）。新的模拟校准主算法：[docs/CALIBRATION_LOOP.md](docs/CALIBRATION_LOOP.md)（RGC-3）。当前最高优先级任务：**W-RGC3-50**（50份大汉弓战报）——[cua/tasks/51_batch_50_dahangong.md](cua/tasks/51_batch_50_dahangong.md)。
 
 > **2026-12-30 更新（含兵书进阶红度）**：主将阵亡即分胜负（副将仍有兵也败）；8 回合双方主将均存活＝平。旧 50 场的 `11:39`（剩余兵力“判胜”）已废弃；加入兵书进阶红度（50 级每红 3%，伤害按红度差、治疗按自身红度）后重算的 50 场是 **大汉弓 4 胜 4 负 42 平**（8 场因主将阵亡提前结束，8 场副将还有兵）。详见 [docs/RESULTS.md](docs/RESULTS.md)、[docs/RED_STAR_ADVANCE.md](docs/RED_STAR_ADVANCE.md)；背景与规则依据见 [docs/BATTLE_GAP_ANALYSIS.md](docs/BATTLE_GAP_ANALYSIS.md)，后续数据任务见 [NEXT_TASKS.md](NEXT_TASKS.md)。
 
@@ -64,7 +64,7 @@
 npm install
 npm run build          # 重跑 50 场 → 合并资料 → vite build
 npm start              # http://127.0.0.1:8794 （需先 build）
-npm test               # 30 项数据/模拟/评论/CUA helper/真机战报资料/规则复核/红度/校准门禁 回归测试
+npm test               # 31 项数据/模拟/评论/CUA helper/真机战报资料/规则复核/红度/校准门禁 回归测试
 npm run typecheck
 ```
 

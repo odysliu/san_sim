@@ -57,3 +57,16 @@ test('RGC-3 文档与任务入口存在', () => {
   assert.match(doc, /iter = 1 … 3|for i = 1 … 3/);
   assert.ok(doc.includes('NOT_CONVERGED'));
 });
+
+test('W-RGC3-50 任务已登记在交接清单与 50 份大汉弓批次文件', () => {
+  const next = fs.readFileSync(path.join(ROOT, 'NEXT_TASKS.md'), 'utf8');
+  assert.ok(next.includes('W-RGC3-50'));
+  const json = JSON.parse(fs.readFileSync(path.join(ROOT, 'cua/next-tasks.json'), 'utf8'));
+  assert.ok(json.tasks.some((t) => t.id === 'W-RGC3-50' && t.targetCount === 50));
+  const batch = JSON.parse(fs.readFileSync(path.join(ROOT, 'calibration/batches/RGC3-DAHANGONG-50/batch.json'), 'utf8'));
+  assert.equal(batch.batchId, 'RGC3-DAHANGONG-50');
+  assert.equal(batch.status, 'queued');
+  assert.deepEqual(batch.targetLineup, ['SP·曹操', 'SP·卢植', 'SP·貂蝉']);
+  assert.equal(batch.targetCount, 50);
+  assert.ok(fs.existsSync(path.join(ROOT, 'cua/tasks/51_batch_50_dahangong.md')));
+});

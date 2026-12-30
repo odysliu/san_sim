@@ -4,7 +4,7 @@
   "from": "main-dsh (macOS)",
   "to": "windows-dsh / next main-dsh",
   "sourceState": "after c2ebf57; rule fix + rerun 11:40; 红度兵书进阶补入 + rerun 11:55 CST",
-  "oneLine": "已修胜负规则并补入兵书进阶红度（50级每红3%：伤害按红度差、治疗按自身红度）；50场重算为4胜4负42平。没有同条件真实战报，不能说已校准；先按P0补数据。",
+  "oneLine": "已修胜负规则与兵书进阶红度（4胜4负42平）。当前最高优先级：W-RGC3-50——用 RGC-3 读 50 份大汉弓武将组合战报，汇总并修正模拟漏洞。",
   "answers": {
     "whatReceived": "20 pages / 28 verified edges; 19 visual observations (6 general incl duplicate SP·卢植, 5 tactics, 6 equipment incl 考工记注·雍雅特技书, 2 notes); 15 matched wiki entities (5 general, 5 tactic, 5 equipment); 2 real alliance battle reports, 0 comparative; equipment fallback & long-press helper; new helpers and capability notes; game client 1394.1942; admin-level CUA required and worked.",
     "enoughToOperate": true,
@@ -2701,6 +2701,27 @@
   ],
   "tasks": [
     {
+      "id": "W-RGC3-50",
+      "priority": "P0",
+      "owner": "windows-dsh",
+      "status": "todo",
+      "title": "按 RGC-3 读取 50 份大汉弓武将组合战报，修正模拟算法漏洞",
+      "targetLineup": [
+        "SP·曹操",
+        "SP·卢植",
+        "SP·貂蝉"
+      ],
+      "targetCount": 50,
+      "why": "以 50 份真实大汉弓组合战报作为输入，跑完三轮闭环，找出模拟算法缺失/错误并修复。",
+      "action": "按 docs/CALIBRATION_LOOP.md 与 cua/tasks/51_batch_50_dahangong.md：固定选样→全字段读入（含每将起始兵力/红度/装备/士气/战法/兵书）→每轮2000次分布模拟→G0-G7门禁→每轮只修一个根因→每份最多3轮。先完成 CALIBRATION_LOOP §9 输入适配。",
+      "accept": "50 份合格战报（不足记 reached/shortfall）各有 input、iter-01..03、report；ledger 50 条；modelFindings 有证据与修复；每项修复跑 tests 和旧 PASS 回归；npm test 通过。",
+      "depends": [],
+      "file": "cua/tasks/51_batch_50_dahangong.md",
+      "batchFile": "calibration/batches/RGC3-DAHANGONG-50/batch.json",
+      "batchId": "RGC3-DAHANGONG-50",
+      "entry": "cua/tasks/51_batch_50_dahangong.md"
+    },
+    {
       "id": "W-P0-01",
       "priority": "P0",
       "owner": "windows-dsh",
@@ -2983,6 +3004,8 @@
     },
     "oldResult": "11:39 已废弃；只修胜负规则时1胜7负42平也已被红度版4胜4负42平取代；旧事后分类归档 data/archive/game-rule-reclassification-pre-fix.json",
     "website": "results 页面、首页、模拟器表现已更新",
-    "tests": "npm test 30/30"
+    "tests": "npm test 31/31",
+    "topTask": "W-RGC3-50",
+    "batchCreated": "calibration/batches/RGC3-DAHANGONG-50/batch.json"
   }
 }

@@ -7,3 +7,5 @@
 - `loop.config.json`：3 轮、2000 样本、门禁阈值（可调，但变化要记录）。
 - 执行入口（Windows DSH）：`cua/tasks/50_calibration_loop.md`。
 - 旧的 `NEXT_TASKS.md` 数据收集任务仍有效；新的校准算法先做「输入适配」再跑全字段战报。
+
+- 首批批任务：`batches/RGC3-DAHANGONG-50/`（**50 份大汉弓组合战报**，W-RGC3-50，当前 queued）；任务书 `cua/tasks/51_batch_50_dahangong.md`。

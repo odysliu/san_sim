@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "batchId": "RGC3-DAHANGONG-50",
+  "status": "not-started",
+  "findings": [],
+  "note": "W-RGC3-50 执行后填写。每项：findingId, symptom, gate, evidenceCaseIds, actualQuoteRef, hypothesis, changedFiles, tests, status, confidence。"
+}

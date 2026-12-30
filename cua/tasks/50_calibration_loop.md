@@ -1,5 +1,7 @@
 # 任务 50 · RGC-3：拿一份联盟战报做三轮闭环校准
 
+> 首批批量任务见 **`cua/tasks/51_batch_50_dahangong.md`**（50份大汉弓组合战报，当前最高优先级 W-RGC3-50）。
+
 **主文档（先读）**：`docs/CALIBRATION_LOOP.md`。本文件是 Windows DSH 的执行清单，不另定口径。阈值：`calibration/loop.config.json`。
 这是只读采集 + 模拟 + 比较；不要为取数字点任何战斗/发兵/消费按钮；不要上传截图原包。
 

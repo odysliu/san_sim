@@ -16,7 +16,18 @@
 - 昨晚已证明 **CUA 工作流能走通**：20 页/28 verified 边、19 条游戏内观察、5/5/5 个实体与 wiki 对上、详细战报路径走通。
 - **但还不能用于「对比模拟的实际情况」**：2 条真实战报 `comparative:false`（001 是 969 vs 30000 的残兵；002 是 30000 vs 15569）。
 - **已修的最大口径错误**：主将阵亡即分胜负，8 回合双方主将活着＝平。旧引擎「全员死才结束，否则按剩余兵力判胜」已撤销，50场按新规则**用原种子重跑**，再加兵书进阶红度后＝**4胜4负42平**（原 11:39 废弃）。
-- 先做 **P0** 的可比战报和完整配置；没补齐之前不要调引擎数字。1:7:42 是规则修正后的模拟结果，不是同条件真值校准。
+- 当前首要任务改为 **W-RGC3-50**：按 RGC-3 跑 50 份大汉弓组合战报并修漏洞（见下）。旧 P0 取同条件战报仍在；红度后的 4:4:42 是模拟结果，不是真实校准。
+
+## 当前最高优先级 · W-RGC3-50（2026-12-30 新增）
+
+- [ ] **W-RGC3-50 按 RGC-3 读取 50 份大汉弓武将组合战报，修正模拟算法漏洞**
+  - 目标组合：**SP·曹操 / SP·卢植 / SP·貂蝉**（同一队，任意攻守/红度/装备/胜负都收）。
+  - 数据源：同盟战报→战报搜索（3 个武将）→ 时间倒序扫，取前 50 份完整、未重复的合格战报；按 `cua/tasks/51_batch_50_dahangong.md` 的选样规则，不挑好看的结果。
+  - 方法：**docs/CALIBRATION_LOOP.md 的 RGC-3**。每份战报：读全输入（每将等级/红度/装备/士气/战法/兵书/入场兵力等）→ 每轮 2000 次分布模拟 → G0–G7 门禁比较 → 每轮只修一个根因 → 同份最多3轮（PASS@i 或 NOT_CONVERGED）。50 份结果写 `calibration/ledger.jsonl`；批次进度 `calibration/batches/RGC3-DAHANGONG-50/batch.json`。
+  - 汇总：重复根因写入 `calibration/batches/RGC3-DAHANGONG-50/modelFindings.json`；每个修复必须带证据案例、测试与旧 PASS 回归。目标不是 50 份都 PASS，而是**找出并修正漏洞**。
+  - 前提：先做 `CALIBRATION_LOOP.md §9` 的输入适配（任意阵容、每将起始兵力、士气、装备/城建分项等）。没适配的字段记 `INPUT_GAP`，不静默默认。
+  - 验收：50 份（不足则记录 reached/shortfall）各自的 input/iter-01..03/report 与 ledger 行齐全；至少输出可复现的 modelFindings 与相应代码/数据修复；`npm test` 通过。
+  - 执行文件：`cua/tasks/51_batch_50_dahangong.md`；进度模板：`calibration/batches/RGC3-DAHANGONG-50/batch.json`。
 
 ## 1. 清单：按优先级
 
@@ -45,7 +56,7 @@
 - [x] **M-P0-04 按真实规则改模拟器并重新出报告**（2026-12-30 11:40 完成）
   - 已改 `third_party/sgs-pei-jiang-engine.js`：主将阵亡即结束并判对方胜；8 回合双方主将活＝平。用原种子重跑 50 场，结果 **1胜7负42平**；再加入兵书进阶红度后 **4胜4负42平**（8场提前结束，8场副将仍有兵）。
   - 结果字段：`winner: A/B/D`、`endReason`、`mainDeathSide`、`draws`、`winRateB`、`drawRate`；旧 `kill`/`killsA`/`judgementWinsA` 废弃。旧事后分类归档 `data/archive/game-rule-reclassification-pre-fix.json`。
-  - 验收已过：`tests/data.test.mjs`、`tests/sim.test.mjs` 覆盖主将先死/8回合平/计票；`npm test` 30/30。
+  - 验收已过：`tests/data.test.mjs`、`tests/sim.test.mjs` 覆盖主将先死/8回合平/计票；`npm test` 31/31。
 
 ### P1 —— 校准前必须补的输入与证据
 
