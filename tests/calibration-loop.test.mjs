@@ -68,8 +68,11 @@ test('W-RGC3-50 任务已登记在交接清单与 50 份大汉弓批次文件', 
   assert.match(ruleCheck.resolution, /用户确认/);
   const batch = JSON.parse(fs.readFileSync(path.join(ROOT, 'calibration/batches/RGC3-DAHANGONG-50/batch.json'), 'utf8'));
   assert.equal(batch.batchId, 'RGC3-DAHANGONG-50');
-  assert.equal(batch.status, 'queued');
+  assert.equal(batch.status, 'running');
   assert.deepEqual(batch.targetLineup, ['SP·曹操', 'SP·卢植', 'SP·貂蝉']);
   assert.equal(batch.targetCount, 50);
+  assert.equal(batch.progress.candidateScanned, 2);
+  assert.equal(batch.progress.accepted, 1);
+  assert.ok(fs.existsSync(path.join(ROOT, 'calibration/cases/RGC3-DHG-001/selection.json')));
   assert.ok(fs.existsSync(path.join(ROOT, 'cua/tasks/51_batch_50_dahangong.md')));
 });

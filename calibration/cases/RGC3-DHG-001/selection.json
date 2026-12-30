@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "batchId": "RGC3-DAHANGONG-50",
+  "caseId": "RGC3-DHG-001",
+  "lineup": ["SP·曹操", "SP·卢植", "SP·貂蝉"],
+  "createdAt": "2026-12-30",
+  "searchQuery": {
+    "mode": "只看同盟 → 战报搜索 → 汉（滚轮）→ 依次选 SP貂蝉/SP曹操/SP卢植 → 搜索",
+    "filters": { "部队兵种": "不限", "战斗胜负": "不限", "战报范围": "不限" }
+  },
+  "candidateRows": [
+    {
+      "rank": 1,
+      "time": "2026-12-30 21:42:54",
+      "location": "校场(1445,1257)",
+      "sides": "左/我方防守 50 荀彧/荀攸/郭嘉；右/敌方进攻 50 SP貂蝉/SP卢植/SP曹操",
+      "result": "左胜右败（我方胜）",
+      "troops": "我方 21606/21816，伤兵87，士气95；敌方 7227/15900，伤兵4756，士气107",
+      "accepted": true,
+      "why": "按时间倒序第一份；敌方正好是目标三将同队，可打开详细战报统计（详情页含 准备/回合一…回合八）。双方皆非满兵，属 RGC3 可收的残兵样本；不可标 comparative:true。"
+    },
+    {
+      "rank": 2,
+      "time": "2026-12-30 21:42:45",
+      "location": "校场(1445,1257)",
+      "sides": "左/我方防守 50 荀彧/郭嘉/荀攸；右/敌方进攻 50 SP貂蝉/SP卢植/SP曹操",
+      "result": "平（两侧皆平）",
+      "troops": "我方 21348/30000，伤兵3106，士气108；敌方 25601/30000，伤兵1153，士气107",
+      "accepted": false,
+      "why": "时间在 rank1 之后，不用于 RGC3-DHG-001。此前仅用它做入口能力探索（显示战法详情/武将预览/兵书/统计/详情），未模拟、未用于调参。可作后续候选。"
+    }
+  ],
+  "picked": {
+    "caseId": "RGC3-DHG-001",
+    "reportKey": "2026-12-30 21:42:54|校场(1445,1257)|荀彧/荀攸/郭嘉|SP貂蝉/SP卢植/SP曹操|胜",
+    "time": "2026-12-30 21:42:54",
+    "reason": "按时间倒序第一条满足三将同队且可打开详细统计的战报。"
+  },
+  "status": "collecting",
+  "screenshots": [
+    "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-134601Z-three-general-results.webp",
+    "cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/20261230-135522Z-candidate1-214254-stats.webp"
+  ],
+  "unresolved": [
+    "尚未抄全 input.json 所需字段",
+    "执行中只读界面观察到的战力/伤兵为游戏显示值，回合/日志原文尚待读取"
+  ]
+}

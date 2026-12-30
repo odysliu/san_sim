@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "batchId": "RGC3-DAHANGONG-50",
   "createdAt": "2026-12-30",
-  "status": "queued",
+  "status": "running",
   "targetLineup": ["SP·曹操", "SP·卢植", "SP·貂蝉"],
   "targetCount": 50,
   "algorithm": "docs/CALIBRATION_LOOP.md (RGC-3)",
@@ -20,8 +20,10 @@
     "reportIdPrefix": "RGC3-DHG-",
     "startsAt": 1
   },
-  "progress": {"candidateScanned": 0, "accepted": 0, "extracted": 0, "iterationsRun": 0, "pass": 0, "notConverged": 0, "blockedInput": 0},
-  "cases": [],
+  "progress": {"candidateScanned": 2, "accepted": 1, "extracted": 0, "iterationsRun": 0, "pass": 0, "notConverged": 0, "blockedInput": 0},
+  "cases": [
+    {"caseId": "RGC3-DHG-001", "reportKey": "2026-12-30 21:42:54|校场(1445,1257)|荀彧/荀攸/郭嘉|SP貂蝉/SP卢植/SP曹操|胜", "time": "2026-12-30 21:42:54", "status": "collecting", "selection": "calibration/cases/RGC3-DHG-001/selection.json"}
+  ],
   "modelFindings": [],
   "notes": "这是排队中的批次，尚未执行。只有 Windows DSH 实际读到并记录后的数字才能写入 progress/cases。状态：queued → running → done | blocked。"
 }
