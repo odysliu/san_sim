@@ -6,6 +6,16 @@
 (function (root) {
   const ROUNDS = 8, START_TROOP = 10000, MORALE = 100;
   const CITY = 20, FACTION = 1.10;                   // 城建滿(武智統速各+20) + 陣營滿(全屬性+10%), 雙方皆有
+  // 2026-12-30 真机/社区实测补入：兵书进阶加成（赤度）。官方兵书面板写「每进阶1次，造成伤害及治疗提高2%、
+  // 受到伤害降低2%」，但 50 级实测会随等级升到每红 3%（30级2%，逐级+0.05个百分点）。社群 2023-12 的
+  // 红度差实测给的是「先算双方进阶数之差，再乘本系数」；这里按这个差额口径接入，治疗按自身红度加。
+  // 仅当该武将确实带了兵书（this.hasBingshu）时生效。证据与争议见 docs/RED_STAR_ADVANCE.md。
+  const ADVANCE_PER_RED_50 = 0.03;
+  // 攻方红度 - 守方红度的差额乘区。双方同红（本模拟的默认 5v5）时抵消为 1；
+  // 治疗是「自身造成的治疗提高」，按施法者自己的红度加，不扣对方红度。
+  const advanceOfUnit = (u) => u && u.hasBingshu ? Math.max(0, Math.min(5, Number(u.redStars) || 0)) : 0;
+  const advanceDamageMult = (src, dst) => Math.max(0, 1 + (advanceOfUnit(src) - advanceOfUnit(dst)) * ADVANCE_PER_RED_50);
+  const advanceHealMult = (caster) => 1 + advanceOfUnit(caster) * ADVANCE_PER_RED_50;
   // 批138(user權威說明2026-07-29): 兵種營不再是全兵種共用的單一常數——四兵種分流定義見下方
   // CAMP_PCT_PER_LV/CAMP_STAT_PER_LV(緊鄰CAMP_TROOP_TACTIC, 兵種營三合一效果集中一處)。
   // 舊 CAMP=4(全兵種全域無條件平加, 早於campLv機制存在——批4+5引入, 比campLv機制早了31個
@@ -991,6 +1001,7 @@
       // 模組層級註解, 兩處文字對應)。
       this._ctrl = {};
       this.g = g; this.ttype = ttype; this.troop = START_TROOP; this.stun = 0;
+      this.redStars = 0; this.hasBingshu = false;   // 兵书进阶加成用，由 fight() 按 redA/redB 参数填
       this.campLv = campLv || 0;                   // 批36: 兵種營等級(0~10, 隊伍級, 見 fight() 呼叫端), 0=不啟用(向後相容既有全部呼叫點)
       // 批33: healBase —— 準備階段鎖定的治療基準兵力快照(troop×HEAL_TROOP_C), 供指揮/兵種/
       // 兵書/被動類 heal(常駐急救型)使用, 使治療量不隨後續戰鬥中兵力增減而變動(見上方
@@ -1106,6 +1117,7 @@
       // 反應), prep 階段已套用進 adds/mods/statAdds 的常駐效果需要在讀取時（eff/addbonus）過濾掉。
       this.cmdPassiveSrcs = new Set(this.tactics.filter(t => t.type === "command" || t.type === "passive").map(t => t.nameZh).filter(Boolean));
       const _bn = Array.isArray(bsName) ? bsName : (bsName ? [bsName] : []);
+      this.hasBingshu = _bn.length > 0;
       // 狀態疊加語意對齊批: 每筆兵書效果淺拷貝附加 _bsNm(來源兵書名), 對稱既有裝備 _eqNm
       // 慣例(見下方 _eqAll) —— applyPassives() 對 u.bs 呼叫 applyEffects() 時傳入的 "t" 是
       // 匿名合成物件({effects: eff, kind: "phys"}, 無 nameZh), 反擊/急救/休整等具名狀態實例
@@ -2541,6 +2553,13 @@
     // 原樣, 兩態之間無中間值(不再有「未滿級部分抵銷」這種按幅度折算的行為)。
     const mit = src.addbonus("ignoreMitig") > 0 ? 0 : mitAfterPierce;
     base *= Math.max(0.1, 1 - mit);
+    // 2026-12-30 兵书进阶加成：红度差 × 50级每红3%（差额制，同红抵消）。官方文案写每红2%，
+    // 但社区50级实测为3%；2023-12 多组红度对照测试认为先做红度差再乘。详见 RED_STAR_ADVANCE。
+    const redMult = advanceDamageMult(src, dst);
+    if (redMult !== 1) {
+      base *= redMult;
+      if (TRACE) lg(`　▸ 兵书进阶加成：攻方${advanceOfUnit(src)}红 − 守方${advanceOfUnit(dst)}红 → 伤害×${redMult.toFixed(3)}`);
+    }
     // 禁近似令-批K: preDmgHook —— 「傷害結算前攔截修正」(pre_damage_intercept族, 見 Unit
     // 建構式 this.preDmgHooks 註解)。攻擊方(src)自己掛的 probVoid 與防禦方(dst)自己掛的
     // probMitig/stepMitig/deferSettle 皆在此處(amp/mitig/crit皆已算完之後, 隨機帶之前)消費,
@@ -2862,7 +2881,7 @@
       // undefined/0, 下方判斷式恆不觸發)。
       if (dst.dmgShare.healCaster && dst.dmgShare.healCaster.alive && dst.dmgShare.healPct) {
         const hc = dst.dmgShare.healCaster;
-        const healAmt = dmg * dst.dmgShare.healPct;
+        const healAmt = dmg * dst.dmgShare.healPct * advanceHealMult(hc);
         const before = hc.troop;
         hc.troop = Math.min(START_TROOP, hc.troop + healAmt);
         statHeal(hc, "連環計", hc.troop - before);
@@ -2890,7 +2909,7 @@
         // 批123: dmgType 過濾(經天攻心「造成謀略傷害時」); 未帶=全類型(倒戈零回歸)
         if (_ls.dmgType && _ls.dmgType !== kind) continue;
         const before = src.troop;
-        src.troop = Math.min(START_TROOP, src.troop + dmg * _ls.val * givenMult);
+        src.troop = Math.min(START_TROOP, src.troop + dmg * _ls.val * givenMult * advanceHealMult(src));
         statHeal(src, _ls.srcName || "攻心/倒戈", src.troop - before);  // 批107
         if (TRACE && src.troop - before >= 1) lg(`　▸ ${src.nm} 倒戈回復 +${Math.round(src.troop - before)}（來源:${_ls.srcName || "?"}）`);
       }
@@ -4029,7 +4048,7 @@
           const recv = tgtMates[Math.floor(rnd() * tgtMates.length)];
           if (recv.alive && !recv.healblock) {
             const hcoefH = (h.coef ?? 0.5) * (h.scale ? scaleOf(tgt, h.scale) : 1);
-            const want = hcoefH * (tgt.troop * HEAL_TROOP_C);
+            const want = hcoefH * (tgt.troop * HEAL_TROOP_C) * advanceHealMult(tgt);
             const actual = Math.max(0, Math.min(want, recv.wounded, START_TROOP - recv.troop));
             const before = recv.troop;
             recv.troop += actual; recv.wounded -= actual;
@@ -4534,7 +4553,7 @@
         const ehDmg = hit(atk, v, ehCoef, ehKind, false, onHit, onDeal, undefined, undefined, !!eh.forcePierce, t.nameZh);
         if (eh.lifesteal && ehDmg > 0 && atk.alive) {
           const before = atk.troop;
-          atk.troop = Math.min(START_TROOP, atk.troop + ehDmg * eh.lifesteal);
+          atk.troop = Math.min(START_TROOP, atk.troop + ehDmg * eh.lifesteal * advanceHealMult(atk));
           if (TRACE && atk.troop - before >= 1) lg(`　▸ ${atk.nm} extraHits倒戈回復 +${Math.round(atk.troop - before)}`);
         }
       }
@@ -5859,7 +5878,7 @@
         for (const hurt of hurts) {
           if (!hurt) continue;
           const before = hurt.troop;
-          const boostMult = Math.max(0, 1 + hurt.addbonus("healBoost")) * Math.max(0, 1 + caster.addbonus("healGiven"));
+          const boostMult = Math.max(0, 1 + hurt.addbonus("healBoost")) * Math.max(0, 1 + caster.addbonus("healGiven")) * advanceHealMult(caster);
           if (shared && (remain == null || remain <= 0)) break;
           // 批64: e.ofMissingTroop —— 「治療率X%, 受已損兵力影響」(奉令平虜)的治療基準: 治療量
           // =coef×(受療者已損兵力), 取代屬性公式基準(healTroopBase×scale)——受療者越殘血治療
@@ -5963,7 +5982,7 @@
         else targetsR = poolR.slice();
         const hcoefR = (e.coef ?? 0.8) * (e.scale ? scaleOf(caster, e.scale) : 1);
         const healTroopBaseR = t.type === "active" ? caster.troop * HEAL_TROOP_C : caster.healBase;
-        const amtR = hcoefR * healTroopBaseR;
+        const amtR = hcoefR * healTroopBaseR * advanceHealMult(caster);
         // 狀態疊加語意對齊批: 休整(regen)為 NAMED_STATUS 已確認的 "unique"(唯一/覆蓋)具名
         // 狀態 —— 同單位再施加同名(休整)狀態應覆蓋舊實例(刷新, 保留最新來源/數值), 不新增
         // 第二筆(過去無條件 push, 若同單位有兩個regen來源會變成"共存"疊加, 不符合唯一狀態
@@ -8550,7 +8569,7 @@
     }
   }
 
-  function fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats) {  // 批107: collectStats(可選, 尾端新增, 向後相容既有全部呼叫點) —— true時戰鬥結束回傳值附加stats(對戰列表結構化統計)+TRACE時額外印文字區塊; 預設false, 對simulate()聯賽批量呼叫零額外開銷(見trace()/simulate()呼叫端)
+  function fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats, redA = null, redB = null) {  // 2026-12-30: redA/redB = 每将0..5红度数组（尾端可选，未传=0，不改变旧调用）
     troopA = troopA || teamTroop(POOL, teamA);
     troopB = troopB || teamTroop(POOL, teamB);
     bsA = bsA || teamA.map(n => defaultBingshu(POOL[n]));
@@ -8581,6 +8600,8 @@
     const innateTypesB = teamB.map(n => (POOL[n].tactic || {}).type);
     const A = teamA.map((n, i) => Object.assign(new Unit(POOL[n], troopA, bsA[i], eqA[i], addA[i], inhA[i], seasonModsFor(POOL, POOL[n], i, teamA, scenario), factionsA, campLvA, i === holderIdxA, aptsA, leaderTypeA, innateTypesA), { nm: n, side: "我" }));
     const B = teamB.map((n, i) => Object.assign(new Unit(POOL[n], troopB, bsB[i], eqB[i], addB[i], inhB[i], seasonModsFor(POOL, POOL[n], i, teamB, scenario), factionsB, campLvB, i === holderIdxB, aptsB, leaderTypeB, innateTypesB), { nm: n, side: "敵" }));
+    for (let i = 0; i < A.length; i++) A[i].redStars = Math.max(0, Math.min(5, Number(redA && redA[i]) || 0));
+    for (let i = 0; i < B.length; i++) B[i].redStars = Math.max(0, Math.min(5, Number(redB && redB[i]) || 0));
     // 批163(禁近似戰役chunk5 pass2, 潛龍陣A1): 「副將可以觸發戰法的主將效果」—— 隊伍若持有
     // 「潛龍陣」(teamGate已在Unit建構子內判過, 仍留在u.tactics內代表隊伍前提已滿足), 該隊
     // index 1/2(=真實主將allies[0]以外的兩名副將, 與潛龍陣本身由誰實際持有無關——「主將」
@@ -10405,11 +10426,11 @@
     return { winner: "D", rounds: ROUNDS, endReason: "draw_after_8", mainDeathSide: null, remainA: ta, remainB: tb, stats: _statsReport() };
   }
 
-  function trace(POOL, teamA, teamB, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0) {
+  function trace(POOL, teamA, teamB, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, redA = null, redB = null) {
     TRACE = []; CUR_R = 0; CUR_PHASE = "broadcast"; CUR_ACTOR = null;   // 跑一場並記錄事件日誌
     // 批107: trace()恆為單場診斷用途, collectStats:true零感知效能成本(相較聯賽simulate()動輒
     // 千萬場), 附加stats(對戰列表結構化統計)+TRACE文字尾部「═══ 對戰列表 ═══」區塊。
-    const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, true);
+    const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, true, redA, redB);
     const log = TRACE; TRACE = null;
     // 遊戲式戰報批: 從log(單一事實來源, 每單位行動輪起點的etype:"start"事件)派生
     // roundOrder[r]=[依序單位名](需求2: 左側行動順序欄)與statsSnapshot[r][unit]=素質快照
@@ -10428,7 +10449,7 @@
   // matchmaker.js/gen_ladder_report.js等聯賽批量呼叫皆未傳此參數, 預設undefined/false, 零
   // 額外開銷) —— true時額外累積N場per單位per來源統計並取平均, 供跟遊戲單場對照或看期望值
   // (見batch107效能量測: 1000場開關耗時差)。
-  function simulate(POOL, teamA, teamB, n = 2000, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, opt = {}) {
+  function simulate(POOL, teamA, teamB, n = 2000, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, opt = {}, redA = null, redB = null) {
     let a = 0, b = 0, d = 0, rs = 0;          // 2026-12-30 真机规则：主将阵亡分胜负，8回合双方主将活着=平。
     // 批117: 戰損比一級指標(user判準: 「幻神的意思當然是戰損比優秀」——幻神vs一般T0的區別是
     // 交換比, 非單純名次) —— remainASum/remainBSum逐場累加fight()回傳的remainA/remainB(各邊
@@ -10442,7 +10463,7 @@
     // 陣營每場對局身分固定不變, 名字即唯一鍵), 逐場加總後除以n取平均(見迴圈尾端)。
     const statAcc = collectStats ? new Map() : null;
     for (let i = 0; i < n; i++) {
-      const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats);
+      const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats, redA, redB);
       if (r.winner === "A") a++; else if (r.winner === "B") b++; else d++;
       rs += r.rounds;
       remainASum += r.remainA; remainBSum += r.remainB;

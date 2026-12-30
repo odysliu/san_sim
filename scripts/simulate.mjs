@@ -75,6 +75,7 @@ function toFightArgs(t) {
     add: c.slots.map((s) => Object.fromEntries(Object.entries(s.alloc).map(([k, v]) => [STAT[k], v]))),
     inh: c.slots.map((s) => [s.tactic1Engine, s.tactic2Engine]),
     camp: c.campLv,
+    red: c.slots.map((s) => Math.max(0, Math.min(5, Number(s.redStars) || 0))),
   };
 }
 const argsA = toFightArgs(locked.teams[0]);
@@ -178,7 +179,7 @@ for (let oi = 0; oi < opponents.length; oi++) {
   for (const seed of seedList) {
     const raw = withSeed(seed, () => SGZ.trace(POOL, argsA.names, argsB.names, argsA.troop, argsB.troop,
       argsA.bs, argsB.bs, argsA.eq, argsB.eq, argsA.add, argsB.add, argsA.inh, argsB.inh,
-      null, argsA.camp, argsB.camp));
+      null, argsA.camp, argsB.camp, argsA.red, argsB.red));
     // Round to stable units for summary; raw values stay deterministic enough for tests.
     const b = { seed, winner: raw.winner, endReason: raw.endReason, mainDeathSide: raw.mainDeathSide, rounds: raw.rounds,
       remainA: Math.round(raw.remainA), remainB: Math.round(raw.remainB) };
@@ -236,6 +237,7 @@ const results = {
   // Hash the LF-normalized text so Windows CRLF checkouts reproduce the committed snapshot hash.
   engineSha256: crypto.createHash('sha256').update(fs.readFileSync(R('third_party/sgs-pei-jiang-engine.js'), 'utf8').replace(/\r\n/g, '\n')).digest('hex'),
   baseline: locked.baseline,
+  redAdvance: { perRedAtLv50: 0.03, damage: 'difference: 1 + (attackerRed - defenderRed) * 3%', healing: 'caster: 1 + casterRed * 3%', onlyIfBingshu: true, source: 'docs/RED_STAR_ADVANCE.md' },
   factionPatches,
   totalBattles,
   matchups,

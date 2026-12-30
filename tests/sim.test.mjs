@@ -58,3 +58,13 @@ test('红度降低与场数 clamp 不崩', () => {
   assert.equal(r.a.campLv, 0); assert.equal(r.b.campLv, 0);
   assert.equal(r.battles.length, 1);
 });
+
+
+test('兵书进阶红度：同红伤害差项为0；5红打0红出现×1.150，0红打5红×0.850', () => {
+  const same = simulateRequest(wiki, { a: { lineupId: 'duel-dahangong', redStars: 5, campLv: 10 }, b: { lineupId: 'duel-huangma', redStars: 5, campLv: 10 }, count: 1, seedStart: 20261229, includeLogs: true }).battles[0];
+  assert.equal(same.log.some((x) => x.t.includes('兵书进阶加成')), false);
+  const up = simulateRequest(wiki, { a: { lineupId: 'duel-dahangong', redStars: 5, campLv: 10 }, b: { lineupId: 'duel-huangma', redStars: 0, campLv: 10 }, count: 1, seedStart: 20261229, includeLogs: true }).battles[0];
+  assert.ok(up.log.some((x) => x.t.includes('兵书进阶加成') && x.t.includes('×1.150')));
+  const down = simulateRequest(wiki, { a: { lineupId: 'duel-dahangong', redStars: 0, campLv: 10 }, b: { lineupId: 'duel-huangma', redStars: 5, campLv: 10 }, count: 1, seedStart: 20261229, includeLogs: true }).battles[0];
+  assert.ok(down.log.some((x) => x.t.includes('兵书进阶加成') && x.t.includes('×0.850')));
+});

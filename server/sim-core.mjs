@@ -115,7 +115,8 @@ function argsOf(t) {
   return { names: c.slots.map((s) => s.generalEngineName), troop: TROOP[t.troop],
     bs: c.slots.map((s) => s.bingshuKeys), eq: c.slots.map((s) => (s.equips?.length ? s.equips : null)),
     add: c.slots.map((s) => Object.fromEntries(Object.entries(s.alloc).map(([k, v]) => [STAT[k], v]))),
-    inh: c.slots.map((s) => [s.tactic1Engine, s.tactic2Engine]), camp: c.campLv };
+    inh: c.slots.map((s) => [s.tactic1Engine, s.tactic2Engine]), camp: c.campLv,
+    red: c.slots.map((s) => Math.max(0, Math.min(5, Number(s.redStars) || 0))) };
 }
 function mulberry32(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function seeded(seed, fn) { const old = Math.random; Math.random = mulberry32(seed); try { return fn(); } finally { Math.random = old; } }
@@ -131,7 +132,7 @@ export function simulateRequest(wiki, { a, b, count = 5, seedStart = 20261229, i
   for (let i = 0; i < n; i++) {
     const seed = start + i;
     const raw = seeded(seed, () => SGZ.trace(POOL, aa.names, bb.names, aa.troop, bb.troop, aa.bs, bb.bs, aa.eq, bb.eq, aa.add, bb.add, aa.inh, bb.inh,
-      null, aa.camp, bb.camp));
+      null, aa.camp, bb.camp, aa.red, bb.red));
     const winner = raw.winner === 'A' || raw.winner === 'B' || raw.winner === 'D' ? raw.winner : 'D';
     if (winner === 'A') winsA++; else if (winner === 'B') winsB++; else draws++;
     sumA += raw.remainA; sumB += raw.remainB; sumR += raw.rounds;

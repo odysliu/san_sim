@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T11:40:00+08:00",
+  "updatedAt": "2026-12-30T11:55:00+08:00",
   "from": "main-dsh (macOS)",
   "to": "windows-dsh / next main-dsh",
-  "sourceState": "after pulling c2ebf57; morning review; 2026-12-30 11:40 CST rule fix + 50 rerun (main DSH)",
-  "oneLine": "规则已按真机确认（主将阵亡即分胜负，8回合双主将均活=平）修正并重跑50场：1胜7负42平。但没有同条件真实战报，不能说已校准；先按 P0 补同条件战报与完整配置。",
+  "sourceState": "after c2ebf57; rule fix + rerun 11:40; 红度兵书进阶补入 + rerun 11:55 CST",
+  "oneLine": "已修胜负规则并补入兵书进阶红度（50级每红3%：伤害按红度差、治疗按自身红度）；50场重算为4胜4负42平。没有同条件真实战报，不能说已校准；先按P0补数据。",
   "answers": {
     "whatReceived": "20 pages / 28 verified edges; 19 visual observations (6 general incl duplicate SP·卢植, 5 tactics, 6 equipment incl 考工记注·雍雅特技书, 2 notes); 15 matched wiki entities (5 general, 5 tactic, 5 equipment); 2 real alliance battle reports, 0 comparative; equipment fallback & long-press helper; new helpers and capability notes; game client 1394.1942; admin-level CUA required and worked.",
     "enoughToOperate": true,
@@ -2871,6 +2871,17 @@
       "status": "todo"
     },
     {
+      "id": "W-P1-10",
+      "priority": "P1",
+      "owner": "windows-dsh",
+      "title": "真机验证兵书进阶红度",
+      "why": "调研采用50级每红3%、伤害按红度差、治疗按自身红度的差额制；来源是社区实测，官方文案2%，需真机确认。",
+      "action": "截兵书界面原文；同阵容同配置只改红度，取5红vs0红、5红vs5红、0红vs5红战报，确认是否差额制、是否治疗也加。",
+      "accept": "截图原文+至少三组红度对局；如果口径不同，调整 ADVANCE_PER_RED_50 与差/绝对模式并重跑。",
+      "depends": [],
+      "status": "todo"
+    },
+    {
       "id": "W-P2-01",
       "priority": "P2",
       "owner": "windows-dsh",
@@ -2893,6 +2904,18 @@
         "W-P0-01"
       ],
       "status": "todo"
+    },
+    {
+      "id": "M-P1-03",
+      "priority": "P1",
+      "owner": "main-dsh",
+      "title": "已按调研补入兵书进阶红度",
+      "why": "旧实现只把红度当10点属性；漏了兵书进阶的增伤/减伤/治疗。",
+      "action": "按50级每红3%接入：伤害差额制、治疗自身红度；通过 redA/redB 传进 SGZ.trace；仅带兵书者生效。",
+      "accept": "代码与测试覆盖；50场重算4-4-42；docs/RED_STAR_ADVANCE.md 记录来源与争议。",
+      "depends": [],
+      "status": "done",
+      "doneIn": "2026-12-30 11:55 CST"
     },
     {
       "id": "M-P1-01",
@@ -2935,19 +2958,31 @@
   ],
   "evidenceNote": "本清单由 main DSH 2026-12-30 审阅 c2ebf57 后写；数值见 data/archive/game-rule-reclassification-pre-fix.json、data/curated/battle-truth-reports.json、data/curated/game-client-observations.json。",
   "statusUpdate": {
-    "at": "2026-12-30 11:40 CST",
+    "at": "2026-12-30 11:55 CST",
     "completed": [
-      "M-P0-04"
+      "M-P0-04",
+      "M-P1-03"
     ],
     "newResult": {
+      "winsA": 4,
+      "winsB": 4,
+      "draws": 42
+    },
+    "newResultPath": "data/derived/results.json",
+    "previousAfterRuleFixOnly": {
       "winsA": 1,
       "winsB": 7,
       "draws": 42
     },
-    "newResultPath": "data/derived/results.json",
-    "engineChange": "third_party/sgs-pei-jiang-engine.js: 主将阵亡即结束并判对方胜；8回合双方主将均活=平（winner D）。",
-    "oldResult": "11:39 已废弃；旧事后重分类归档 data/archive/game-rule-reclassification-pre-fix.json",
+    "redStarAdvance": {
+      "perRedAtLv50": 0.03,
+      "damageMode": "difference: 1+(atkRed-defRed)*3%",
+      "healingMode": "own caster: 1+red*3%",
+      "doc": "docs/RED_STAR_ADVANCE.md",
+      "confidence": "medium-high value; medium difference formula; pending in-game verify"
+    },
+    "oldResult": "11:39 已废弃；只修胜负规则时1胜7负42平也已被红度版4胜4负42平取代；旧事后分类归档 data/archive/game-rule-reclassification-pre-fix.json",
     "website": "results 页面、首页、模拟器表现已更新",
-    "tests": "npm test 25/25"
+    "tests": "npm test 26/26"
   }
 }

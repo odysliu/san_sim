@@ -156,11 +156,12 @@ test('真实同盟战报摘录带版本信息、双方阵容/统计，并标注�
   }
 });
 
-test('2026-12-30 规则修正后首轮为 1 胜 7 负 42 平，主将阵亡必须提前结束', () => {
+test('2026-12-30 规则修正+兵书进阶红度后：4 胜 4 负 42 平，主将阵亡提前结束', () => {
   const res = wiki.results;
   assert.equal(res.schemaVersion, 2);
-  assert.deepEqual({ winsA: res.overall.winsA, winsB: res.overall.winsB, draws: res.overall.draws }, { winsA: 1, winsB: 7, draws: 42 });
-  assert.equal(res.overall.winRateA, 2); assert.equal(res.overall.drawRate, 84);
+  assert.deepEqual({ winsA: res.overall.winsA, winsB: res.overall.winsB, draws: res.overall.draws }, { winsA: 4, winsB: 4, draws: 42 });
+  assert.equal(res.overall.winRateA, 8); assert.equal(res.overall.drawRate, 84);
+  assert.equal(res.redAdvance.perRedAtLv50, 0.03); assert.equal(res.redAdvance.onlyIfBingshu, true);
   const all = res.matchups.flatMap((m) => m.battles);
   const decisive = all.filter((b) => b.endReason === 'main_general_dead');
   assert.equal(decisive.length, 8);
@@ -169,9 +170,9 @@ test('2026-12-30 规则修正后首轮为 1 胜 7 负 42 平，主将阵亡必�
   assert.equal(draw.length, 42);
   assert.ok(draw.every((b) => b.rounds === 8 && b.mainDeathSide === null));
   const early = all.find((b) => b.id === 'dahan-vs-wumouqi--20261235');
-  assert.equal(early.winner, 'B'); assert.equal(early.rounds, 6); assert.equal(early.mainDeathSide, 'A'); assert.equal(early.remainA, 6443);
+  assert.equal(early.winner, 'B'); assert.equal(early.rounds, 7); assert.equal(early.mainDeathSide, 'A'); assert.equal(early.remainA, 7065);
   const by = Object.fromEntries(res.matchups.map((m) => [m.id, m.summary]));
-  assert.deepEqual(by['dahan-vs-xiangxiangwuqi'] && [by['dahan-vs-xiangxiangwuqi'].winsA, by['dahan-vs-xiangxiangwuqi'].draws, by['dahan-vs-xiangxiangwuqi'].winsB], [1, 6, 3]);
+  assert.deepEqual(by['dahan-vs-xiangxiangwuqi'] && [by['dahan-vs-xiangxiangwuqi'].winsA, by['dahan-vs-xiangxiangwuqi'].draws, by['dahan-vs-xiangxiangwuqi'].winsB], [4, 4, 2]);
   assert.deepEqual(by['dahan-vs-huangma'] && [by['dahan-vs-huangma'].winsA, by['dahan-vs-huangma'].draws, by['dahan-vs-huangma'].winsB], [0, 10, 0]);
   assert.ok(!('killsA' in res.overall) && !('judgementWinsA' in by['dahan-vs-huangma']));
 });

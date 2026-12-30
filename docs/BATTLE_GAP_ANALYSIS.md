@@ -1,6 +1,6 @@
 # 战斗差距复核：首轮模拟 vs 2026-12-30 真机战报
 
-> **2026-12-30 11:40 状态更新：已修复并重跑。** 本文写于修规之前，下面“旧引擎/待办”的描述是**历史复盘**。现已把引擎改成主将阵亡即分胜负、8回合双主将均活=平，并用同种子重跑 50 场：**1 胜 7 负 42 平**；8 场提前结束，其中 7 场副将仍有兵。`winsA/winsB/draws` 已是真实胜负平；`data/derived/results.json`、站点结果页和 `docs/RESULTS.md` 都已更新。旧事后重分类文件归档在 `data/archive/game-rule-reclassification-pre-fix.json`，临时脚本已移除。剩余“数据不构成同条件校准”的结论仍成立，数据任务仍见 [NEXT_TASKS.md](../NEXT_TASKS.md)。
+> **2026-12-30 11:40 状态更新：已修复并重跑。** 本文写于修规之前，下面“旧引擎/待办”的描述是**历史复盘**。现已把引擎改成主将阵亡即分胜负、8回合双主将均活=平，并用同种子重跑 50 场：**1 胜 7 负 42 平**；8 场提前结束，其中 7 场副将仍有兵。随后又补入**兵书进阶红度**后为 **4 胜 4 负 42 平**（详见 [RED_STAR_ADVANCE.md](RED_STAR_ADVANCE.md)）。`winsA/winsB/draws` 已是真实胜负平；`data/derived/results.json`、站点结果页和 `docs/RESULTS.md` 都已更新。旧事后重分类文件归档在 `data/archive/game-rule-reclassification-pre-fix.json`，临时脚本已移除。剩余“数据不构成同条件校准”的结论仍成立，数据任务仍见 [NEXT_TASKS.md](../NEXT_TASKS.md)。
 
 **写于** 2026-12-30 上午 · **审阅基线** `c2ebf57`（Windows DSH 昨晚提交）· 关联清单：[NEXT_TASKS.md](../NEXT_TASKS.md)
 
@@ -24,7 +24,7 @@
 | 视觉观察 | 19 条 | general 6（SP·卢植两条、SP·公孙瓒、SP·潘凤、刘焉、丁原），tactic 5，equipment 6，note 2 |
 | 与 wiki 匹配的条目 | 15 个实体 | 5 将 / 5 法 / 5 技；`dataQuality.gameVerification.counts.matched` |
 | 真实同盟战报 | 2 条，`comparative=0` | 有部分原文/统计；两场均非对等满兵 |
-| 新 helper | askShangshutai、dragToReveal、holdToReveal、补截图格式/Windows 路径 | Windows 上已验证，24→22 等测试沿革；当前 `npm test` 25/25 |
+| 新 helper | askShangshutai、dragToReveal、holdToReveal、补截图格式/Windows 路径 | Windows 上已验证，24→22 等测试沿革；当前 `npm test` 26/26 |
 | 客户端版本上下文 | 窗口标题「三国志·战略版 电脑模拟器 1394.1942」 | **不是官方补丁号**；尚书台当天热点只看到「12月2日维护更新公告」标题，未取正文/补丁号 |
 
 **真机权限与操作要点（已验证）**：S3Client manifest 要求管理员；普通权限 DSH 下 UIA 与点击会被 UIPI 拦，只能截图。用户以管理员重启 DSH 后窗口级点击/输入可用；UIA 只有窗口壳，内部元素仍是模型视觉标注。这个结论要与 `references/capabilities.md` 保持一致。
