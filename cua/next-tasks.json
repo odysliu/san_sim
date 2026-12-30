@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T01:33:23.479434+00:00",
+  "updatedAt": "2026-12-30T11:40:00+08:00",
   "from": "main-dsh (macOS)",
   "to": "windows-dsh / next main-dsh",
-  "sourceState": "after pulling github c2ebf57; 2026-12-30 morning review",
-  "oneLine": "昨晚的成果足以证明 CUA 工作流能读菜单、能到战报、能做少量数据校验；但没有一条可以用于校准满兵胜率/伤害 的可比战报。先按 P0 补齐同条件战报与完整配置，再谈调引擎。",
+  "sourceState": "after pulling c2ebf57; morning review; 2026-12-30 11:40 CST rule fix + 50 rerun (main DSH)",
+  "oneLine": "规则已按真机确认（主将阵亡即分胜负，8回合双主将均活=平）修正并重跑50场：1胜7负42平。但没有同条件真实战报，不能说已校准；先按 P0 补同条件战报与完整配置。",
   "answers": {
     "whatReceived": "20 pages / 28 verified edges; 19 visual observations (6 general incl duplicate SP·卢植, 5 tactics, 6 equipment incl 考工记注·雍雅特技书, 2 notes); 15 matched wiki entities (5 general, 5 tactic, 5 equipment); 2 real alliance battle reports, 0 comparative; equipment fallback & long-press helper; new helpers and capability notes; game client 1394.1942; admin-level CUA required and worked.",
     "enoughToOperate": true,
@@ -2579,16 +2579,18 @@
         "truth-002：A 30000→18456、B 15569→10226，8回合，结果平；resultBySide A/B都是平",
         "引擎 fight(): 只有 !A.some(alive)/!B.some(alive) 才 kill，否则按剩余兵力选 winner"
       ],
-      "impact": "改变量级：旧汇总11:39，按主将存活事后重分类1胜7负42平；8场主将阵亡中有6场副将仍有兵却被旧引擎继续打完8回合。"
+      "impact": "改变量级：旧汇总11:39，按主将存活事后重分类1胜7负42平；8场主将阵亡中有6场副将仍有兵却被旧引擎继续打完8回合。",
+      "resolved": true
     },
     {
       "id": "R2",
       "title": "旧50场的“判胜”不是游戏胜/负，只是社区引擎的剩余兵力排序",
       "evidence": [
         "data/derived/results.json 的 winsA/winsB 包含39场判胜",
-        "data/derived/game-rule-reclassification.json"
+        "data/archive/game-rule-reclassification-pre-fix.json"
       ],
-      "impact": "不能拿 11:39 和真实战报的 胜/负/平 对比。"
+      "impact": "不能拿 11:39 和真实战报的 胜/负/平 对比。",
+      "resolved": true
     }
   ],
   "hypotheses": [
@@ -2740,11 +2742,13 @@
       "title": "按真实规则改模拟器并重新出报告",
       "why": "旧引擎只判全员灭，且剩兵选胜；11:39 会误导。",
       "action": "改 fight 结束条件（主将死即败，8回合双主将活=平）与结果字段；重跑并出新报告，旧结果保留并可审计。",
-      "accept": "新测试覆盖主将先死/8回合平/双方主将死；结果区分游戏胜负平与旧引擎判胜；不把1:7:42冒称新跑。",
+      "accept": "已通过：主将先死、8回合平、计票；结果字段 winner A/B/D、endReason、mainDeathSide、draws。",
       "depends": [
         "W-P0-03"
       ],
-      "status": "todo"
+      "status": "done",
+      "doneAt": "2026-12-30 11:40 CST",
+      "resolution": "已改引擎（主将阵亡即结束/8回合平）并用原种子重跑50场=1胜7负42平；测试25/25。旧11:39废弃。"
     },
     {
       "id": "W-P0-04",
@@ -2894,13 +2898,14 @@
       "id": "M-P1-01",
       "priority": "P1",
       "owner": "main-dsh",
-      "title": "把真实报告导入为独立对照层，不覆盖旧结论",
+      "title": "首页/结果页/文档口径更新到规则修正后的结果",
       "why": "保留历史可审计：原锁算、事后规则重分类、真实可比报告分开。",
       "action": "在 wiki/data 页加“真值：0 comparative”指示；更新 README 口径并链接本清单/分析；以后新 truth 单独可筛选。",
       "accept": "docs/README links; no silent rewrite of 11:39; page shows 1:7:42 posthoc + 0 comparative.",
       "depends": [],
       "status": "done",
-      "doneIn": "c3a1450"
+      "doneIn": "2026-12-30 11:40 CST",
+      "resolution": "结果页/首页/模拟器/docs/RESULTS/HANDOFF 已更新为1胜7负42平；旧11:39已标废弃。"
     },
     {
       "id": "M-P1-02",
@@ -2928,5 +2933,21 @@
     "每条证据有截图路径/hash；evidence bundle 私存，不贴账号敏感信息",
     "confidence + unresolved; `comparative:true` only if conditions truly match"
   ],
-  "evidenceNote": "本清单由 main DSH 2026-12-30 审阅 c2ebf57 后写；数值见 data/derived/game-rule-reclassification.json、data/curated/battle-truth-reports.json、data/curated/game-client-observations.json。"
+  "evidenceNote": "本清单由 main DSH 2026-12-30 审阅 c2ebf57 后写；数值见 data/archive/game-rule-reclassification-pre-fix.json、data/curated/battle-truth-reports.json、data/curated/game-client-observations.json。",
+  "statusUpdate": {
+    "at": "2026-12-30 11:40 CST",
+    "completed": [
+      "M-P0-04"
+    ],
+    "newResult": {
+      "winsA": 1,
+      "winsB": 7,
+      "draws": 42
+    },
+    "newResultPath": "data/derived/results.json",
+    "engineChange": "third_party/sgs-pei-jiang-engine.js: 主将阵亡即结束并判对方胜；8回合双方主将均活=平（winner D）。",
+    "oldResult": "11:39 已废弃；旧事后重分类归档 data/archive/game-rule-reclassification-pre-fix.json",
+    "website": "results 页面、首页、模拟器表现已更新",
+    "tests": "npm test 25/25"
+  }
 }

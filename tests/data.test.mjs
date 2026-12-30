@@ -67,14 +67,20 @@ test('首轮结果：5 路 × 10 场，种子一致，战斗可重放', () => {
   for (const m of res.matchups) {
     assert.equal(m.battles.length, 10, m.title);
     assert.deepEqual(m.battles.map((b) => b.seed), res.baseline.seeds, m.title + ' 种子不一致');
-    assert.equal(m.summary.winsA + m.summary.winsB, 10);
-    assert.equal(m.summary.killsA + m.summary.killsB <= 10, true);
-    assert.ok(m.summary.winsA >= m.summary.killsA);
+    assert.equal(m.summary.winsA + m.summary.winsB + m.summary.draws, 10);
     assert.equal(m.summary.winsA, m.battles.filter((b) => b.winner === 'A').length);
+    assert.equal(m.summary.winsB, m.battles.filter((b) => b.winner === 'B').length);
+    assert.equal(m.summary.draws, m.battles.filter((b) => b.winner === 'D').length);
     for (const b of m.battles) {
       allSeeds.add(b.seed); allIds.add(b.id);
       assert.equal(b.winner === 'A', b.winnerName === '大汉弓');
-      assert.ok(['歼灭胜','判胜','被歼灭','判负'].includes(b.outcomeLabel));
+      assert.equal(b.winnerName, b.winner === 'A' ? '大汉弓' : b.winner === 'B' ? m.opponentShortName : '平局');
+      assert.ok(['胜','负','平'].includes(b.outcomeLabel));
+      if (b.winner === 'D') {
+        assert.equal(b.endReason, 'draw_after_8'); assert.equal(b.rounds, 8); assert.equal(b.mainDeathSide, null);
+      } else {
+        assert.equal(b.endReason, 'main_general_dead'); assert.equal(b.mainDeathSide, b.winner === 'A' ? 'B' : 'A');
+      }
       assert.ok(fs.existsSync(path.join(ROOT, 'public/data/battle-logs', b.id + '.json')), '缺战报 ' + b.id);
       const f = read('public/data/battle-logs/' + b.id + '.json');
       assert.equal(f.id, b.id); assert.equal(f.seed, b.seed); assert.ok(Array.isArray(f.log) && f.log.length > 0);
@@ -85,12 +91,11 @@ test('首轮结果：5 路 × 10 场，种子一致，战斗可重放', () => {
   assert.equal(allIds.size, 50, '50 个唯一战报 id');
 });
 
-test('首轮结果整体计票与明细相符', () => {
-  const res = wiki.results; let wa = 0, wb = 0, ka = 0, kb = 0;
-  for (const m of res.matchups) for (const b of m.battles) { if (b.winner === 'A') wa++; else wb++; if (b.kill) b.winner === 'A' ? ka++ : kb++; }
-  assert.equal(res.overall.winsA, wa); assert.equal(res.overall.winsB, wb);
-  assert.equal(res.overall.killsA, ka); assert.equal(res.overall.killsB, kb);
-  assert.equal(wa + wb, 50);
+test('首轮结果整体计票与明细相符（胜/平/负）', () => {
+  const res = wiki.results; let wa = 0, wb = 0, wd = 0;
+  for (const m of res.matchups) for (const b of m.battles) { if (b.winner === 'A') wa++; else if (b.winner === 'B') wb++; else if (b.winner === 'D') wd++; else assert.fail('bad winner ' + b.winner); }
+  assert.equal(res.overall.winsA, wa); assert.equal(res.overall.winsB, wb); assert.equal(res.overall.draws, wd);
+  assert.equal(wa + wb + wd, 50);
   assert.equal(wiki.results, wiki.results); // serializable sanity
 });
 
@@ -151,14 +156,22 @@ test('真实同盟战报摘录带版本信息、双方阵容/统计，并标注�
   }
 });
 
-test('按主将存亡对旧50场事后重分类：1胜7负42平，不是重跑，且6场主将死后副将仍有兵', () => {
-  assert.ok(wiki.gameRuleReclassification);
-  assert.deepEqual(wiki.gameRuleReclassification.total, { winsA: 1, winsB: 7, draws: 42 });
-  assert.equal(wiki.gameRuleReclassification.leaderDeaths.length, 8);
-  assert.equal(wiki.gameRuleReclassification.leaderDeaths.filter((x) => !x.engineKill).length, 6);
-  assert.equal(wiki.gameRuleReclassification.excluded.neitherMainDead, 42);
-  assert.ok(wiki.gameRuleReclassification.note.includes('不是重跑'));
-  const by = Object.fromEntries(wiki.gameRuleReclassification.byMatchup.map((m) => [m.id, m]));
-  assert.deepEqual(by['dahan-vs-xiangxiangwuqi'], { id: 'dahan-vs-xiangxiangwuqi', title: '大汉弓 vs 香香吴骑', winsA: 1, winsB: 3, draws: 6 });
-  assert.deepEqual(by['dahan-vs-huangma'], { id: 'dahan-vs-huangma', title: '大汉弓 vs 皇马枪', winsA: 0, winsB: 0, draws: 10 });
+test('2026-12-30 规则修正后首轮为 1 胜 7 负 42 平，主将阵亡必须提前结束', () => {
+  const res = wiki.results;
+  assert.equal(res.schemaVersion, 2);
+  assert.deepEqual({ winsA: res.overall.winsA, winsB: res.overall.winsB, draws: res.overall.draws }, { winsA: 1, winsB: 7, draws: 42 });
+  assert.equal(res.overall.winRateA, 2); assert.equal(res.overall.drawRate, 84);
+  const all = res.matchups.flatMap((m) => m.battles);
+  const decisive = all.filter((b) => b.endReason === 'main_general_dead');
+  assert.equal(decisive.length, 8);
+  assert.ok(decisive.every((b) => b.mainDeathSide !== null && b.mainDeathSide !== 'both'));
+  const draw = all.filter((b) => b.winner === 'D');
+  assert.equal(draw.length, 42);
+  assert.ok(draw.every((b) => b.rounds === 8 && b.mainDeathSide === null));
+  const early = all.find((b) => b.id === 'dahan-vs-wumouqi--20261235');
+  assert.equal(early.winner, 'B'); assert.equal(early.rounds, 6); assert.equal(early.mainDeathSide, 'A'); assert.equal(early.remainA, 6443);
+  const by = Object.fromEntries(res.matchups.map((m) => [m.id, m.summary]));
+  assert.deepEqual(by['dahan-vs-xiangxiangwuqi'] && [by['dahan-vs-xiangxiangwuqi'].winsA, by['dahan-vs-xiangxiangwuqi'].draws, by['dahan-vs-xiangxiangwuqi'].winsB], [1, 6, 3]);
+  assert.deepEqual(by['dahan-vs-huangma'] && [by['dahan-vs-huangma'].winsA, by['dahan-vs-huangma'].draws, by['dahan-vs-huangma'].winsB], [0, 10, 0]);
+  assert.ok(!('killsA' in res.overall) && !('judgementWinsA' in by['dahan-vs-huangma']));
 });

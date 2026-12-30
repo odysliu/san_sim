@@ -13,9 +13,10 @@ test('互动 API 的同基线种子可精确复现首轮每一场', () => {
     const r = simulateRequest(wiki, { a: { lineupId: 'duel-dahangong', redStars: 5, campLv: 10 }, b: { lineupId: m.opponentId, redStars: 5, campLv: 10 }, count: 10, seedStart: res.baseline.seeds[0], includeLogs: false });
     assert.equal(r.summary.winsA, m.summary.winsA, m.title);
     assert.equal(r.summary.winsB, m.summary.winsB, m.title);
+    assert.equal(r.summary.draws, m.summary.draws, m.title);
     for (let i = 0; i < 10; i++) {
       const a = m.battles[i], b = r.battles[i];
-      assert.equal(b.seed, a.seed); assert.equal(b.winner, a.winner); assert.equal(b.kill, a.kill); assert.equal(b.remainA, a.remainA); assert.equal(b.remainB, a.remainB);
+      assert.equal(b.seed, a.seed); assert.equal(b.winner, a.winner); assert.equal(b.endReason, a.endReason); assert.equal(b.mainDeathSide, a.mainDeathSide); assert.equal(b.rounds, a.rounds); assert.equal(b.remainA, a.remainA); assert.equal(b.remainB, a.remainB);
     }
   }
 });

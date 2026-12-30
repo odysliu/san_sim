@@ -33,16 +33,16 @@ export function Home() {
           {res ? (
             <div className="hero-result-list">
               {res.matchups.map((m: any) => {
-                const win = m.summary.winsA >= m.summary.winsB;
+                const win = m.summary.winsA > m.summary.winsB;
                 return (
                   <Link className="hero-result-row" key={m.id} to={`/results/${m.id}`}>
                     <span className="hero-result-name">{m.opponentShortName}</span>
                     <span className="hero-result-bar"><i style={{ width: `${m.summary.winRateA}%` }} className={win ? 'is-up' : ''} /></span>
-                    <span className="hero-result-score">{m.summary.winsA}<b>:</b>{m.summary.winsB}</span>
+                    <span className="hero-result-score" title="大汉弓 胜 · 平 · 负">{m.summary.winsA}<b>·</b>{m.summary.draws}<b>·</b>{m.summary.winsB}</span>
                   </Link>
                 );
               })}
-              <div className="hero-result-foot">左侧为引擎“剩余兵力判胜”数，不是游戏胜/负（游戏 8 回合未倒主将=平）；<Link to="/results">逐场看余兵与战报 →</Link></div>
+              <div className="hero-result-foot">每行＝大汉弓 胜 · 平 · 负（各 10 场）；主将阵亡才分胜负，8 回合双方主将均活＝平；<Link to="/results">逐场看余兵与战报 →</Link></div>
             </div>
           ) : <p className="muted">战报尚未生成。</p>}
         </aside>

@@ -24,6 +24,8 @@ export function BattlePage({ battleId }: { battleId: string }) {
   }, [battleId]);
   if (!meta) return <div className="page"><Breadcrumb items={[{ label: '首页', to: '/' }, { label: '首轮战报', to: '/results' }]} /><h1>找不到这一场战报</h1><Link to="/results" className="ghost-btn">返回战报总览</Link></div>;
   const { b, m, idx } = meta;
+  const isDraw = b.winner === 'D';
+  const verdictCls = isDraw ? 'is-draw' : b.winner === 'A' ? 'is-a' : 'is-b';
   return <div className="page battle-page">
     <Breadcrumb items={[{ label: '首页', to: '/' }, { label: '首轮战报', to: '/results' }, { label: m.title, to: `/results/${m.id}` }, { label: `第 ${idx + 1} 场` }]} />
     <header className="battle-head">
@@ -31,15 +33,15 @@ export function BattlePage({ battleId }: { battleId: string }) {
         <div className="eyebrow">单场战报 · 第 {idx + 1} 场 · 种子 {b.seed}</div>
         <h1>大汉弓 <span className="versus">对</span> {m.opponentShortName}</h1>
       </div>
-      <div className={`verdict ${b.winner === 'A' ? 'is-a' : 'is-b'}`}>
-        <span className="verdict-who">{b.winnerName}</span>
-        <strong>{b.winner === 'A' ? (b.kill ? '歼灭胜' : '判胜') : (b.kill ? '歼灭大汉弓' : '判胜')}</strong>
-        <small>{b.kill ? '对方兵力归零' : `8 回合结束，按剩余兵力判定（${b.winner === 'A' ? '汉' : '对手'}更多）`}</small>
+      <div className={`verdict ${verdictCls}`}>
+        <span className="verdict-who">{isDraw ? '8 回合 · 平' : b.winnerName}</span>
+        <strong>{isDraw ? '平局' : b.winner === 'A' ? '汉胜' : '汉负'}</strong>
+        <small>{isDraw ? '双方主将均存活，不判胜' : `第 ${b.rounds} 回合 · ${b.mainDeathSide === 'A' ? '我方' : '敌方'}主将阵亡`}</small>
       </div>
     </header>
     <div className="battle-score-strip">
       <div className={b.winner === 'A' ? 'is-winner' : ''}><span>大汉弓余兵</span><b>{fmtInt(b.remainA)}</b><small>/ 30,000</small></div>
-      <div className="strip-mid"><span>{b.rounds} 回合</span><b>{b.kill ? '歼灭' : '未歼灭'}</b><small>战损 {fmtInt(30000 - b.remainA)} : {fmtInt(30000 - b.remainB)}</small></div>
+      <div className="strip-mid"><span>{b.rounds} 回合</span><b>{isDraw ? '平局' : '主将阵亡'}</b><small>战损 {fmtInt(30000 - b.remainA)} : {fmtInt(30000 - b.remainB)}</small></div>
       <div className={b.winner === 'B' ? 'is-winner' : ''}><span>{m.opponentShortName}余兵</span><b>{fmtInt(b.remainB)}</b><small>/ 30,000</small></div>
     </div>
     {err && <div className="notice notice-red">战报明细加载失败：{err}</div>}

@@ -84,19 +84,21 @@ export function SimulatorPage() {
 function SimResult({ result, data }: { result: any; data: any }) {
   const s=result.summary;
   return <section className="sim-result">
-    <div className="sim-result-head"><div><div className="eyebrow">推演结果 · 种子 {result.seedStart} 起 {result.count} 场</div><h2>{result.a.shortName} <span className="versus">对</span> {result.b.shortName}</h2><p className="muted small">{s.avgRounds} 回合平均 · 战损交换 {s.exchangeRatio.toFixed(2)}（敌损/我损）</p></div>
-      <div className="sim-bigscore"><span>{s.winsA}</span><b>:</b><span>{s.winsB}</span></div></div>
-    <div className="matchup-metrics"><div><span>A 判胜率</span><b>{s.winRateA}%</b></div><div><span>歼灭 A / B</span><b>{s.killsA} / {s.killsB}</b></div><div><span>均余兵 A</span><b>{fmtInt(s.avgRemainA)}</b></div><div><span>均余兵 B</span><b>{fmtInt(s.avgRemainB)}</b></div><div><span>均损兵 A / B</span><b>{fmtInt(s.avgLossA)} / {fmtInt(s.avgLossB)}</b></div></div>
+      <div className="sim-result-head"><div><div className="eyebrow">推演结果 · 种子 {result.seedStart} 起 {result.count} 场</div><h2>{result.a.shortName} <span className="versus">对</span> {result.b.shortName}</h2><p className="muted small">{s.avgRounds} 回合平均 · 战损交换 {s.exchangeRatio.toFixed(2)}（敌损/我损）· 胜 · 平 · 负</p></div>
+      <div className="sim-bigscore"><span>{s.winsA}</span><b>·</b><span>{s.draws}</span><b>·</b><span>{s.winsB}</span></div></div>
+    <div className="matchup-metrics"><div><span>A 胜率</span><b>{s.winRateA}%</b></div><div><span>胜 / 平 / 负</span><b>{s.winsA} / {s.draws} / {s.winsB}</b></div><div><span>均余兵 A</span><b>{fmtInt(s.avgRemainA)}</b></div><div><span>均余兵 B</span><b>{fmtInt(s.avgRemainB)}</b></div><div><span>均损兵 A / B</span><b>{fmtInt(s.avgLossA)} / {fmtInt(s.avgLossB)}</b></div></div>
     <div className="sim-battles">{result.battles.map((b:any)=><SimBattle key={b.seed} b={b} result={result}/>)}</div>
-    <p className="fineprint">沙盘结果不写入首轮战报。A 胜 = 引擎 winner A（含判胜）；“歼灭”单列。{result.count>10?'场数 >10 时不返回逐条文字战报，只留下数值。':''}</p>
+    <p className="fineprint">沙盘结果不写入首轮战报。主将阵亡即分胜负；8 回合双方主将均存活＝平。{result.count>10?'场数 >10 时不返回逐条文字战报，只留下数值。':''}</p>
   </section>;
 }
 
 function SimBattle({ b, result }: { b:any; result:any }) {
   const [open,setOpen]=useState(false);
-  return <div className={`sim-battle ${b.winner==='A'?'is-a':'is-b'}`}>
+  const cls = b.winner === 'A' ? 'is-a' : b.winner === 'D' ? 'is-draw' : 'is-b';
+  const title = b.winner === 'D' ? '平局' : `${b.winnerName}胜`;
+  return <div className={`sim-battle ${cls}`}>
     <button className="sim-battle-head" onClick={()=>setOpen(v=>!v)} disabled={!b.log} aria-expanded={open}>
-      <span className="mono">种子 {b.seed}</span><strong>{b.winnerName} {b.outcomeLabel}</strong><span>{b.rounds} 回合</span><span>{fmtInt(b.remainA)} : {fmtInt(b.remainB)}</span><i>{b.log?(open?'收起':'战报'):''}</i>
+      <span className="mono">种子 {b.seed}</span><strong>{title}</strong><span>{b.rounds} 回合</span><span>{fmtInt(b.remainA)} : {fmtInt(b.remainB)}</span><i>{b.log?(open?'收起':'战报'):''}</i>
     </button>
     {open && b.log && <div className="sim-battle-log"><p className="muted small">逐回合文字（{b.log.length} 条）。细节只用前 10 场提供。</p><div className="log-lines">{b.log.map((x:any,i:number)=><div key={i} className={`log-line ${x.etype||''}`}><span className="log-r">R{x.r}</span>{x.t}</div>)}</div></div>}
   </div>;

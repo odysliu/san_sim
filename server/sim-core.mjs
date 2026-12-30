@@ -127,17 +127,18 @@ export function simulateRequest(wiki, { a, b, count = 5, seedStart = 20261229, i
   const n = Math.max(1, Math.min(50, Math.floor(+count || 1))), start = Math.floor(+seedStart || 20261229);
   const aa = argsOf(A), bb = argsOf(B);
   const battles = [];
-  let winsA = 0, killsA = 0, killsB = 0, sumA = 0, sumB = 0, sumR = 0;
+  let winsA = 0, winsB = 0, draws = 0, sumA = 0, sumB = 0, sumR = 0;
   for (let i = 0; i < n; i++) {
     const seed = start + i;
     const raw = seeded(seed, () => SGZ.trace(POOL, aa.names, bb.names, aa.troop, bb.troop, aa.bs, bb.bs, aa.eq, bb.eq, aa.add, bb.add, aa.inh, bb.inh,
       null, aa.camp, bb.camp));
-    const kill = !!raw.kill, winner = raw.winner === 'A' ? 'A' : 'B';
-    if (winner === 'A') winsA++; if (kill) winner === 'A' ? killsA++ : killsB++;
+    const winner = raw.winner === 'A' || raw.winner === 'B' || raw.winner === 'D' ? raw.winner : 'D';
+    if (winner === 'A') winsA++; else if (winner === 'B') winsB++; else draws++;
     sumA += raw.remainA; sumB += raw.remainB; sumR += raw.rounds;
-    const row = { seed, winner, winnerName: winner === 'A' ? A.shortName : B.shortName, kill, rounds: raw.rounds,
+    const row = { seed, winner, winnerName: winner === 'A' ? A.shortName : (winner === 'B' ? B.shortName : '平局'),
+      outcomeLabel: winner === 'A' ? '胜' : (winner === 'B' ? '负' : '平'), endReason: raw.endReason, mainDeathSide: raw.mainDeathSide, rounds: raw.rounds,
       remainA: Math.round(raw.remainA), remainB: Math.round(raw.remainB),
-      outcomeLabel: winner === 'A' ? (kill ? '歼灭胜' : '判胜') : (kill ? '被歼灭' : '判负') };
+    };
     if (includeLogs && n <= 10) {
       row.log = mapLog(raw.log); row.stats = mapStats(raw.stats); row.roundOrder = mapOrder(raw.roundOrder);
     }
@@ -147,7 +148,7 @@ export function simulateRequest(wiki, { a, b, count = 5, seedStart = 20261229, i
   return {
     ok: true, seedStart: start, count: n, a: { id: A.id, name: A.name, shortName: A.shortName, kind: A.kind, troop: A.troop, campLv: A.campLv, members: A.members },
     b: { id: B.id, name: B.name, shortName: B.shortName, kind: B.kind, troop: B.troop, campLv: B.campLv, members: B.members },
-    summary: { n, winsA, winsB: n - winsA, winRateA: Number((winsA / n * 100).toFixed(1)), killsA, killsB, avgRounds: Number((sumR / n).toFixed(2)),
+    summary: { n, winsA, winsB, draws, winRateA: Number((winsA / n * 100).toFixed(1)), winRateB: Number((winsB / n * 100).toFixed(1)), drawRate: Number((draws / n * 100).toFixed(1)), avgRounds: Number((sumR / n).toFixed(2)),
       avgRemainA: Math.round(avgA), avgRemainB: Math.round(avgB), avgLossA: Math.round(lossA), avgLossB: Math.round(lossB), exchangeRatio: Number((lossB / Math.max(lossA, 1)).toFixed(2)) },
     battles,
   };

@@ -138,16 +138,18 @@ function translateOrder(rawOrder) {
 }
 function battleMeta(m, opp, b) {
   const winnerSide = b.winner;
-  const winnerName = winnerSide === 'A' ? '大汉弓' : opp.shortName;
+  const isDraw = winnerSide === 'D';
+  const winnerName = winnerSide === 'A' ? '大汉弓' : (winnerSide === 'B' ? opp.shortName : '平局');
   return {
     id: `${m.id}--${b.seed}`,
     matchupId: m.id,
     seed: b.seed,
     winner: winnerSide,
     winnerName,
-    loserName: winnerSide === 'A' ? opp.shortName : '大汉弓',
-    outcomeLabel: winnerSide === 'A' ? (b.kill ? '歼灭胜' : '判胜') : (b.kill ? '被歼灭' : '判负'),
-    kill: b.kill, rounds: b.rounds,
+    loserName: winnerSide === 'A' ? opp.shortName : (winnerSide === 'B' ? '大汉弓' : null),
+    outcomeLabel: isDraw ? '平' : (winnerSide === 'A' ? '胜' : '负'),
+    endReason: b.endReason, mainDeathSide: b.mainDeathSide,
+    rounds: b.rounds,
     remainA: Math.round(b.remainA), remainB: Math.round(b.remainB),
   };
 }
@@ -161,7 +163,7 @@ mkdirp(R('public/data/battle-logs'));
 }
 
 const matchups = [];
-let totalA = 0, totalKillsA = 0, totalKillsB = 0;
+let totalA = 0, totalB = 0, totalDraws = 0;
 for (let oi = 0; oi < opponents.length; oi++) {
   const opp = opponents[oi];
   const argsB = toFightArgs(opp);
@@ -178,7 +180,7 @@ for (let oi = 0; oi < opponents.length; oi++) {
       argsA.bs, argsB.bs, argsA.eq, argsB.eq, argsA.add, argsB.add, argsA.inh, argsB.inh,
       null, argsA.camp, argsB.camp));
     // Round to stable units for summary; raw values stay deterministic enough for tests.
-    const b = { seed, winner: raw.winner, kill: !!raw.kill, rounds: raw.rounds,
+    const b = { seed, winner: raw.winner, endReason: raw.endReason, mainDeathSide: raw.mainDeathSide, rounds: raw.rounds,
       remainA: Math.round(raw.remainA), remainB: Math.round(raw.remainB) };
     seedBattles.push(b);
     const meta = battleMeta(m, opp, b);
@@ -200,16 +202,17 @@ for (let oi = 0; oi < opponents.length; oi++) {
     fs.writeFileSync(R('public/data/battle-logs', meta.id + '.json'), JSON.stringify(battleDoc));
   }
   const winsA = seedBattles.filter((b) => b.winner === 'A').length;
-  const killsA = seedBattles.filter((b) => b.winner === 'A' && b.kill).length;
-  const killsB = seedBattles.filter((b) => b.winner === 'B' && b.kill).length;
+  const winsB = seedBattles.filter((b) => b.winner === 'B').length;
+  const draws = seedBattles.filter((b) => b.winner === 'D').length;
   const sumRA = seedBattles.reduce((s, b) => s + b.remainA, 0);
   const sumRB = seedBattles.reduce((s, b) => s + b.remainB, 0);
   const avgRemainA = sumRA / seedBattles.length, avgRemainB = sumRB / seedBattles.length;
   const lossA = 30000 - avgRemainA, lossB = 30000 - avgRemainB;
   m.summary = {
-    n: seedBattles.length, winsA, winsB: seedBattles.length - winsA,
+    n: seedBattles.length, winsA, winsB, draws,
     winRateA: Number((winsA / seedBattles.length * 100).toFixed(1)),
-    killsA, killsB, judgementWinsA: winsA - killsA, judgementWinsB: (seedBattles.length - winsA) - killsB,
+    winRateB: Number((winsB / seedBattles.length * 100).toFixed(1)),
+    drawRate: Number((draws / seedBattles.length * 100).toFixed(1)),
     avgRounds: Number((seedBattles.reduce((s, b) => s + b.rounds, 0) / seedBattles.length).toFixed(2)),
     avgRemainA: Math.round(avgRemainA), avgRemainB: Math.round(avgRemainB),
     avgLossA: Math.round(lossA), avgLossB: Math.round(lossB),
@@ -217,7 +220,7 @@ for (let oi = 0; oi < opponents.length; oi++) {
     maxRemainA: Math.max(...seedBattles.map((b) => b.remainA)),
     minRemainA: Math.min(...seedBattles.map((b) => b.remainA)),
   };
-  totalA += winsA; totalKillsA += killsA; totalKillsB += killsB;
+  totalA += winsA; totalB += winsB; totalDraws += draws;
   matchups.push(m);
 }
 
@@ -227,7 +230,7 @@ if (totalBattles !== 50) throw new Error(`expected 50 battles, got ${totalBattle
 if (new Set(matchups.flatMap((m) => m.battles.map((b) => b.seed))).size !== 10) throw new Error('seeds not identical across matchups');
 
 const results = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   generatedAt: new Date().toISOString(),
   engine: 'sgs-pei-jiang JS engine via bestcy/sg-web (community model, not official)',
   // Hash the LF-normalized text so Windows CRLF checkouts reproduce the committed snapshot hash.
@@ -237,14 +240,14 @@ const results = {
   totalBattles,
   matchups,
   overall: {
-    winsA: totalA, winsB: totalBattles - totalA, winRateA: Number((totalA / totalBattles * 100).toFixed(1)),
-    killsA: totalKillsA, killsB: totalKillsB,
-    note: '5路×10场=50场；每路共用同一组10个种子，胜者按引擎在8回合内歼灭或回合末剩余兵力更高判定。'
+    winsA: totalA, winsB: totalB, draws: totalDraws, winRateA: Number((totalA / totalBattles * 100).toFixed(1)),
+    winRateB: Number((totalB / totalBattles * 100).toFixed(1)), drawRate: Number((totalDraws / totalBattles * 100).toFixed(1)),
+    note: '5路×10场=50场；每路共用同一组10个种子。游戏规则：一方主将兵力归零即败；8回合结束双方主将均存活=平。不再按剩余兵力判胜。'
   },
   notes: [
     '这是社区拆解模型的推演结果，不是官方服务器战报，不应视为真实胜率。',
     '装备特技、剧本/治军/推演加成与九八均未计入；模型固定了城建满级 +20 与士气100。',
-    '引擎允许8回合打满按剩余兵力判胜；页面同时列出歼灭次数，避免把判胜误当歼灭。',
+    '2026-12-30 已按真机确认的规则修正：主将阵亡即结束分胜负；8回合双方主将均存活＝平。旧版“剩余兵力判胜”结果已废弃。',
     '6队均按满红Lv50基线（每人100点可分配属性）配置。配速代理详见每条锁定阵容的 notes。',
     '引擎以三略库的当前阵营值修正了旧快照的阵营：见 factionPatches。'
   ],

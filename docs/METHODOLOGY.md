@@ -41,7 +41,13 @@
 
 ## 4. 判定与统计
 
-> **2026-12-30 已确认的规则错位**：游戏内主将阵亡即分胜负；8回合双方主将都活着=平，不比余兵。下文的 `winner`/`winRateA` 是旧社区引擎自己的“剩余兵力判胜”，不是游戏胜率。按主将存亡对旧50场事后重分类为1胜7负42平。详见 [BATTLE_GAP_ANALYSIS.md](BATTLE_GAP_ANALYSIS.md)。本轮先不平滑叙述旧 11:39；P0 任务见 [NEXT_TASKS.md](../NEXT_TASKS.md)。
+> **2026-12-30 已修正并重算**：游戏内主将阵亡即分胜负（副将是否还活着不再影响结果）；8 回合结束双方主将均存活＝平，不比剩余兵力。旧引擎的“全员阵亡才结束/回合末按剩余兵力判胜”已改掉；50 场用同一组种子重跑得到 **大汉弓 1 胜 7 负 42 平**（8 场主将阵亡提前结束，7 场结束时有副将仍活）。旧 11:39 已废弃；规则依据见 [BATTLE_GAP_ANALYSIS.md](BATTLE_GAP_ANALYSIS.md)，后续数据任务见 [NEXT_TASKS.md](../NEXT_TASKS.md)。
+
+- 每场 `SGZ.trace` 用 `mulberry32(seed)` 替代 `Math.random`，避免不可复现。
+- 种子：`20261229..20261238`，五路共用同一组。**胜负判定**：`A`/`B` 主将任一兵力为 0，另一方立即获胜（`endReason:"main_general_dead"`，`mainDeathSide` 记阵亡方）；8 回合结束双方主将都还有兵，`winner:"D"`（`endReason:"draw_after_8"`）。若双方主将同次结算归零，按平（50 场未出现）。
+- 页面给出：`winsA`、`winsB`、`draws`、胜率、平局率、平均余兵、均损兵、战损交换（敌损/我损）与平均回合。
+- `winsA` 是胜（主将击杀）场数，不是击杀数字。旧 `kill`/`killsA`/`judgementWinsA` 字段已废弃。
+- 每场 `battleId` 对应 `public/data/battle-logs/*.json`；都有完整日志、逐武将统计与 `roundOrder`。若主将提前阵亡，日志也在当回合停止。
 
 - 每场 `SGZ.trace` 用 `mulberry32(seed)` 替代 `Math.random`，避免不可复现。
 - 种子：`20261229..20261238`，五路共用同一组。游戏类型上，8 回合内一方兵力归零为「歼灭」；双方都未归零时，引擎按剩余兵力更高一方给 `winner`，我们叫「判胜」。

@@ -9704,6 +9704,21 @@
       if (TRACE) for (const line of battleListLines([...A, ...B])) lg(line);
       return rep;
     };
+    // 2026-12-30 真机规则修正：一支部队的主将是 index 0。任一方主将兵力为 0，
+    // 该方立即失败（副将是否活着都不再继续）；8 回合结束双方主将都活着＝平。
+    // 旧社区引擎原本只在全员阵亡时结束，否则打满 8 回合按剩余兵力选 winner；
+    // 这里改用真实规则。检查点放在每次单位行动前后和回合末，避免主将已死后
+    // 还让剩下的副将多打一轮。双方主将同次结算归零的极少数情况按平处理。
+    const _mainGeneralDeadResult = (round) => {
+      const aDead = !(A[0] && A[0].alive), bDead = !(B[0] && B[0].alive);
+      if (!aDead && !bDead) return null;
+      const winner = aDead && bDead ? "D" : aDead ? "B" : "A";
+      if (TRACE) {
+        if (winner === "D") lg(`〔戰鬥結束〕雙方主將陣亡，第${round}回合，平局`);
+        else lg(`〔戰鬥結束〕${winner === "B" ? "我方" : "敵方"}主將陣亡，${winner === "B" ? "敵方" : "我方"}勝利（第${round}回合）`);
+      }
+      return { winner, rounds: round, endReason: "main_general_dead", mainDeathSide: winner === "D" ? "both" : (winner === "B" ? "A" : "B"), remainA: remainOf(A), remainB: remainOf(B), stats: _statsReport() };
+    };
 
     for (let r = 1; r <= ROUNDS; r++) {
       CUR_R = r; CUR_PHASE = "broadcast"; CUR_ACTOR = null;  // 遊戲式戰報批: 回合頂端相一全局broadcast段起點(見下方applyPassives({broadcastOnly:true}))
@@ -9738,6 +9753,7 @@
       for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
       order.sort((x, y) => (effFirst(y) - effFirst(x)) || (y.eff("speed") - x.eff("speed")));
       for (const u of order) {
+        const leaderEnd = _mainGeneralDeadResult(r); if (leaderEnd) return leaderEnd;
         if (!u.alive) continue;  // 本回合稍早已被擊殺(其他單位的攻擊), 不再結算/行動
         // 遊戲式戰報批: 輪到u行動, 之後(含本單位行動觸發的巢狀反應式, 如對方反擊/守護代承)
         // 所有lg()皆歸屬u這個「行動段」, 直到下一位輪到才切換(見CUR_ACTOR定義處說明)。
@@ -10382,13 +10398,11 @@
       // 批8: 殲滅(kill) —— ROUNDS 回合內一方全滅, 對比「判定勝」(打滿8回合按剩餘兵力比較)。
       // 批117: remainA/remainB —— 殲滅場的殲滅邊天然remainOf()=0(全員troop已<=0), 非殲滅邊
       // 為當下實際存活troop和, 供simulate()戰損比彙總(見simulate() exchange計算)。
-      if (!A.some(u => u.alive)) { if (TRACE) lg(`〔戰鬥結束〕敵方【殲滅】我方，第${r}回合`); return { winner: "B", rounds: r, kill: true, remainA: remainOf(A), remainB: remainOf(B), stats: _statsReport() }; }
-      if (!B.some(u => u.alive)) { if (TRACE) lg(`〔戰鬥結束〕我方【殲滅】敵方，第${r}回合`); return { winner: "A", rounds: r, kill: true, remainA: remainOf(A), remainB: remainOf(B), stats: _statsReport() }; }
+      const roundEnd = _mainGeneralDeadResult(r); if (roundEnd) return roundEnd;
     }
     const ta = remainOf(A), tb = remainOf(B);
-    const winner = ta >= tb ? "A" : "B";
-    if (TRACE) lg(`〔戰鬥結束〕【判定勝(剩餘兵力)】${winner === "A" ? "我方" : "敵方"}　我方剩餘${Math.round(ta)}　敵方剩餘${Math.round(tb)}`);
-    return { winner, rounds: ROUNDS, kill: false, remainA: ta, remainB: tb, stats: _statsReport() };
+    if (TRACE) lg(`〔戰鬥結束〕8回合結束，雙方主將均存活，平局　我方剩餘${Math.round(ta)}　敵方剩餘${Math.round(tb)}`);
+    return { winner: "D", rounds: ROUNDS, endReason: "draw_after_8", mainDeathSide: null, remainA: ta, remainB: tb, stats: _statsReport() };
   }
 
   function trace(POOL, teamA, teamB, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0) {
@@ -10415,7 +10429,7 @@
   // 額外開銷) —— true時額外累積N場per單位per來源統計並取平均, 供跟遊戲單場對照或看期望值
   // (見batch107效能量測: 1000場開關耗時差)。
   function simulate(POOL, teamA, teamB, n = 2000, troopA = null, troopB = null, bsA = null, bsB = null, eqA = null, eqB = null, addA = null, addB = null, inhA = null, inhB = null, scenario = null, campLvA = 0, campLvB = 0, opt = {}) {
-    let a = 0, rs = 0, killA = 0, killB = 0;          // 批8: 殲滅(kill) vs 判定勝(8回合打滿按剩餘兵力) 分開統計
+    let a = 0, b = 0, d = 0, rs = 0;          // 2026-12-30 真机规则：主将阵亡分胜负，8回合双方主将活着=平。
     // 批117: 戰損比一級指標(user判準: 「幻神的意思當然是戰損比優秀」——幻神vs一般T0的區別是
     // 交換比, 非單純名次) —— remainASum/remainBSum逐場累加fight()回傳的remainA/remainB(各邊
     // 存活troop和, 殲滅時該邊天然0), 取平均avgRemainA/avgRemainB。起始兵力=隊伍人數×
@@ -10429,7 +10443,7 @@
     const statAcc = collectStats ? new Map() : null;
     for (let i = 0; i < n; i++) {
       const r = fight(POOL, teamA, troopA, teamB, troopB, bsA, bsB, eqA, eqB, addA, addB, inhA, inhB, scenario, campLvA, campLvB, collectStats);
-      if (r.winner === "A") { a++; if (r.kill) killA++; } else if (r.kill) killB++;
+      if (r.winner === "A") a++; else if (r.winner === "B") b++; else d++;
       rs += r.rounds;
       remainASum += r.remainA; remainBSum += r.remainB;
       if (collectStats && r.stats) {
@@ -10452,9 +10466,8 @@
     const lossA = startTroopA - avgRemainA, lossB = startTroopB - avgRemainB;
     const exchange = lossB / Math.max(lossA, 1);
     const out = {
-      winA: +(a / n).toFixed(3), winB: +(1 - a / n).toFixed(3), rounds: +(rs / n).toFixed(1),
-      killRate: +((killA + killB) / n).toFixed(3), killA: +(killA / n).toFixed(3), killB: +(killB / n).toFixed(3),
-      judgeA: +((a - killA) / n).toFixed(3), judgeB: +((n - a - killB) / n).toFixed(3),  // 判定勝(剩餘兵力比較, 非殲滅)分邊統計
+      winA: +(a / n).toFixed(3), winB: +(b / n).toFixed(3), draw: +(d / n).toFixed(3), rounds: +(rs / n).toFixed(1),
+      decisiveRate: +((a + b) / n).toFixed(3),  // 任一方主将阵亡而分胜负的比例
       avgRemainA: +avgRemainA.toFixed(1), avgRemainB: +avgRemainB.toFixed(1),           // 批117: 平均剩兵(雙方)
       lossA: +lossA.toFixed(1), lossB: +lossB.toFixed(1),                               // 批117: 平均損兵(雙方, 起始-平均剩兵)
       exchange: +exchange.toFixed(3),                                                   // 批117: 我方視角戰損比=敵損/我損, >1=賺

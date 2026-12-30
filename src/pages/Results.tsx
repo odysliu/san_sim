@@ -5,12 +5,14 @@ import { PageHead, Breadcrumb, Badge } from '../components/ui';
 import { fmtInt, pct } from '../lib';
 
 function BattleChip({ b, index }: { b: any; index: number }) {
-  const aWon = b.winner === 'A';
+  const cls = b.winner === 'A' ? 'is-a' : b.winner === 'D' ? 'is-draw' : 'is-b';
+  const outcome = b.winner === 'A' ? '汉胜' : b.winner === 'D' ? '平局' : '汉败';
+  const detailMeta = b.endReason === 'draw_after_8' ? '8回合·平' : `${b.rounds}回合·主将阵亡`;
   return (
-    <Link to={`/battle/${encodeURIComponent(b.id)}`} className={`battle-chip ${aWon ? 'is-a' : 'is-b'}`} title={`种子 ${b.seed}`}>
+    <Link to={`/battle/${encodeURIComponent(b.id)}`} className={`battle-chip ${cls}`} title={`种子 ${b.seed}`}>
       <span className="chip-seq">第 {String(index + 1).padStart(2, '0')} 场</span>
-      <strong>{aWon ? '汉胜' : (b.kill ? '被歼灭' : '判负')}</strong>
-      <span className="chip-meta">{b.kill ? '歼灭' : `${b.rounds}回合`} · 种子 …{String(b.seed).slice(-4)}</span>
+      <strong>{outcome}</strong>
+      <span className="chip-meta">{detailMeta} · 种子 …{String(b.seed).slice(-4)}</span>
       <span className="chip-remain"><i>{fmtInt(b.remainA)}</i><em>∶</em><i>{fmtInt(b.remainB)}</i></span>
       <span className="chip-legend">大汉弓余兵 / 对手余兵</span>
     </Link>
@@ -27,12 +29,15 @@ function MatchupBlock({ m, active }: { m: any; active?: boolean }) {
           <h2><span className="side-a">大汉弓</span> <em>对</em> <span className="side-b">{m.opponentShortName}</span></h2>
           <p className="muted">满红 / Lv50 / 标准满配 / 同组种子 · <Link to={`/results/${m.id}`} className="inline-link">单独打开这一路</Link></p>
         </div>
-        <div className="matchup-score"><span className="side-a">{s.winsA}</span><b>:</b><span className="side-b">{s.winsB}</span></div>
+        <div className="matchup-score">
+          <span className="side-a">{s.winsA}</span><b>·</b><span>{s.draws}</span><b>·</b><span className="side-b">{s.winsB}</span>
+          <small style={{ display: 'block', fontSize: 11, fontFamily: 'var(--sans)', fontWeight: 400, letterSpacing: 0, color: 'var(--muted)', textAlign: 'right' }}>胜 · 平 · 负</small>
+        </div>
       </div>
       <div className="matchup-metrics">
-        <div><span>大汉弓判胜率</span><b>{pct(s.winRateA)}</b></div>
-        <div><span>歼灭（汉 / 对）</span><b>{s.killsA} <i>/</i> {s.killsB}</b></div>
-        <div><span>判胜（汉 / 对）</span><b>{s.judgementWinsA} <i>/</i> {s.judgementWinsB}</b></div>
+        <div><span>大汉弓胜率</span><b>{pct(s.winRateA)}</b></div>
+        <div><span>平局率</span><b>{pct(s.drawRate)}</b></div>
+        <div><span>平均回合</span><b>{s.avgRounds}</b></div>
         <div><span>平均余兵（汉 / 对）</span><b>{fmtInt(s.avgRemainA)} <i>/</i> {fmtInt(s.avgRemainB)}</b></div>
         <div><span>平均战损交换</span><b>{s.exchangeRatio.toFixed(2)}<small> 敌损/我损</small></b></div>
       </div>
@@ -42,7 +47,7 @@ function MatchupBlock({ m, active }: { m: any; active?: boolean }) {
 }
 
 export function ResultsPage({ matchupId }: { matchupId?: string }) {
-  const data = useWikiData(); const res = data.results; const gr = data.gameRuleReclassification;
+  const data = useWikiData(); const res = data.results;
   if (!res) return <div className="page"><PageHead title="战报尚未生成" /></div>;
   const active = matchupId ? res.matchups.find((m: any) => m.id === matchupId) : null;
   if (matchupId && !active) return <div className="page"><PageHead title="找不到这一路战报" subtitle="返回总览看全部五路。" /><Link to="/results" className="ghost-btn">返回战报总览</Link></div>;
@@ -55,20 +60,17 @@ export function ResultsPage({ matchupId }: { matchupId?: string }) {
       <Link to="/simulator" className="ghost-btn">自己再跑一组</Link>
     </PageHead>
     <div className="notice notice-dark">
-      <div><strong>判胜 ≠ 歼灭。</strong>引擎在 8 回合未分胜负时按剩余兵力判胜。下方同时列出歼灭次数，表格里也标了每场是“歼灭”还是“判胜/判负”。</div>
-      <div className="notice-stat"><span>总判胜</span><b>{res.overall.winsA} : {res.overall.winsB}</b><span>大汉弓 : 对手</span></div>
+      <div><strong>2026-12-30 已按游戏规则重算：</strong>主将阵亡即分胜负（副将仍有兵也败）；8 回合结束双方主将均存活＝平，不再按剩余兵力判胜。下方 50 场全部是修正后的结果，旧版“判胜”成绩已废弃。</div>
+      <div className="notice-stat"><span>总战绩 胜 · 平 · 负</span><b>{res.overall.winsA} · {res.overall.draws} · {res.overall.winsB}</b><span>大汉弓</span></div>
     </div>
-    {gr && <div className="notice notice-gold">
-      <strong>按游戏规则复核：</strong>游戏内主将阵亡即分胜负，8 回合双方主将都活着是“平”。把同一批 50 场模拟的终局按此规则事后归类，是 <b>{gr.total.winsA} 胜 {gr.total.winsB} 负 {gr.total.draws} 平</b>，不是重跑；上面 {res.overall.winsA}:{res.overall.winsB} 只是引擎的“剩余兵力判胜”。其中 {gr.leaderDeaths.length} 场有主将阵亡，{gr.leaderDeaths.filter((x: any) => !x.engineKill).length} 场主将已死但副将仍有兵，旧引擎还继续打满了 8 回合。详见 <a href="https://github.com/odysliu/san_sim/blob/main/docs/BATTLE_GAP_ANALYSIS.md" target="_blank" rel="noreferrer">战斗差距复核 ↗</a>。
-    </div>}
     <div className="notice notice-gold">
       <strong>阵营按三略库 2026-12-02 快照校正：</strong>SP曹操、SP卢植、SP貂蝉属汉；SP皇甫嵩属汉，而皇马枪的 SP马超、许攸属群，因此本轮皇马枪是混编、<b>不触发</b>同阵营三人 +10%。旧模拟快照的“群”记录在开战前已改正，战报第 2 行可以看到“混编无阵营加成”。
     </div>
     {!active && <div className="result-index">{res.matchups.map((m: any) => (
-      <Link key={m.id} to={`/results/${m.id}`} className={`result-index-row ${m.summary.winsA <= m.summary.winsB ? 'is-loss' : ''}`}>
+      <Link key={m.id} to={`/results/${m.id}`} className={`result-index-row ${m.summary.winsA < m.summary.winsB ? 'is-loss' : ''}`}>
         <span>0{m.index}</span><strong>{m.title}</strong>
         <span className="result-index-bar"><i style={{ width: `${m.summary.winRateA}%` }} /></span>
-        <b>{m.summary.winsA} : {m.summary.winsB}</b><em>→</em>
+        <b title="大汉弓 胜 / 平 / 负">{m.summary.winsA} · {m.summary.draws} · {m.summary.winsB}</b><em>→</em>
       </Link>
     ))}</div>}
     {list.map((m: any) => <MatchupBlock key={m.id} m={m} active={!!active} />)}
@@ -82,7 +84,7 @@ export function ResultsPage({ matchupId }: { matchupId?: string }) {
           <li>士气 100、无九八、无剧本、无军师技、无装备特技。</li>
         </ul></div>
         <div><h4>确定性种子</h4><p className="mono seed-line">{res.baseline.seeds.join(' · ')}</p>
-          <p className="muted">同一套种子用于五路，方便看阵容差异。每场可点开逐回合战报复现。</p></div>
+          <p className="muted">同一套种子用于五路，方便看阵容差异。每场可点开逐回合战报复现。规则：主将阵亡即分胜负，8回合双方主将均活=平。</p></div>
         <div><h4>模型边界</h4><p>社区拆解模型，不是官方服务器。伤害、控制、增伤减伤、战法联动等来自 sgs-pei-jiang 引擎；具体公式与未支持项见 <Link to="/mechanics">机制</Link> 与 <Link to="/data">数据质量</Link>。</p>
           <p className="muted">引擎 SHA-256：<span className="mono">{res.engineSha256.slice(0, 16)}…</span></p></div>
       </div>

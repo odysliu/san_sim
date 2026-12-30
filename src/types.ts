@@ -33,7 +33,6 @@ export interface WikiData {
   anchorsSummary: any[];
   lockedDuel: { baseline: any; teams: any[] };
   results: any | null;
-  gameRuleReclassification?: any;
   headToHead: any[];
   dataQuality: any;
 }
