@@ -189,7 +189,7 @@ calibration/
     patch.diff                         # 本轮代码/数据改动的引用或存本地
 ```
 
-`calibration/cases/` 已有三份实际战报：`RGC3-DHG-001`（旧口径 blocked_input）、`RGC3-DHG-002`（truth-003，三轮 NOT_CONVERGED）、`RGC3-DHG-003`（truth-004，鏖战4场第三场残兵局，三轮 NOT_CONVERGED）。不要捏造 case。
+`calibration/cases/` 已有四份实际战报：`RGC3-DHG-001`（旧口径 blocked_input）、`RGC3-DHG-002`（truth-003，三轮 NOT_CONVERGED）、`RGC3-DHG-003`（truth-004，鏖战4场第三场残兵局，三轮 NOT_CONVERGED）、`RGC3-DHG-004`（truth-005，鏖战4场第二场残兵局，三轮 NOT_CONVERGED）。不要捏造 case。
 
 ## 9. 开始前要补的输入适配（当前引擎的真实边界）
 
@@ -213,7 +213,8 @@ calibration/
 > - G5/G6 口径（truth-003 统计页六将汇总）：`totalKills = 双方六将（普攻杀敌+战法杀敌）之和`；`totalHeals = 双方六将救援之和`。2026-12-31 truth-003 得 A 23092/14063、B 22715/18693，合计 45807/32756。
 > - **RGC3-DHG-002（truth-003）三轮结论**：iter-01 基线 `FAIL`（G3/G4/G5不过）；iter-02 修 `healedFor()` 未传 `evtTarget:hurt` 导致离月减伤段（who:eventTarget）静默失效；iter-03 依据游戏原文实现承天靖世主将条款（前3回合受谋略伤害35%概率改用统率作防御属性，新原语 `intelDefAsCommand` + curated `patches`）。iter-03 后 G0/G1/G2/G3/G5/G6/G7 全过，仅 G4 每将余兵失败（A郭嘉/B曹操/B卢植超容差），按三轮上限结案 **NOT_CONVERGED**；修正 untilRound 不依赖残留 CUR_R 后同种子 confirmation 仍 FAIL。详见 `calibration/cases/RGC3-DHG-002/report.md`。
 > - 下一轮候选根因：桃园结义「伤害及治疗受我军累计溢出治疗量影响，触发后重置累计进度」（引擎 `_todo` 未建模，且缺团队级公式锚点）；A 方谋略伤害仍偏高。
-> - **RGC3-DHG-003（truth-004）三轮结论**：iter-01 基线 `FAIL`（damage/healing/perUnit）；iter-02 修 `非攻制胜`（原仅持有者自身伤害触发且按持有者武力缩放；改为友军触发、`when.srcHighestStat:"force"` 只由我军武力最高者造成兵刃伤害触发、`ofDamageScaleFromEventSource`+`opt.evtSrc` 按造成伤害者武力缩放），B 法正治疗 963→2062、总治疗 13272.5→14256；iter-03 修 `桃园结义` 三分支独立判定（新增 `t.choicesIndependent`，40% 逐分支掷骰），damage 24048→25815、healing 14256→15113，三轮用尽结案 **NOT_CONVERGED**（总余兵 iter-03 通过；damage/healing/perUnit 失败，A貂蝉3983 vs 2309、B关羽8098 vs 4447）。剩余：桃园结义「我军累计溢出治疗量」缩放（需 team-wide 溢出聚合+独立 reset）、水淹七军多实例DoT/决战伤害、离月 overflowDiv 占位；逐来源实际锚点见 `calibration/cases/RGC3-DHG-003/report.md`。另：游戏显示 `SP·马岱` 而 wiki/引擎词条为 `马岱`，适配器已加显式别名；`奇算` 新增 `nativeEffectRateBonus`（自带战法效果判定 +3 个百分点，含刚毅 blockRate）。
+> - **RGC3-DHG-003（truth-004）三轮结论**：iter-01 基线 `FAIL`（damage/healing/perUnit）；iter-02 修 `非攻制胜`（原仅持有者自身伤害触发且按持有者武力缩放；改为友军触发、`when.srcHighestStat:"force"` 只由我军武力最高者造成兵刃伤害触发、`ofDamageScaleFromEventSource`+`opt.evtSrc` 按造成伤害者武力缩放），B 法正治疗 963→2062、总治疗 13272.5→14256；iter-03 修 `桃园结义` 三分支独立判定（新增 `t.choicesIndependent`，40% 逐分支掷骰），damage 24048→25815、healing 14256→15113，三轮用尽结案 **NOT_CONVERGED**（总余兵 iter-03 通过；damage/healing/perUnit 失败，A貂蝉3983 vs 2309、B关羽8098 vs 4447）。剩余：桃园结义「我军累计溢出治疗量」缩放（需 team-wide 溢出聚合+独立 reset）、水淹七军多实例DoT/决战伤害、离月 overflowDiv 占位；逐来源实际锚点见 `calibration/cases/RGC3-DHG-003/report.md`。另：第三场输入中马岱曾误记为 `SP·马岱`（复核预览实为普通马岱、无SP徽章），适配器保留 `SP·马岱 → 馬岱` 兼容别名，004 使用正确名 `马岱`；`奇算` 新增 `nativeEffectRateBonus`（自带战法效果判定 +3 个百分点，含刚毅 blockRate）。
+> - **RGC3-DHG-004（truth-005）三轮结论**：第二场（21:34:36，B 玩家 聚義｜贤弟；关羽4红/马岱4红/法正5红；B 为普通马岱，非 SP）。实际第3回合 B 主将关羽兵力0→A胜；总杀敌16073/总治疗4099、入场47658/余34675。iter-01 基线（当前引擎）FAIL：2000场全部8回合平（P(A胜)=0）、rounds中位8 vs 3、damage 23949.5 vs 16073、healing 14345 vs 4099、totalRemain 通过（35145 vs 34675）、perUnit A貂蝉5322.5 vs 7838/B关羽6202 vs 0失败；iter-02/03 为同引擎确认轮（三轮记录一致）→ **NOT_CONVERGED**。逐来源实际伤害：离月7027（R3一击击杀关羽）/桃园结义3348/水淹七军2082/承天靖世1196/齐射460/普攻1960。根因：离月 overflowDiv=10000 占位、溢出伤害量级/目标无法复现7027首击；桃园结义团队溢出缩放未建模；水淹七军多实例/决战；主将提前击杀未复现。详见 `calibration/cases/RGC3-DHG-004/report.md`。
 
 ## 10. 结束时要交付
 

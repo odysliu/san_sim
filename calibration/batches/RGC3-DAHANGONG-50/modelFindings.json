@@ -173,13 +173,13 @@
     },
     {
       "findingId": "RGC3-F10",
-      "symptom": "RGC3-DHG-003 输入映射/数据缺口：游戏面板「SP·马岱」在 wiki/引擎词条为「马岱」（密计诛逆/属性一致），适配器未映射；会心四十二/奇算/忠诚/守心/出奇/利爪引擎不支持",
+      "symptom": "RGC3-DHG-003 输入映射/数据缺口：输入中马岱曾误记为 SP·马岱（游戏实际为普通马岱，无SP徽章）；会心四十二/奇算/忠诚/守心/出奇/利爪引擎不支持",
       "gate": "G-input（BLOCKED_INPUT）",
       "evidenceCaseIds": [
         "RGC3-DHG-003"
       ],
       "actualQuoteRef": "第三场准备日志/预览：SP·马岱（5红、盾S、密计诛逆/鱼鳞阵/会心四十二[推演]）；法正 蚕丛锦衣[奇算]；马岱 的卢[忠诚]；貂蝉/法正[出奇]；会心四十二原文「使我方武力最高单体获得35%会心几率，持续1回合，并且90%概率为该目标施加火中状态，持续2回合，并且提升该目标50点武力，持续2回合」",
-      "hypothesis": "显示名与引擎词条名不一致需显式别名；新战法/特技需补 curated 定义与原语（会心四十二 critUp+stat force+50；奇算 nativeEffectRateBonus/rateup nativeOnly；忠诚 everyRound+hpBelow；守心 mitig；出奇/利爪 stat）",
+      "hypothesis": "游戏显示名与词条名不一致的历史兼容：适配器保留 SP·马岱→馬岱 别名（兼容已冻结003），正常映射 马岱→馬岱；新战法/特技需补 curated 定义与原语（会心四十二 critUp+stat force+50；奇算 nativeEffectRateBonus/rateup nativeOnly；忠诚 everyRound+hpBelow；守心 mitig；出奇/利爪 stat）",
       "changedFiles": [
         "calibration/adapt.mjs",
         "data/curated/engine-tactics-supplement.json",
@@ -189,7 +189,8 @@
       ],
       "tests": "npm test 44/44; adapter ok (errors=[], unsupported=[]); trace出现 会心四十二/判定成功率+3个百分点/出奇+25智力",
       "status": "fixed",
-      "confidence": "high（来源原文+适配成功+trace/测试）"
+      "confidence": "high（来源原文+适配成功+trace/测试）",
+      "fixNote": "第36轮复核：第二场、第三场预览中马岱均为普通马岱（isSP=false）；003 input 的 SP·马岱 为早期误读，004 使用正确名 马岱。"
     },
     {
       "findingId": "RGC3-F11",
@@ -240,6 +241,20 @@
       "tests": "iter-03 N=2000（同input/seed）；npm test 44/44",
       "status": "open",
       "confidence": "medium"
+    },
+    {
+      "findingId": "RGC3-F14",
+      "symptom": "RGC3-DHG-004（第二场）三轮后 outcome/rounds/damage/healing/perUnit 仍失败，结案 NOT_CONVERGED：实际第3回合主将关羽兵力0→A胜、总杀敌16073/总治疗4099；模型2000场全部8回合平、杀敌中位23949.5/治疗14345；A貂蝉5322.5 vs 7838、B关羽6202 vs 0",
+      "gate": "G-outcome/G-rounds/G-damage/G-healing/G-perUnit",
+      "evidenceCaseIds": [
+        "RGC3-DHG-004"
+      ],
+      "actualQuoteRef": "详细日志：第3回合貂蝉【离月】对关羽伤害7027→关羽兵力0→「攻击方主将[关羽]兵力为0，无法再战，防守方胜利！」；逐来源伤害：离月7027/桃园结义3348/水淹七军2082/承天靖世1196/齐射460/普攻1960；统计页总杀敌16073、总治疗4099",
+      "hypothesis": "离月 overflowDiv=10000 占位且溢出缩放公式量级不足，seed2026123000 R3 溢出6539仅造成188伤害且目标为法正；桃园结义我军累计溢出治疗量缩放未建模；水淹七军多实例DoT/决战伤害低估；导致无法在第3回合击杀关羽，战斗拖到8回合后B伤害/治疗累积远超实际",
+      "changedFiles": [],
+      "tests": "iter-01/02/03 N=2000（iter-02/03为同引擎确认轮，结果一致）；适配器 ok；trace seed2026123000 winner D rounds8；npm test 通过（见提交）",
+      "status": "open",
+      "confidence": "high（结局/回合/逐来源日志/门禁数值一致）"
     }
   ],
   "note": "W-RGC3-50 执行后填写。每项：findingId, symptom, gate, evidenceCaseIds, actualQuoteRef, hypothesis, changedFiles, tests, status, confidence。"

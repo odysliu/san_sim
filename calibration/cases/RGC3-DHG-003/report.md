@@ -130,6 +130,8 @@
 
 ## 证据与产物
 
+> **勘误（2026-12-31 第36轮复核）**：回看第二场/第三场预览图，`马岱`为普通武将（无 SP 徽章，`isSP=false`），并非 `SP·马岱`；本 case 冻结输入中的 `SP·马岱` 为早期误读，为保持三轮 inputHash 不改名（适配器保留 `SP·马岱 → 馬岱` 兼容别名）。`RGC3-DHG-004` 已使用正确名称 `马岱`。
+
 - `calibration/cases/RGC3-DHG-003/selection.json`：候选 5 条（001/002 已用；第四场缺将跳过；第三场取用；第二场留后续）
 - `calibration/cases/RGC3-DHG-003/input.json`：truth-004 全字段输入，含 6 将完整配置、回合1面板、建筑/士气、统计页六将汇总、输入支持与 unresolved
 - `calibration/cases/RGC3-DHG-003/iter-01.json`、`iter-02.json`、`iter-03.json`

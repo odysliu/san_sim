@@ -127,9 +127,9 @@ test('游戏内真机观测已写入资料库，带来源/时间/原文，并保
 
 test('真实同盟战报摘录带版本信息、双方阵容/统计与 comparative 满兵基准', () => {
   const truth = read('data/curated/battle-truth-reports.json');
-  assert.equal(wiki.battleTruthReports.length, 4);
+  assert.equal(wiki.battleTruthReports.length, 5);
   assert.equal(wiki.dataQuality.battleTruth.comparativeReports, 1);
-  const [a, b, c, d] = [...truth.reports].sort((x, y) => x.name.localeCompare(y.name));
+  const [a, b, c, d, e] = [...truth.reports].sort((x, y) => x.name.localeCompare(y.name));
   assert.equal(a.name, 'truth-20261230-001_dahangong-vs-shaixiangwuqi');
   assert.equal(a.time, '2026-12-30 00:10:23');
   assert.equal(a.outcome, '败');
@@ -253,6 +253,59 @@ test('真实同盟战报摘录带版本信息、双方阵容/统计与 comparati
   assert.equal(d.versionContext.capturedAt, '2026-12-31T02:30:00+08:00');
   assert.equal(new Set(d.screenshots).size, d.screenshots.length);
   assert.ok(d.unresolved.length > 0);
+  // RGC3-DHG-004：鏖战4场·第二场（残兵局，3回合主将关羽阵亡→A胜），truth-005。
+  assert.equal(e.name, 'truth-20261230-005_dahangong-vs-madai-fazheng-guanyu-3r-win');
+  assert.equal(e.time, '2026-12-30 21:34:36');
+  assert.equal(e.outcome, '胜');
+  assert.deepEqual(e.resultBySide, { A: '胜', B: '败' });
+  assert.equal(e.rounds, 3);
+  assert.equal(e.comparative, false);
+  assert.match(e.resultContext.series, /鏖战/);
+  assert.equal(e.summaryStats.startTroopsA, 25954);
+  assert.equal(e.summaryStats.startTroopsB, 21704);
+  assert.equal(e.summaryStats.remainA, 25587);
+  assert.equal(e.summaryStats.remainB, 9088);
+  assert.equal(e.summaryStats.woundedA, 0);
+  assert.equal(e.summaryStats.woundedB, 7120);
+  assert.deepEqual(e.teamsA.map((g) => g.name), ['SP·曹操', 'SP·卢植', 'SP·貂蝉']);
+  assert.deepEqual(e.teamsB.map((g) => g.name), ['SP·关羽', '马岱', 'SP·法正']);
+  assert.deepEqual(e.teamsA.map((g) => g.redStars), [5, 5, 5]);
+  assert.deepEqual(e.teamsB.map((g) => g.redStars), [4, 4, 5]);
+  assert.deepEqual(e.teamsA.map((g) => g.initialTroops), [9075, 8913, 7966]);
+  assert.deepEqual(e.teamsB.map((g) => g.initialTroops), [8181, 6014, 7509]);
+  for (const g of [...e.teamsA, ...e.teamsB]) {
+    assert.equal(g.learnedTactics.length, 2);
+    assert.equal(g.tactics.length, 3);
+    assert.ok(g.bingshuSchool);
+    assert.equal(g.bingshu.length, 3);
+    assert.ok(g.equipment.length >= 3);
+    assert.equal(g.points, null);
+    assert.equal(g.round1Panel.round, 1);
+    assert.ok(Number.isFinite(g.round1Panel.武力));
+    assert.ok(g.evidence.preview && g.evidence.bingshu && g.evidence.round1);
+  }
+  assert.deepEqual(e.teamsB[0].learnedTactics, ['藏器待时', '以寡敌众']);
+  assert.equal(e.teamsB[0].bingshuSchool, '九变');
+  assert.deepEqual(e.teamsB[0].bingshu, ['分而疾战', '百战', '掩虚']);
+  assert.deepEqual(e.teamsB[1].learnedTactics, ['缴械四十三', '鱼鳞阵']);
+  assert.equal(e.teamsB[1].isSP, false);
+  assert.equal(e.teamsB[1].round1Panel.状态, null);
+  assert.equal(e.teamsB[0].equipment.length, 3);
+  assert.equal(e.teamsB[1].equipment.length, 4);
+  assert.equal(e.teamsB[2].equipment.length, 3);
+  assert.equal(e.partial, false);
+  assert.equal(e.roundsTextPartial, false);
+  assert.equal(e.roundsText.length, 222);
+  assert.equal(e.preparationLog.length, 194);
+  assert.equal(e.roundsText[0], '【第一回合】');
+  assert.match(e.roundsText.at(-1), /防守方胜利！$/);
+  assert.equal(e.roundsText.filter((line) => /行动回合/.test(line)).length, 18);
+  assert.equal(e.roundLogChecks.allFinalTroopsMatchStatsPage, true);
+  assert.equal(e.configurationScreenshots.length, 20);
+  assert.equal(e.tacticDetailReadings.length, 1);
+  assert.equal(e.tacticDetailReadings[0].tactic, '缴械四十三');
+  assert.equal(e.versionContext.capturedAt, '2026-12-31T02:45:00+08:00');
+  assert.ok(e.unresolved.length > 0);
 });
 
 test('2026-12-31 非攻制胜/桃园结义独立判定修复后：5 胜 3 负 42 平，主将阵亡提前结束', () => {

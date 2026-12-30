@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "iteration": 1,
+  "engineSha": "2d1f3a60423f6cc1231ca2a6bfeca21c76b58a6467f93d9cce3f741859196cf3",
+  "inputHash": "72ebb05c2925768fde6a7eb304a1d78037b3fae3fac7ce09e814bfc3e8192270",
+  "seedBlockId": "rgc3-block-20261230-2000",
+  "nSamples": 2000,
+  "result": "FAIL",
+  "pass": false,
+  "gates": {
+    "input": true,
+    "outcome": false,
+    "rounds": false,
+    "totalRemain": true,
+    "damage": false,
+    "healing": false,
+    "mechanisms": true,
+    "perUnit": false
+  },
+  "metrics": {
+    "n": 2000,
+    "sameOutcomeSamples": 0,
+    "outcomeProbability": 0,
+    "actualOutcome": "A",
+    "simulatedOutcomeRates": {
+      "A": 0,
+      "B": 0,
+      "D": 1
+    },
+    "roundsMedian": 8,
+    "actualRounds": 3,
+    "remainMedian": 35145,
+    "actualRemainTotal": 34675,
+    "totalRemainError": 470,
+    "damageMedian": 23949.5,
+    "actualDamage": 16073,
+    "healMedian": 14345,
+    "actualHeal": 4099,
+    "unitErrors": [
+      {
+        "side": "A",
+        "name": "SP·曹操",
+        "actual": 9017,
+        "median": 8884,
+        "tolerance": 1815,
+        "error": 133,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "SP·卢植",
+        "actual": 8732,
+        "median": 8171,
+        "tolerance": 1782.6000000000001,
+        "error": 561,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "SP·貂蝉",
+        "actual": 7838,
+        "median": 5322.5,
+        "tolerance": 1593.2,
+        "error": 2515.5,
+        "pass": false
+      },
+      {
+        "side": "B",
+        "name": "SP·关羽",
+        "actual": 0,
+        "median": 6202,
+        "tolerance": 1636.2,
+        "error": 6202,
+        "pass": false
+      },
+      {
+        "side": "B",
+        "name": "马岱",
+        "actual": 2913,
+        "median": 2961,
+        "tolerance": 1202.8,
+        "error": 48,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·法正",
+        "actual": 6175,
+        "median": 5359,
+        "tolerance": 1501.8000000000002,
+        "error": 816,
+        "pass": true
+      }
+    ]
+  },
+  "summary": {
+    "n": 2000,
+    "outcomeRates": {
+      "A": 0,
+      "B": 0,
+      "D": 1
+    },
+    "rounds": {
+      "median": 8,
+      "p05": 8,
+      "p95": 8
+    },
+    "remainTotal": {
+      "median": 35145,
+      "p05": 26512.2,
+      "p95": 40755.95
+    },
+    "totalKills": {
+      "median": 23949.5,
+      "p05": 17060.15,
+      "p95": 31226.2
+    },
+    "totalHeals": {
+      "median": 14345,
+      "p05": 9613.9,
+      "p95": 21119.3
+    },
+    "units": [
+      {
+        "side": "A",
+        "name": "SP·曹操",
+        "remainMedian": 8884,
+        "remainP05": 5732.5,
+        "remainP95": 9075,
+        "killsMedian": 8670,
+        "healsMedian": 1441
+      },
+      {
+        "side": "A",
+        "name": "SP·卢植",
+        "remainMedian": 8171,
+        "remainP05": 4102,
+        "remainP95": 8913,
+        "killsMedian": 1105.5,
+        "healsMedian": 524
+      },
+      {
+        "side": "A",
+        "name": "SP·貂蝉",
+        "remainMedian": 5322.5,
+        "remainP05": 0,
+        "remainP95": 7940.05,
+        "killsMedian": 2705.5,
+        "healsMedian": 6866.5
+      },
+      {
+        "side": "B",
+        "name": "SP·关羽",
+        "remainMedian": 6202,
+        "remainP05": 4333.4,
+        "remainP95": 7400.05,
+        "killsMedian": 9607,
+        "healsMedian": 2379.5
+      },
+      {
+        "side": "B",
+        "name": "马岱",
+        "remainMedian": 2961,
+        "remainP05": 0,
+        "remainP95": 5118.4,
+        "killsMedian": 1180,
+        "healsMedian": 927.5
+      },
+      {
+        "side": "B",
+        "name": "SP·法正",
+        "remainMedian": 5359,
+        "remainP05": 3395.75,
+        "remainP95": 6589,
+        "killsMedian": 0,
+        "healsMedian": 1973.5
+      }
+    ]
+  },
+  "diagnosis": {
+    "baseline": true,
+    "note": "2026-12-31 RGC3-DHG-004 第一轮基线（第二场 21:34:36）：沿用当前引擎（已含 非攻制胜/桃园结义独立判定修复）与第二场观测配置；未作本场专属修正。",
+    "expectedGaps": "实际第3回合B主将关羽兵力0→A胜；模型 50 种子全为8回合平。已知缺口：离月 overflowDiv=10000 占位、桃园结义我军累计溢出治疗量未建模、水淹七军多实例/决战伤害低估。"
+  },
+  "patchRef": null
+}

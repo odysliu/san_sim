@@ -176,3 +176,28 @@ test('truth-004 新口径集成：SP·马岱别名/会心四十二/奇算/非攻
   const fz = r.stats.find((s) => s.name === 'SP 法正');
   assert.ok(fz && (fz.rows || []).some((x) => x.tag === '非攻制勝' && x.heal > 0), '非攻制胜应产生按伤害来源武力缩放的治疗');
 });
+
+test('truth-005 新口径集成：第二场（关羽4红/马岱4红/法正5红）_缴械四十三/九变/守心/利爪 可映射并进入引擎', () => {
+  const input = JSON.parse(fs.readFileSync(path.join(ROOT, 'calibration/cases/RGC3-DHG-004/input.json'), 'utf8'));
+  const m = calibrationInputToFightArgs(input, wiki);
+  assert.equal(m.ok, true, JSON.stringify({ errors: m.errors, unsupported: m.unsupportedInputs }));
+  assert.deepEqual(m.A.names, ['SP 曹操', 'SP 盧植', 'SP 貂蟬']);
+  assert.deepEqual(m.B.names, ['SP 關羽', '馬岱', 'SP 法正']);
+  assert.deepEqual(m.B.red, [4, 4, 5]);
+  assert.deepEqual(m.B.startTroops, [8181, 6014, 7509]);
+  assert.ok(m.B.eq[0].includes('沉重') && m.B.eq[0].includes('守心'));
+  assert.ok(m.B.eq[1].includes('利爪') && m.B.eq[1].includes('護主') && m.B.eq[1].includes('援助') && m.B.eq[1].includes('石膚'));
+  assert.ok(m.B.inh[1].includes('繳械四十三'));
+  assert.ok(m.B.bs[0].includes('九變·分而疾戰') && m.B.bs[0].includes('九變·百戰') && m.B.bs[0].includes('九變·掩虛'));
+  assert.ok(m.B.bs[2].includes('始計·錘煉'));
+  const { SGZ, POOL } = getSimContext(wiki);
+  const a = m.A, b = m.B;
+  const r = withSeed(2026123000, () => SGZ.trace(POOL, a.names, b.names, a.troop, b.troop, a.bs, b.bs, a.eq, b.eq,
+    a.add, b.add, a.inh, b.inh, null, a.camp, b.camp, a.red, b.red, a.startTroops, b.startTroops, a.firstTurnStats, b.firstTurnStats));
+  const lines = r.log.map((x) => x.t || '');
+  assert.ok(lines.some((l) => l.includes('繳械四十三') && l.includes('發動戰法')));
+  assert.ok(lines.some((l) => l.includes('非攻制勝') && l.includes('友軍/敵軍造成傷害觸發')));
+  assert.ok(lines.filter((l) => l.includes('桃園結義') && l.includes('發動戰法')).length >= 2, '桃园结义独立判定在第二场应多次触发');
+  // 第二场是主将阵亡提前结束的样本；当前引擎在该种子下打满8回合平（见 case 报告，iter-01..03 FAIL）。
+  assert.equal(r.winner, 'D');
+});
