@@ -105,7 +105,7 @@ export function validateRelativeBox(box) {
   if (x < 0 || y < 0 || w < 1 || h < 1 || x + w > 1000 || y + h > 1000) throw new Error(`box out of bounds: ${JSON.stringify(box)}`);
   return [x, y, w, h];
 }
-/** Center of a validated basis-point box; suitable for win.click(center,{relative:true}). */
+/** Center of a validated basis-point box; suitable for win.click(center,{normalized:true}). */
 export function boxCenter(box) { const [x, y, w, h] = validateRelativeBox(box); return [Math.round(x + w / 2), Math.round(y + h / 2)]; }
 
 function validateElement(e) {
@@ -251,7 +251,8 @@ export async function clickNormalized(win, x, y, { waitMs = 650, ...opts } = {})
   const xi = Math.round(Number(x)), yi = Math.round(Number(y));
   if (!Number.isInteger(xi) || !Number.isInteger(yi) || xi < 0 || yi < 0 || xi > 999 || yi > 999) throw new Error('relative point must be integer 0..999');
   const before = await win.getScreenshot();
-  const result = await win.click([xi, yi], { relative: true, ...opts });
+  // CUA 2026-12 起把千分位坐标选项改名为 normalized；relative 会报错。
+  const result = await win.click([xi, yi], { normalized: true, ...opts });
   await sleep(waitMs);
   const after = await win.getScreenshot();
   const beforeSha = crypto.createHash('sha256').update(await fs.readFile(before.path)).digest('hex');

@@ -80,7 +80,7 @@ try {
 5. **记**：把需要的内容写 `recordExtract(...)`（见下）。
 6. **回退**：用画面上的「返回/关闭」；不要按 Esc 猜。要回一层时也记录边。
 
-坐标：`boxCenter(box)` 得到 `[cx,cy]`，`clickNormalized(win,cx,cy)` 使用 `relative:true`。**窗口一定要每次重新截图后再点**；窗口尺寸改变后旧 box 全部失效。一次任务不超过 12 次点击；连续 3 次没有新信息就停下报告。
+坐标：`boxCenter(box)` 得到 `[cx,cy]`，`clickNormalized(win,cx,cy)` 使用 `normalized:true`（2026-12-30 起 DSH CUA API；旧的 `relative:true` 会报 "Use normalized instead of relative for window coordinates"）。**窗口一定要每次重新截图后再点**；窗口尺寸改变后旧 box 全部失效。一次任务不超过 12 次点击；连续 3 次没有新信息就停下报告。
 
 ## 5. 四类目标（详细步骤在 cua/tasks/）
 

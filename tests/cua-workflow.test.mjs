@@ -59,7 +59,7 @@ test('createRun / probeGame / observations / edges / extracts / finalize 的完�
   assert.ok(fss.existsSync(ext.file)); assert.ok(wf.toPosix(path.relative(run.dir, ext.file)).startsWith('extracts/tactics/'));
 
   const hit = await wf.clickNormalized(fakeWin, 500, 500, { waitMs: 1 });
-  assert.deepEqual(calls[0], [[500, 500], { relative: true }]);
+  assert.deepEqual(calls[0], [[500, 500], { normalized: true }]);
   assert.equal(hit.screenChanged, false);
   await assert.rejects(() => wf.clickNormalized(fakeWin, 1000, 500, { waitMs: 1 }));
 
