@@ -43,7 +43,7 @@ test('adapt: 缺失/不支持字段不静默填 wiki，而是 errors / unsupport
   x.sides.A.members[0].learnedTactics = ['不存在的战法', '桃园结义'];
   x.sides.A.members[1].bingshu = ['三军之众'];
   x.sides.A.members[2].alloc = {};
-  x.sides.A.members[0].equipment = [{ name: '倚天剑', special: '御策' }];
+  x.sides.A.members[0].equipment = [{ name: '倚天剑', special: '不存在的特技' }];
   x.sides.A.members[0].advisor = '黄忠';
   const r = calibrationInputToFightArgs(x, wiki);
   assert.equal(r.ok, false);
@@ -79,8 +79,8 @@ test('adapt: 装备按特技映射到引擎 eq；引擎不支持的 特技 显�
   assert.equal(r.ok, true, JSON.stringify({ e: r.errors, u: r.unsupportedInputs }));
   assert.deepEqual(r.A.eq[0], ['無畏', '石膚']);
 
-  x.sides.A.members[1].equipment = [{ name: '七星宝刀', special: '躲闪' }];
+  x.sides.A.members[1].equipment = [{ name: '测试装备', special: '不存在的特技' }];
   r = calibrationInputToFightArgs(x, wiki);
   assert.equal(r.ok, false);
-  assert.ok(r.unsupportedInputs.some((e) => e.includes('equipment-special') && e.includes('躲闪')));
+  assert.ok(r.unsupportedInputs.some((e) => e.includes('equipment-special') && e.includes('不存在的特技')));
 });

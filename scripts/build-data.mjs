@@ -33,6 +33,7 @@ const results = exists(R('data/derived/results.json')) ? read(R('data/derived/re
 const engineBonds = read(R(SG, 'engine/bonds_parsed.json'));
 const engineBingshu = read(R(SG, 'engine/bingshu_parsed.json'));
 const engineEquips = read(R(SG, 'engine/equips_parsed.json'));
+const engineEquipSupplement = read(R('data/curated/engine-equipment-supplement.json')).entries;
 const engineTacticsParsed = read(R(SG, 'engine/tactics_parsed.json'));
 const gameObservations = exists(R('data/curated/game-client-observations.json'))
   ? read(R('data/curated/game-client-observations.json')) : null;
@@ -204,6 +205,19 @@ for (const [i, sg] of catalog.equips.entries()) {
     effectText: sg.effectText || '', sim: { supported: true, engineName: sg.engineName, effectText: sg.effectText },
     flags: ['模拟快照补充'],
   });
+}
+
+// RGC-3 curated supplement (2026-12-31): 9 observed equipment specials that
+// are supported by the engine supplement array but absent from the older
+// sg-web/catalog equipment snapshot. Mark them as runnable without rewriting
+// the upstream slgsim or sg-web snapshots.
+const equipSupplementByName = new Map(engineEquipSupplement.map((x) => [norm(x.wikiName || x.name), x]));
+for (const e of equipment) {
+  const sp = equipSupplementByName.get(norm(e.name));
+  if (!sp) continue;
+  e.sim = { supported: true, engineName: sp.name, effectText: sp.effectText };
+  e.simulationSource = 'data/curated/engine-equipment-supplement.json';
+  e.flags = (e.flags || []).filter((f) => f !== '不在模拟快照（可查不可选）');
 }
 
 const advisors = slg.advisors.map((a) => {

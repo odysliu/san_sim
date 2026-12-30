@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T03:27:56.025Z",
+  "generatedAt": "2026-12-30T17:33:06.425Z",
   "source": "public/data/wiki.json",
   "wikiVersion": "phase1-2026-12-29",
   "purpose": "Windows DSH CUA 用最少的聊天操作，优先核对/补全这些缺失字段；不要在未看真机截图前相信任何路径提示。",
   "counts": {
     "generalTargets": 87,
     "tacticTargets": 132,
-    "equipmentTargets": 44,
+    "equipmentTargets": 35,
     "missingAvatars": 23,
     "teamsWithMissingFields": 1004
   },
@@ -2124,24 +2124,10 @@
       "reason": "not-in-simulation-snapshot"
     },
     {
-      "name": "倔强",
-      "specialType": "通用特技",
-      "slot": "官方效果文本未限定具体装备",
-      "wiki": "https://sg.liulesi.cc/equipment/%E5%80%94%E5%BC%BA-28058",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
       "name": "出奇",
       "specialType": "装备专属",
       "slot": "爪黄飞电",
       "wiki": "https://sg.liulesi.cc/equipment/%E5%87%BA%E5%A5%87-28045",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
-      "name": "刚毅",
-      "specialType": "通用特技",
-      "slot": "官方效果文本未限定具体装备",
-      "wiki": "https://sg.liulesi.cc/equipment/%E5%88%9A%E6%AF%85-28015",
       "reason": "not-in-simulation-snapshot"
     },
     {
@@ -2208,13 +2194,6 @@
       "reason": "not-in-simulation-snapshot"
     },
     {
-      "name": "御策",
-      "specialType": "武将专属",
-      "slot": "倚天剑",
-      "wiki": "https://sg.liulesi.cc/equipment/%E5%BE%A1%E7%AD%96-27987",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
       "name": "忍让",
       "specialType": "通用特技",
       "slot": "官方效果文本未限定具体装备",
@@ -2243,20 +2222,6 @@
       "reason": "not-in-simulation-snapshot"
     },
     {
-      "name": "护主",
-      "specialType": "装备专属",
-      "slot": "的卢",
-      "wiki": "https://sg.liulesi.cc/equipment/%E6%8A%A4%E4%B8%BB-28044",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
-      "name": "明朗",
-      "specialType": "通用特技",
-      "slot": "官方效果文本未限定具体装备",
-      "wiki": "https://sg.liulesi.cc/equipment/%E6%98%8E%E6%9C%97-28004",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
       "name": "望族",
       "specialType": "武将专属",
       "slot": "袁氏家谱",
@@ -2282,13 +2247,6 @@
       "specialType": "装备专属",
       "slot": "铁脊蛇矛",
       "wiki": "https://sg.liulesi.cc/equipment/%E6%B2%89%E5%8A%BF-27995",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
-      "name": "治军",
-      "specialType": "武将专属",
-      "slot": "孟德新书",
-      "wiki": "https://sg.liulesi.cc/equipment/%E6%B2%BB%E5%86%9B-27996",
       "reason": "not-in-simulation-snapshot"
     },
     {
@@ -2341,13 +2299,6 @@
       "reason": "not-in-simulation-snapshot"
     },
     {
-      "name": "躲闪",
-      "specialType": "通用特技",
-      "slot": "官方效果文本未限定具体装备",
-      "wiki": "https://sg.liulesi.cc/equipment/%E8%BA%B2%E9%97%AA-28016",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
       "name": "轻盈",
       "specialType": "通用特技",
       "slot": "官方效果文本未限定具体装备",
@@ -2397,24 +2348,10 @@
       "reason": "not-in-simulation-snapshot"
     },
     {
-      "name": "雄姿",
-      "specialType": "通用特技",
-      "slot": "官方效果文本未限定具体装备",
-      "wiki": "https://sg.liulesi.cc/equipment/%E9%9B%84%E5%A7%BF-28057",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
       "name": "集智",
       "specialType": "通用特技",
       "slot": "官方效果文本未限定具体装备",
       "wiki": "https://sg.liulesi.cc/equipment/%E9%9B%86%E6%99%BA-27993",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
-      "name": "雍雅",
-      "specialType": "装备专属",
-      "slot": "深衣",
-      "wiki": "https://sg.liulesi.cc/equipment/%E9%9B%8D%E9%9B%85-28089",
       "reason": "not-in-simulation-snapshot"
     },
     {
@@ -2678,9 +2615,7 @@
       "text": "在尚书台/图鉴核对 44 条未解析装备特技的文本与适配。",
       "refs": [
         "修身",
-        "倔强",
         "出奇",
-        "刚毅",
         "利爪",
         "劈风",
         "千钧",
@@ -2690,13 +2625,15 @@
         "守心",
         "幸运",
         "弓兵",
-        "御策",
         "忍让",
         "忠诚",
         "惊鸿",
         "扶危",
-        "护主",
-        "明朗"
+        "望族",
+        "机谋",
+        "枪兵",
+        "沉势",
+        "济世"
       ]
     }
   ]

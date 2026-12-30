@@ -51,7 +51,10 @@ engineGenerals = engineGenerals.map((g) => {
 const tacticsParsed = read(path.join(engineDir, 'tactics_parsed.json'));
 const bingshuParsed = read(path.join(engineDir, 'bingshu_parsed.json'));
 const bondsParsed = read(path.join(engineDir, 'bonds_parsed.json'));
-const equipsParsed = read(path.join(engineDir, 'equips_parsed.json'));
+const equipsParsed = [
+  ...read(path.join(engineDir, 'equips_parsed.json')),
+  ...read(R('data/curated/engine-equipment-supplement.json')).entries,
+];
 const seasonMods = read(path.join(engineDir, 'season_modifiers.json'));
 const POOL = SGZ.buildPool(engineGenerals, tacticsParsed, bingshuParsed, bondsParsed, equipsParsed, seasonMods).POOL;
 

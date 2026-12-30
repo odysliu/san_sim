@@ -43,8 +43,11 @@ export function initSim(wiki) {
     const w = wikiBySimpName.get(t2sNorm(g.name));
     return w?.faction ? { ...g, faction: w.faction } : g;
   });
+  const equipmentSupplement = read(R('data/curated/engine-equipment-supplement.json')).entries;
   POOL = SGZ.buildPool(generics, read(path.join(d, 'tactics_parsed.json')), read(path.join(d, 'bingshu_parsed.json')),
-    read(path.join(d, 'bonds_parsed.json')), read(path.join(d, 'equips_parsed.json')), read(path.join(d, 'season_modifiers.json'))).POOL;
+    read(path.join(d, 'bonds_parsed.json')),
+    [...read(path.join(d, 'equips_parsed.json')), ...equipmentSupplement],
+    read(path.join(d, 'season_modifiers.json'))).POOL;
 }
 
 /** RGC-3 runner access to the same initialized engine snapshot used by the site. */
