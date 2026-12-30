@@ -9,3 +9,4 @@
 - 旧的 `NEXT_TASKS.md` 数据收集任务仍有效；新的校准算法先做「输入适配」再跑全字段战报。
 
 - 首批批任务：`batches/RGC3-DAHANGONG-50/`（**50 份大汉弓组合战报**，W-RGC3-50，当前 queued）；任务书 `cua/tasks/51_batch_50_dahangong.md`。
+- Phase 0 输入适配起点：`adapt.mjs` 的 `calibrationInputToFightArgs(input, wiki)` — 将任意三将的武将名/学习战法/兵书/加点/红度映射为引擎参数；缺字段与不支持字段（装备、军师、面板属性、当前 `startTroops` 引擎支持）明确进 `errors`/`unsupportedInputs`，不从 wiki 偷偷补。`tests/calibration-adapt.test.mjs` 覆盖。
