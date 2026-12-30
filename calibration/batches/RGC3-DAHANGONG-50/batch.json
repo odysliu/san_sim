@@ -31,14 +31,14 @@
     "startsAt": 1
   },
   "progress": {
-    "candidateScanned": 2,
-    "accepted": 2,
-    "extracted": 2,
-    "iterationsRun": 3,
+    "candidateScanned": 5,
+    "accepted": 3,
+    "extracted": 3,
+    "iterationsRun": 6,
     "pass": 0,
-    "notConverged": 1,
+    "notConverged": 2,
     "blockedInput": 1,
-    "usableCount": 1
+    "usableCount": 2
   },
   "cases": [
     {
@@ -69,9 +69,28 @@
       "iter02": "FAIL",
       "iter03": "FAIL→NOT_CONVERGED (confirmation)",
       "ledgerEngineSha": "52646c86296f16c66fd0448d0b7f1f52a30c0b65ac0fddc968a4e83e70afb002"
+    },
+    {
+      "caseId": "RGC3-DHG-003",
+      "reportKey": "2026-12-30 21:41:30|烬｜管刷(1055,1068)|曹操/卢植/貂蝉|马岱/法正/关羽|平",
+      "time": "2026-12-30 21:41:30",
+      "status": "not_converged",
+      "selection": "calibration/cases/RGC3-DHG-003/selection.json",
+      "usable": true,
+      "ledger": "calibration/ledger.jsonl",
+      "input": "calibration/cases/RGC3-DHG-003/input.json",
+      "iterations": [
+        "calibration/cases/RGC3-DHG-003/iter-01.json",
+        "calibration/cases/RGC3-DHG-003/iter-02.json",
+        "calibration/cases/RGC3-DHG-003/iter-03.json"
+      ],
+      "iter01": "FAIL",
+      "iter02": "FAIL",
+      "iter03": "FAIL→NOT_CONVERGED",
+      "ledgerEngineSha": "2d1f3a60423f6cc1231ca2a6bfeca21c76b58a6467f93d9cce3f741859196cf3"
     }
   ],
   "modelFindings": [],
-  "notes": "RGC-3 新口径（2026-12-31）：001 blocked_input；002 已完成三轮（iter-01 FAIL；iter-02 修离月 evtTarget 后 FAIL；iter-03 修承天靖世统率防御后仅G4每将余兵失败）→ NOT_CONVERGED，冻结。总余兵与总伤害已进入门禁。下一份候选继续按时间倒序取。",
+  "notes": "RGC-3 新口径（2026-12-31）：001 blocked_input；002 三轮 NOT_CONVERGED（仅G4）冻结；003（鏖战4场第三场）三轮 NOT_CONVERGED：iter-01 damage/healing/perUnit fail；iter-02 修非攻制胜（友军触发+按伤害来源武力缩放）；iter-03 修桃园结义三分支独立判定；剩余 G-damage(25815 vs 55314)/G-healing(15113 vs 35931)/G-perUnit(A貂蝉、B关羽) 失败。第四场缺将跳过，第二场留后续。",
   "updatedAt": "2026-12-31"
 }

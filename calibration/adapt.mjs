@@ -21,6 +21,13 @@ export function buildCalibrationLookup(wiki) {
     generals.set(normName(g.name), g.sim.engineName);
     if (g.displayName) generals.set(normName(g.displayName), g.sim.engineName);
   }
+  // 游戏客户端将马岱显示为「SP·马岱」，而 wiki/引擎快照词条名为「马岱」。
+  // 2026-12-31 RGC3-DHG-003 第三场实测：游戏面板「SP·马岱」的属性/密计诛逆
+  // 与引擎 馬岱 一致。这里只加显式显示名别名，不把缺词条的其他武将泛化放行。
+  for (const [alias, canonical] of Object.entries({ 'SP·马岱': '马岱' })) {
+    const e = generals.get(normName(canonical));
+    if (e) generals.set(normName(alias), e);
+  }
   const tactics = new Map();
   for (const t of wiki.tactics || []) {
     if (!t.sim?.supported || !t.sim.engineName) continue;

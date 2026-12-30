@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T17:56:58.540Z",
+  "generatedAt": "2026-12-30T18:37:46.387Z",
   "engine": "sgs-pei-jiang JS engine via bestcy/sg-web (community model, not official)",
-  "engineSha256": "b68d921f886506b12d6110dc784aa31211ca7111c138510b65a642a2d4886854",
+  "engineSha256": "09f25e4e928966fb2ebedc7f5babab3122f4781613465fc07823562dc6cb618e",
   "baseline": {
     "id": "pk-standard-lv50-red5-full",
     "label": "PK 通用 · 标准满配演武",
@@ -342,13 +342,13 @@
         "winRateB": 0,
         "drawRate": 100,
         "avgRounds": 8,
-        "avgRemainA": 26374,
-        "avgRemainB": 25897,
-        "avgLossA": 3626,
-        "avgLossB": 4103,
-        "exchangeRatio": 1.13,
-        "maxRemainA": 29252,
-        "minRemainA": 22567
+        "avgRemainA": 25944,
+        "avgRemainB": 25804,
+        "avgLossA": 4057,
+        "avgLossB": 4196,
+        "exchangeRatio": 1.03,
+        "maxRemainA": 29146,
+        "minRemainA": 20355
       },
       "battles": [
         {
@@ -362,8 +362,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 26259,
-          "remainB": 25720
+          "remainA": 23298,
+          "remainB": 25971
         },
         {
           "id": "dahan-vs-huangma--20261230",
@@ -376,8 +376,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 28075,
-          "remainB": 26699
+          "remainA": 28536,
+          "remainB": 26151
         },
         {
           "id": "dahan-vs-huangma--20261231",
@@ -390,8 +390,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 23202,
-          "remainB": 26988
+          "remainA": 29146,
+          "remainB": 26155
         },
         {
           "id": "dahan-vs-huangma--20261232",
@@ -404,8 +404,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 22567,
-          "remainB": 25227
+          "remainA": 27520,
+          "remainB": 23815
         },
         {
           "id": "dahan-vs-huangma--20261233",
@@ -418,8 +418,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 26442,
-          "remainB": 26171
+          "remainA": 20355,
+          "remainB": 27180
         },
         {
           "id": "dahan-vs-huangma--20261234",
@@ -432,8 +432,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 26646,
-          "remainB": 25552
+          "remainA": 25928,
+          "remainB": 25737
         },
         {
           "id": "dahan-vs-huangma--20261235",
@@ -446,8 +446,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 27900,
-          "remainB": 25952
+          "remainA": 28060,
+          "remainB": 24149
         },
         {
           "id": "dahan-vs-huangma--20261236",
@@ -460,8 +460,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 29252,
-          "remainB": 26075
+          "remainA": 28756,
+          "remainB": 25674
         },
         {
           "id": "dahan-vs-huangma--20261237",
@@ -474,8 +474,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 26398,
-          "remainB": 25227
+          "remainA": 23898,
+          "remainB": 26491
         },
         {
           "id": "dahan-vs-huangma--20261238",
@@ -488,8 +488,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 26999,
-          "remainB": 25357
+          "remainA": 23938,
+          "remainB": 26717
         }
       ]
     },
@@ -510,13 +510,13 @@
         "winRateB": 0,
         "drawRate": 100,
         "avgRounds": 8,
-        "avgRemainA": 20026,
-        "avgRemainB": 27379,
-        "avgLossA": 9974,
-        "avgLossB": 2621,
-        "exchangeRatio": 0.26,
-        "maxRemainA": 26606,
-        "minRemainA": 3075
+        "avgRemainA": 20369,
+        "avgRemainB": 27725,
+        "avgLossA": 9631,
+        "avgLossB": 2275,
+        "exchangeRatio": 0.24,
+        "maxRemainA": 27363,
+        "minRemainA": 13577
       },
       "battles": [
         {
@@ -530,8 +530,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 26606,
-          "remainB": 26828
+          "remainA": 17076,
+          "remainB": 28065
         },
         {
           "id": "dahan-vs-faguandun--20261230",
@@ -544,8 +544,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 25689,
-          "remainB": 26617
+          "remainA": 27363,
+          "remainB": 27205
         },
         {
           "id": "dahan-vs-faguandun--20261231",
@@ -558,8 +558,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 12141,
-          "remainB": 27081
+          "remainA": 19170,
+          "remainB": 27602
         },
         {
           "id": "dahan-vs-faguandun--20261232",
@@ -572,8 +572,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 3075,
-          "remainB": 28363
+          "remainA": 25728,
+          "remainB": 27017
         },
         {
           "id": "dahan-vs-faguandun--20261233",
@@ -586,8 +586,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 18576,
-          "remainB": 27208
+          "remainA": 23911,
+          "remainB": 27562
         },
         {
           "id": "dahan-vs-faguandun--20261234",
@@ -600,8 +600,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 19741,
-          "remainB": 28039
+          "remainA": 18388,
+          "remainB": 27774
         },
         {
           "id": "dahan-vs-faguandun--20261235",
@@ -614,8 +614,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 25635,
-          "remainB": 27864
+          "remainA": 13821,
+          "remainB": 27124
         },
         {
           "id": "dahan-vs-faguandun--20261236",
@@ -628,8 +628,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 23098,
-          "remainB": 27954
+          "remainA": 26758,
+          "remainB": 28256
         },
         {
           "id": "dahan-vs-faguandun--20261237",
@@ -642,8 +642,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 19334,
-          "remainB": 26154
+          "remainA": 13577,
+          "remainB": 28532
         },
         {
           "id": "dahan-vs-faguandun--20261238",
@@ -656,8 +656,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 26363,
-          "remainB": 27682
+          "remainA": 17894,
+          "remainB": 28113
         }
       ]
     },
@@ -677,14 +677,14 @@
         "winRateA": 0,
         "winRateB": 20,
         "drawRate": 80,
-        "avgRounds": 7.7,
-        "avgRemainA": 16972,
-        "avgRemainB": 24091,
-        "avgLossA": 13028,
-        "avgLossB": 5910,
-        "exchangeRatio": 0.45,
-        "maxRemainA": 22931,
-        "minRemainA": 1171
+        "avgRounds": 7.4,
+        "avgRemainA": 16467,
+        "avgRemainB": 23543,
+        "avgLossA": 13533,
+        "avgLossB": 6457,
+        "exchangeRatio": 0.48,
+        "maxRemainA": 22573,
+        "minRemainA": 5210
       },
       "battles": [
         {
@@ -698,22 +698,22 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 22931,
-          "remainB": 25191
+          "remainA": 15920,
+          "remainB": 18968
         },
         {
           "id": "dahan-vs-wumouqi--20261230",
           "matchupId": "dahan-vs-wumouqi",
           "seed": 20261230,
-          "winner": "B",
-          "winnerName": "五谋骑",
-          "loserName": "大汉弓",
-          "outcomeLabel": "负",
-          "endReason": "main_general_dead",
-          "mainDeathSide": "A",
-          "rounds": 5,
-          "remainA": 1171,
-          "remainB": 29165
+          "winner": "D",
+          "winnerName": "平局",
+          "loserName": null,
+          "outcomeLabel": "平",
+          "endReason": "draw_after_8",
+          "mainDeathSide": null,
+          "rounds": 8,
+          "remainA": 18644,
+          "remainB": 24034
         },
         {
           "id": "dahan-vs-wumouqi--20261231",
@@ -726,36 +726,36 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 21977,
-          "remainB": 21745
+          "remainA": 17425,
+          "remainB": 23031
         },
         {
           "id": "dahan-vs-wumouqi--20261232",
           "matchupId": "dahan-vs-wumouqi",
           "seed": 20261232,
-          "winner": "D",
-          "winnerName": "平局",
-          "loserName": null,
-          "outcomeLabel": "平",
-          "endReason": "draw_after_8",
-          "mainDeathSide": null,
-          "rounds": 8,
-          "remainA": 17586,
-          "remainB": 26325
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "负",
+          "endReason": "main_general_dead",
+          "mainDeathSide": "A",
+          "rounds": 4,
+          "remainA": 18101,
+          "remainB": 27778
         },
         {
           "id": "dahan-vs-wumouqi--20261233",
           "matchupId": "dahan-vs-wumouqi",
           "seed": 20261233,
-          "winner": "D",
-          "winnerName": "平局",
-          "loserName": null,
-          "outcomeLabel": "平",
-          "endReason": "draw_after_8",
-          "mainDeathSide": null,
-          "rounds": 8,
-          "remainA": 15476,
-          "remainB": 24667
+          "winner": "B",
+          "winnerName": "五谋骑",
+          "loserName": "大汉弓",
+          "outcomeLabel": "负",
+          "endReason": "main_general_dead",
+          "mainDeathSide": "A",
+          "rounds": 6,
+          "remainA": 5210,
+          "remainB": 27639
         },
         {
           "id": "dahan-vs-wumouqi--20261234",
@@ -768,8 +768,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 22398,
-          "remainB": 14166
+          "remainA": 14773,
+          "remainB": 17893
         },
         {
           "id": "dahan-vs-wumouqi--20261235",
@@ -782,8 +782,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 15019,
-          "remainB": 27330
+          "remainA": 15006,
+          "remainB": 25187
         },
         {
           "id": "dahan-vs-wumouqi--20261236",
@@ -796,22 +796,22 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 22120,
-          "remainB": 18797
+          "remainA": 18890,
+          "remainB": 21407
         },
         {
           "id": "dahan-vs-wumouqi--20261237",
           "matchupId": "dahan-vs-wumouqi",
           "seed": 20261237,
-          "winner": "B",
-          "winnerName": "五谋骑",
-          "loserName": "大汉弓",
-          "outcomeLabel": "负",
-          "endReason": "main_general_dead",
-          "mainDeathSide": "A",
+          "winner": "D",
+          "winnerName": "平局",
+          "loserName": null,
+          "outcomeLabel": "平",
+          "endReason": "draw_after_8",
+          "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 15663,
-          "remainB": 27199
+          "remainA": 18129,
+          "remainB": 25407
         },
         {
           "id": "dahan-vs-wumouqi--20261238",
@@ -824,8 +824,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 15378,
-          "remainB": 26320
+          "remainA": 22573,
+          "remainB": 24082
         }
       ]
     },
@@ -840,19 +840,19 @@
       "summary": {
         "n": 10,
         "winsA": 0,
-        "winsB": 1,
-        "draws": 9,
+        "winsB": 0,
+        "draws": 10,
         "winRateA": 0,
-        "winRateB": 10,
-        "drawRate": 90,
+        "winRateB": 0,
+        "drawRate": 100,
         "avgRounds": 8,
-        "avgRemainA": 18862,
-        "avgRemainB": 23557,
-        "avgLossA": 11138,
-        "avgLossB": 6443,
-        "exchangeRatio": 0.58,
-        "maxRemainA": 23634,
-        "minRemainA": 7885
+        "avgRemainA": 19251,
+        "avgRemainB": 22149,
+        "avgLossA": 10749,
+        "avgLossB": 7851,
+        "exchangeRatio": 0.73,
+        "maxRemainA": 27465,
+        "minRemainA": 10933
       },
       "battles": [
         {
@@ -866,8 +866,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 18841,
-          "remainB": 27345
+          "remainA": 14850,
+          "remainB": 22800
         },
         {
           "id": "dahan-vs-qilin--20261230",
@@ -880,8 +880,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 22138,
-          "remainB": 16127
+          "remainA": 10933,
+          "remainB": 25755
         },
         {
           "id": "dahan-vs-qilin--20261231",
@@ -894,8 +894,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 22884,
-          "remainB": 23796
+          "remainA": 14602,
+          "remainB": 18027
         },
         {
           "id": "dahan-vs-qilin--20261232",
@@ -908,8 +908,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 22459,
-          "remainB": 18696
+          "remainA": 17757,
+          "remainB": 21843
         },
         {
           "id": "dahan-vs-qilin--20261233",
@@ -922,8 +922,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 20411,
-          "remainB": 26951
+          "remainA": 20791,
+          "remainB": 15390
         },
         {
           "id": "dahan-vs-qilin--20261234",
@@ -936,22 +936,22 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 23634,
-          "remainB": 23450
+          "remainA": 18316,
+          "remainB": 24748
         },
         {
           "id": "dahan-vs-qilin--20261235",
           "matchupId": "dahan-vs-qilin",
           "seed": 20261235,
-          "winner": "B",
-          "winnerName": "麒麟弓",
-          "loserName": "大汉弓",
-          "outcomeLabel": "负",
-          "endReason": "main_general_dead",
-          "mainDeathSide": "A",
+          "winner": "D",
+          "winnerName": "平局",
+          "loserName": null,
+          "outcomeLabel": "平",
+          "endReason": "draw_after_8",
+          "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 14499,
-          "remainB": 23523
+          "remainA": 27465,
+          "remainB": 25974
         },
         {
           "id": "dahan-vs-qilin--20261236",
@@ -964,8 +964,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 20461,
-          "remainB": 24718
+          "remainA": 20943,
+          "remainB": 22920
         },
         {
           "id": "dahan-vs-qilin--20261237",
@@ -978,8 +978,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 15411,
-          "remainB": 23669
+          "remainA": 22310,
+          "remainB": 19028
         },
         {
           "id": "dahan-vs-qilin--20261238",
@@ -992,8 +992,8 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 7885,
-          "remainB": 27297
+          "remainA": 24547,
+          "remainB": 25007
         }
       ]
     },
@@ -1007,63 +1007,63 @@
       "subtitle": "满红大汉弓（A）对满红对手（B）",
       "summary": {
         "n": 10,
-        "winsA": 4,
-        "winsB": 2,
+        "winsA": 5,
+        "winsB": 1,
         "draws": 4,
-        "winRateA": 40,
-        "winRateB": 20,
+        "winRateA": 50,
+        "winRateB": 10,
         "drawRate": 40,
-        "avgRounds": 7,
-        "avgRemainA": 17436,
-        "avgRemainB": 14983,
-        "avgLossA": 12564,
-        "avgLossB": 15017,
-        "exchangeRatio": 1.2,
-        "maxRemainA": 27059,
-        "minRemainA": 6300
+        "avgRounds": 7.1,
+        "avgRemainA": 20038,
+        "avgRemainB": 14448,
+        "avgLossA": 9962,
+        "avgLossB": 15552,
+        "exchangeRatio": 1.56,
+        "maxRemainA": 28634,
+        "minRemainA": 7354
       },
       "battles": [
         {
           "id": "dahan-vs-xiangxiangwuqi--20261229",
           "matchupId": "dahan-vs-xiangxiangwuqi",
           "seed": 20261229,
-          "winner": "D",
-          "winnerName": "平局",
-          "loserName": null,
-          "outcomeLabel": "平",
-          "endReason": "draw_after_8",
-          "mainDeathSide": null,
-          "rounds": 8,
-          "remainA": 16630,
-          "remainB": 16144
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "香香吴骑",
+          "outcomeLabel": "胜",
+          "endReason": "main_general_dead",
+          "mainDeathSide": "B",
+          "rounds": 7,
+          "remainA": 23306,
+          "remainB": 13472
         },
         {
           "id": "dahan-vs-xiangxiangwuqi--20261230",
           "matchupId": "dahan-vs-xiangxiangwuqi",
           "seed": 20261230,
-          "winner": "D",
-          "winnerName": "平局",
-          "loserName": null,
-          "outcomeLabel": "平",
-          "endReason": "draw_after_8",
-          "mainDeathSide": null,
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "香香吴骑",
+          "outcomeLabel": "胜",
+          "endReason": "main_general_dead",
+          "mainDeathSide": "B",
           "rounds": 8,
-          "remainA": 26286,
-          "remainB": 11438
+          "remainA": 25984,
+          "remainB": 10736
         },
         {
           "id": "dahan-vs-xiangxiangwuqi--20261231",
           "matchupId": "dahan-vs-xiangxiangwuqi",
           "seed": 20261231,
-          "winner": "D",
-          "winnerName": "平局",
-          "loserName": null,
-          "outcomeLabel": "平",
-          "endReason": "draw_after_8",
-          "mainDeathSide": null,
-          "rounds": 8,
-          "remainA": 23509,
-          "remainB": 12629
+          "winner": "A",
+          "winnerName": "大汉弓",
+          "loserName": "香香吴骑",
+          "outcomeLabel": "胜",
+          "endReason": "main_general_dead",
+          "mainDeathSide": "B",
+          "rounds": 7,
+          "remainA": 28634,
+          "remainB": 6523
         },
         {
           "id": "dahan-vs-xiangxiangwuqi--20261232",
@@ -1075,37 +1075,37 @@
           "outcomeLabel": "胜",
           "endReason": "main_general_dead",
           "mainDeathSide": "B",
-          "rounds": 8,
-          "remainA": 13548,
-          "remainB": 8199
+          "rounds": 7,
+          "remainA": 18384,
+          "remainB": 8004
         },
         {
           "id": "dahan-vs-xiangxiangwuqi--20261233",
           "matchupId": "dahan-vs-xiangxiangwuqi",
           "seed": 20261233,
-          "winner": "A",
-          "winnerName": "大汉弓",
-          "loserName": "香香吴骑",
-          "outcomeLabel": "胜",
-          "endReason": "main_general_dead",
-          "mainDeathSide": "B",
+          "winner": "D",
+          "winnerName": "平局",
+          "loserName": null,
+          "outcomeLabel": "平",
+          "endReason": "draw_after_8",
+          "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 24236,
-          "remainB": 14044
+          "remainA": 7354,
+          "remainB": 22365
         },
         {
           "id": "dahan-vs-xiangxiangwuqi--20261234",
           "matchupId": "dahan-vs-xiangxiangwuqi",
           "seed": 20261234,
-          "winner": "A",
-          "winnerName": "大汉弓",
-          "loserName": "香香吴骑",
-          "outcomeLabel": "胜",
-          "endReason": "main_general_dead",
-          "mainDeathSide": "B",
+          "winner": "D",
+          "winnerName": "平局",
+          "loserName": null,
+          "outcomeLabel": "平",
+          "endReason": "draw_after_8",
+          "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 27059,
-          "remainB": 9530
+          "remainA": 27991,
+          "remainB": 12861
         },
         {
           "id": "dahan-vs-xiangxiangwuqi--20261235",
@@ -1117,23 +1117,23 @@
           "outcomeLabel": "胜",
           "endReason": "main_general_dead",
           "mainDeathSide": "B",
-          "rounds": 8,
-          "remainA": 6300,
-          "remainB": 9366
+          "rounds": 7,
+          "remainA": 18819,
+          "remainB": 14120
         },
         {
           "id": "dahan-vs-xiangxiangwuqi--20261236",
           "matchupId": "dahan-vs-xiangxiangwuqi",
           "seed": 20261236,
-          "winner": "B",
-          "winnerName": "香香吴骑",
-          "loserName": "大汉弓",
-          "outcomeLabel": "负",
-          "endReason": "main_general_dead",
-          "mainDeathSide": "A",
-          "rounds": 3,
-          "remainA": 10112,
-          "remainB": 28191
+          "winner": "D",
+          "winnerName": "平局",
+          "loserName": null,
+          "outcomeLabel": "平",
+          "endReason": "draw_after_8",
+          "mainDeathSide": null,
+          "rounds": 8,
+          "remainA": 14416,
+          "remainB": 14790
         },
         {
           "id": "dahan-vs-xiangxiangwuqi--20261237",
@@ -1146,8 +1146,8 @@
           "endReason": "main_general_dead",
           "mainDeathSide": "A",
           "rounds": 3,
-          "remainA": 11929,
-          "remainB": 28376
+          "remainA": 8398,
+          "remainB": 27034
         },
         {
           "id": "dahan-vs-xiangxiangwuqi--20261238",
@@ -1160,19 +1160,19 @@
           "endReason": "draw_after_8",
           "mainDeathSide": null,
           "rounds": 8,
-          "remainA": 14752,
-          "remainB": 11916
+          "remainA": 27093,
+          "remainB": 14573
         }
       ]
     }
   ],
   "overall": {
-    "winsA": 4,
-    "winsB": 5,
-    "draws": 41,
-    "winRateA": 8,
-    "winRateB": 10,
-    "drawRate": 82,
+    "winsA": 5,
+    "winsB": 3,
+    "draws": 42,
+    "winRateA": 10,
+    "winRateB": 6,
+    "drawRate": 84,
     "note": "5路×10场=50场；每路共用同一组10个种子。游戏规则：一方主将兵力归零即败；8回合结束双方主将均存活=平。不再按剩余兵力判胜。"
   },
   "notes": [

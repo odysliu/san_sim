@@ -140,3 +140,39 @@ test('truth-003 新口径集成：两条新战法与五谋臣缘分可映射，�
   }
   assert.ok(liyueMitig, '离月减伤段应作用到受治疗者');
 });
+
+test('truth-004 新口径集成：SP·马岱别名/会心四十二/奇算/非攻制胜/桃园结义独立判定可映射并生效', () => {
+  const input = JSON.parse(fs.readFileSync(path.join(ROOT, 'calibration/cases/RGC3-DHG-003/input.json'), 'utf8'));
+  const m = calibrationInputToFightArgs(input, wiki);
+  assert.equal(m.ok, true, JSON.stringify({ errors: m.errors, unsupported: m.unsupportedInputs }));
+  // 游戏面板显示 SP·马岱，wiki/引擎词条为 馬岱；适配器显式别名映射。
+  assert.deepEqual(m.A.names, ['SP 曹操', 'SP 盧植', 'SP 貂蟬']);
+  assert.deepEqual(m.B.names, ['SP 關羽', '馬岱', 'SP 法正']);
+  assert.ok(m.B.eq[2].includes('奇算'));
+  assert.ok(m.B.eq[1].includes('忠诚'));
+  assert.ok(m.A.eq[2].includes('出奇'));
+  assert.ok(m.B.inh[1].includes('會心四十二'));
+  // curated 数据：奇算/忠诚/桃园结义/非攻制胜的建模字段。
+  const eqSup = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/curated/engine-equipment-supplement.json'), 'utf8'));
+  const qs = eqSup.entries.find((e) => e.name === '奇算');
+  assert.ok(qs.effects.some((e) => e.k === 'nativeEffectRateBonus' && e.val === 0.03));
+  const zc = eqSup.entries.find((e) => e.name === '忠诚');
+  assert.ok(zc.effects.every((e) => e.when && e.when.hpBelow === 0.3));
+  const tSup = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/curated/engine-tactics-supplement.json'), 'utf8'));
+  assert.equal(tSup.entries.find((e) => e.wikiName === '桃园结义').choicesIndependent, true);
+  const ng = tSup.entries.find((e) => e.wikiName === '非攻制胜').effects[0];
+  assert.equal(ng.when.who, 'ally');
+  assert.equal(ng.when.srcHighestStat, 'force');
+  assert.equal(ng.ofDamageScaleFromEventSource, true);
+  const { SGZ, POOL } = getSimContext(wiki);
+  const a = m.A, b = m.B;
+  const r = withSeed(2026123000, () => SGZ.trace(POOL, a.names, b.names, a.troop, b.troop, a.bs, b.bs, a.eq, b.eq,
+    a.add, b.add, a.inh, b.inh, null, a.camp, b.camp, a.red, b.red, a.startTroops, b.startTroops, a.firstTurnStats, b.firstTurnStats));
+  const lines = r.log.map((x) => x.t || '');
+  assert.ok(lines.some((l) => l.includes('會心四十二')));
+  assert.ok(lines.some((l) => l.includes('判定成功率 +3个百分点')), '奇算的 nativeEffectRateBonus 应在装备结算日志出现');
+  assert.ok(lines.some((l) => l.includes('非攻制勝') && l.includes('友軍/敵軍造成傷害觸發')), '非攻制胜应由友军造成兵刃伤害触发');
+  assert.ok(lines.filter((l) => l.includes('桃園結義') && l.includes('發動戰法')).length >= 4, '桃园结义三分支应独立判定，单种子触发数应高于旧实现');
+  const fz = r.stats.find((s) => s.name === 'SP 法正');
+  assert.ok(fz && (fz.rows || []).some((x) => x.tag === '非攻制勝' && x.heal > 0), '非攻制胜应产生按伤害来源武力缩放的治疗');
+});

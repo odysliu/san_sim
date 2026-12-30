@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "iteration": 1,
+  "engineSha": "54fd0eafcc6dcb2497379f1644915c1f80a4725c47dd4f54c610f54cb1375c5b",
+  "inputHash": "7598e1cab88e00391c6addbdf7417610db75f5dafd97e81d507cabc8c5274d19",
+  "seedBlockId": "rgc3-block-20261230-2000",
+  "nSamples": 2000,
+  "result": "FAIL",
+  "pass": false,
+  "gates": {
+    "input": true,
+    "outcome": true,
+    "rounds": true,
+    "totalRemain": true,
+    "damage": false,
+    "healing": false,
+    "mechanisms": true,
+    "perUnit": false
+  },
+  "metrics": {
+    "n": 2000,
+    "sameOutcomeSamples": 1998,
+    "outcomeProbability": 0.999,
+    "actualOutcome": "D",
+    "simulatedOutcomeRates": {
+      "A": 0,
+      "B": 0.001,
+      "D": 0.999
+    },
+    "roundsMedian": 8,
+    "actualRounds": 8,
+    "remainMedian": 38398,
+    "actualRemainTotal": 33440,
+    "totalRemainError": 4958,
+    "damageMedian": 24169,
+    "actualDamage": 55314,
+    "healMedian": 13272.5,
+    "actualHeal": 35931,
+    "unitErrors": [
+      {
+        "side": "A",
+        "name": "SP·曹操",
+        "actual": 8368,
+        "median": 8606.5,
+        "tolerance": 1803.4,
+        "error": 238.5,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "SP·卢植",
+        "actual": 6433,
+        "median": 6785,
+        "tolerance": 1746.4,
+        "error": 352,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "SP·貂蝉",
+        "actual": 2309,
+        "median": 3776.5,
+        "tolerance": 1567.6000000000001,
+        "error": 1467.5,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·关羽",
+        "actual": 4447,
+        "median": 8164,
+        "tolerance": 1823.4,
+        "error": 3717,
+        "pass": false
+      },
+      {
+        "side": "B",
+        "name": "SP·马岱",
+        "actual": 5297,
+        "median": 5490.5,
+        "tolerance": 1665,
+        "error": 193.5,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·法正",
+        "actual": 6586,
+        "median": 7039,
+        "tolerance": 1958.8000000000002,
+        "error": 453,
+        "pass": true
+      }
+    ]
+  },
+  "summary": {
+    "n": 2000,
+    "outcomeRates": {
+      "A": 0,
+      "B": 0.001,
+      "D": 0.999
+    },
+    "rounds": {
+      "median": 8,
+      "p05": 8,
+      "p95": 8
+    },
+    "remainTotal": {
+      "median": 38387,
+      "p05": 26623.4,
+      "p95": 45847.25
+    },
+    "totalKills": {
+      "median": 24177,
+      "p05": 17019.65,
+      "p95": 32061.5
+    },
+    "totalHeals": {
+      "median": 13269.5,
+      "p05": 8788.3,
+      "p95": 18959.649999999998
+    },
+    "units": [
+      {
+        "side": "A",
+        "name": "SP·曹操",
+        "remainMedian": 8606,
+        "remainP05": 4507,
+        "remainP95": 9017,
+        "killsMedian": 7758,
+        "healsMedian": 769.5
+      },
+      {
+        "side": "A",
+        "name": "SP·卢植",
+        "remainMedian": 6783,
+        "remainP05": 0,
+        "remainP95": 8623.2,
+        "killsMedian": 1005.5,
+        "healsMedian": 510
+      },
+      {
+        "side": "A",
+        "name": "SP·貂蝉",
+        "remainMedian": 3774.5,
+        "remainP05": 0,
+        "remainP95": 7658.1,
+        "killsMedian": 2439.5,
+        "healsMedian": 6773.5
+      },
+      {
+        "side": "B",
+        "name": "SP·关羽",
+        "remainMedian": 8164.5,
+        "remainP05": 7111.75,
+        "remainP95": 8698.05,
+        "killsMedian": 11442.5,
+        "healsMedian": 2858
+      },
+      {
+        "side": "B",
+        "name": "SP·马岱",
+        "remainMedian": 5492,
+        "remainP05": 2534.3,
+        "remainP95": 7380.549999999999,
+        "killsMedian": 1120.5,
+        "healsMedian": 847.5
+      },
+      {
+        "side": "B",
+        "name": "SP·法正",
+        "remainMedian": 7041.5,
+        "remainP05": 4689.95,
+        "remainP95": 8530.2,
+        "killsMedian": 0,
+        "healsMedian": 963
+      }
+    ]
+  },
+  "diagnosis": {
+    "baseline": true,
+    "note": "2026-12-31 第一轮基线：使用本场观测配置与新补 会心四十二/奇算/忠诚/守心/出奇/利爪，未作本场专属修正。",
+    "ms": 12193
+  },
+  "patchRef": null
+}

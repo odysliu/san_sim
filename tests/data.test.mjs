@@ -127,9 +127,9 @@ test('游戏内真机观测已写入资料库，带来源/时间/原文，并保
 
 test('真实同盟战报摘录带版本信息、双方阵容/统计与 comparative 满兵基准', () => {
   const truth = read('data/curated/battle-truth-reports.json');
-  assert.equal(wiki.battleTruthReports.length, 3);
+  assert.equal(wiki.battleTruthReports.length, 4);
   assert.equal(wiki.dataQuality.battleTruth.comparativeReports, 1);
-  const [a, b, c] = [...truth.reports].sort((x, y) => x.name.localeCompare(y.name));
+  const [a, b, c, d] = [...truth.reports].sort((x, y) => x.name.localeCompare(y.name));
   assert.equal(a.name, 'truth-20261230-001_dahangong-vs-shaixiangwuqi');
   assert.equal(a.time, '2026-12-30 00:10:23');
   assert.equal(a.outcome, '败');
@@ -207,25 +207,71 @@ test('真实同盟战报摘录带版本信息、双方阵容/统计与 comparati
   assert.equal(new Set(c.screenshots).size, c.screenshots.length);
   assert.ok(c.screenshots.every((p) => p.startsWith('cua/evidence/20261230-134435Z-rgc3-ui-3general/screenshots/')));
   assert.ok(c.unresolved.length > 0);
+  // RGC3-DHG-003：鏖战4场·第三场（残兵入场，非 comparative），truth-004。
+  assert.equal(d.name, 'truth-20261230-004_dahangong-vs-madai-fazheng-guanyu-8r-draw');
+  assert.equal(d.time, '2026-12-30 21:41:30');
+  assert.equal(d.outcome, '平');
+  assert.deepEqual(d.resultBySide, { A: '平', B: '平' });
+  assert.equal(d.rounds, 8);
+  assert.equal(d.comparative, false);
+  assert.match(d.resultContext.series, /鏖战/);
+  assert.equal(d.summaryStats.startTroopsA, 25587);
+  assert.equal(d.summaryStats.startTroopsB, 27236);
+  assert.equal(d.summaryStats.remainA, 17110);
+  assert.equal(d.summaryStats.remainB, 16330);
+  assert.equal(d.summaryStats.woundedA, 3334);
+  assert.equal(d.summaryStats.woundedB, 3977);
+  assert.deepEqual(d.teamsA.map((g) => g.name), ['SP·曹操', 'SP·卢植', 'SP·貂蝉']);
+  assert.deepEqual(d.teamsB.map((g) => g.name), ['SP·关羽', 'SP·马岱', 'SP·法正']);
+  assert.deepEqual(d.teamsA.map((g) => g.initialTroops), [9017, 8732, 7838]);
+  assert.deepEqual(d.teamsB.map((g) => g.initialTroops), [9117, 8325, 9794]);
+  for (const g of [...d.teamsA, ...d.teamsB]) {
+    assert.equal(g.learnedTactics.length, 2);
+    assert.equal(g.tactics.length, 3);
+    assert.ok(g.bingshuSchool);
+    assert.equal(g.bingshu.length, 3);
+    assert.ok(g.equipment.length >= 3);
+    assert.equal(g.points, null);
+    assert.equal(g.round1Panel.round, 1);
+    assert.ok(Number.isFinite(g.round1Panel.武力));
+    assert.ok(g.evidence.preview && g.evidence.bingshu && g.evidence.round1);
+  }
+  assert.deepEqual(d.teamsB[1].learnedTactics, ['鱼鳞阵', '会心四十二']);
+  assert.equal(d.teamsB[1].round1Panel.状态, null);
+  assert.deepEqual(d.teamsB[2].bingshu, ['三军之众', '统军', '锤炼']);
+  assert.equal(d.teamsB[2].equipment.length, 4);
+  assert.equal(d.teamsA[2].equipment.length, 5);
+  assert.equal(d.partial, false);
+  assert.equal(d.roundsTextPartial, false);
+  assert.equal(d.roundsText.length, 707);
+  assert.equal(d.preparationLog.length, 197);
+  assert.equal(d.roundsText[0], '【第一回合】');
+  assert.equal(d.roundsText.at(-1), '平局！');
+  assert.equal(d.roundsText.filter((line) => /行动回合/.test(line)).length, 48);
+  assert.equal(d.roundLogChecks.allFinalTroopsMatchStatsPage, true);
+  assert.equal(d.configurationScreenshots.length, 19);
+  assert.equal(d.versionContext.capturedAt, '2026-12-31T02:30:00+08:00');
+  assert.equal(new Set(d.screenshots).size, d.screenshots.length);
+  assert.ok(d.unresolved.length > 0);
 });
 
-test('2026-12-31 五谋臣+鉴时审势/五谋试试+离月/承天靖世修复后：4 胜 5 负 41 平，主将阵亡提前结束', () => {
+test('2026-12-31 非攻制胜/桃园结义独立判定修复后：5 胜 3 负 42 平，主将阵亡提前结束', () => {
   const res = wiki.results;
   assert.equal(res.schemaVersion, 2);
-  assert.deepEqual({ winsA: res.overall.winsA, winsB: res.overall.winsB, draws: res.overall.draws }, { winsA: 4, winsB: 5, draws: 41 });
-  assert.equal(res.overall.winRateA, 8); assert.equal(res.overall.drawRate, 82);
+  assert.deepEqual({ winsA: res.overall.winsA, winsB: res.overall.winsB, draws: res.overall.draws }, { winsA: 5, winsB: 3, draws: 42 });
+  assert.equal(res.overall.winRateA, 10); assert.equal(res.overall.drawRate, 84);
   assert.equal(res.redAdvance.perRedAtLv50, 0.03); assert.equal(res.redAdvance.onlyIfBingshu, true);
   const all = res.matchups.flatMap((m) => m.battles);
   const decisive = all.filter((b) => b.endReason === 'main_general_dead');
-  assert.equal(decisive.length, 9);
+  assert.equal(decisive.length, 8);
   assert.ok(decisive.every((b) => b.mainDeathSide !== null && b.mainDeathSide !== 'both'));
   const draw = all.filter((b) => b.winner === 'D');
-  assert.equal(draw.length, 41);
+  assert.equal(draw.length, 42);
   assert.ok(draw.every((b) => b.rounds === 8 && b.mainDeathSide === null));
   const early = all.find((b) => b.id === 'dahan-vs-wumouqi--20261230');
-  assert.equal(early.winner, 'B'); assert.equal(early.rounds, 5); assert.equal(early.mainDeathSide, 'A'); assert.equal(early.remainA, 1171);
+  assert.equal(early.winner, 'D'); assert.equal(early.rounds, 8); assert.equal(early.mainDeathSide, null); assert.equal(early.remainA, 18644);
   const by = Object.fromEntries(res.matchups.map((m) => [m.id, m.summary]));
-  assert.deepEqual(by['dahan-vs-xiangxiangwuqi'] && [by['dahan-vs-xiangxiangwuqi'].winsA, by['dahan-vs-xiangxiangwuqi'].draws, by['dahan-vs-xiangxiangwuqi'].winsB], [4, 4, 2]);
+  assert.deepEqual(by['dahan-vs-xiangxiangwuqi'] && [by['dahan-vs-xiangxiangwuqi'].winsA, by['dahan-vs-xiangxiangwuqi'].draws, by['dahan-vs-xiangxiangwuqi'].winsB], [5, 4, 1]);
   assert.deepEqual(by['dahan-vs-huangma'] && [by['dahan-vs-huangma'].winsA, by['dahan-vs-huangma'].draws, by['dahan-vs-huangma'].winsB], [0, 10, 0]);
   assert.ok(!('killsA' in res.overall) && !('judgementWinsA' in by['dahan-vs-huangma']));
 });

@@ -127,6 +127,221 @@
         "observedText": "主动 50%；80%概率为敌方速度最高单体施加缴械状态，持续1回合；为我方兵力最低单体恢复兵力（治疗率100%，受智力影响）；对敌方兵力最低单体造成谋略伤害（伤害率88%，受智力影响）"
       },
       "_note": "truth-003 荀攸第二学习战法，界面标注[推演]，2026-12-31 只读打开荀攸战法预览的「查看」取得完整效果文本；不来自 wiki。引擎卡面「每回合概率释放战斗效果」即主动50%发动，效果按原文三段建模。"
+    },
+    {
+      "wikiName": "缴械四十三",
+      "nameZh": "繳械四十三",
+      "type": "active",
+      "kind": "intel",
+      "coef": 0,
+      "rate": 0.5,
+      "n": 1,
+      "prep": 0,
+      "effects": [
+        {
+          "k": "disarm",
+          "who": "enemy",
+          "targetSel": "maxForce",
+          "n": 1,
+          "rate": 0.8,
+          "dur": 1,
+          "_note": "游戏原文「80%概率为敌方武力最高单体施加缴械状态，持续1回合」。targetSel:maxForce + 效果级rate:0.8。"
+        },
+        {
+          "k": "stat",
+          "who": "ally",
+          "targetSel": "maxForce",
+          "n": 1,
+          "stat": "force",
+          "add": 44,
+          "dur": 2,
+          "rate": 0.9,
+          "_note": "游戏原文「90%概率为我方武力最高单体施加火中状态，持续2回合，并且提升该目标44点武力，持续2回合」。本效果承载可量化的+44武力/2回合；火中状态在卡面没有独立数值定义，记为状态标记，后续若出现交互需再补。"
+        }
+      ],
+      "quality": "S",
+      "cat": "ACTIVE",
+      "src": "CUSTOM",
+      "tags": [
+        "推演"
+      ],
+      "troopLimit": [
+        "CAVALRY",
+        "SHIELD",
+        "BOW",
+        "SPEAR",
+        "SIEGE"
+      ],
+      "effectText": "80%概率为敌方武力最高单体施加缴械状态，持续1回合；90%概率为我方武力最高单体施加火中状态，持续2回合，并且提升该目标44点武力，持续2回合",
+      "gameEvidence": {
+        "run": "cua/evidence/20261230-175931Z-rgc3-dhg003-capture",
+        "screenshot": "screenshots/20261230-180629Z-dhg003-jiexie43-detail.webp",
+        "preview": "screenshots/20261230-180551Z-dhg003-preview-madai.webp",
+        "observedText": "主动 50%；80%概率为敌方武力最高单体施加缴械状态，持续1回合；90%概率为我方武力最高单体施加火中状态，持续2回合，并且提升该目标44点武力，持续2回合"
+      },
+      "_note": "RGC-3 DHG-003 马岱第二学习战法，界面标注[推演]，2026-12-31 游戏内只读查看取得完整文本。未知状态「火中」无卡面独立数值说明，本轮按可见数值建模+44武力2回合，并在 unresolved 保留。"
+    },
+    {
+      "wikiName": "会心四十二",
+      "nameZh": "會心四十二",
+      "type": "active",
+      "kind": "phys",
+      "coef": 0,
+      "rate": 0.5,
+      "n": 1,
+      "prep": 0,
+      "effects": [
+        {
+          "k": "critUp",
+          "who": "ally",
+          "targetSel": "maxForce",
+          "n": 1,
+          "val": 0.35,
+          "dur": 1,
+          "dmgType": "phys",
+          "_note": "游戏原文「使我方武力最高单体获得35%会心几率，持续1回合」。物理会心，critUp dmgType:phys，targetSel:maxForce单目标。"
+        },
+        {
+          "k": "stat",
+          "who": "ally",
+          "targetSel": "maxForce",
+          "n": 1,
+          "stat": "force",
+          "add": 50,
+          "dur": 2,
+          "rate": 0.9,
+          "_note": "游戏原文「并且90%概率为该目标施加火中状态，持续2回合，并且提升该目标50点武力，持续2回合」。可见量化部分=+50武力2回合、90%概率；火中状态无独立数值说明，保留为标记。"
+        }
+      ],
+      "quality": "S",
+      "cat": "ACTIVE",
+      "src": "CUSTOM",
+      "tags": [
+        "推演"
+      ],
+      "troopLimit": [
+        "CAVALRY",
+        "SHIELD",
+        "BOW",
+        "SPEAR",
+        "SIEGE"
+      ],
+      "effectText": "使我方武力最高单体获得35%会心几率，持续1回合，并且90%概率为该目标施加火中状态，持续2回合，并且提升该目标50点武力，持续2回合",
+      "gameEvidence": {
+        "run": "cua/evidence/20261230-181127Z-rgc3-dhg003-third-correct",
+        "screenshot": "screenshots/20261230-181201Z-dhg003-third-huixin42-detail.webp",
+        "preview": "screenshots/20261230-181150Z-dhg003-third-preview-madai.webp",
+        "observedText": "主动 50%；使我方武力最高单体获得35%会心几率，持续1回合，并且90%概率为该目标施加火中状态，持续2回合，并且提升该目标50点武力，持续2回合"
+      },
+      "_note": "RGC3-DHG-003 正式（第三场）马岱第二学习战法，界面[推演]，只读查看取得原文。火中状态无独立数值说明，与会心四十二/缴械四十三的关系未知。"
+    },
+    {
+      "wikiName": "非攻制胜",
+      "nameZh": "非攻制勝",
+      "type": "command",
+      "kind": "phys",
+      "coef": 0,
+      "rate": 1,
+      "n": 1,
+      "prep": 0,
+      "effects": [
+        {
+          "k": "heal",
+          "who": "ally",
+          "dur": 1,
+          "rate": 1,
+          "when": {
+            "on": "dealtDamage",
+            "who": "ally",
+            "from": 3,
+            "dmgType": "phys",
+            "srcHighestStat": "force"
+          },
+          "targetSel": "mostDamaged",
+          "ofDamage": 0.2,
+          "scale": "force",
+          "ofDamageScaleFromEventSource": true,
+          "_note": "RGC3-DHG-003 iter-02：原文「战斗第3回合起，我军武力最高的武将每次造成兵刃伤害时，治疗我军兵力最低单体，治疗量相当于此次伤害量的20%（受造成伤害武将的武力影响）」。原快照把when.on=dealtDamage挂在战法持有者自身(法正)且ofDamage按持有者武力缩放；实测法正带蓄势待发(无法造成伤害)时一次都不触发。curated override：when.who:\"ally\" 使任意友军的兵刃伤害都经dealtDamageFor的ally循环进入；srcHighestStat:\"force\" 仅当伤害来源是存活友军中武力最高者(关羽)；ofDamageScaleFromEventSource:true + 引擎evtSrc让20%按实际造成伤害者(关羽)的武力缩放。"
+        }
+      ],
+      "quality": "S",
+      "cat": "COMMAND",
+      "src": "EVENT",
+      "troopLimit": [
+        "CAVALRY",
+        "SHIELD",
+        "BOW",
+        "SPEAR",
+        "SIEGE"
+      ],
+      "effectText": "战斗第3回合起，我军武力最高的武将每次造成兵刃伤害时，治疗我军兵力最低单体，治疗量相当于此次伤害量的20%（受造成伤害武将的武力影响）",
+      "_note": "RGC-3 2026-12-31 RGC3-DHG-003 第二场对阵（蜀 马岱/法正/关羽）实测修复。原快照仅实现「持有者自身造成伤害触发、按持有者武力缩放」，与卡面「我军武力最高者造成兵刃伤害」「受造成伤害武将武力影响」不符；本条目为引擎快照覆盖(curated override)，不修改原始 sources 快照。"
+    },
+    {
+      "nameZh": "桃園結義",
+      "type": "command",
+      "kind": "phys",
+      "coef": 0,
+      "rate": 0.4,
+      "n": 1,
+      "prep": 0,
+      "effects": [],
+      "quality": "S",
+      "cat": "COMMAND",
+      "src": "EVENT",
+      "_todo": "「傷害及治療受我軍溢出治療量影響」(依我軍/團隊累積溢出治療量動態縮放三分支的輸出)未建模: 引擎現有的溢出治療動態縮放原語(k==\"overflowStrike\", 批115, 見離月)僅支援「施放者自身造成的溢出治療」(self-only, 讀u.heal_overflow_accum), 且觸發後固定歸零重置——本戰法本文明確寫「我軍」(非「自身」, 與離月刻意遣詞不同, 見離月本文「受自身造成溢出治療量影響」對照), 需team-wide跨隊友加總累積量的新聚合語意; 且本文未提及觸發後是否歸零(離月本文有「觸發後重置累計進度」明文, 本戰法無此句), 兩者reset語意也不同, 不可直接借用離月既有div公式(該公式本身是batch115對離月單一樣本的工程估算, 無法無中生有套用到聚合範疇不同的另一戰法); 亦查無任何倍率/門檻數值錨點可用於重新估算。真缺team-wide聚合+獨立reset語意的新原語, 且量化公式缺錨點, 維持_todo(禁近似令: 不擅自套用離月self-only公式近似)。批162(禁近似戰役chunk4 B錨查證, agy 2026-08-05): 日版wiki(wikiwiki.jp/shinsen-wiki/絆効果頁)查證結果為**查無**——「桃園結義」在日版wiki僅被列為劉備·關羽·張飛之「絆效果(羈絆效果)」名稱, 該頁面章節內容空白未填寫, 完全無「傷害及治療受我軍溢出治療量影響」的換算公式/除數/上限/是否重置任何記載(見scratchpad/_deapprox_anchor_wiki4_raw.txt)。維持禁近似令: 無錨點不擅自估算team-wide溢出聚合公式。**待user需求單**: 需要卡面截圖/實測戰報樣本(治療我軍單體分支在不同「我軍累積溢出治療量」數值下的實得治療率36%附近的偏移量, 至少2~3組不同溢出量樣本才能反解公式形狀), 或其他可信來源(如中文/英文wiki、遊戲內數值說明)提供此換算公式後才能升格A建。",
+      "_note": "批15: heal效果(coef0.36)是「每回合20%-40%機率觸發三選一分支之一(其中之一才是治療)」, 而非「每回合固定36%觸發治療」。批28: choices機制(3分支weight均分)取代批15當時的prob-EV折算設計, top-level rate:0.4(整體觸發機率)×choices均分(每分支1/3)=有效觸發率約13.3%/分支, 與批15當時的設計目標吻合, 但_note文字保留舊描述(「已改rate:0.133」)未同步更新遣詞——舊recheck(scratchpad/recheck_chunk05.md #22)已考古(git log -S)確認現行rate:0.4為批28正確改動、非退化bug, 純文檔陳舊, 本批(重啟檢查chunk2)一併修正措辭。批146(重啟檢查chunk2): _todo原兩點, 第(1)點(choices傷害分支「受統率/武力影響」縮放未建模)覆核時發現過期——engine.js/sgz.py皆有k==\"strike\"效果(批76起支援e.scale/e.scaleDiv, 見無當飛軍/驍健神行等既有用例), 可在choices分支的effects[]內精確承載「coef傷害+targetSel+scale」語意(對稱command/passive型choices戰法effects[]確實會被apply_effects讀取套用的既有機制, 見批27B/9191行elif t0.get(\"choices\")分支, 桃園結義heal分支正是促成該修復的原始案例), 故將兩個傷害分支從「頂層coef+kind+targetSel」改寫為「effects:[{k:strike,coef,kind,targetSel,scale}]」, 分支謀略傷害段補scale:\"command\"(受統率影響)、兵刃傷害段補scale:\"force\"(受武力影響), 真建得出, 已重建。第(2)點(我軍溢出治療量縮放)覆核後確認仍是真缺口, 銳化見_todo(理由: team-wide聚合語意/reset語意皆與唯一precedent離月的self-only+固定reset不同, 不可近似套用)。批162(禁近似戰役chunk4): B錨wiki查證(agy)結果為查無, _todo已強化記錄查證過程+具體user需求單, 見_todo。 | RGC3-DHG-003 iter-03 curated override：卡面「每回合有40%概率（受统率影响，每种效果独立判定）执行以下效果」；引擎原将三效果写成 choices 三选一(40%只掷一次)，与「每种效果独立判定」不符。新增 choicesIndependent（choices 每分支各自按本回合触发率独立掷骰），本条目仅开此旗标；overflow 治疗量缩放仍未建模，见 _todo。",
+      "choices": [
+        {
+          "weight": 1,
+          "effects": [
+            {
+              "k": "heal",
+              "who": "ally",
+              "coef": 0.36,
+              "dur": 1,
+              "scale": "intel",
+              "_note": "三選一分支1/3: 治療我軍最殘單體(治療率約36%, 受智力影響) || 批F: 本文「治療我軍單體(1人,治療率約36%,受智力影響)」明確『1人』(未指定特定準則) → n:1(隨機挑1人, 取代隱含min-troop預設)。 || 批F: 本文「治療我軍單體(1人,治療率約36%,受智力影響)」明確『1人』(未指定特定準則) → n:1(隨機挑1人, 取代隱含min-troop預設)。",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "effects": [
+            {
+              "k": "strike",
+              "coef": 0.46,
+              "kind": "intel",
+              "targetSel": "minIntel",
+              "scale": "command",
+              "_note": "三選一分支2/3: 對敵軍智力最低單體造成謀略傷害(傷害率約46%, 受統率影響)。targetSel:\"minIntel\"精確選中智力最低的敵方單體。批146(重啟檢查chunk2): 原頂層coef+kind+targetSel形狀不支援scale, 改用k==\"strike\"(批76起支援e.scale/e.scaleDiv, 見engine_defaults_map.md)承載, 補scale:\"command\"精確對應「受統率影響」, 取代先前「維持基礎值不受統率縮放」的低估。"
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "effects": [
+            {
+              "k": "strike",
+              "coef": 0.46,
+              "kind": "phys",
+              "targetSel": "minCommand",
+              "scale": "force",
+              "_note": "三選一分支3/3: 對敵軍統率最低單體造成兵刃傷害(傷害率約46%, 受武力影響)。targetSel:\"minCommand\"精確選中統率最低的敵方單體。批146(重啟檢查chunk2): 同上一分支, 改用k==\"strike\"+scale:\"force\"精確對應「受武力影響」, 取代先前的低估。"
+            }
+          ]
+        }
+      ],
+      "troopLimit": [
+        "CAVALRY",
+        "SHIELD",
+        "BOW",
+        "SPEAR",
+        "SIEGE"
+      ],
+      "wikiName": "桃园结义",
+      "choicesIndependent": true
     }
   ],
   "patches": [

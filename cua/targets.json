@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T17:56:58.851Z",
+  "generatedAt": "2026-12-30T18:39:46.386Z",
   "source": "public/data/wiki.json",
   "wikiVersion": "phase1-2026-12-29",
   "purpose": "Windows DSH CUA 用最少的聊天操作，优先核对/补全这些缺失字段；不要在未看真机截图前相信任何路径提示。",
   "counts": {
     "generalTargets": 87,
     "tacticTargets": 131,
-    "equipmentTargets": 35,
+    "equipmentTargets": 30,
     "missingAvatars": 23,
     "teamsWithMissingFields": 1004
   },
@@ -2116,20 +2116,6 @@
       "reason": "not-in-simulation-snapshot"
     },
     {
-      "name": "出奇",
-      "specialType": "装备专属",
-      "slot": "爪黄飞电",
-      "wiki": "https://sg.liulesi.cc/equipment/%E5%87%BA%E5%A5%87-28045",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
-      "name": "利爪",
-      "specialType": "通用特技",
-      "slot": "官方效果文本未限定具体装备",
-      "wiki": "https://sg.liulesi.cc/equipment/%E5%88%A9%E7%88%AA-28001",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
       "name": "劈风",
       "specialType": "装备专属",
       "slot": "斩马刀",
@@ -2158,20 +2144,6 @@
       "reason": "not-in-simulation-snapshot"
     },
     {
-      "name": "奇算",
-      "specialType": "武将专属",
-      "slot": "蚕丛锦衣",
-      "wiki": "https://sg.liulesi.cc/equipment/%E5%A5%87%E7%AE%97-28082",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
-      "name": "守心",
-      "specialType": "通用特技",
-      "slot": "官方效果文本未限定具体装备",
-      "wiki": "https://sg.liulesi.cc/equipment/%E5%AE%88%E5%BF%83-27990",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
       "name": "幸运",
       "specialType": "通用特技",
       "slot": "官方效果文本未限定具体装备",
@@ -2190,13 +2162,6 @@
       "specialType": "通用特技",
       "slot": "官方效果文本未限定具体装备",
       "wiki": "https://sg.liulesi.cc/equipment/%E5%BF%8D%E8%AE%A9-28018",
-      "reason": "not-in-simulation-snapshot"
-    },
-    {
-      "name": "忠诚",
-      "specialType": "通用特技",
-      "slot": "官方效果文本未限定具体装备",
-      "wiki": "https://sg.liulesi.cc/equipment/%E5%BF%A0%E8%AF%9A-28021",
       "reason": "not-in-simulation-snapshot"
     },
     {
@@ -2607,25 +2572,25 @@
       "text": "在尚书台/图鉴核对 44 条未解析装备特技的文本与适配。",
       "refs": [
         "修身",
-        "出奇",
-        "利爪",
         "劈风",
         "千钧",
         "号令",
         "天命",
-        "奇算",
-        "守心",
         "幸运",
         "弓兵",
         "忍让",
-        "忠诚",
         "惊鸿",
         "扶危",
         "望族",
         "机谋",
         "枪兵",
         "沉势",
-        "济世"
+        "济世",
+        "盾兵",
+        "祝福",
+        "神医",
+        "突进",
+        "贤明"
       ]
     }
   ]

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "iteration": 3,
+  "engineSha": "2d1f3a60423f6cc1231ca2a6bfeca21c76b58a6467f93d9cce3f741859196cf3",
+  "inputHash": "7598e1cab88e00391c6addbdf7417610db75f5dafd97e81d507cabc8c5274d19",
+  "seedBlockId": "rgc3-block-20261230-2000",
+  "nSamples": 2000,
+  "result": "FAIL",
+  "pass": false,
+  "gates": {
+    "input": true,
+    "outcome": true,
+    "rounds": true,
+    "totalRemain": true,
+    "damage": false,
+    "healing": false,
+    "mechanisms": true,
+    "perUnit": false
+  },
+  "metrics": {
+    "n": 2000,
+    "sameOutcomeSamples": 1995,
+    "outcomeProbability": 0.9975,
+    "actualOutcome": "D",
+    "simulatedOutcomeRates": {
+      "A": 0,
+      "B": 0.0025,
+      "D": 0.9975
+    },
+    "roundsMedian": 8,
+    "actualRounds": 8,
+    "remainMedian": 38614,
+    "actualRemainTotal": 33440,
+    "totalRemainError": 5174,
+    "damageMedian": 25815,
+    "actualDamage": 55314,
+    "healMedian": 15113,
+    "actualHeal": 35931,
+    "unitErrors": [
+      {
+        "side": "A",
+        "name": "SP·曹操",
+        "actual": 8368,
+        "median": 8737,
+        "tolerance": 1803.4,
+        "error": 369,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "SP·卢植",
+        "actual": 6433,
+        "median": 6837,
+        "tolerance": 1746.4,
+        "error": 404,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "SP·貂蝉",
+        "actual": 2309,
+        "median": 3983,
+        "tolerance": 1567.6000000000001,
+        "error": 1674,
+        "pass": false
+      },
+      {
+        "side": "B",
+        "name": "SP·关羽",
+        "actual": 4447,
+        "median": 8098,
+        "tolerance": 1823.4,
+        "error": 3651,
+        "pass": false
+      },
+      {
+        "side": "B",
+        "name": "SP·马岱",
+        "actual": 5297,
+        "median": 5528,
+        "tolerance": 1665,
+        "error": 231,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·法正",
+        "actual": 6586,
+        "median": 6992,
+        "tolerance": 1958.8000000000002,
+        "error": 406,
+        "pass": true
+      }
+    ]
+  },
+  "summary": {
+    "n": 2000,
+    "outcomeRates": {
+      "A": 0,
+      "B": 0.0025,
+      "D": 0.9975
+    },
+    "rounds": {
+      "median": 8,
+      "p05": 8,
+      "p95": 8
+    },
+    "remainTotal": {
+      "median": 38566.5,
+      "p05": 27615.75,
+      "p95": 45447.15
+    },
+    "totalKills": {
+      "median": 25830.5,
+      "p05": 18295.9,
+      "p95": 33923.4
+    },
+    "totalHeals": {
+      "median": 15100.5,
+      "p05": 10165.95,
+      "p95": 22230.899999999998
+    },
+    "units": [
+      {
+        "side": "A",
+        "name": "SP·曹操",
+        "remainMedian": 8735,
+        "remainP05": 4732.95,
+        "remainP95": 9017,
+        "killsMedian": 9249,
+        "healsMedian": 1380.5
+      },
+      {
+        "side": "A",
+        "name": "SP·卢植",
+        "remainMedian": 6830,
+        "remainP05": 0,
+        "remainP95": 8600.1,
+        "killsMedian": 997,
+        "healsMedian": 496
+      },
+      {
+        "side": "A",
+        "name": "SP·貂蝉",
+        "remainMedian": 3972.5,
+        "remainP05": 0,
+        "remainP95": 7710.05,
+        "killsMedian": 2583,
+        "healsMedian": 6476.5
+      },
+      {
+        "side": "B",
+        "name": "SP·关羽",
+        "remainMedian": 8098.5,
+        "remainP05": 7060.65,
+        "remainP95": 8673.1,
+        "killsMedian": 11618.5,
+        "healsMedian": 2931
+      },
+      {
+        "side": "B",
+        "name": "SP·马岱",
+        "remainMedian": 5532,
+        "remainP05": 2274.8,
+        "remainP95": 7605.349999999999,
+        "killsMedian": 1106,
+        "healsMedian": 898.5
+      },
+      {
+        "side": "B",
+        "name": "SP·法正",
+        "remainMedian": 6997.5,
+        "remainP05": 4798.95,
+        "remainP95": 8541.05,
+        "killsMedian": 0,
+        "healsMedian": 2393
+      }
+    ]
+  },
+  "diagnosis": {
+    "baseline": false,
+    "summary": "iter-03 修复 桃园结义「每种效果独立判定」：原快照把三个效果实现为 choices 三选一(每次只触发一个分支)，与卡面「每回合有40%概率（受统率影响，每种效果独立判定）执行以下效果」不符；新增 choicesIndependent，各分支独立按 40% 判定。",
+    "residual": "桃园结义伤害率「受我军累计溢出治疗量影响，触发后重置」仍为 _todo（缺 team-wide 溢出聚合/公式锚点）；水淹七军多段持续/决战伤害与离月 overflow 伤害仍偏低；非攻制胜已修复并保持。",
+    "changes": [
+      "engine: command/passive per-round fire 新增 t.choicesIndependent：外层进入 fireTacticExec，内部逐 choice 独立按 br(t.rate×rateScale) 判定，命中分支分别执行并各自 statFire",
+      "data: curated engine-tactics-supplement.json 增加 桃園結義 override，保留原三分支(治疗后手/谋略 minIntel/兵刃 minCommand)并开启 choicesIndependent"
+    ],
+    "patchRefs": [
+      "third_party/sgs-pei-jiang-engine.js",
+      "data/curated/engine-tactics-supplement.json"
+    ]
+  },
+  "patchRef": "engine: choicesIndependent for 桃园结义; data: 桃園結義 curated override with choicesIndependent"
+}

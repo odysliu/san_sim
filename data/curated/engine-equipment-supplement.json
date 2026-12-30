@@ -175,6 +175,126 @@
         }
       ],
       "source": "data/raw/slgsim-2026-12-02/equipment.json:治军-27996"
+    },
+    {
+      "name": "守心",
+      "wikiName": "守心",
+      "type": "通用特技",
+      "exclusive": null,
+      "effectText": "自身行动时，若处于控制状态，则自身受到伤害降低4%（受最高属性影响），持续1回合",
+      "effects": [
+        {
+          "k": "mitig",
+          "who": "self",
+          "val": 0.04,
+          "dur": 1,
+          "everyRound": true,
+          "ifTargetHas": [
+            "stun",
+            "silence",
+            "disarm",
+            "chaos"
+          ],
+          "scale": "maxStat",
+          "_note": "RGC-3 DHG-003：守心。自身行动(everyRound/ownTurn)时若处于控制状态(stun/silence/disarm/chaos，沿用深藏若虚控制集合)获得4%×(最高属性)减伤1回合。卡面未逐一列出控制类型，置信度medium；若遇袭/嘲讽等也算控制需再校准。"
+        }
+      ],
+      "source": "data/raw/slgsim-2026-12-02/equipment.json:守心-27990"
+    },
+    {
+      "name": "出奇",
+      "wikiName": "出奇",
+      "type": "装备专属",
+      "exclusive": null,
+      "effectText": "爪黄飞电专属，战斗前2回合自己获得25点智力",
+      "effects": [
+        {
+          "k": "stat",
+          "who": "self",
+          "stat": "intel",
+          "add": 25,
+          "dur": 2,
+          "_note": "RGC-3 DHG-003：出奇。前2回合自身智力+25（dur:2）。"
+        }
+      ],
+      "source": "data/raw/slgsim-2026-12-02/equipment.json:出奇-28045"
+    },
+    {
+      "name": "利爪",
+      "wikiName": "利爪",
+      "type": "通用特技",
+      "exclusive": null,
+      "effectText": "提高5点武力",
+      "effects": [
+        {
+          "k": "stat",
+          "who": "self",
+          "stat": "force",
+          "add": 5,
+          "dur": 99,
+          "_note": "RGC-3 DHG-003：利爪。自身武力+5（常驻）。"
+        }
+      ],
+      "source": "data/raw/slgsim-2026-12-02/equipment.json:利爪-28001"
+    },
+    {
+      "name": "奇算",
+      "wikiName": "奇算",
+      "type": "武将专属",
+      "exclusive": "法正",
+      "effectText": "蚕丛锦衣专属，法正装备时，自带战法发动率及效果判定成功概率提升3%",
+      "effects": [
+        {
+          "k": "rateup",
+          "who": "self",
+          "val": 0.03,
+          "dur": 99,
+          "nativeOnly": true,
+          "_note": "RGC-3 DHG-003 奇算：自带战法发动率+3个百分点（仅影响自带主动战法的发动率；法正的虚实奇谋为指挥，固定100%，此段对其无额外效果）。"
+        },
+        {
+          "k": "nativeEffectRateBonus",
+          "who": "self",
+          "val": 0.03,
+          "dur": 99,
+          "_note": "RGC-3 DHG-003 奇算：自带战法的效果判定概率+3个百分点。引擎在applyEffects通用eRate处对 native 战法效果的rate加0.03；gangyi的blockRate亦加0.03。覆盖虚实奇谋的刚毅授予率(0.5→0.53)与免弱体率(0.35→0.38)。"
+        }
+      ],
+      "source": "data/raw/slgsim-2026-12-02/equipment.json:奇算-28082"
+    },
+    {
+      "name": "忠诚",
+      "wikiName": "忠诚",
+      "type": "通用特技",
+      "exclusive": null,
+      "effectText": "兵力低于30%时，提高10点统率、速度",
+      "effects": [
+        {
+          "k": "stat",
+          "who": "self",
+          "stat": "command",
+          "add": 10,
+          "dur": 1,
+          "everyRound": true,
+          "when": {
+            "hpBelow": 0.3
+          },
+          "_note": "RGC-3 DHG-003 忠诚：兵力低于30%时统率+10。按自身行动轮(everyRound/ownTurn)重检兵力；持续1回合，若兵力回到30%以上则最迟1回合后失效。"
+        },
+        {
+          "k": "stat",
+          "who": "self",
+          "stat": "speed",
+          "add": 10,
+          "dur": 1,
+          "everyRound": true,
+          "when": {
+            "hpBelow": 0.3
+          },
+          "_note": "同上一段，速度+10。"
+        }
+      ],
+      "source": "data/raw/slgsim-2026-12-02/equipment.json:忠诚-28021"
     }
   ]
 }

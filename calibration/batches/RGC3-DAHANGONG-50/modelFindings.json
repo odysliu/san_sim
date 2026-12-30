@@ -170,6 +170,76 @@
       "tests": "iter-03 N=2000",
       "status": "open",
       "confidence": "medium"
+    },
+    {
+      "findingId": "RGC3-F10",
+      "symptom": "RGC3-DHG-003 输入映射/数据缺口：游戏面板「SP·马岱」在 wiki/引擎词条为「马岱」（密计诛逆/属性一致），适配器未映射；会心四十二/奇算/忠诚/守心/出奇/利爪引擎不支持",
+      "gate": "G-input（BLOCKED_INPUT）",
+      "evidenceCaseIds": [
+        "RGC3-DHG-003"
+      ],
+      "actualQuoteRef": "第三场准备日志/预览：SP·马岱（5红、盾S、密计诛逆/鱼鳞阵/会心四十二[推演]）；法正 蚕丛锦衣[奇算]；马岱 的卢[忠诚]；貂蝉/法正[出奇]；会心四十二原文「使我方武力最高单体获得35%会心几率，持续1回合，并且90%概率为该目标施加火中状态，持续2回合，并且提升该目标50点武力，持续2回合」",
+      "hypothesis": "显示名与引擎词条名不一致需显式别名；新战法/特技需补 curated 定义与原语（会心四十二 critUp+stat force+50；奇算 nativeEffectRateBonus/rateup nativeOnly；忠诚 everyRound+hpBelow；守心 mitig；出奇/利爪 stat）",
+      "changedFiles": [
+        "calibration/adapt.mjs",
+        "data/curated/engine-tactics-supplement.json",
+        "data/curated/engine-equipment-supplement.json",
+        "third_party/sgs-pei-jiang-engine.js",
+        "tests/sim.test.mjs"
+      ],
+      "tests": "npm test 44/44; adapter ok (errors=[], unsupported=[]); trace出现 会心四十二/判定成功率+3个百分点/出奇+25智力",
+      "status": "fixed",
+      "confidence": "high（来源原文+适配成功+trace/测试）"
+    },
+    {
+      "findingId": "RGC3-F11",
+      "symptom": "非攻制胜只在战法持有者(法正)自身造成伤害时触发，且 ofDamage 治疗按持有者武力缩放；法正带蓄势待发无法造成伤害，导致触发后治疗恒为0（iter-01 trace 发动7次 heal=0）",
+      "gate": "G-healing/G-damage（连锁：B治疗与存活）",
+      "evidenceCaseIds": [
+        "RGC3-DHG-003"
+      ],
+      "actualQuoteRef": "统计页 B SP·法正 救援11961；卡面「战斗第3回合起，我军武力最高的武将每次造成兵刃伤害时，治疗我军兵力最低单体，治疗量相当于此次伤害量的20%（受造成伤害武将的武力影响）」",
+      "hypothesis": "dealtDamageFor 的 effect-level 派发以 e.when.who 过滤触发来源，原数据缺 when.who=ally；ofDamage 缩放读 caster（持有者）而非伤害来源。补 when.who=ally + srcHighestStat=force + evtSrc 缩放，torch 为 关羽 的兵刃伤害触发",
+      "changedFiles": [
+        "third_party/sgs-pei-jiang-engine.js",
+        "data/curated/engine-tactics-supplement.json",
+        "tests/sim.test.mjs"
+      ],
+      "tests": "npm test 44/44; seed2026123000 trace：非攻制胜由友军造成伤害触发并 heal=818（法正）；2000种子 B法正治疗中位 2062（基线963），总治疗 13272.5→14256",
+      "status": "fixed",
+      "confidence": "high（机制+trace+治疗提升，量级仍受水淹伤害缺口联动）"
+    },
+    {
+      "findingId": "RGC3-F12",
+      "symptom": "桃园结义三分支被实现为 choices 三选一（每次只随机一个分支，40%总概率只掷一次），与卡面「每种效果独立判定」不符；「我军累计溢出治疗量影响伤害率，触发后重置」未建模",
+      "gate": "G-damage/G-healing",
+      "evidenceCaseIds": [
+        "RGC3-DHG-003"
+      ],
+      "actualQuoteRef": "详细日志：桃园结义 10条伤害共11176；卡面「每回合有40%概率（受统率影响，每种效果独立判定）执行以下效果：…治疗…；…谋略伤害…；…兵刃伤害…，该战法伤害率受我军累计溢出治疗量影响，触发后重置累计进度」",
+      "hypothesis": "command/passive 的 choices 通道需支持 choicesIndependent：逐分支独立按 br 掷骰；溢出血量缩放需 team-wide overflow 聚合与独立 reset，当前未完成",
+      "changedFiles": [
+        "third_party/sgs-pei-jiang-engine.js",
+        "data/curated/engine-tactics-supplement.json"
+      ],
+      "tests": "npm test 44/44; 50种子总杀敌中位 24623→26106.5；2000种子 iter-03 damage 24048→25815、healing 14256→15113",
+      "status": "partially-fixed",
+      "confidence": "medium（独立判定为高置信文本修正；overflow 模型仍缺锚点）",
+      "fixNote": "iter-03 已落地 choicesIndependent；桃园结义 team-wide overflow 缩放（10000 之类除数、reset 语义）仍为 _todo，是 A 曹操伤害与 A 貂蝉/卢植治疗缺口主因之一。"
+    },
+    {
+      "findingId": "RGC3-F13",
+      "symptom": "RGC3-DHG-003 三轮后仍 G-damage/G-healing/G-perUnit 失败，结案 NOT_CONVERGED；总杀敌中位25815 vs 55314、总治疗15113 vs 35931；A貂蝉3983 vs 2309、B关羽8098 vs 4447",
+      "gate": "G-damage/G-healing/G-perUnit",
+      "evidenceCaseIds": [
+        "RGC3-DHG-003"
+      ],
+      "actualQuoteRef": "iter-03 metrics；逐来源实际锚点：水淹七军20713（含决战3616）、桃园结义11176、承天靖世8785、离月4336、密计诛逆1751、以寡敌众894",
+      "hypothesis": "首要剩余根因：桃园结义我军累计溢出治疗缩放、水淹七军多实例/决战伤害增长、离月overflowDiv占位；这些会同时影响伤害/治疗与关羽余兵",
+      "changedFiles": [],
+      "tests": "iter-03 N=2000（同input/seed）；npm test 44/44",
+      "status": "open",
+      "confidence": "medium"
     }
   ],
   "note": "W-RGC3-50 执行后填写。每项：findingId, symptom, gate, evidenceCaseIds, actualQuoteRef, hypothesis, changedFiles, tests, status, confidence。"

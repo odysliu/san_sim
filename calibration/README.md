@@ -2,7 +2,7 @@
 
 **完整算法见 [../docs/CALIBRATION_LOOP.md](../docs/CALIBRATION_LOOP.md)**，阈值在 `loop.config.json`，纯比较器在 `evaluate.mjs`。
 
-- `cases/`：每次实际报告一个目录。**目前为空**——还没有完成全字段输入的 case；不要提前造数据。
+- `cases/`：每次实际报告一个目录。已有 `RGC3-DHG-001`（blocked_input）、`RGC3-DHG-002`（NOT_CONVERGED）、`RGC3-DHG-003`（NOT_CONVERGED）；不要提前造数据。
 - `ledger.jsonl`：以后每个 case 结束时追加一行（caseId、reportId、结论、轮次、engineSha、pass gates）。
 - `loop.config.json`：3 轮、2000 样本、门禁阈值（可调，但变化要记录）。
 - 执行入口（Windows DSH）：`cua/tasks/50_calibration_loop.md`。
@@ -17,3 +17,4 @@
 - 2026-12-31 truth-003 统计页补齐 G5/G6：`actual.totalKills = 双方六将（普攻杀敌+战法杀敌）之和`，`actual.totalHeals = 双方六将救援之和`；恒等式与截图见 `calibration/cases/RGC3-DHG-002/input.json.actual.statisticsPage`。
 - 引擎机制修复：`healedFor()` 在 reactive applyEffects 时传入 `evtTarget:hurt`（离月减伤段 who:eventTarget 不再为空）；新增 `intelDefAsCommand` 效果与 curated `patches`（承天靖世主将条款：前3回合受谋略伤害35%概率改用统率作防御属性，`untilRound=e.dur` 不依赖残留 CUR_R）。
 - `RGC3-DHG-002`（truth-003）三轮结束：iter-01 FAIL，iter-02（离月修复）FAIL，iter-03（承天靖世修复）仅 G4 每将余兵失败 → **NOT_CONVERGED**，冻结输入与种子；ledger/batch/modelFindings 已记录。G3/G5/G6 已进入门禁且 iter-03 通过。
+- `RGC3-DHG-003`（truth-004，鏖战4场·第三场，残兵局）：iter-01 基线输入（新补 会心四十二/奇算/忠诚/守心/出奇/利爪）FAIL（damage/healing/perUnit）；iter-02 修 `非攻制胜`（友军触发 + `srcHighestStat` 武力最高者过滤 + `ofDamageScaleFromEventSource/evtSrc` 按造成伤害者武力缩放）后 totalRemain 也失败；iter-03 修 `桃园结义` 三分支独立判定（`choicesIndependent`）后 damage 24169→25815、healing 13272.5→15113，但三轮用尽 → **NOT_CONVERGED**（G-damage/G-healing/G-perUnit失败，A貂蝉/B关羽每将余兵超容差）。剩余根因：桃园结义「我军累计溢出治疗量」缩放未建模、水淹七军多实例DoT/决战、离月 overflowDiv 占位。证据 run `cua/evidence/20261230-181126Z-rgc3-dhg003-third-correct`（149帧详细日志+六将面板）。

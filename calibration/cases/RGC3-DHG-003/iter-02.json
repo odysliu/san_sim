@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "iteration": 2,
+  "engineSha": "8cb9fae6f75033d1d89eeae96fe9f6dc01be92d202f29ecd8a5454e8e26f0233",
+  "inputHash": "7598e1cab88e00391c6addbdf7417610db75f5dafd97e81d507cabc8c5274d19",
+  "seedBlockId": "rgc3-block-20261230-2000",
+  "nSamples": 2000,
+  "result": "FAIL",
+  "pass": false,
+  "gates": {
+    "input": true,
+    "outcome": true,
+    "rounds": true,
+    "totalRemain": false,
+    "damage": false,
+    "healing": false,
+    "mechanisms": true,
+    "perUnit": false
+  },
+  "metrics": {
+    "n": 2000,
+    "sameOutcomeSamples": 1996,
+    "outcomeProbability": 0.998,
+    "actualOutcome": "D",
+    "simulatedOutcomeRates": {
+      "A": 0,
+      "B": 0.002,
+      "D": 0.998
+    },
+    "roundsMedian": 8,
+    "actualRounds": 8,
+    "remainMedian": 39454,
+    "actualRemainTotal": 33440,
+    "totalRemainError": 6014,
+    "damageMedian": 24048,
+    "actualDamage": 55314,
+    "healMedian": 14256,
+    "actualHeal": 35931,
+    "unitErrors": [
+      {
+        "side": "A",
+        "name": "SP·曹操",
+        "actual": 8368,
+        "median": 8608.5,
+        "tolerance": 1803.4,
+        "error": 240.5,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "SP·卢植",
+        "actual": 6433,
+        "median": 6789,
+        "tolerance": 1746.4,
+        "error": 356,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "SP·貂蝉",
+        "actual": 2309,
+        "median": 3764,
+        "tolerance": 1567.6000000000001,
+        "error": 1455,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·关羽",
+        "actual": 4447,
+        "median": 8123.5,
+        "tolerance": 1823.4,
+        "error": 3676.5,
+        "pass": false
+      },
+      {
+        "side": "B",
+        "name": "SP·马岱",
+        "actual": 5297,
+        "median": 6383.5,
+        "tolerance": 1665,
+        "error": 1086.5,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·法正",
+        "actual": 6586,
+        "median": 7188.5,
+        "tolerance": 1958.8000000000002,
+        "error": 602.5,
+        "pass": true
+      }
+    ]
+  },
+  "summary": {
+    "n": 2000,
+    "outcomeRates": {
+      "A": 0,
+      "B": 0.002,
+      "D": 0.998
+    },
+    "rounds": {
+      "median": 8,
+      "p05": 8,
+      "p95": 8
+    },
+    "remainTotal": {
+      "median": 39435.5,
+      "p05": 28595.8,
+      "p95": 46138.25
+    },
+    "totalKills": {
+      "median": 24056,
+      "p05": 17087.7,
+      "p95": 32011.1
+    },
+    "totalHeals": {
+      "median": 14255,
+      "p05": 9564.45,
+      "p95": 20695.05
+    },
+    "units": [
+      {
+        "side": "A",
+        "name": "SP·曹操",
+        "remainMedian": 8606,
+        "remainP05": 4610.2,
+        "remainP95": 9017,
+        "killsMedian": 7736,
+        "healsMedian": 783
+      },
+      {
+        "side": "A",
+        "name": "SP·卢植",
+        "remainMedian": 6782.5,
+        "remainP05": 0,
+        "remainP95": 8600.05,
+        "killsMedian": 1002.5,
+        "healsMedian": 513
+      },
+      {
+        "side": "A",
+        "name": "SP·貂蝉",
+        "remainMedian": 3743.5,
+        "remainP05": 0,
+        "remainP95": 7671.15,
+        "killsMedian": 2469,
+        "healsMedian": 6664
+      },
+      {
+        "side": "B",
+        "name": "SP·关羽",
+        "remainMedian": 8124.5,
+        "remainP05": 7124.9,
+        "remainP95": 8705.1,
+        "killsMedian": 11337,
+        "healsMedian": 2846
+      },
+      {
+        "side": "B",
+        "name": "SP·马岱",
+        "remainMedian": 6386,
+        "remainP05": 3788.7,
+        "remainP95": 7853.15,
+        "killsMedian": 1149,
+        "healsMedian": 804.5
+      },
+      {
+        "side": "B",
+        "name": "SP·法正",
+        "remainMedian": 7193,
+        "remainP05": 5120.85,
+        "remainP95": 8585.2,
+        "killsMedian": 0,
+        "healsMedian": 2062
+      }
+    ]
+  },
+  "diagnosis": {
+    "baseline": false,
+    "summary": "iter-02 修复 非攻制胜：原快照只在持有者(法正)自身造成伤害时触发，且 ofDamage 按持有者武力缩放；卡面为「我军武力最高的武将(关羽)每次造成兵刃伤害时」并「受造成伤害武将的武力影响」。",
+    "changes": [
+      "engine: dealtDamageFor 效果级/战法级新增 when.srcHighestStat 过滤（仅存活友军中该属性最高者造成的伤害触发）",
+      "engine: applyEffects 的 ofDamage 比例治疗新增 ofDamageScaleFromEventSource + opt.evtSrc，按触发伤害来源(关羽)的武力缩放；dealtDamageFor 各 applyEffects 调用传 evtSrc:src",
+      "data: curated engine-tactics-supplement.json 增加 非攻制勝 override：when.who=ally, srcHighestStat=force, ofDamageScaleFromEventSource=true"
+    ],
+    "patchRefs": [
+      "third_party/sgs-pei-jiang-engine.js",
+      "data/curated/engine-tactics-supplement.json"
+    ]
+  },
+  "patchRef": "engine: non-gong ally trigger + source-force ofDamage scaling; data: 非攻制勝 curated override"
+}

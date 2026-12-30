@@ -1011,6 +1011,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
       this.healBase = this.troop * HEAL_TROOP_C;
       this.silence = 0; this.disarm = 0; this.insight = 0; this.first = 0;  // 控制細分: 計窮/繳械/洞察(免控) + 先攻(優先行動, 剩餘回合數)
       this.intelDefAsCommand = null;  // 承天靖世主将条款：{untilRound, rate}，谋略伤害按概率改用统率防御
+      this.nativeEffectRateBonus = 0;  // 奇算等：自带战法效果的判定概率加成（百分点）
       this.chaos = 0;                              // 批12 ModeF: 混亂(不鎖行動, 但普攻/單體主動戰法改為敵我不分隨機選目標), 剩餘回合數
       // 英雄命世/柳沁·杯弓蛇影: 恐懼 —— 與混亂完全不同。持有者「造成傷害或施加控制時」
       // 依 fearFailBase(預設20%)/若處於潰逃|叛逃則 fearFailFlee(預設40%) 機率失敗(本文)。
@@ -5389,6 +5390,10 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
       let eRate = e.rate;
       if (e.rateLeader != null && isLeaderCtx(caster, allies)) eRate = e.rateLeader;  // 批163: 潛龍陣treatAsLeaderForEffects放行(見isLeaderCtx定義)
       if (e.rateSub != null && allies && allies[0] !== caster) eRate = e.rateSub;
+      // RGC-3 DHG-003 奇算：自带战法的「效果判定成功率」+3个百分点（如虚实奇谋的刚毅授予率/免弱体率）。
+      if (t.native && eRate != null && caster.nativeEffectRateBonus) {
+        eRate = Math.max(0, Math.min(1, eRate + caster.nativeEffectRateBonus));
+      }
       // 禁近似令-批K: rateFactionBonus(faction_count_scale族) —— 依隊伍陣營構成人數線性加成
       // 觸發率(南蠻渠魁/象兵「部隊每多一名蠻族武將額外提高X%機率」)。額外加成=per×max(0,
       // 隊伍中該陣營人數-1)(「每多一名」=超過持有者自己以外的同陣營人數), 見countAllyFaction()。
@@ -5834,7 +5839,16 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
         // 才寫入(避免覆蓋掉更早、更明確的記錄), 對既有全部heal資料零回歸(該欄位純新增讀取,
         // 沒有任何既有消費端會因此改變行為, 除非效果段自己明確帶上e.sameTargets選擇讀取)。
         if (opt.mainHitTgts == null) opt.mainHitTgts = hurts;
-        const ofDamageScaleMult = e.ofDamage != null ? (e.scale ? lockedScaleOf(caster, e) : 1) : 1;
+        // RGC3-DHG-003 iter-02（非攻制胜）：e.ofDamageScaleFromEventSource —— 「受造成伤害武将的武力影响」
+        // 的比例治疗，缩放属性应读触发本次伤害的来源(opt.evtSrc)，不能读治疗持有者(法正)自己的武力。
+        // 未设置该旗标/无 evtSrc 时沿用 lockedScaleOf(caster,e) 既有行为（零回归）。
+        const ofDamageScaleMult = e.ofDamage != null
+          ? (e.scale
+              ? ((e.ofDamageScaleFromEventSource && opt.evtSrc)
+                  ? scaleOf(opt.evtSrc, e.scale, e.scaleDiv, e.scaleBase)
+                  : lockedScaleOf(caster, e))
+              : 1)
+          : 1;
         // 批52: scaleIfSub / scaleIfLeader —— 僅副將/主將套用 scale
         let scaleOk = true;
         if (e.scaleIfSub) scaleOk = !!(allies && allies[0] !== caster);
@@ -7175,6 +7189,13 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
           if (TRACE) lg(`　▸ ${u.nm} 主将保护：前${e.dur ?? 3}回合受到谋略伤害时，${Math.round(_rate * 100)}%概率改用统率作为防御属性`);
           continue;
         }
+        // RGC-3 DHG-003 奇算：受术者自带战法的效果判定概率加成（百分点，常驻）。
+        if (k === "nativeEffectRateBonus") {
+          const _bonus = Number(e.val ?? 0.03);
+          if (Number.isFinite(_bonus)) u.nativeEffectRateBonus = Math.max(u.nativeEffectRateBonus || 0, _bonus);
+          if (TRACE) lg(`　▸ ${u.nm} 自带战法效果判定成功率 +${Math.round((_bonus || 0) * 100)}个百分点`);
+          continue;
+        }
         // 批A(11筆高嚴重重建): k==="amp"+e.stackKey —— 對稱既有k==="stat"+e.stackKey(批42/43,
         // exploitLayers per-target疊層), 補上amp的per-target疊層變體。密計誅逆「使敵軍單體
         // (隨機)造成的最終傷害降低15%,持續2回合,最多疊加3次」——疊層對象是「被隨機選中的那個
@@ -7437,7 +7458,8 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
         else if (k === "gangyi") {
           u.gangyi = Math.max(u.gangyi, e.dur ?? 1);
           if (e.blockRate != null) {
-            const gbr = Math.max(0, Math.min(1, e.blockRate * (e.blockRateScale ? rateScaleOf(caster, e.blockRateScale, e.blockRateScaleDiv) : 1)));
+            let gbr = Math.max(0, Math.min(1, e.blockRate * (e.blockRateScale ? rateScaleOf(caster, e.blockRateScale, e.blockRateScaleDiv) : 1)));
+            if (t.native && caster.nativeEffectRateBonus) gbr = Math.max(0, Math.min(1, gbr + caster.nativeEffectRateBonus));
             u.gangyiBlockRate = Math.max(u.gangyiBlockRate || 0, gbr);
           }
           buffedFor(u, allies, enemies, "剛毅", by => { u.gangyi += by; }, opt);
@@ -9337,11 +9359,22 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
         // (造成本次傷害的那個單位), 與holder(廣播後的持有者, 可能是隊友)分開; 密計誅逆「我軍
         // 主將造成傷害」要求src本身是其隊伍主將, 而非holder是主將。
         const casterIsLeaderOk = w => !w.casterIsLeader || (alliesOf(src)[0] === src);
+        // RGC3-DHG-003 iter-02（非攻制胜）：反应式只允许「我军某属性最高者」造成伤害时触发。
+        // 例：非攻制胜「我军武力最高的武将每次造成兵刃伤害时」→ when.srcHighestStat:"force"。
+        // 在 holder 的我军存活成员中比较，src 必须是该属性最高者（含并列最高）。
+        const srcHighestStatOk = w => {
+          if (!w.srcHighestStat) return true;
+          const team = alliesOf(holder).filter(x => x.alive);
+          const pool = team.length ? team : alliesOf(holder);
+          const mx = Math.max(0, ...pool.map(x => x.eff(w.srcHighestStat)));
+          return src.eff(w.srcHighestStat) >= mx - 1e-6;
+        };
         for (const t0 of holder.onDealTacs) {           // 戰法級: 整個戰法都是「造成傷害時」反應式(如白衣渡江拆成兩個獨立戰法段時可用此形式)
           if (!whoOk(t0.when)) continue;
           if (!dmgTypeOk(t0.when.dmgType)) continue;
           if (!dmgAboveOk(t0.when)) continue;
           if (!casterIsLeaderOk(t0.when)) continue;
+          if (!srcHighestStatOk(t0.when)) continue;
           if (t0.when.normalOnly && !isNormal) continue; // 批37 B: when.normalOnly —— 限「普通攻擊」造成的傷害才觸發(如奮突「普通攻擊之後」; dmgType:"phys" 無法區分普攻與兵刃戰法傷害, 需獨立旗標)
           // 時序徹底一致化批: 改用holder自己ownRound, 取代全局CUR_R。
           if (!roundOk(t0, holder.ownRound)) continue;
@@ -9386,7 +9419,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
             } else if (dv) hit(holder, dv, t.coef, t.kind, false, onHit, dealtDamage, undefined, undefined, undefined, t.nameZh);
           } else if (t.coef) hit(holder, holder === src ? dst : (foesOf(holder)[0] || dst), t.coef, t.kind, false, onHit, dealtDamage, undefined, undefined, undefined, t.nameZh);  // 廣播情形(holder!==src)下, 觸發事件的原始dst未必是holder的敵人(可能同隊), 退回holder自己的固定敵方位0近似選標(見同批B節遷移逐筆核對是否需要targetSel精確指定)
           if (t.extraHits) fireExtraHits(holder, t, holder === src ? dst : null, alliesOf, foesOf, onHit, dealtDamage);
-          if (t.effects.length) applyEffects(holder, holder === src ? dst : null, t, alliesOf(holder), foesOf(holder), { reactive: true, dmg });  // 批33: 傳入dmg供e.ofDamage使用
+          if (t.effects.length) applyEffects(holder, holder === src ? dst : null, t, alliesOf(holder), foesOf(holder), { reactive: true, dmg, evtSrc: src });  // 批33: 傳入dmg供e.ofDamage使用; RGC-3: evtSrc供反應式比例治療讀傷害來源武力
         }
         // 效果級: 戰法本身有其他常駐效果, 只有部分效果段是「造成傷害時」反應式(如白衣渡江本身
         // 是常駐 command, disarm/silence 兩效果各自綁不同 dmgType, 與 onHitEffectTacs 同慣例)
@@ -9397,6 +9430,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
             if (!dmgTypeOk(e.when.dmgType)) continue;
             if (!dmgAboveOk(e.when)) continue;
             if (!casterIsLeaderOk(e.when)) continue;
+            if (!srcHighestStatOk(e.when)) continue;
             if (e.when.normalOnly && !isNormal) continue; // 批37 B: when.normalOnly(效果級) —— 同上, 限普攻傷害觸發
             // 時序徹底一致化批: 改用holder自己ownRound, 取代全局CUR_R。
             if (!roundOk({ when: e.when }, holder.ownRound)) continue;
@@ -9435,7 +9469,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
             // who:"eventTarget"(對稱onHitEffectTacs早已支援的既有精確選標, 見evtTarget:dst
             // 慣例)在dealtDamage方向完全落空回傳[](who==="eventTarget"消費端見applyEffects
             // dests解析), 純加法補線, 未使用此who值的既有全部onDealEffectTacs效果零回歸。
-            applyEffects(holder, holder === src ? dst : null, { effects: [e], kind: t.kind || "phys", nameZh: t.nameZh }, alliesOf(holder), foesOf(holder), { rateChecked: true, reactive: true, dmg, evtTarget: holder === src ? dst : null });  // 已擲過 e.rate, 避免重複擲骰; reactive 供 e.when.on 閘門放行; 批33: dmg供e.ofDamage使用
+            applyEffects(holder, holder === src ? dst : null, { effects: [e], kind: t.kind || "phys", nameZh: t.nameZh }, alliesOf(holder), foesOf(holder), { rateChecked: true, reactive: true, dmg, evtTarget: holder === src ? dst : null, evtSrc: src });  // 已擲過 e.rate, 避免重複擲骰; reactive 供 e.when.on 閘門放行; 批33: dmg供e.ofDamage使用; RGC-3: evtSrc供「受造成傷害武將武力影響」的比例治療縮放
           }
         }
         // 批G: 裝備效果級 e.when.on==="dealtDamage"(見 onDealEq 註解) —— 同上, 用合成單效果戰法
@@ -9461,7 +9495,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
           // 表達「附加一次額外傷害」(而非只能是amp/mitig/heal等buff類effects), 衝陣「首次造成
           // 傷害時附加一次額外兵刃傷害」需要此直接傷害輸出, 沿用觸發本次事件的同一目標dst。
           if (e.coef && holder === src && dst && dst.alive) hit(holder, dst, e.coef, e.kind || "phys", false, onHit, dealtDamage, undefined, undefined, undefined, e._eqNm || "裝備");
-          applyEffects(holder, holder === src ? dst : null, { effects: [e], kind: "phys" }, alliesOf(holder), foesOf(holder), { rateChecked: true, reactive: true, dmg });
+          applyEffects(holder, holder === src ? dst : null, { effects: [e], kind: "phys" }, alliesOf(holder), foesOf(holder), { rateChecked: true, reactive: true, dmg, evtSrc: src });
         }
         // 兵書批E0: onDealBs —— 造成傷害後（勝而益強等）
         if (holder.onDealBs && holder.onDealBs.length) {
@@ -9477,7 +9511,7 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
             if (rnd() >= evRate) continue;
             holder.hitFlags.add(e);
             if (TRACE) lg(`【${holder.side}】${holder.nm}〔兵書·${e._bsNm || "兵書"}〕（造成傷害觸發）`);
-            applyEffects(holder, holder === src ? dst : null, { effects: [e], kind: "phys" }, alliesOf(holder), foesOf(holder), { rateChecked: true, reactive: true, dmg });
+            applyEffects(holder, holder === src ? dst : null, { effects: [e], kind: "phys" }, alliesOf(holder), foesOf(holder), { rateChecked: true, reactive: true, dmg, evtSrc: src });
           }
         }
       };
@@ -10077,7 +10111,13 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
               br += (cfg.per || 0) * cnt;
             }
             br = Math.max(0, Math.min(1, br));
-            if (t0.ratePerTarget) {
+            // RGC3-DHG-003 iter-03（桃园结义）：卡面「每种效果独立判定」——choices 不应每次只
+            // 随机挑一个分支，而是每个分支各自按本回合触发率独立掷骰。标记 t.choicesIndependent
+            // 时外层始终进入 fireTacticExec（不再先掷一次总概率），由该函数逐 choice 独立判定。
+            if (t0.choicesIndependent) {
+              fire = true;
+              t0._pendingIndepChance = br;
+            } else if (t0.ratePerTarget) {
               fire = true;
               t0._pendingRatePerTarget = br;
             } else {
@@ -10124,12 +10164,19 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
             // 不重新廣播activeFired(避免非預期二次觸發其他監聽者的反應式效果, 見下方recast
             // 掃描的呼叫點只呼叫fireTacticExec()一次, 不重複上面這些步驟)。純重構, 抽出前後
             // 對「正常(非recast)發動」路徑行為零改變(緊接著立即呼叫一次, 見下方)。
-            const fireTacticExec = () => {
+            const fireTacticExec = (choiceOverride) => {
+            // RGC3-DHG-003 iter-03：choicesIndependent → 每个 choice 各自按 t.rate(*rateScale) 独立
+            // 判定；命中哪些分支就分别以该分支合成视图执行一次。未命中任何分支则本回合无效果。
+            if (t0.choicesIndependent && !choiceOverride) {
+              const ic = t0._pendingIndepChance != null ? t0._pendingIndepChance : (t0.rate ?? 1);
+              for (const c0 of (t0.choices || [])) if (rnd() < ic) fireTacticExec(c0);
+              return;
+            }
             // 批16: choices(擇一分支) —— 發動時按權重隨機選一組效果(coef/kind/effects/extraHits/n/nMax
             // 可各自覆寫基礎戰法), 套用到本次發動; 未中選的分支本次不生效。權重預設均分。t0 為原始
             // 戰法物件(供 addbonusFor/whenFired 等以物件本身為鍵的邏輯保持穩定, 不因選分支而變動),
             // t 為「本次觸發實際使用」的合成視圖(不修改 t0 本身)。
-            const t = t0.choices ? Object.assign({}, t0, pickChoice(t0.choices)) : t0;
+            const t = choiceOverride ? Object.assign({}, t0, choiceOverride) : (t0.choices ? Object.assign({}, t0, pickChoice(t0.choices)) : t0);
             if (TRACE) lg(`【${u.side}】${u.nm} 發動戰法【${t.nameZh}】` + (t.when ? `（第${r}回合條件）` : ""));
             statFire(u, t.nameZh);  // 批107: active/charge/command/passive主coef段本次fire成功(含recast重入呼叫), +1發動
             let _mainHitTgt = null;   // 批13: 記錄主 coef 段命中的(單體)目標, 供 extraHits 同目標段(如屠几上肉 兵刃+謀略打同一人)沿用
