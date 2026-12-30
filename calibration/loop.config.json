@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "RGC-3",
+  "updatedAt": "2026-12-30",
+  "iterationsPerReport": 3,
+  "samplesPerIteration": 2000,
+  "seedPolicy": "Same deterministic seed block for all 3 iterations of one report (common random numbers); fresh block for out-of-sample checks.",
+  "gates": {
+    "inputCompleteness": 1.0,
+    "outcomeProbabilityMin": 0.2,
+    "roundTolerance": 1,
+    "totalRemainRelTolerance": 0.1,
+    "perUnitRemainRelTolerance": 0.2,
+    "perUnitRemainAbsFloor": 1000,
+    "damageRelTolerance": 0.15,
+    "healingRelTolerance": 0.15,
+    "keyMechanismCoverage": 1.0,
+    "damageAbsFloor": 500,
+    "healingAbsFloor": 500
+  },
+  "externalValidation": {
+    "freshReportsPerCombo": 3,
+    "requirePass": 2,
+    "newSeedBlock": true
+  },
+  "notes": [
+    "相对误差的分母一律取 max(|实际值|,1)，避免除零；总余兵可用实际入场总兵作分母，文案里注明。",
+    "超过三轮仍未通过即 NOT_CONVERGED，不无限调参；不要为了单份战报改数字。",
+    "阈值是待真机校准的默认精度目标，可调；修改阈值要写进变更记录。"
+  ]
+}

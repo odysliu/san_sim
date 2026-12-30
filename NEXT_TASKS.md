@@ -1,5 +1,7 @@
 # NEXT_TASKS · 三国志·战略版 跨 DSH 交接清单
 
+> **2026-12-30 起的新主线**：模拟校准按 [docs/CALIBRATION_LOOP.md](docs/CALIBRATION_LOOP.md) 的 RGC-3 算法执行（每份战报最多3轮）。Windows 执行入口 [cua/tasks/50_calibration_loop.md](cua/tasks/50_calibration_loop.md)。下面的数据收集清单仍有效，但「怎么用战报优化模型」以 RGC-3 为准。
+
 **更新**：2026-12-30 上午（Asia/Shanghai）
 **审阅基线**：Windows DSH 的 `c2ebf57`（已 pull 到此工作区）
 **机器可读版**：`cua/next-tasks.json`（含全部低置信名单、未解析项、剩余目标名单、假设与验收）
@@ -43,7 +45,7 @@
 - [x] **M-P0-04 按真实规则改模拟器并重新出报告**（2026-12-30 11:40 完成）
   - 已改 `third_party/sgs-pei-jiang-engine.js`：主将阵亡即结束并判对方胜；8 回合双方主将活＝平。用原种子重跑 50 场，结果 **1胜7负42平**；再加入兵书进阶红度后 **4胜4负42平**（8场提前结束，8场副将仍有兵）。
   - 结果字段：`winner: A/B/D`、`endReason`、`mainDeathSide`、`draws`、`winRateB`、`drawRate`；旧 `kill`/`killsA`/`judgementWinsA` 废弃。旧事后分类归档 `data/archive/game-rule-reclassification-pre-fix.json`。
-  - 验收已过：`tests/data.test.mjs`、`tests/sim.test.mjs` 覆盖主将先死/8回合平/计票；`npm test` 26/26。
+  - 验收已过：`tests/data.test.mjs`、`tests/sim.test.mjs` 覆盖主将先死/8回合平/计票；`npm test` 30/30。
 
 ### P1 —— 校准前必须补的输入与证据
 

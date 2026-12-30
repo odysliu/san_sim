@@ -8,8 +8,10 @@
 > 新来的 DSH：先读本文件，再读 `AGENTS.md`，然后在 Windows 上先加载内置 `computer-use` 技能和本项目 `san-sim-cua` 技能，按 `cua/tasks/00_probe.md` 做**不点击**的首次探测。先看，不要先动。
 > 本项目是《三国志·战略版》非官方玩家研究工具，不是发行商产品。
 
+> **2026-12-30 新校准算法**：用一份真实战报走三轮「读到全部输入→模拟→分布比较→只修一个根因」的闭环：见 [docs/CALIBRATION_LOOP.md](docs/CALIBRATION_LOOP.md)（RGC-3）。Windows 执行入口 [cua/tasks/50_calibration_loop.md](cua/tasks/50_calibration_loop.md)；阈值 `calibration/loop.config.json`；比较器 `calibration/evaluate.mjs`。旧的 `NEXT_TASKS.md` 只保留待取数据，不再作为调参步骤。
 
-> **2026-12-30 09:30 最新审阅（main DSH）**：Windows 昨晚的 7 个提交已 pull（`c2ebf57`）。结论：CUA 菜单/真机抽查跑通，但两场真值都 `comparative:false`，还不足以校准模拟。**已确认旧引擎胜负规则错位**：游戏主将阵亡即分胜负、8 回合双方主将活着=平；旧引擎是全员死才 kill、否则按余兵选判胜。旧 50 场按主将存亡**事后重分类**为 1 胜 7 负 42 平（不是重跑）。**下一步先读 [NEXT_TASKS.md](NEXT_TASKS.md) 与 [docs/BATTLE_GAP_ANALYSIS.md](docs/BATTLE_GAP_ANALYSIS.md)**；§9 旧“下一步”已被 NEXT_TASKS 取代。机器清单：`cua/next-tasks.json`；最新 `npm test` 26/26。
+
+> **2026-12-30 09:30 最新审阅（main DSH）**：Windows 昨晚的 7 个提交已 pull（`c2ebf57`）。结论：CUA 菜单/真机抽查跑通，但两场真值都 `comparative:false`，还不足以校准模拟。**已确认旧引擎胜负规则错位**：游戏主将阵亡即分胜负、8 回合双方主将活着=平；旧引擎是全员死才 kill、否则按余兵选判胜。旧 50 场按主将存亡**事后重分类**为 1 胜 7 负 42 平（不是重跑）。**下一步先读 [NEXT_TASKS.md](NEXT_TASKS.md) 与 [docs/BATTLE_GAP_ANALYSIS.md](docs/BATTLE_GAP_ANALYSIS.md)**；§9 旧“下一步”已被 NEXT_TASKS 取代。机器清单：`cua/next-tasks.json`；最新 `npm test` 30/30。
 > **2026-12-30 11:55 更新**：已按真实规则修正引擎并重跑；随后补入 **兵书进阶红度**（50级每红3%：伤害按红度差、治疗按自身红度），用同种子重算 50 场：**4胜4负42平**（8场主将阵亡提前结束，8场副将仍活着；旧 11:39 已废弃）。`docs/RESULTS.md`、首页/结果页已更新；详见 [docs/RED_STAR_ADVANCE.md](docs/RED_STAR_ADVANCE.md)。
 
 ---

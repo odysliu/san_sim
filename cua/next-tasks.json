@@ -2983,6 +2983,6 @@
     },
     "oldResult": "11:39 已废弃；只修胜负规则时1胜7负42平也已被红度版4胜4负42平取代；旧事后分类归档 data/archive/game-rule-reclassification-pre-fix.json",
     "website": "results 页面、首页、模拟器表现已更新",
-    "tests": "npm test 26/26"
+    "tests": "npm test 30/30"
   }
 }

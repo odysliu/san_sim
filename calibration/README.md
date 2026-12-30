@@ -1,0 +1,9 @@
+# calibration/ — RGC-3 校准循环
+
+**完整算法见 [../docs/CALIBRATION_LOOP.md](../docs/CALIBRATION_LOOP.md)**，阈值在 `loop.config.json`，纯比较器在 `evaluate.mjs`。
+
+- `cases/`：每次实际报告一个目录。**目前为空**——还没有完成全字段输入的 case；不要提前造数据。
+- `ledger.jsonl`：以后每个 case 结束时追加一行（caseId、reportId、结论、轮次、engineSha、pass gates）。
+- `loop.config.json`：3 轮、2000 样本、门禁阈值（可调，但变化要记录）。
+- 执行入口（Windows DSH）：`cua/tasks/50_calibration_loop.md`。
+- 旧的 `NEXT_TASKS.md` 数据收集任务仍有效；新的校准算法先做「输入适配」再跑全字段战报。
