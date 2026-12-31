@@ -45,3 +45,7 @@
 - 模型发现：`calibration/batches/RGC3-DAHANGONG-50/modelFindings.json`
 - 未解根因：`calibration/cases/RGC3-DHG-003/report.md` §剩余根因、`RGC3-DHG-004/report.md` §诊断
 - 全量 backlog：`cua/targets.json`（暂不作校准前置）
+
+---
+
+**执行更新（2026-12-31 16:56，Windows DSH）**：用户指示跳过 005（不再找回面板/不建 case）。005 已采 summary/stats/917行日志保留作锚点；已新增 `calibration/anchors/overflow-anchors-003-004-005.{md,json}`（逐次离月/桃园结义/水淹七军伤害、水攻/决战、逐回合治疗），并继续按本路线做最小资料包与机制修复，不以 005 case 为阻塞。

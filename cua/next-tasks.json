@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T10:09:41+08:00",
+  "updatedAt": "2026-12-31T16:57:47+08:00",
   "from": "main-dsh (macOS)",
   "to": "windows-dsh / next main-dsh",
   "sourceState": "after c2ebf57 + rule/bingshu rerun (4-4-42) + 2026-12-31 W-P0-01 comparative truth-20261230-003 + W-P0-02 full per-general config",
-  "oneLine": "W-P0-01/W-P0-02 已完成；W-P0-04 已删除；唯一剩余 P0 = W-RGC3-50。进度：accepted=4 / usableCount=3 / iterationsRun=9；002/003/004 三轮 NOT_CONVERGED；005（鏖战4场第一场 21:31:35，满兵30000 vs 30000，平）证据已采（run 20261230-184538Z-rgc3-dhg005-first，917行日志），case/input/iter 尚未建。当前引擎 2d1f3a60…，锁定 5-3-42，npm test 45/45。",
+  "oneLine": "W-RGC3-50 进行中：accepted=4/usableCount=3/iterationsRun=9（002/003/004 三轮 NOT_CONVERGED）。用户 2026-12-31 16:56 指示跳过 005（不再找回面板/不建 case）；005 证据保留本地并已作锚点：calibration/anchors/overflow-anchors-003-004-005.{md,json}。下一步：基于 003/004/005 锚点修 离月/桃园结义/水淹七军 机制，再继续扫 50 份。",
   "answers": {
     "whatReceived": "20 pages / 28 verified edges; 19 visual observations; 15 matched wiki entities; 3 real alliance battle reports — truth-001/002 comparative:false, truth-20261230-003 comparative:true (both 30000, 8-round draw, official simplified log 700 lines + prep 172 lines, final troops match stats page); W-P0-01 evidence and local RapidOCR/stitch pipeline; equipment fallback & long-press helper; game client 1394.1942; admin-level CUA required and worked.",
     "enoughToOperate": true,
@@ -3133,7 +3133,10 @@
       "handoff": [
         "HANDOFF.md §0",
         "calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md"
-      ]
+      ],
+      "fiveStatus": "skipped_per_user_2026-12-31_16:56；证据仅作锚点；未计入 batch",
+      "anchors": "calibration/anchors/overflow-anchors-003-004-005.md",
+      "nextAction": "minimal mechanism work: 离月/桃园结义/水淹七军 anchors → engine fixes → regression; skip 005 formal case"
     }
   },
   "strategyUpdate_2026-12-31_afternoon": {

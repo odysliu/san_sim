@@ -1,0 +1,1217 @@
+{
+  "schemaVersion": 1,
+  "title": "RGC-3 溢出机制逐次触发锚点（003/004/005）",
+  "generatedAt": "2026-12-31T16:57:02+08:00",
+  "note": "从实际详细日志逐行解析；回合、来源、目标、伤害、剩余兵、是否击杀主将均按日志原文。日志不显示每个战法的溢出累计量/每次治疗归属，所以 healByRound 是全场治疗行合计（所有来源），不能当作某战法的治疗。005 未建 case 且面板未读（已按用户指示跳过），仅保留已采日志作锚点。",
+  "cases": {
+    "RGC3-DHG-003": {
+      "truth": "truth-20261230-004_dahangong-vs-madai-fazheng-guanyu-8r-draw",
+      "logPath": "cua/evidence/20261230-181126Z-rgc3-dhg003-third-correct/ocr/dhg003-third-log-stitched.json",
+      "overall": {
+        "startTotal": 52823,
+        "remainTotal": 33440,
+        "totalKills": 55314,
+        "totalHeals": 35931
+      },
+      "rounds": 8,
+      "liyue": [
+        {
+          "round": 4,
+          "source": "貂蝉",
+          "target": "法正",
+          "damage": 641,
+          "remainingAfter": 8935,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 5,
+          "source": "貂蝉",
+          "target": "法正",
+          "damage": 104,
+          "remainingAfter": 8230,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 6,
+          "source": "貂蝉",
+          "target": "关羽",
+          "damage": 2171,
+          "remainingAfter": 6777,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 7,
+          "source": "貂蝉",
+          "target": "关羽",
+          "damage": 1258,
+          "remainingAfter": 4856,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 8,
+          "source": "貂蝉",
+          "target": "马岱",
+          "damage": 162,
+          "remainingAfter": 5297,
+          "mainGeneralKilled": false
+        }
+      ],
+      "taoyuan": [
+        {
+          "round": 1,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 609,
+          "remainingAfter": 7636,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 3,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 1518,
+          "remainingAfter": 6563,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 3,
+          "source": "曹操",
+          "target": "关羽",
+          "damage": 100,
+          "remainingAfter": 8741,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 4,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 4205,
+          "remainingAfter": 3378,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 5,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 1173,
+          "remainingAfter": 5770,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 6,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 1208,
+          "remainingAfter": 4425,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 6,
+          "source": "曹操",
+          "target": "关羽",
+          "damage": 89,
+          "remainingAfter": 8868,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 7,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 1409,
+          "remainingAfter": 3002,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 8,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 824,
+          "remainingAfter": 4663,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 8,
+          "source": "曹操",
+          "target": "关羽",
+          "damage": 41,
+          "remainingAfter": 5209,
+          "mainGeneralKilled": false
+        }
+      ],
+      "waterDot": [
+        {
+          "round": 1,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 160,
+          "remainingAfter": 8801,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 2,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 289,
+          "remainingAfter": 8346,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 2,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 160,
+          "remainingAfter": 8797,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 3,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 289,
+          "remainingAfter": 8340,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 3,
+          "source": "卢植",
+          "target": "关羽",
+          "damage": 0,
+          "remainingAfter": 8841,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 3,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 617,
+          "remainingAfter": 8313,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 3,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 634,
+          "remainingAfter": 7052,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 617,
+          "remainingAfter": 8251,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 900,
+          "remainingAfter": 6642,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 5,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 651,
+          "remainingAfter": 7887,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 5,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 675,
+          "remainingAfter": 5885,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 6,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 283,
+          "remainingAfter": 5920,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 6,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 184,
+          "remainingAfter": 8044,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 6,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 675,
+          "remainingAfter": 6476,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 7,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 478,
+          "remainingAfter": 7408,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 7,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 591,
+          "remainingAfter": 7467,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 7,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 901,
+          "remainingAfter": 6181,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 478,
+          "remainingAfter": 7431,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 591,
+          "remainingAfter": 7871,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 1762,
+          "remainingAfter": 5703,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 3714,
+          "remainingAfter": 3277,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 591,
+          "remainingAfter": 7862,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 1857,
+          "remainingAfter": 2174,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        }
+      ],
+      "waterBurst": [
+        {
+          "round": 5,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 899,
+          "remainingAfter": 7899,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 5,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 1489,
+          "remainingAfter": 6269,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 5,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 1228,
+          "remainingAfter": 6198,
+          "mainGeneralKilled": false
+        }
+      ],
+      "waterCasts": [
+        {
+          "round": 1,
+          "caster": "关羽"
+        },
+        {
+          "round": 3,
+          "caster": "关羽"
+        },
+        {
+          "round": 4,
+          "caster": "关羽"
+        },
+        {
+          "round": 5,
+          "caster": "关羽"
+        },
+        {
+          "round": 6,
+          "caster": "关羽"
+        },
+        {
+          "round": 7,
+          "caster": "关羽"
+        },
+        {
+          "round": 8,
+          "caster": "关羽"
+        }
+      ],
+      "healByRound": {
+        "1": {
+          "healLines": 26,
+          "effectiveHealed": 976,
+          "byTarget": {
+            "貂蝉": 451,
+            "曹操": 423,
+            "卢植": 102,
+            "关羽": 0
+          }
+        },
+        "2": {
+          "healLines": 38,
+          "effectiveHealed": 2658,
+          "byTarget": {
+            "卢植": 702,
+            "马岱": 322,
+            "貂蝉": 684,
+            "曹操": 245,
+            "关羽": 419,
+            "法正": 286
+          }
+        },
+        "3": {
+          "healLines": 49,
+          "effectiveHealed": 3409,
+          "byTarget": {
+            "卢植": 629,
+            "曹操": 650,
+            "马岱": 759,
+            "法正": 801,
+            "貂蝉": 570
+          }
+        },
+        "4": {
+          "healLines": 40,
+          "effectiveHealed": 4095,
+          "byTarget": {
+            "貂蝉": 1527,
+            "卢植": 90,
+            "关羽": 235,
+            "马岱": 1114,
+            "曹操": 555,
+            "法正": 574
+          }
+        },
+        "5": {
+          "healLines": 38,
+          "effectiveHealed": 6991,
+          "byTarget": {
+            "曹操": 887,
+            "马岱": 3321,
+            "卢植": 1456,
+            "关羽": 72,
+            "貂蝉": 1255
+          }
+        },
+        "6": {
+          "healLines": 45,
+          "effectiveHealed": 5300,
+          "byTarget": {
+            "马岱": 664,
+            "貂蝉": 1357,
+            "卢植": 2049,
+            "关羽": 626,
+            "曹操": 604
+          }
+        },
+        "7": {
+          "healLines": 31,
+          "effectiveHealed": 4264,
+          "byTarget": {
+            "马岱": 1092,
+            "卢植": 507,
+            "关羽": 803,
+            "貂蝉": 810,
+            "曹操": 1052
+          }
+        },
+        "8": {
+          "healLines": 32,
+          "effectiveHealed": 8238,
+          "byTarget": {
+            "马岱": 3602,
+            "卢植": 1571,
+            "关羽": 1088,
+            "貂蝉": 889,
+            "曹操": 1088
+          }
+        }
+      },
+      "totals": {
+        "liyue": 4336,
+        "taoyuan": 11176,
+        "waterDot": 17097,
+        "waterBurst": 3616,
+        "water": 20713,
+        "heals": 35931
+      }
+    },
+    "RGC3-DHG-004": {
+      "truth": "truth-20261230-005_dahangong-vs-madai-fazheng-guanyu-3r-win",
+      "logPath": "cua/evidence/20261230-175931Z-rgc3-dhg003-capture/ocr/dhg003-prep-log-stitched.json",
+      "overall": {
+        "startTotal": 47658,
+        "remainTotal": 34675,
+        "totalKills": 16073,
+        "totalHeals": 4099
+      },
+      "rounds": 3,
+      "liyue": [
+        {
+          "round": 3,
+          "source": "貂蝉",
+          "target": "关羽",
+          "damage": 7027,
+          "remainingAfter": 0,
+          "mainGeneralKilled": true
+        }
+      ],
+      "taoyuan": [
+        {
+          "round": 2,
+          "source": "曹操",
+          "target": "关羽",
+          "damage": 422,
+          "remainingAfter": 7561,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 3,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 2810,
+          "remainingAfter": 3100,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 3,
+          "source": "曹操",
+          "target": "关羽",
+          "damage": 116,
+          "remainingAfter": 7132,
+          "mainGeneralKilled": false
+        }
+      ],
+      "waterDot": [
+        {
+          "round": 1,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 229,
+          "remainingAfter": 8684,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 1,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 175,
+          "remainingAfter": 8847,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 2,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 265,
+          "remainingAfter": 8591,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 2,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 175,
+          "remainingAfter": 8860,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 2,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 534,
+          "remainingAfter": 7240,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 3,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 704,
+          "remainingAfter": 8099,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        }
+      ],
+      "waterBurst": [],
+      "waterCasts": [
+        {
+          "round": 1,
+          "caster": "关羽"
+        },
+        {
+          "round": 2,
+          "caster": "关羽"
+        },
+        {
+          "round": 3,
+          "caster": "关羽"
+        }
+      ],
+      "healByRound": {
+        "1": {
+          "healLines": 19,
+          "effectiveHealed": 664,
+          "byTarget": {
+            "貂蝉": 249,
+            "曹操": 290,
+            "卢植": 125
+          }
+        },
+        "2": {
+          "healLines": 27,
+          "effectiveHealed": 1920,
+          "byTarget": {
+            "貂蝉": 766,
+            "卢植": 531,
+            "关羽": 336,
+            "曹操": 157,
+            "马岱": 130
+          }
+        },
+        "3": {
+          "healLines": 29,
+          "effectiveHealed": 1515,
+          "byTarget": {
+            "貂蝉": 93,
+            "曹操": 0,
+            "马岱": 555,
+            "卢植": 867
+          }
+        }
+      },
+      "totals": {
+        "liyue": 7027,
+        "taoyuan": 3348,
+        "waterDot": 2082,
+        "waterBurst": 0,
+        "water": 2082,
+        "heals": 4099
+      }
+    },
+    "RGC3-DHG-005": {
+      "truth": "（未建正式 case；用户 2026-12-31 16:56 指示跳过 005，不再找回面板；仅使用已采日志作机制锚点）",
+      "logPath": "cua/evidence/20261230-184538Z-rgc3-dhg005-first/ocr/dhg005-log-stitched.json",
+      "overall": {
+        "startTotal": 60000,
+        "remainTotal": 47658,
+        "totalKills": 57076,
+        "totalHeals": 44734
+      },
+      "rounds": 8,
+      "liyue": [
+        {
+          "round": 3,
+          "source": "貂蝉",
+          "target": "关羽",
+          "damage": 4677,
+          "remainingAfter": 4791,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 4,
+          "source": "貂蝉",
+          "target": "马岱",
+          "damage": 0,
+          "remainingAfter": 9539,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 5,
+          "source": "貂蝉",
+          "target": "马岱",
+          "damage": 1041,
+          "remainingAfter": 8763,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 6,
+          "source": "貂蝉",
+          "target": "法正",
+          "damage": 1784,
+          "remainingAfter": 7692,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 7,
+          "source": "貂蝉",
+          "target": "法正",
+          "damage": 222,
+          "remainingAfter": 7655,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 8,
+          "source": "貂蝉",
+          "target": "马岱",
+          "damage": 2159,
+          "remainingAfter": 6014,
+          "mainGeneralKilled": false
+        }
+      ],
+      "taoyuan": [
+        {
+          "round": 1,
+          "source": "卢植",
+          "target": "马岱",
+          "damage": 0,
+          "remainingAfter": 9765,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 3,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 0,
+          "remainingAfter": 9685,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 3,
+          "source": "曹操",
+          "target": "关羽",
+          "damage": 72,
+          "remainingAfter": 9759,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 4,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 0,
+          "remainingAfter": 9539,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 5,
+          "source": "曹操",
+          "target": "关羽",
+          "damage": 496,
+          "remainingAfter": 8310,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 6,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 2407,
+          "remainingAfter": 6356,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 6,
+          "source": "曹操",
+          "target": "关羽",
+          "damage": 111,
+          "remainingAfter": 8587,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 7,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 0,
+          "remainingAfter": 7900,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 7,
+          "source": "曹操",
+          "target": "关羽",
+          "damage": 71,
+          "remainingAfter": 7882,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 8,
+          "source": "曹操",
+          "target": "马岱",
+          "damage": 0,
+          "remainingAfter": 8173,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 8,
+          "source": "曹操",
+          "target": "关羽",
+          "damage": 69,
+          "remainingAfter": 8025,
+          "mainGeneralKilled": false
+        }
+      ],
+      "waterDot": [
+        {
+          "round": 1,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 194,
+          "remainingAfter": 9725,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 1,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 674,
+          "remainingAfter": 9326,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 2,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 183,
+          "remainingAfter": 9732,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 2,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 306,
+          "remainingAfter": 9680,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 2,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 674,
+          "remainingAfter": 9110,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 3,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 170,
+          "remainingAfter": 9716,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 3,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 658,
+          "remainingAfter": 9274,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 658,
+          "remainingAfter": 9208,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 1714,
+          "remainingAfter": 8155,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 1262,
+          "remainingAfter": 8492,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 857,
+          "remainingAfter": 7783,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 658,
+          "remainingAfter": 9024,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 631,
+          "remainingAfter": 8803,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 5,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 857,
+          "remainingAfter": 8489,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 5,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 631,
+          "remainingAfter": 8313,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 6,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 479,
+          "remainingAfter": 8781,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 6,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 1351,
+          "remainingAfter": 7815,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 7,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 1188,
+          "remainingAfter": 8024,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 7,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 2426,
+          "remainingAfter": 6604,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 7,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 594,
+          "remainingAfter": 7991,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 7,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 1213,
+          "remainingAfter": 7118,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 1500,
+          "remainingAfter": 7945,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 594,
+          "remainingAfter": 8439,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 2098,
+          "remainingAfter": 6068,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 594,
+          "remainingAfter": 8379,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 750,
+          "remainingAfter": 8545,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        },
+        {
+          "round": 8,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 1049,
+          "remainingAfter": 6162,
+          "mainGeneralKilled": false,
+          "effect": "水攻"
+        }
+      ],
+      "waterBurst": [
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "曹操",
+          "damage": 1178,
+          "remainingAfter": 8622,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "卢植",
+          "damage": 1350,
+          "remainingAfter": 8347,
+          "mainGeneralKilled": false
+        },
+        {
+          "round": 4,
+          "source": "关羽",
+          "target": "貂蝉",
+          "damage": 1215,
+          "remainingAfter": 8412,
+          "mainGeneralKilled": false
+        }
+      ],
+      "waterCasts": [
+        {
+          "round": 1,
+          "caster": "关羽"
+        },
+        {
+          "round": 2,
+          "caster": "关羽"
+        },
+        {
+          "round": 3,
+          "caster": "关羽"
+        },
+        {
+          "round": 4,
+          "caster": "关羽"
+        },
+        {
+          "round": 6,
+          "caster": "关羽"
+        },
+        {
+          "round": 7,
+          "caster": "关羽"
+        },
+        {
+          "round": 8,
+          "caster": "关羽"
+        }
+      ],
+      "healByRound": {
+        "1": {
+          "healLines": 25,
+          "effectiveHealed": 624,
+          "byTarget": {
+            "卢植": 343,
+            "曹操": 0,
+            "貂蝉": 281
+          }
+        },
+        "2": {
+          "healLines": 37,
+          "effectiveHealed": 3194,
+          "byTarget": {
+            "貂蝉": 1286,
+            "曹操": 396,
+            "关羽": 294,
+            "卢植": 471,
+            "马岱": 447,
+            "法正": 300
+          }
+        },
+        "3": {
+          "healLines": 33,
+          "effectiveHealed": 1928,
+          "byTarget": {
+            "曹操": 797,
+            "关羽": 449,
+            "卢植": 242,
+            "马岱": 304,
+            "貂蝉": 136
+          }
+        },
+        "4": {
+          "healLines": 65,
+          "effectiveHealed": 13161,
+          "byTarget": {
+            "貂蝉": 3432,
+            "关羽": 4345,
+            "卢植": 2657,
+            "曹操": 2244,
+            "法正": 272,
+            "马岱": 211
+          }
+        },
+        "5": {
+          "healLines": 41,
+          "effectiveHealed": 5272,
+          "byTarget": {
+            "法正": 0,
+            "貂蝉": 1813,
+            "曹操": 379,
+            "关羽": 1104,
+            "卢植": 1922,
+            "马岱": 54
+          }
+        },
+        "6": {
+          "healLines": 38,
+          "effectiveHealed": 3023,
+          "byTarget": {
+            "关羽": 269,
+            "貂蝉": 1215,
+            "曹操": 556,
+            "卢植": 431,
+            "马岱": 552
+          }
+        },
+        "7": {
+          "healLines": 33,
+          "effectiveHealed": 7270,
+          "byTarget": {
+            "法正": 1035,
+            "卢植": 1603,
+            "马岱": 1508,
+            "貂蝉": 2304,
+            "曹操": 584,
+            "关羽": 236
+          }
+        },
+        "8": {
+          "healLines": 39,
+          "effectiveHealed": 10262,
+          "byTarget": {
+            "法正": 1769,
+            "貂蝉": 4155,
+            "曹操": 1880,
+            "关羽": 1390,
+            "卢植": 1068
+          }
+        }
+      },
+      "totals": {
+        "liyue": 9883,
+        "taoyuan": 3226,
+        "waterDot": 23963,
+        "waterBurst": 3743,
+        "water": 27706,
+        "heals": 44734
+      }
+    }
+  }
+}

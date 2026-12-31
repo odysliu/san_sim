@@ -20,6 +20,9 @@
 
 ## 0. 最新接力状态（2026-12-31 10:15 CST，Windows DSH 交接给主 DSH）
 
+> **2026-12-31 16:56 用户指示更新**：**跳过 RGC3-DHG-005，不再找回面板/不建正式 case**；batch 仍 `accepted=4/usableCount=3/iterationsRun=9`。005 已采 summary/stats/详细日志（本地 run）继续作为机制锚点；已生成 `calibration/anchors/overflow-anchors-003-004-005.{md,json}`（003/004/005 离月/桃园结义/水淹七军逐次触发、水攻/决战、逐回合治疗，总量与统计页对齐）。下一步按主 DSH 路线做最小资料包→机制修复，不再卡 005 输入。
+
+
 > **10:30 主 DSH 路线重排**：先补「当前三根因的最小资料包」，不是先全量清 87/131/30 缺口。顺序：005输入→补离月/桃园结义/水淹七军锚点→修机制→用005满兵验证→继续扫50。详见 [docs/NEXT_STEPS_2026-12-31.md](docs/NEXT_STEPS_2026-12-31.md)。
 
 > 本节覆盖后面旧段落中的进度数字；旧文保留作历史。更细的 005 证据见 [calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md](calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md)。

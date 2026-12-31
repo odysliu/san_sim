@@ -1,3 +1,8 @@
+> **2026-12-31 16:56 更新（用户指示）**：**跳过 005，不再找回其回合1面板、不建正式 case**（该报告已滑出同盟战报列表窗口；不再为单一战报耗时）。
+> - 保留本地已采证据（summary/stats/917行日志/OCR/150帧）与统计页实际值；不再把 005 计入 batch。
+> - 已采日志/统计已用于离线机制锚点：[calibration/anchors/overflow-anchors-003-004-005.md](../anchors/overflow-anchors-003-004-005.md) 与同名 JSON。
+> - batch 进度保持 `accepted=4 / usableCount=3 / iterationsRun=9`；005 不计入 accepted/usable。
+
 # RGC3-DHG-005 进行中记录（2026-12-31 第37轮交接）
 
 > 状态：**取到的证据已落本地 run5，case 目录/输入/iter 尚未创建**。下一步直接接着读「回合一」六个长按面板并建 case。
