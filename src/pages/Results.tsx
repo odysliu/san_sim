@@ -60,7 +60,7 @@ export function ResultsPage({ matchupId }: { matchupId?: string }) {
       <Link to="/simulator" className="ghost-btn">自己再跑一组</Link>
     </PageHead>
     <div className="notice notice-dark">
-      <div><strong>2026-12-30 已按游戏规则重算，并补入兵书进阶红度：</strong>主将阵亡即分胜负（副将仍有兵也败）；8 回合结束双方主将均存活＝平，不再按剩余兵力判胜。红度按 50 级每红 3%（伤害按红度差、治疗按自身红度；5 红对 5 红时伤害差项为 0、治疗 ×1.15）。下方 50 场全部是修正后的结果，旧版“判胜”成绩已废弃。<a href="https://github.com/odysliu/san_sim/blob/main/docs/RED_STAR_ADVANCE.md" target="_blank" rel="noreferrer">红度依据 ↗</a></div>
+      <div><strong>2026-12-31 最新引擎（RGC-3 修复后）：</strong>主将阵亡即分胜负（副将仍有兵也败）；8 回合结束双方主将均存活＝平，不再按剩余兵力判胜。兵书进阶红度按 50 级每红 3%（伤害按红度差、治疗按自身红度）。当前 50 场：<b>大汉弓 {res.overall.winsA} 胜 {res.overall.winsB} 负 {res.overall.draws} 平</b>；旧版“判胜”成绩已废弃。<a href="https://github.com/odysliu/san_sim/blob/main/docs/CALIBRATION_LOOP.md" target="_blank" rel="noreferrer">RGC-3 校准记录 ↗</a></div>
       <div className="notice-stat"><span>总战绩 胜 · 平 · 负</span><b>{res.overall.winsA} · {res.overall.draws} · {res.overall.winsB}</b><span>大汉弓</span></div>
     </div>
     <div className="notice notice-gold">
