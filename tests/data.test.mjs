@@ -270,7 +270,7 @@ test('真实同盟战报摘录带版本信息、双方阵容/统计与 comparati
   assert.deepEqual(e.teamsA.map((g) => g.name), ['SP·曹操', 'SP·卢植', 'SP·貂蝉']);
   assert.deepEqual(e.teamsB.map((g) => g.name), ['SP·关羽', '马岱', 'SP·法正']);
   assert.deepEqual(e.teamsA.map((g) => g.redStars), [5, 5, 5]);
-  assert.deepEqual(e.teamsB.map((g) => g.redStars), [4, 4, 5]);
+  assert.deepEqual(e.teamsB.map((g) => g.redStars), [4, 0, 5]);
   assert.deepEqual(e.teamsA.map((g) => g.initialTroops), [9075, 8913, 7966]);
   assert.deepEqual(e.teamsB.map((g) => g.initialTroops), [8181, 6014, 7509]);
   for (const g of [...e.teamsA, ...e.teamsB]) {

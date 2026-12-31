@@ -91,7 +91,7 @@
         "name": "马岱",
         "position": "副将",
         "level": 50,
-        "redStars": 4,
+        "redStars": 0,
         "startTroops": 6014,
         "remainTroops": 2913,
         "kills": 702,
@@ -831,7 +831,7 @@
           "name": "马岱",
           "position": 1,
           "level": 50,
-          "redStars": 4,
+          "redStars": 0,
           "troopRank": "S",
           "isSP": false,
           "faction": "蜀",
@@ -937,7 +937,7 @@
           },
           "points": null,
           "pointsNote": "武将预览的加点页不可用；按用户2026-12-31口径以回合日志长按面板替代；见round1Panel。",
-          "redStarsNote": "由本场预览头像下5个星标中橙红色（已进阶）数量读取：4红（4个橙红+1个黄）；本场为普通「马岱」（无SP徽章）。",
+          "redStarsNote": "由本场预览头像下5个黄星读取：0红（未进阶；5颗均为黄色）；本场为普通「马岱」（无SP徽章）。",
           "logName": "马岱",
           "tacticStats": [
             {
@@ -1128,6 +1128,7 @@
     "configurationStatus": "complete_per_2026-12-31口径_with_unresolved"
   },
   "unresolved": [
+    "红度更正（2026-12-31 第37轮复核）：第二场预览/总结页马岱为5颗黄星=0红（非4红）；本 input 已按0红修正并重跑三轮。",
     "名称更正：第二场及第三场预览中马岱均为普通「马岱」（无SP徽章）；第三场 case 003 input 中误记为「SP·马岱」。003 输入已冻结不改名（适配器保留 SP·马岱→馬岱 别名兼容）；本 case 004 使用正确名称「马岱」。",
     "SP·关羽、SP·法正仅见3件带特技装备（深衣[沉重]/青龙偃月刀[武圣]/景[守心]；深衣[雍雅]/月牙戟[符咒]/爪黄飞电[出奇]）；第4装备槽未取得，未猜填。",
     "马岱回合1面板状态区被窗口底部截断，round1Panel.状态=null；四项属性已读。",
@@ -1140,7 +1141,7 @@
     "按用户2026-12-31口径：军师跳过（advisor=null）；装备基础数值忽略（已体现在回合1长按面板）；加点页不可用，以 round1Panel 替代（points=null）。",
     "round1Panel 只记录回合一开始、尚未行动的面板；回合2~3未逐将长按。"
   ],
-  "inputHashNote": "filled from truth-005 own-battle configuration (2026-12-31): second match of the 鏖战4场 group; includes 416-line detailed log, six-general config (关羽4红/马岱4红/法正5红), 缴械四十三/守心/利爪/护主 etc, and per-general combat stats.",
+  "inputHashNote": "filled from truth-005 own-battle configuration (2026-12-31): second match of the 鏖战4场 group; includes 416-line detailed log, six-general config (关羽4红/马岱0红/法正5红), 缴械四十三/守心/利爪/护主 etc, and per-general combat stats. 第37轮已更正马岱红度4→0并重跑三轮。",
   "resolvedAfterInput": [
     {
       "item": "第二场选样（同组更早一场）",
@@ -1159,7 +1160,7 @@
     },
     {
       "item": "马岱名称/红度",
-      "resolution": "预览复核：第二场 马岱为普通马岱（无SP徽章、4红、盾S、密计诛逆/缴械四十三/鱼鳞阵）；第三场马岱同为普通马岱（5红、会心四十二）。003输入名「SP·马岱」为误记，已冻结；004用正确名「马岱」。",
+      "resolution": "预览复核：第二场 马岱为普通马岱（无SP徽章、0红=5黄星、盾S、密计诛逆/缴械四十三/鱼鳞阵）；第三场马岱同为普通马岱（5红、会心四十二）。003输入名「SP·马岱」为误记，已冻结；004用正确名「马岱」。",
       "evidence": "cua/evidence/20261230-175931Z-rgc3-dhg003-capture/screenshots/20261230-180551Z-dhg003-preview-madai.webp"
     }
   ],

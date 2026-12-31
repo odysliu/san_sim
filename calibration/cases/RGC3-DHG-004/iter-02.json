@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "iteration": 2,
   "engineSha": "2d1f3a60423f6cc1231ca2a6bfeca21c76b58a6467f93d9cce3f741859196cf3",
-  "inputHash": "72ebb05c2925768fde6a7eb304a1d78037b3fae3fac7ce09e814bfc3e8192270",
+  "inputHash": "6df96e1180d7f01bd56cbb10f47c91de73aee33e1684a8350903133023cfa51f",
   "seedBlockId": "rgc3-block-20261230-2000",
   "nSamples": 2000,
   "result": "FAIL",
@@ -29,66 +29,66 @@
     },
     "roundsMedian": 8,
     "actualRounds": 3,
-    "remainMedian": 35145,
+    "remainMedian": 34750,
     "actualRemainTotal": 34675,
-    "totalRemainError": 470,
-    "damageMedian": 23949.5,
+    "totalRemainError": 75,
+    "damageMedian": 24306,
     "actualDamage": 16073,
-    "healMedian": 14345,
+    "healMedian": 14391.5,
     "actualHeal": 4099,
     "unitErrors": [
       {
         "side": "A",
         "name": "SP·曹操",
         "actual": 9017,
-        "median": 8884,
+        "median": 8927,
         "tolerance": 1815,
-        "error": 133,
+        "error": 90,
         "pass": true
       },
       {
         "side": "A",
         "name": "SP·卢植",
         "actual": 8732,
-        "median": 8171,
+        "median": 8207.5,
         "tolerance": 1782.6000000000001,
-        "error": 561,
+        "error": 524.5,
         "pass": true
       },
       {
         "side": "A",
         "name": "SP·貂蝉",
         "actual": 7838,
-        "median": 5322.5,
+        "median": 5447,
         "tolerance": 1593.2,
-        "error": 2515.5,
+        "error": 2391,
         "pass": false
       },
       {
         "side": "B",
         "name": "SP·关羽",
         "actual": 0,
-        "median": 6202,
+        "median": 6136.5,
         "tolerance": 1636.2,
-        "error": 6202,
+        "error": 6136.5,
         "pass": false
       },
       {
         "side": "B",
         "name": "马岱",
         "actual": 2913,
-        "median": 2961,
+        "median": 2442.5,
         "tolerance": 1202.8,
-        "error": 48,
+        "error": 470.5,
         "pass": true
       },
       {
         "side": "B",
         "name": "SP·法正",
         "actual": 6175,
-        "median": 5359,
+        "median": 5343.5,
         "tolerance": 1501.8000000000002,
-        "error": 816,
+        "error": 831.5,
         "pass": true
       }
     ]
@@ -106,81 +106,81 @@
       "p95": 8
     },
     "remainTotal": {
-      "median": 35145,
-      "p05": 26512.2,
-      "p95": 40755.95
+      "median": 34750,
+      "p05": 25905.35,
+      "p95": 40461.65
     },
     "totalKills": {
-      "median": 23949.5,
-      "p05": 17060.15,
-      "p95": 31226.2
+      "median": 24306,
+      "p05": 17262.05,
+      "p95": 31700.999999999996
     },
     "totalHeals": {
-      "median": 14345,
-      "p05": 9613.9,
-      "p95": 21119.3
+      "median": 14391.5,
+      "p05": 9468.9,
+      "p95": 21083.85
     },
     "units": [
       {
         "side": "A",
         "name": "SP·曹操",
-        "remainMedian": 8884,
-        "remainP05": 5732.5,
+        "remainMedian": 8927,
+        "remainP05": 5769.85,
         "remainP95": 9075,
-        "killsMedian": 8670,
-        "healsMedian": 1441
+        "killsMedian": 9082.5,
+        "healsMedian": 1449.5
       },
       {
         "side": "A",
         "name": "SP·卢植",
-        "remainMedian": 8171,
-        "remainP05": 4102,
+        "remainMedian": 8207.5,
+        "remainP05": 4136.45,
         "remainP95": 8913,
-        "killsMedian": 1105.5,
-        "healsMedian": 524
+        "killsMedian": 1125.5,
+        "healsMedian": 526.5
       },
       {
         "side": "A",
         "name": "SP·貂蝉",
-        "remainMedian": 5322.5,
+        "remainMedian": 5447,
         "remainP05": 0,
-        "remainP95": 7940.05,
-        "killsMedian": 2705.5,
-        "healsMedian": 6866.5
+        "remainP95": 7966,
+        "killsMedian": 2827,
+        "healsMedian": 6824
       },
       {
         "side": "B",
         "name": "SP·关羽",
-        "remainMedian": 6202,
-        "remainP05": 4333.4,
-        "remainP95": 7400.05,
-        "killsMedian": 9607,
-        "healsMedian": 2379.5
+        "remainMedian": 6136.5,
+        "remainP05": 4110.75,
+        "remainP95": 7359.25,
+        "killsMedian": 9639,
+        "healsMedian": 2421.5
       },
       {
         "side": "B",
         "name": "马岱",
-        "remainMedian": 2961,
+        "remainMedian": 2442.5,
         "remainP05": 0,
-        "remainP95": 5118.4,
-        "killsMedian": 1180,
-        "healsMedian": 927.5
+        "remainP95": 4960.25,
+        "killsMedian": 996.5,
+        "healsMedian": 835.5
       },
       {
         "side": "B",
         "name": "SP·法正",
-        "remainMedian": 5359,
-        "remainP05": 3395.75,
-        "remainP95": 6589,
+        "remainMedian": 5343.5,
+        "remainP05": 3350,
+        "remainP95": 6592.05,
         "killsMedian": 0,
-        "healsMedian": 1973.5
+        "healsMedian": 2032.5
       }
     ]
   },
   "diagnosis": {
     "baseline": false,
-    "summary": "iter-02 确认轮：不新增引擎改动。004 的 outcome/rounds 失败由「离月」溢出伤害量级不足（实际第3回合7027点击杀关羽 vs 模型同回合188点、目标非关羽）与桃园结义我军累计溢出治疗缩放未建模导致；属 003 已记录缺口，禁止为单份战报调 overflowDiv/常数。",
-    "residual": "实际 A胜@3回合（B主将关羽兵力0）；模型 2000 种子全部 D@8回合。totalRemain 通过（35145 vs 34675，误差470≤4765.8）。damage 23949.5 vs 16073（模型高估7876.5>2411）；healing 14345 vs 4099（高估10246>615）；perUnit：A貂蝉5322.5 vs 7838（-2515.5>1593.2）、B关羽6202 vs 0。",
+    "summary": "iter-02 确认轮：不新增引擎改动。004 的 outcome/rounds 失败由「离月」溢出伤害量级不足（实际第3回合7027点击杀关羽）与桃园结义我军累计溢出治疗缩放未建模导致；属 003 已记录缺口，禁止为单份战报调 overflowDiv/常数。已更正马岱红度0红并重跑。",
+    "residual": "实际 A胜@3回合（B主将关羽兵力0）；模型 2000 种子全部 D@8回合。",
     "changes": [],
     "patchRefs": []
   },

@@ -177,13 +177,13 @@ test('truth-004 新口径集成：SP·马岱别名/会心四十二/奇算/非攻
   assert.ok(fz && (fz.rows || []).some((x) => x.tag === '非攻制勝' && x.heal > 0), '非攻制胜应产生按伤害来源武力缩放的治疗');
 });
 
-test('truth-005 新口径集成：第二场（关羽4红/马岱4红/法正5红）_缴械四十三/九变/守心/利爪 可映射并进入引擎', () => {
+test('truth-005 新口径集成：第二场（关羽4红/马岱0红/法正5红）_缴械四十三/九变/守心/利爪 可映射并进入引擎', () => {
   const input = JSON.parse(fs.readFileSync(path.join(ROOT, 'calibration/cases/RGC3-DHG-004/input.json'), 'utf8'));
   const m = calibrationInputToFightArgs(input, wiki);
   assert.equal(m.ok, true, JSON.stringify({ errors: m.errors, unsupported: m.unsupportedInputs }));
   assert.deepEqual(m.A.names, ['SP 曹操', 'SP 盧植', 'SP 貂蟬']);
   assert.deepEqual(m.B.names, ['SP 關羽', '馬岱', 'SP 法正']);
-  assert.deepEqual(m.B.red, [4, 4, 5]);
+  assert.deepEqual(m.B.red, [4, 0, 5]);
   assert.deepEqual(m.B.startTroops, [8181, 6014, 7509]);
   assert.ok(m.B.eq[0].includes('沉重') && m.B.eq[0].includes('守心'));
   assert.ok(m.B.eq[1].includes('利爪') && m.B.eq[1].includes('護主') && m.B.eq[1].includes('援助') && m.B.eq[1].includes('石膚'));

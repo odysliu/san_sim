@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T01:12:31+08:00",
+  "updatedAt": "2026-12-31T10:09:41+08:00",
   "from": "main-dsh (macOS)",
   "to": "windows-dsh / next main-dsh",
   "sourceState": "after c2ebf57 + rule/bingshu rerun (4-4-42) + 2026-12-31 W-P0-01 comparative truth-20261230-003 + W-P0-02 full per-general config",
-  "oneLine": "W-P0-01/W-P0-02 已完成：truth-20261230-003（双方各30000、8回合平、comparative:true、完整简略日志700行、六将配置与回合1长按面板）。当前最高优先级：W-RGC3-50（50份大汉弓战报）。",
+  "oneLine": "W-P0-01/W-P0-02 已完成；W-P0-04 已删除；唯一剩余 P0 = W-RGC3-50。进度：accepted=4 / usableCount=3 / iterationsRun=9；002/003/004 三轮 NOT_CONVERGED；005（鏖战4场第一场 21:31:35，满兵30000 vs 30000，平）证据已采（run 20261230-184538Z-rgc3-dhg005-first，917行日志），case/input/iter 尚未建。当前引擎 2d1f3a60…，锁定 5-3-42，npm test 45/45。",
   "answers": {
     "whatReceived": "20 pages / 28 verified edges; 19 visual observations; 15 matched wiki entities; 3 real alliance battle reports — truth-001/002 comparative:false, truth-20261230-003 comparative:true (both 30000, 8-round draw, official simplified log 700 lines + prep 172 lines, final troops match stats page); W-P0-01 evidence and local RapidOCR/stitch pipeline; equipment fallback & long-press helper; game client 1394.1942; admin-level CUA required and worked.",
     "enoughToOperate": true,
@@ -2719,7 +2719,7 @@
       "id": "W-RGC3-50",
       "priority": "P0",
       "owner": "windows-dsh",
-      "status": "todo",
+      "status": "in_progress",
       "title": "按 RGC-3 读取 50 份大汉弓武将组合战报，修正模拟算法漏洞",
       "targetLineup": [
         "SP·曹操",
@@ -2734,7 +2734,18 @@
       "file": "cua/tasks/51_batch_50_dahangong.md",
       "batchFile": "calibration/batches/RGC3-DAHANGONG-50/batch.json",
       "batchId": "RGC3-DAHANGONG-50",
-      "entry": "cua/tasks/51_batch_50_dahangong.md"
+      "entry": "cua/tasks/51_batch_50_dahangong.md",
+      "progress": {
+        "accepted": 4,
+        "extracted": 4,
+        "iterationsRun": 9,
+        "pass": 0,
+        "notConverged": 3,
+        "blockedInput": 1,
+        "usableCount": 3,
+        "nextCase": "RGC3-DHG-005",
+        "nextCaseStatus": "evidence_captured_case_NOT_built"
+      }
     },
     {
       "id": "W-P0-01",
@@ -3056,6 +3067,73 @@
     "batchCreated": "calibration/batches/RGC3-DAHANGONG-50/batch.json",
     "latestTruth": "truth-20261230-003_dahangong-vs-wumouqi-30000",
     "wp001Tests": "npm test 37/37; npm run typecheck pass",
-    "wp002": "done 2026-12-31"
+    "wp002": "done 2026-12-31",
+    "rgc3Progress": {
+      "at": "2026-12-31 10:15 CST",
+      "batchId": "RGC3-DAHANGONG-50",
+      "progress": {
+        "candidateScanned": 5,
+        "accepted": 4,
+        "extracted": 4,
+        "iterationsRun": 9,
+        "pass": 0,
+        "notConverged": 3,
+        "blockedInput": 1,
+        "usableCount": 3
+      },
+      "engineSha": "2d1f3a60423f6cc1231ca2a6bfeca21c76b58a6467f93d9cce3f741859196cf3",
+      "lockedResults": {
+        "winsA": 5,
+        "winsB": 3,
+        "draws": 42
+      },
+      "tests": "45/45",
+      "typecheck": "pass",
+      "cases": [
+        {
+          "caseId": "RGC3-DHG-001",
+          "truth": "truth-20261230-001_…",
+          "status": "blocked_input",
+          "usable": false
+        },
+        {
+          "caseId": "RGC3-DHG-002",
+          "truth": "truth-20261230-003_dahangong-vs-wumouqi-30000",
+          "status": "NOT_CONVERGED"
+        },
+        {
+          "caseId": "RGC3-DHG-003",
+          "truth": "truth-20261230-004_dahangong-vs-madai-fazheng-guanyu-8r-draw",
+          "status": "NOT_CONVERGED",
+          "inputHash": "7598e1cab88e00391c6addbdf7417610db75f5dafd97e81d507cabc8c5274d19"
+        },
+        {
+          "caseId": "RGC3-DHG-004",
+          "truth": "truth-20261230-005_dahangong-vs-madai-fazheng-guanyu-3r-win",
+          "status": "NOT_CONVERGED",
+          "inputHash": "6df96e1180d7f01bd56cbb10f47c91de73aee33e1684a8350903133023cfa51f",
+          "correction": "马岱红度4→0并重跑"
+        }
+      ],
+      "nextCase": {
+        "caseId": "RGC3-DHG-005",
+        "time": "2026-12-30 21:31:35",
+        "location": "空地(1054,1069)",
+        "result": "平",
+        "troops": "30000 vs 30000",
+        "evidenceRun": "cua/evidence/20261230-184538Z-rgc3-dhg005-first",
+        "logRows": 917,
+        "status": "evidence captured; case not built; round1 panels pending"
+      },
+      "knownRootCauses": [
+        "离月 overflowDiv=10000 占位/量级",
+        "桃园结义 team-wide 累计溢出治疗量缩放未建模",
+        "水淹七军 多实例DoT/决战"
+      ],
+      "handoff": [
+        "HANDOFF.md §0",
+        "calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md"
+      ]
+    }
   }
 }

@@ -190,7 +190,7 @@
       "tests": "npm test 44/44; adapter ok (errors=[], unsupported=[]); trace出现 会心四十二/判定成功率+3个百分点/出奇+25智力",
       "status": "fixed",
       "confidence": "high（来源原文+适配成功+trace/测试）",
-      "fixNote": "第36轮复核：第二场、第三场预览中马岱均为普通马岱（isSP=false）；003 input 的 SP·马岱 为早期误读，004 使用正确名 马岱。"
+      "fixNote": "第36轮复核：第一/第二场预览与总结页马岱为普通马岱（isSP=false，5黄星=0红），第三场马岱亦无SP徽章但为5红；003 input 的 SP·马岱 与004 初版马岱4红均为早期误读。003 输入冻结（别名兼容），004 已更正为 马岱/0红 并重跑三轮。"
     },
     {
       "findingId": "RGC3-F11",
@@ -244,17 +244,18 @@
     },
     {
       "findingId": "RGC3-F14",
-      "symptom": "RGC3-DHG-004（第二场）三轮后 outcome/rounds/damage/healing/perUnit 仍失败，结案 NOT_CONVERGED：实际第3回合主将关羽兵力0→A胜、总杀敌16073/总治疗4099；模型2000场全部8回合平、杀敌中位23949.5/治疗14345；A貂蝉5322.5 vs 7838、B关羽6202 vs 0",
+      "symptom": "RGC3-DHG-004（第二场）三轮后 outcome/rounds/damage/healing/perUnit 仍失败，结案 NOT_CONVERGED（更正马岱0红后重跑）：实际第3回合主将关羽兵力0→A胜、总杀敌16073/总治疗4099；模型2000场全部8回合平、杀敌中位24306/治疗14391.5；A貂蝉5447 vs 7838、B关羽6136.5 vs 0；totalRemain通过（34750 vs 34675）",
       "gate": "G-outcome/G-rounds/G-damage/G-healing/G-perUnit",
       "evidenceCaseIds": [
         "RGC3-DHG-004"
       ],
-      "actualQuoteRef": "详细日志：第3回合貂蝉【离月】对关羽伤害7027→关羽兵力0→「攻击方主将[关羽]兵力为0，无法再战，防守方胜利！」；逐来源伤害：离月7027/桃园结义3348/水淹七军2082/承天靖世1196/齐射460/普攻1960；统计页总杀敌16073、总治疗4099",
+      "actualQuoteRef": "详细日志：第3回合貂蝉【离月】对关羽伤害7027→关羽兵力0→「攻击方主将[关羽]兵力为0，无法再战，防守方胜利！」；逐来源伤害：离月7027/桃园结义3348/水淹七军2082/承天靖世1196/齐射460/普攻1960；统计页总杀敌16073、总治疗4099；第二场红度：关羽4红/马岱0红（5黄星）/法正5红",
       "hypothesis": "离月 overflowDiv=10000 占位且溢出缩放公式量级不足，seed2026123000 R3 溢出6539仅造成188伤害且目标为法正；桃园结义我军累计溢出治疗量缩放未建模；水淹七军多实例DoT/决战伤害低估；导致无法在第3回合击杀关羽，战斗拖到8回合后B伤害/治疗累积远超实际",
       "changedFiles": [],
-      "tests": "iter-01/02/03 N=2000（iter-02/03为同引擎确认轮，结果一致）；适配器 ok；trace seed2026123000 winner D rounds8；npm test 通过（见提交）",
+      "tests": "iter-01/02/03 N=2000（iter-02/03为同引擎确认轮，结果一致；inputHash 6df96e11…）；适配器 ok；trace seed2026123000 winner D rounds8；npm test 通过（见提交）",
       "status": "open",
-      "confidence": "high（结局/回合/逐来源日志/门禁数值一致）"
+      "confidence": "high（结局/回合/逐来源日志/门禁数值一致）",
+      "correction": "第37轮：马岱红度由误记4红更正为0红（5黄星）并重跑；旧指标（remain35145/kill23949.5/heal14345）作废。"
     }
   ],
   "note": "W-RGC3-50 执行后填写。每项：findingId, symptom, gate, evidenceCaseIds, actualQuoteRef, hypothesis, changedFiles, tests, status, confidence。"

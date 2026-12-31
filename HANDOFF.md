@@ -1,6 +1,6 @@
 # 三战演武录 · 项目交接手册
 
-**最后更新**：2026-12-30 00:26 CST（Asia/Shanghai）
+**最后更新**：2026-12-31 10:15 CST（Asia/Shanghai）——Windows DSH 第 37 轮交接
 **仓库**：<https://github.com/odysliu/san_sim>
 **线上站点**：<https://sg.liulesi.cc/>（同站别名 <https://sgs.liulesi.cc/>）
 **当前接力对象**：另一台 Windows 11 x64 机器上的 DSH（用官方 Computer Use 调试/采集游戏）
@@ -15,6 +15,39 @@
 
 > **2026-12-30 09:30 最新审阅（main DSH）**：Windows 昨晚的 7 个提交已 pull（`c2ebf57`）。结论：CUA 菜单/真机抽查跑通，但两场真值都 `comparative:false`，还不足以校准模拟。**已确认旧引擎胜负规则错位**：游戏主将阵亡即分胜负、8 回合双方主将活着=平；旧引擎是全员死才 kill、否则按余兵选判胜。旧 50 场按主将存亡**事后重分类**为 1 胜 7 负 42 平（不是重跑）。**下一步先读 [NEXT_TASKS.md](NEXT_TASKS.md) 与 [docs/BATTLE_GAP_ANALYSIS.md](docs/BATTLE_GAP_ANALYSIS.md)**；§9 旧“下一步”已被 NEXT_TASKS 取代。机器清单：`cua/next-tasks.json`；最新 `npm test` 31/31。
 > **2026-12-30 11:55 更新**：已按真实规则修正引擎并重跑；随后补入 **兵书进阶红度**（50级每红3%：伤害按红度差、治疗按自身红度），用同种子重算 50 场：**4胜4负42平**（8场主将阵亡提前结束，8场副将仍活着；旧 11:39 已废弃）。`docs/RESULTS.md`、首页/结果页已更新；详见 [docs/RED_STAR_ADVANCE.md](docs/RED_STAR_ADVANCE.md)。
+
+---
+
+## 0. 最新接力状态（2026-12-31 10:15 CST，Windows DSH 交接给主 DSH）
+
+> 本节覆盖后面旧段落中的进度数字；旧文保留作历史。更细的 005 证据见 [calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md](calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md)。
+
+- **P0**：`W-P0-01`、`W-P0-02` 已完成；`W-P0-04` 已从任务板删除。**唯一剩余 P0 = `W-RGC3-50`**（50 份大汉弓战报）。
+- **批次进度**（`calibration/batches/RGC3-DAHANGONG-50/batch.json`）：`candidateScanned=5`、`accepted=4`、`extracted=4`、`iterationsRun=9`、`pass=0`、`notConverged=3`、`blockedInput=1`、**`usableCount=3`**。
+- **已完成 case**：
+  - `RGC3-DHG-001`（truth-001）：旧口径残兵局 `BLOCKED_INPUT`，`usable=false`。
+  - `RGC3-DHG-002`（truth-003，满兵 30000 vs 30000）：三轮 **NOT_CONVERGED**；iter-03 仅 G4 每将余兵失败。已修 离月 evtTarget、承天靖世统率防御。
+  - `RGC3-DHG-003`（truth-004，鏖战4场第三场 21:41:30，残兵）：三轮 **NOT_CONVERGED**；iter-01 基线 FAIL；iter-02 修 `非攻制胜`（友军触发 + 武力最高者过滤 + 按造成伤害者武力缩放）；iter-03 修 `桃园结义` 三分支独立判定（`choicesIndependent`）。iter-03：总余兵/机制/结局/回合通过；杀敌 25815 vs 55314、治疗 15113 vs 35931、perUnit A貂蝉/B关羽失败。`inputHash=7598e1ca…`。
+  - `RGC3-DHG-004`（truth-005，鏖战4场第二场 21:34:36，残兵，第3回合关羽阵亡→A胜）：三轮 **NOT_CONVERGED**，iter-02/03 为同引擎确认轮。**第37轮复核更正**：马岱为普通马岱（无SP徽章）且为 **5黄星=0红**（不是4红）；关羽4红/法正5红。更正后重跑：outcome P(A胜)=0（2000场全8回合平）；总余兵 34750 vs 34675（误差75，通过）；杀敌 24306 vs 16073；治疗 14391.5 vs 4099；perUnit A貂蝉5447 vs 7838、B关羽6136.5 vs 0失败。`inputHash=6df96e11…`。
+- **当前引擎**：`third_party/sgs-pei-jiang-engine.js` sha256=`2d1f3a60423f6cc1231ca2a6bfeca21c76b58a6467f93d9cce3f741859196cf3`；锁定模拟结果 **5胜3负42平**（桃园结义独立判定后）；`npm test` **45/45**、`npm run typecheck` 通过。
+- **最新提交**：`253227f`（RGC3-DHG-004 truth-005 初版）+ 本次交接提交（见 `git log -2`；已推送 origin/main）。工作区干净。
+- **下一份进行中：`RGC3-DHG-005`（尚未建 case）**
+  - 「鏖战4场」**第一场**：2026-12-30 **21:31:35**，**空地(1054,1069)**，**平**，**双方各 10000×3 = 30000 vs 30000 满兵**（`comparative=true` 候选）。
+  - A 大汉弓 5/5/5 红；B 蜀 SP·关羽（主将，4红）/ 马岱（0红，5黄星，普通）/ SP·法正（5红），玩家 `聚義｜贤弟`。
+  - 证据 run：`cua/evidence/20261230-184538Z-rgc3-dhg005-first`（本地、不入 git）。已取：summary/stats 截图、**917 行完整日志**（准备194 + 回合723；8回合，末行平局）、150 帧 OCR/stitch；红度放大图。
+  - 已读出：startTotal 60000、remainTotal 47658、totalKills **57076**、totalHeals **44734**；A 25954/伤兵185、B 21704/伤兵2673；六将统计与逐来源伤害（离月9883、桃园结义3226、水淹七军23963+决战3743、承天靖世7090、以寡敌众1431、密计诛逆584+337、齐射435、普攻6384）见 005 进行中记录。
+  - **尚未做**：第一场回合1六个长按面板（游戏停在详细战报「回合一」顶部；行动顺序 法正→关羽→马岱→卢植→曹操→貂蝉）、`RGC3-DHG-005/selection.json/input.json/iter-01..03/report.md`、truth-006、ledger/batch/modelFindings 更新。
+- **核心未解根因（按优先级）**：
+  1. `离月` 的 `overflowDiv=10000` 是占位；实际 003 离月 4336、004 第3回合 7027 击杀关羽，模型量级/目标远不足。
+  2. `桃园结义`「我军累计溢出治疗量」缩放（`tactics_parsed.json` `_todo`）：需 team-wide 溢出聚合 + 独立 reset；影响 A 曹操伤害与貂蝉/卢植治疗。
+  3. `水淹七军` 多实例持续伤害/决战：004/005 中远高于模型。
+  这三个缺口导致 003/004 damage/healing 与 perUnit 失败；005 是第三个可用于共同校准的样本。**不要为单份战报调占位常数**；需用多份锚点一起校准。
+- **踩坑/数据口径**：
+  - 红度必须放大看星色：黄星=未进阶，橙红=进阶。**马岱：第一/第二场 0红（5黄），第三场 5红**；关羽：第一/第二场 4红（4橙+1黄），第三场 5红。
+  - 游戏内为普通「马岱」（无SP徽章）；003 input 的 `SP·马岱` 为早期误读（冻结不改名，适配器有兼容别名）；004 已用正确名并更正红度。
+  - 第二场（004）阵亡后法正686/马岱323 的“主将阵亡额外损失”计入损失但不计入敌方杀敌：A杀敌12628 = B损失12616 + B救援1021 − 1009。
+  - 满兵/残兵、红度差异都按批次规则取用；`comparative` 只在双方满兵时 true。
+- **下一步（主 DSH 接手即可）**：① 按 005 记录继续读回合1面板并建 case；② 跑 005 三轮（预计仍会暴露同一 overflow 缺口）；③ 用 003/004/005 三个锚点校准 离月/桃园结义 溢出与 水淹七军；④ 继续按时间倒序取 50 份（005 之后尚未扫描更早独立战报）。任务板以 `NEXT_TASKS.md` 与 `cua/next-tasks.json` 为准。
 
 ---
 

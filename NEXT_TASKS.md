@@ -2,7 +2,7 @@
 
 > **2026-12-30 起的新主线**：模拟校准按 [docs/CALIBRATION_LOOP.md](docs/CALIBRATION_LOOP.md) 的 RGC-3 算法执行（每份战报最多3轮）。Windows 执行入口 [cua/tasks/50_calibration_loop.md](cua/tasks/50_calibration_loop.md)。下面的数据收集清单仍有效，但「怎么用战报优化模型」以 RGC-3 为准。
 
-**更新**：2026-12-31 凌晨（Asia/Shanghai）
+**更新**：2026-12-31 10:15 CST（Asia/Shanghai，Windows DSH 第 37 轮交接）
 **审阅基线**：Windows DSH 的 `c2ebf57`（已 pull 到此工作区）
 **机器可读版**：`cua/next-tasks.json`（含全部低置信名单、未解析项、剩余目标名单、假设与验收）
 **差距分析**：[docs/BATTLE_GAP_ANALYSIS.md](docs/BATTLE_GAP_ANALYSIS.md)
@@ -12,6 +12,16 @@
 > **2026-12-30 11:55 状态更新（main DSH）**：`M-P0-04` 已完成（真实胜负规则），随后补入 **兵书进阶红度**（50级每红3%；伤害按红度差、治疗按自身红度，详见 [docs/RED_STAR_ADVANCE.md](docs/RED_STAR_ADVANCE.md)）。同种子重跑50场：**4胜4负42平**（8场提前结束，8场副将仍有兵）。`data/derived/results.json`、`docs/RESULTS.md`、首页与结果页已全部更新；旧11:39废弃，旧事后分类归档 `data/archive/game-rule-reclassification-pre-fix.json`。下面 §4、§7 的旧“事后”表述是修规前记录；剩余任务仍是先取同条件真实战报。
 
 > **2026-12-31 状态更新（Windows DSH）**：**W-P0-01 完成**。`truth-20261230-003_dahangong-vs-wumouqi-30000` 已写入 `data/curated/battle-truth-reports.json`：2026-12-30 21:42:45、校场(1445,1257)，五谋骑（防守）对大汉弓（进攻），双方各3将×10000＝**30000 vs 30000**，8回合平；`comparative:true`。`roundsText` 为官方“简略”视图**全量700行**（8回合、48个武将行动回合，末屏“平局！”），`preparationLog` 172行；六将末次兵力与统计页6项全部一致。采集/OCR/对齐证据在本地 `cua/evidence/20261230-134435Z-rgc3-ui-3general`（截图不入库），反思见 `calibration/notes/2026-12-31-wp001-reading-reflections.md`。**W-P0-02 也已完成**（同一场 truth-003，逐将配置与回合1长按面板见下）；W-RGC3-50 仍只正式落盘1份 BLOCKED_INPUT（`usableCount=0`）。
+
+> **2026-12-31 10:15 最新状态（Windows DSH 第37轮，覆盖上面的旧进度）**：
+> - **P0**：W-P0-01/W-P0-02 已完成；W-P0-04 已删除；**唯一剩余 P0 = W-RGC3-50**。
+> - **W-RGC3-50 进度**：`accepted=4`、`extracted=4`、`iterationsRun=9`、`pass=0`、`notConverged=3`、`blockedInput=1`、**`usableCount=3`**（`calibration/batches/RGC3-DAHANGONG-50/batch.json`）。
+>   - 001 blocked_input（旧口径）；002 NOT_CONVERGED（truth-003，仅G4）；003 NOT_CONVERGED（truth-004；修 非攻制胜 + 桃园结义独立判定；iter-03 damage25815 vs 55314 / healing15113 vs 35931 / perUnit A貂蝉+B关羽失败；`inputHash 7598e1ca…`）；004 NOT_CONVERGED（truth-005，第二场，第3回合关羽阵亡A胜；马岱红度已由误记4红更正为**0红（5黄星）**并重跑：全8回合平、remain34750 vs 34675通过、kill24306 vs 16073、heal14391.5 vs 4099、perUnit A貂蝉5447 vs 7838 / B关羽6136.5 vs 0失败；`inputHash 6df96e11…`；iter-02/03 同引擎确认轮）。
+> - **当前引擎**：sha256 `2d1f3a60423f6cc1231ca2a6bfeca21c76b58a6467f93d9cce3f741859196cf3`；锁定结果 **5胜3负42平**；`npm test` **45/45**、`typecheck` 通过；工作区干净；最新提交见 `git log -2`（253227f + 本轮交接提交，已 push origin/main）。
+> - **下一份进行中：RGC3-DHG-005**（尚未建 case）：鏖战4场**第一场**，2026-12-30 **21:31:35**，空地(1054,1069)，**平**，**双方各30000满兵**（comparative=true 候选）；B 玩家 `聚義｜贤弟`，关羽4红/马岱0红/法正5红。证据 run `cua/evidence/20261230-184538Z-rgc3-dhg005-first`：summary/stats、**917行完整日志**（准备194+回合723，8回合，末行平局）、150帧OCR/stitch。已读：remainTotal 47658、totalKills 57076、totalHeals 44734、A伤兵185/B伤兵2673；六将统计与逐来源伤害。**尚未做**：回合1六个长按面板（游戏停在第一场详细战报「回合一」顶部；顺序 法正→关羽→马岱→卢植→曹操→貂蝉），以及 `RGC3-DHG-005` 的 selection/input/iter-01..03/report、truth-006、ledger/batch/modelFindings。
+> - **交接入口**：详见 [HANDOFF.md](HANDOFF.md) §0 与 [calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md](calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md)（含005完整实际数据与下一步命令/坐标提示）。
+> - **未解根因**：`离月 overflowDiv=10000` 占位、`桃园结义` 我军累计溢出治疗量缩放（team-wide聚合+独立reset）、`水淹七军` 多实例DoT/决战；需用 003/004/005 三份锚点共同校准，**不要为单份战报调常数**。
+> - **数据踩坑**：红度要放大看星色（黄=0红，橙红=进阶）；马岱第一/第二场0红、第三场5红；游戏内是普通「马岱」（无SP徽章），003 input 的 `SP·马岱` 为误读已冻结（适配器兼容别名），004 已更正为 `马岱`/0红。
 
 ## 0. 先看这四行
 
