@@ -31,14 +31,14 @@
     "startsAt": 1
   },
   "progress": {
-    "candidateScanned": 5,
-    "accepted": 4,
-    "extracted": 4,
-    "iterationsRun": 9,
+    "candidateScanned": 10,
+    "accepted": 9,
+    "extracted": 9,
+    "iterationsRun": 12,
     "pass": 0,
-    "notConverged": 3,
-    "blockedInput": 1,
-    "usableCount": 3
+    "notConverged": 4,
+    "blockedInput": 5,
+    "usableCount": 4
   },
   "cases": [
     {
@@ -109,9 +109,106 @@
       "ledgerEngineSha": "2d1f3a60423f6cc1231ca2a6bfeca21c76b58a6467f93d9cce3f741859196cf3",
       "correction": "马岱红度经复核为0红（5黄星）；已改 input（含inputHashNote）并重跑 iter-01/02/03，inputHash=6df96e11…",
       "inputHash": "6df96e1180d7f01bd56cbb10f47c91de73aee33e1684a8350903133023cfa51f"
+    },
+    {
+      "caseId": "RGC3-DHG-006",
+      "reportKey": "2026-12-31 16:54:21|水路(1444,1257)|周泰/孙尚香/凌统|曹操/貂蝉/卢植|败",
+      "time": "2026-12-31 16:54:21",
+      "selection": "calibration/cases/RGC3-DHG-006/selection.json",
+      "ledger": "calibration/ledger.jsonl",
+      "input": "calibration/cases/RGC3-DHG-006/input.json",
+      "sourceTruthReport": "truth-20261231-006_dahangong-vs-zhoutai-sunshangxiang-lingtong-3r-win",
+      "ledgerEngineSha": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+      "status": "not_converged",
+      "usable": true,
+      "iterations": [
+        "calibration/cases/RGC3-DHG-006/iter-01.json",
+        "calibration/cases/RGC3-DHG-006/iter-02.json",
+        "calibration/cases/RGC3-DHG-006/iter-03.json"
+      ],
+      "iter01": "FAIL",
+      "iter02": "FAIL（同引擎确认）",
+      "iter03": "FAIL→NOT_CONVERGED（同引擎确认）"
+    },
+    {
+      "caseId": "RGC3-DHG-007",
+      "reportKey": "2026-12-31 16:54:04|水路(1444,1257)|关羽/马岱/法正|曹操/貂蝉/卢植|平",
+      "time": "2026-12-31 16:54:04",
+      "selection": "calibration/cases/RGC3-DHG-007/selection.json",
+      "ledger": "calibration/ledger.jsonl",
+      "input": "calibration/cases/RGC3-DHG-007/input.json",
+      "sourceTruthReport": "truth-20261231-007_dahangong-vs-guanyu-madai-fazheng-8r-draw",
+      "ledgerEngineSha": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+      "status": "blocked_input",
+      "usable": false,
+      "iterations": [
+        "calibration/cases/RGC3-DHG-007/iter-01.json"
+      ],
+      "iter01": "BLOCKED_INPUT"
+    },
+    {
+      "caseId": "RGC3-DHG-008",
+      "reportKey": "2026-12-31 16:46:54|水路(1444,1257)|甘宁/程普/太史慈|曹操/卢植/貂蝉|败",
+      "time": "2026-12-31 16:46:54",
+      "selection": "calibration/cases/RGC3-DHG-008/selection.json",
+      "ledger": "calibration/ledger.jsonl",
+      "input": "calibration/cases/RGC3-DHG-008/input.json",
+      "sourceTruthReport": "truth-20261231-008_dahangong-vs-ganning-chengpu-taishici-8r-win",
+      "ledgerEngineSha": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+      "status": "blocked_input",
+      "usable": false,
+      "iterations": [
+        "calibration/cases/RGC3-DHG-008/iter-01.json"
+      ],
+      "iter01": "BLOCKED_INPUT"
+    },
+    {
+      "caseId": "RGC3-DHG-009",
+      "reportKey": "2026-12-31 16:40:59|空地(1054,1069)|袁术/公孙瓒/袁绍|曹操/貂蝉/卢植|败",
+      "time": "2026-12-31 16:40:59",
+      "selection": "calibration/cases/RGC3-DHG-009/selection.json",
+      "ledger": "calibration/ledger.jsonl",
+      "input": "calibration/cases/RGC3-DHG-009/input.json",
+      "sourceTruthReport": "truth-20261231-009_dahangong-vs-yuanshu-gongsunzan-yuanshao-3r-win",
+      "ledgerEngineSha": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+      "status": "blocked_input",
+      "usable": false,
+      "iterations": [
+        "calibration/cases/RGC3-DHG-009/iter-01.json"
+      ],
+      "iter01": "BLOCKED_INPUT"
+    },
+    {
+      "caseId": "RGC3-DHG-010",
+      "reportKey": "2026-12-31 16:35:12|7级木材(1445,1257)|周泰/凌统/孙尚香|曹操/貂蝉/卢植|败",
+      "time": "2026-12-31 16:35:12",
+      "selection": "calibration/cases/RGC3-DHG-010/selection.json",
+      "ledger": "calibration/ledger.jsonl",
+      "input": "calibration/cases/RGC3-DHG-010/input.json",
+      "sourceTruthReport": "truth-20261231-010_dahangong-vs-zhoutai-lingtong-sunshangxiang-3r-win",
+      "ledgerEngineSha": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+      "status": "blocked_input",
+      "usable": false,
+      "iterations": [
+        "calibration/cases/RGC3-DHG-010/iter-01.json"
+      ],
+      "iter01": "BLOCKED_INPUT"
     }
   ],
   "modelFindings": [],
-  "notes": "RGC-3 新口径（2026-12-31）：001 blocked_input；002 三轮 NOT_CONVERGED（仅G4）；003 三轮 NOT_CONVERGED（damage/healing/perUnit，修非攻制胜+桃园结义独立判定）；004（鏖战4场第二场，21:34:36，关羽4红/马岱0红/法正5红，第3回合关羽阵亡A胜）三轮 NOT_CONVERGED：iter-01 基线 outcome/rounds/damage/healing/perUnit 失败（模型全8回合平；totalRemain 34750 vs 34675通过；kill 24306 vs 16073、heal 14391.5 vs 4099；A貂蝉/B关羽perUnit失败），iter-02/03 同引擎确认轮；根因是离月overflow占位/桃园结义团队溢出缩放/水淹七军，未为单份战报调占位常数。下一份 005（鏖战4场第一场 21:31:35，满兵30000vs30000，平）证据已采、case未建。 2026-12-31 16:56 用户 2026-12-31 16:56 指示跳过 005（报告滑出列表、面板未读；不建 case/不计入 accepted/usable）；005 已采 summary/stats/详细日志保留本地，并已作为机制锚点写入 calibration/anchors/overflow-anchors-003-004-005.*。",
-  "updatedAt": "2026-12-31"
+  "notes": "RGC-3 新口径（2026-12-31）：001 blocked_input；002 三轮 NOT_CONVERGED（仅G4）；003 三轮 NOT_CONVERGED（damage/healing/perUnit，修非攻制胜+桃园结义独立判定）；004（鏖战4场第二场，21:34:36，关羽4红/马岱0红/法正5红，第3回合关羽阵亡A胜）三轮 NOT_CONVERGED：iter-01 基线 outcome/rounds/damage/healing/perUnit 失败（模型全8回合平；totalRemain 34750 vs 34675通过；kill 24306 vs 16073、heal 14391.5 vs 4099；A貂蝉/B关羽perUnit失败），iter-02/03 同引擎确认轮；根因是离月overflow占位/桃园结义团队溢出缩放/水淹七军，未为单份战报调占位常数。下一份 005（鏖战4场第一场 21:31:35，满兵30000vs30000，平）证据已采、case未建。 2026-12-31 16:56 用户 2026-12-31 16:56 指示跳过 005（报告滑出列表、面板未读；不建 case/不计入 accepted/usable）；005 已采 summary/stats/详细日志保留本地，并已作为机制锚点写入 calibration/anchors/overflow-anchors-003-004-005.*。 2026-12-31 晚：新增五份新鲜 PvP 样本 006–010（仅敌方范围筛选，偏离正式不限口径，已在 freshSet/selection 记录）；006 补入 三千世界[推演] 后三轮 NOT_CONVERGED；007/008/009/010 因新推演战法/装备特技（009另缺公孙瓒第三兵书）BLOCKED_INPUT。progress 暂按 accepted=9/extracted=9/candidateScanned=10 记录。",
+  "updatedAt": "2026-12-31",
+  "freshSet": {
+    "caseIds": [
+      "RGC3-DHG-006",
+      "RGC3-DHG-007",
+      "RGC3-DHG-008",
+      "RGC3-DHG-009",
+      "RGC3-DHG-010"
+    ],
+    "collectedAt": "2026-12-31",
+    "selection": "同盟战报：SP曹操/SP貂蝉/SP卢植，兵种不限、胜负不限、战报范围=仅敌方；时间倒序取前5条，全部PvP，无PvE。",
+    "filterDeviation": "正式50份规则要求战报范围=不限；本轮为剔除城防守军/駐城部队使用仅敌方，并固定目标大汉弓在B侧。是否正式计入50份需主DSH确认；当前进度按已采集/已提取暂记，附此警示。",
+    "notes": "6-10 均有1个新推演战法；006补三千世界后G0通过并跑3轮NOT_CONVERGED；007-010在G0被新战法/装备特技/缺失兵书阻断。"
+  }
 }

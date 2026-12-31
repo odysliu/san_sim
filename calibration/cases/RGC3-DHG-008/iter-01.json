@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "iteration": 1,
+  "engineSha": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+  "inputHash": "f48303aaf8df6a3efa84bbb43aeded96791362ec61b20c652f829da9a2b4bfad",
+  "seedBlockId": "rgc3-block-20261231-2000",
+  "result": "BLOCKED_INPUT",
+  "gates": null,
+  "diagnosis": {
+    "blockerNote": "G0 blocked: A 太史慈 第三学习战法「破阵一十二」缺失；A 太史慈 装备特技「太玄生符·轻盈」「卷毛赤兔马·迅疾」未映射。",
+    "blocker": "INPUT_GAP",
+    "errors": [
+      "A[2] 太史慈: tactic not mapped: 破阵一十二"
+    ],
+    "unsupportedInputs": [
+      "A[2] 太史慈:equipment-special(太玄生符[轻盈])",
+      "A[2] 太史慈:equipment-special(卷毛赤兔马[迅疾])"
+    ]
+  }
+}

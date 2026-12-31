@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "iteration": 1,
+  "engineSha": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+  "inputHash": "75c50963fd708d32ba95f678065df03dc9c765d2371ba6ad55c448961901df29",
+  "seedBlockId": "rgc3-block-20261231-2000",
+  "result": "BLOCKED_INPUT",
+  "gates": null,
+  "diagnosis": {
+    "blockerNote": "G0 blocked: A SP·法正 第三学习战法「会心一」缺失；A 马岱 装备特技「斩马刀·锋啸」未映射。",
+    "blocker": "INPUT_GAP",
+    "errors": [
+      "A[2] SP·法正: tactic not mapped: 会心一"
+    ],
+    "unsupportedInputs": [
+      "A[1] 马岱:equipment-special(斩马刀[锋啸])"
+    ]
+  }
+}

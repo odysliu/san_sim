@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "iteration": 1,
+  "engineSha": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+  "inputHash": "c8603dc117152ef25da9b2e361008c095d1c934b7501772f2c9800e4d103fb0a",
+  "seedBlockId": "rgc3-block-20261231-2000",
+  "result": "BLOCKED_INPUT",
+  "gates": null,
+  "diagnosis": {
+    "blockerNote": "G0 blocked: 凌统「兵刃二十[推演]」缺失；孙尚香「爪黄飞电[迅疾]」未映射；赤兔[嘶风]已按原始帧修正为支持特技。",
+    "blocker": "INPUT_GAP",
+    "errors": [
+      "A[1] 凌统: tactic not mapped: 兵刃二十"
+    ],
+    "unsupportedInputs": [
+      "A[2] 孙尚香:equipment-special(爪黄飞电[迅疾])"
+    ]
+  }
+}

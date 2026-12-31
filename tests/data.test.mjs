@@ -127,8 +127,8 @@ test('游戏内真机观测已写入资料库，带来源/时间/原文，并保
 
 test('真实同盟战报摘录带版本信息、双方阵容/统计与 comparative 满兵基准', () => {
   const truth = read('data/curated/battle-truth-reports.json');
-  assert.equal(wiki.battleTruthReports.length, 5);
-  assert.equal(wiki.dataQuality.battleTruth.comparativeReports, 1);
+  assert.equal(wiki.battleTruthReports.length, 10);
+  assert.equal(wiki.dataQuality.battleTruth.comparativeReports, 2);
   const [a, b, c, d, e] = [...truth.reports].sort((x, y) => x.name.localeCompare(y.name));
   assert.equal(a.name, 'truth-20261230-001_dahangong-vs-shaixiangwuqi');
   assert.equal(a.time, '2026-12-30 00:10:23');
@@ -327,4 +327,27 @@ test('2026-12-31 非攻制胜/桃园结义独立判定与团队溢出初版修�
   assert.deepEqual(by['dahan-vs-xiangxiangwuqi'] && [by['dahan-vs-xiangxiangwuqi'].winsA, by['dahan-vs-xiangxiangwuqi'].draws, by['dahan-vs-xiangxiangwuqi'].winsB], [5, 4, 1]);
   assert.deepEqual(by['dahan-vs-huangma'] && [by['dahan-vs-huangma'].winsA, by['dahan-vs-huangma'].draws, by['dahan-vs-huangma'].winsB], [0, 10, 0]);
   assert.ok(!('killsA' in res.overall) && !('judgementWinsA' in by['dahan-vs-huangma']));
+});
+
+test('2026-12-31 新鲜 PvP 006–010：五份 truth 落库，006/010 红度与合计可核对', () => {
+  const fresh = wiki.battleTruthReports.filter((r) => r.name.startsWith('truth-20261231-'));
+  assert.equal(fresh.length, 5);
+  assert.deepEqual(fresh.map((r) => r.name.match(/truth-20261231-(\d+)/)[1]), ['006','007','008','009','010']);
+  const by = Object.fromEntries(fresh.map((r) => [r.name.match(/truth-20261231-(\d+)/)[1], r]));
+  assert.equal(by['006'].outcome, '败');
+  assert.equal(by['006'].rounds, 3);
+  assert.equal(by['006'].summaryStats.remainA, 7881);
+  assert.equal(by['006'].summaryStats.remainB, 15949);
+  assert.deepEqual(by['007'].outcome, '平');
+  assert.equal(by['007'].rounds, 8);
+  assert.deepEqual(by['007'].teamsA.map((g) => g.name), ['SP·关羽','马岱','SP·法正']);
+  assert.deepEqual(by['008'].teamsB.map((g) => g.name), ['SP·曹操','SP·卢植','SP·貂蝉']);
+  assert.equal(by['008'].summaryStats.remainA, 3494);
+  assert.equal(by['009'].comparative, true);
+  assert.deepEqual(by['009'].teamsA.map((g) => g.redStars), [4,3,5]);
+  assert.equal(by['009'].summaryStats.startTroopsA, 30000);
+  assert.equal(by['009'].summaryStats.startTroopsB, 30000);
+  assert.deepEqual(by['010'].teamsB.map((g) => g.redStars), [4,4,4]);
+  assert.equal(by['010'].summaryStats.remainA, 5828);
+  assert.equal(by['010'].summaryStats.remainB, 25878);
 });

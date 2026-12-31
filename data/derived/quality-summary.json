@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-31T08:59:44.344Z",
+  "generatedAt": "2026-12-31T10:08:28.698Z",
   "counts": {
     "generals": 280,
-    "tactics": 470,
+    "tactics": 471,
     "equipment": 113,
     "advisors": 63,
     "teams": 1336,
@@ -11,7 +11,7 @@
     "bingshu": 73,
     "bonds": 20,
     "simGenerals": 193,
-    "simTactics": 339,
+    "simTactics": 340,
     "simEquipment": 83,
     "lockedTeams": 6,
     "base": {
@@ -23,23 +23,23 @@
     },
     "supplement": {
       "generals": 23,
-      "tactics": 53,
+      "tactics": 54,
       "equipment": 2
     },
     "curated": {
       "generals": 0,
-      "tactics": 3,
+      "tactics": 4,
       "equipment": 0
     }
   },
   "coverage": {
     "simGenerals": 193,
-    "simTactics": 339,
+    "simTactics": 340,
     "simEquipment": 83,
     "simLineups": 131,
     "percent": {
       "generals": 68.9,
-      "tactics": 72.1,
+      "tactics": 72.2,
       "equipment": 73.5
     }
   },
@@ -50,7 +50,7 @@
     "advisors": 63,
     "teams": 1336
   },
-  "wikiBytes": 4309197,
+  "wikiBytes": 4675231,
   "results": {
     "matchups": 5,
     "battles": 50

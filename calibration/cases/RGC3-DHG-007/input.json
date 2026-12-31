@@ -1,0 +1,1064 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RGC3-DHG-007",
+  "batchId": "RGC3-DAHANGONG-50",
+  "status": "ready_for_iteration",
+  "lineup": [
+    "SP·曹操",
+    "SP·卢植",
+    "SP·貂蝉"
+  ],
+  "time": "2026-12-31 16:54:04",
+  "location": "水路(1444,1257)",
+  "reportKey": "2026-12-31 16:54:04|水路(1444,1257)|关羽/马岱/法正|曹操/貂蝉/卢植|平",
+  "versionContext": {
+    "capturedAt": "2026-12-31T17:56:00+08:00",
+    "clientWindowTitle": "三国志·战略版 电脑模拟器 1394.1942",
+    "clientVersionToken": "1394.1942",
+    "executable": "S3Client.exe / EJOY2DX",
+    "platform": "Windows 11 x64",
+    "reportTimeZone": "Asia/Shanghai",
+    "noticeSeenInGame": "《三国志·战略版》12月2日维护更新公告（尚书台-热点清单所见；未查正文/补丁号）",
+    "captureMethod": "DSH Computer Use 只读截图；同盟战报搜索（仅敌方筛选）→详情→准备/回合连续滚动截屏→本地 RapidOCR→重叠对齐/拼接；六将预览、准备日志、统计页、回合1长按面板只读；未读内存/未注入/未抓包；不写玩家昵称。"
+  },
+  "actual": {
+    "outcome": "D",
+    "outcomeText": "平",
+    "rounds": 8,
+    "endReason": "draw_after_8",
+    "mainDeathSide": null,
+    "startTotal": 42798,
+    "remainTotal": 28256,
+    "totalKills": 59655,
+    "totalHeals": 45113,
+    "units": [
+      {
+        "side": "A",
+        "name": "SP·关羽",
+        "position": "主将",
+        "level": 50,
+        "redStars": 5,
+        "startTroops": 6283,
+        "remainTroops": 5055,
+        "kills": 37056,
+        "heals": 2182,
+        "loss": 1228,
+        "wounded": 532
+      },
+      {
+        "side": "A",
+        "name": "马岱",
+        "position": "副将",
+        "level": 50,
+        "redStars": 5,
+        "startTroops": 5841,
+        "remainTroops": 2259,
+        "kills": 2011,
+        "heals": 9105,
+        "loss": 3582,
+        "wounded": 518
+      },
+      {
+        "side": "A",
+        "name": "SP·法正",
+        "position": "副将",
+        "level": 50,
+        "redStars": 5,
+        "startTroops": 5954,
+        "remainTroops": 3569,
+        "kills": 0,
+        "heals": 2106,
+        "loss": 2385,
+        "wounded": 1219
+      },
+      {
+        "side": "B",
+        "name": "SP·曹操",
+        "position": "主将",
+        "level": 50,
+        "redStars": 5,
+        "startTroops": 8957,
+        "remainTroops": 7411,
+        "kills": 15369,
+        "heals": 13456,
+        "loss": 1546,
+        "wounded": 273
+      },
+      {
+        "side": "B",
+        "name": "SP·貂蝉",
+        "position": "副将",
+        "level": 50,
+        "redStars": 5,
+        "startTroops": 6607,
+        "remainTroops": 1520,
+        "kills": 4583,
+        "heals": 15432,
+        "loss": 5087,
+        "wounded": 1570
+      },
+      {
+        "side": "B",
+        "name": "SP·卢植",
+        "position": "副将",
+        "level": 50,
+        "redStars": 5,
+        "startTroops": 9156,
+        "remainTroops": 8442,
+        "kills": 636,
+        "heals": 2832,
+        "loss": 714,
+        "wounded": 0
+      }
+    ],
+    "woundedTotals": {
+      "A": 2269,
+      "B": 1843
+    },
+    "morale": {
+      "A": 98.4,
+      "B": 116.4
+    },
+    "woundedThisBattleBySide": {
+      "A": 2269,
+      "B": 1843
+    },
+    "totalKillsAggregation": "双方六将（普攻杀敌+战法杀敌）求和：A 39067 + B 20588 = 59655。",
+    "totalHealsAggregation": "双方六将「救援」求和：A 13393 + B 31720 = 45113。",
+    "keyMechanisms": [
+      "关羽水淹七军",
+      "法正虚实奇谋/蓄势待发/会心一",
+      "马岱密计诛逆/非攻制胜",
+      "曹操承天靖世/桃园结义/草船借箭",
+      "貂蝉离月/深藏若虚"
+    ],
+    "mechanismCoverage": null,
+    "rawTacticStats": [
+      {
+        "side": "A",
+        "name": "水淹七军",
+        "activations": 7,
+        "kills": 30241,
+        "heals": 0
+      },
+      {
+        "side": "A",
+        "name": "密计诛逆",
+        "activations": 1,
+        "kills": 1415,
+        "heals": 0
+      },
+      {
+        "side": "A",
+        "name": "虚实奇谋",
+        "activations": 1,
+        "kills": 0,
+        "heals": 0
+      },
+      {
+        "side": "B",
+        "name": "离月",
+        "activations": 1,
+        "kills": 4249,
+        "heals": 2688
+      },
+      {
+        "side": "B",
+        "name": "国之桢干",
+        "activations": 1,
+        "kills": 0,
+        "heals": 1751
+      },
+      {
+        "side": "B",
+        "name": "承天靖世",
+        "activations": 1,
+        "kills": 8030,
+        "heals": 0
+      }
+    ],
+    "rewards": "同盟经验+1954、战功+3907、门阀声望+274"
+  },
+  "sides": {
+    "A": {
+      "affiliation": "defender",
+      "troopType": "盾",
+      "morale": 98.4,
+      "campLv": 10,
+      "buildingBuffs": {
+        "source": "dhg007 preparationLog rows 0-200 (prep)",
+        "lines": [
+          "X[曹操]队当前士气值为116.40，造成伤害不变",
+          "[关羽]队当前士气值为98.40，造成伤害降低1.12%",
+          "兵种适性加成",
+          "[曹操]队获得【兵战-武】强化效果。【武力】属性提升了20",
+          "[曹操]队获得【兵战-谋】强化效果，【智力】属性提升了20",
+          "[曹操]队获得【兵战-防】强化效果，【统率】属性提升了20",
+          "[曹操]队获得【兵战-速】强化效果，【速度】属性提升了6",
+          "[貂蝉]获得【协力-汉】强化效果，获得经验提升了10.0%",
+          "[曹操]获得【协力-汉】强化效果，获得经验提升了10.0%",
+          "[卢植]获得【协力-汉】强化效果，获得经验提升了10.0%",
+          "[曹操]队获得【汉】强化效果，属性提升了10.0%",
+          "[曹操]队获得【弓兵营】强化效果，全属性提升了10",
+          "[关羽]队获得【兵战-武】强化效果，【武力】属性提升了20",
+          "[关羽]队获得【兵战-谋】强化效果，【智力】属性提升了20",
+          "[关羽]队获得【兵战-防】强化效果，【统率】属性提升了20",
+          "[关羽]队获得【兵战-速】强化效果，【速度】属性提升了6",
+          "[关羽]获得【协力-蜀】强化效果，获得经验提升了10.0%",
+          "[马岱]获得【协力-蜀】强化效果，获得经验提升了10.0%",
+          "[法正]获得【协力-蜀】强化效果，获得经验提升了10.0%",
+          "[关羽]队获得【蜀】强化效果，属性提升了10.0%",
+          "[关羽]队获得【盾兵营】强化效果，受到的伤害降低了2.50%",
+          "[关羽]获得【盾兵营】强化效果，发动战法【守御】",
+          "[曹操]获得【弓兵营】强化效果，发动战法【齐射】"
+        ]
+      },
+      "members": [
+        {
+          "name": "SP·关羽",
+          "position": 0,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "isSP": true,
+          "faction": "蜀",
+          "cost": 7,
+          "stamina": "120/120",
+          "innateTactic": "水淹七军",
+          "learnedTactics": [
+            "以寡敌众",
+            "藏器待时"
+          ],
+          "tactics": [
+            {
+              "name": "水淹七军",
+              "level": 10,
+              "type": "主动",
+              "source": "innate"
+            },
+            {
+              "name": "以寡敌众",
+              "level": 10,
+              "type": "被动",
+              "source": "learned"
+            },
+            {
+              "name": "藏器待时",
+              "level": 10,
+              "type": "被动",
+              "source": "learned"
+            }
+          ],
+          "bingshuSchool": "九变",
+          "bingshu": [
+            "分而疾战",
+            "百战",
+            "掩虚"
+          ],
+          "equipment": [
+            {
+              "name": "孟德新书",
+              "special": "祈祷"
+            },
+            {
+              "name": "青龙偃月刀",
+              "special": "武圣"
+            },
+            {
+              "name": "金丝软甲",
+              "special": "灵动"
+            }
+          ],
+          "equipmentNote": "2026-12-31 由本场准备日志的「装备加成」行读取；同一装备的多条特技按多条列出。",
+          "alloc": null,
+          "startTroops": 6283,
+          "remainTroops": 5055,
+          "wounded": null,
+          "advisor": null,
+          "kills": 37056,
+          "heals": 2182,
+          "loss": 1228,
+          "woundedThisBattle": 532,
+          "cumulativeWounded": 721,
+          "aptitudes": [
+            "骑S",
+            "盾S",
+            "弓C",
+            "枪S",
+            "器械C",
+            "水军S"
+          ],
+          "attributes": {
+            "武力": 228.32,
+            "智力": 130.45,
+            "统率": 196.96,
+            "速度": 137.7,
+            "政治": 86.5,
+            "魅力": 159.64
+          },
+          "growth": {
+            "武力": 2.68,
+            "智力": 1.05,
+            "统率": 2.04,
+            "速度": 1.3,
+            "政治": 0.5,
+            "魅力": 1.36
+          },
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 524.33,
+            "统率": 264.79,
+            "智力": 196.11,
+            "速度": 196.04,
+            "状态": [
+              "抵御—关羽【灵动】"
+            ],
+            "screenshot": "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094537Z-dhg007-r1-panel-guanyu.png"
+          },
+          "points": null,
+          "pointsNote": "加点页不可用；按2026-12-31口径以回合1长按面板替代。",
+          "redStarsNote": "由本场预览/统计页星级读取：5红。",
+          "logName": "关羽",
+          "evidence": {
+            "preview": "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094421Z-dhg007-preview-guanyu.png",
+            "bingshu": null,
+            "round1": "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094537Z-dhg007-r1-panel-guanyu.png"
+          },
+          "round1": "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094537Z-dhg007-r1-panel-guanyu.png"
+        },
+        {
+          "name": "马岱",
+          "position": 1,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "isSP": false,
+          "faction": "蜀",
+          "cost": 6,
+          "stamina": "120/120",
+          "innateTactic": "密计诛逆",
+          "learnedTactics": [
+            "鱼鳞阵",
+            "非攻制胜"
+          ],
+          "tactics": [
+            {
+              "name": "密计诛逆",
+              "level": 10,
+              "type": "指挥",
+              "source": "innate"
+            },
+            {
+              "name": "鱼鳞阵",
+              "level": 10,
+              "type": "阵法",
+              "source": "learned"
+            },
+            {
+              "name": "非攻制胜",
+              "level": 10,
+              "type": "指挥",
+              "source": "learned"
+            }
+          ],
+          "bingshuSchool": "始计",
+          "bingshu": [
+            "三军之众",
+            "统军",
+            "锤炼"
+          ],
+          "equipment": [
+            {
+              "name": "天蚕甲",
+              "special": "躲闪"
+            },
+            {
+              "name": "斩马刀",
+              "special": "锋啸"
+            },
+            {
+              "name": "青囊书",
+              "special": "长健"
+            }
+          ],
+          "equipmentNote": "2026-12-31 由本场准备日志的「装备加成」行读取；同一装备的多条特技按多条列出。",
+          "alloc": null,
+          "startTroops": 5841,
+          "remainTroops": 2259,
+          "wounded": null,
+          "advisor": null,
+          "kills": 2011,
+          "heals": 9105,
+          "loss": 3582,
+          "woundedThisBattle": 518,
+          "cumulativeWounded": 1061,
+          "aptitudes": [
+            "骑S",
+            "盾S",
+            "弓B",
+            "枪A",
+            "器械B",
+            "水军S"
+          ],
+          "attributes": {
+            "武力": 187.41,
+            "智力": 112.96,
+            "统率": 147.11,
+            "速度": 124.31,
+            "政治": 80.46,
+            "魅力": 113.69
+          },
+          "growth": {
+            "武力": 2.09,
+            "智力": 1.04,
+            "统率": 1.39,
+            "速度": 1.19,
+            "政治": 0.54,
+            "魅力": 0.81
+          },
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 276.46,
+            "统率": 489.82,
+            "智力": 181.65,
+            "速度": 179.69,
+            "状态": [
+              "规避—法正【蓄势待发】"
+            ],
+            "screenshot": null
+          },
+          "points": null,
+          "pointsNote": "加点页不可用；按2026-12-31口径以回合1长按面板替代。",
+          "redStarsNote": "由本场预览/统计页星级读取：5红。",
+          "logName": "马岱",
+          "evidence": {
+            "preview": null,
+            "bingshu": null,
+            "round1": null
+          },
+          "round1": null
+        },
+        {
+          "name": "SP·法正",
+          "position": 2,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "isSP": true,
+          "faction": "蜀",
+          "cost": 6,
+          "stamina": "120/120",
+          "innateTactic": "虚实奇谋",
+          "learnedTactics": [
+            "蓄势待发",
+            "会心一"
+          ],
+          "tactics": [
+            {
+              "name": "虚实奇谋",
+              "level": 10,
+              "type": "指挥",
+              "source": "innate"
+            },
+            {
+              "name": "蓄势待发",
+              "level": 10,
+              "type": "指挥",
+              "source": "learned"
+            },
+            {
+              "name": "会心一",
+              "level": 10,
+              "type": "主动",
+              "source": "learned",
+              "tags": [
+                "推演"
+              ]
+            }
+          ],
+          "bingshuSchool": "始计",
+          "bingshu": [
+            "三军之众",
+            "统军",
+            "锤炼"
+          ],
+          "equipment": [
+            {
+              "name": "爪黄飞电",
+              "special": "出奇"
+            },
+            {
+              "name": "绿沉枪",
+              "special": "符咒"
+            },
+            {
+              "name": "吴起兵法",
+              "special": "回元"
+            },
+            {
+              "name": "蚕丛锦衣",
+              "special": "奇算"
+            }
+          ],
+          "equipmentNote": "2026-12-31 由本场准备日志的「装备加成」行读取；同一装备的多条特技按多条列出。",
+          "alloc": null,
+          "startTroops": 5954,
+          "remainTroops": 3569,
+          "wounded": null,
+          "advisor": null,
+          "kills": 0,
+          "heals": 2106,
+          "loss": 2385,
+          "woundedThisBattle": 1219,
+          "cumulativeWounded": 2315,
+          "aptitudes": [
+            "骑B",
+            "盾S",
+            "弓A",
+            "枪A",
+            "器械A",
+            "水军S"
+          ],
+          "attributes": {
+            "武力": 58.27,
+            "智力": 216.01,
+            "统率": 160.4,
+            "速度": 97.95,
+            "政治": 117.2,
+            "魅力": 92.73
+          },
+          "growth": {
+            "武力": 0.23,
+            "智力": 2.49,
+            "统率": 1.6,
+            "速度": 0.55,
+            "政治": 0.8,
+            "魅力": 0.77
+          },
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 102.92,
+            "统率": 369.23,
+            "智力": 635.76,
+            "速度": 149.64,
+            "状态": [
+              "先攻—法正【蓄势待发】",
+              "虚弱—法正【蓄势待发】"
+            ],
+            "screenshot": null
+          },
+          "points": null,
+          "pointsNote": "加点页不可用；按2026-12-31口径以回合1长按面板替代。",
+          "redStarsNote": "由本场预览/统计页星级读取：5红。",
+          "logName": "法正",
+          "evidence": {
+            "preview": null,
+            "bingshu": null,
+            "round1": null
+          },
+          "round1": null
+        }
+      ]
+    },
+    "B": {
+      "affiliation": "attacker",
+      "troopType": "弓",
+      "morale": 116.4,
+      "campLv": 10,
+      "buildingBuffs": {
+        "source": "dhg007 preparationLog rows 0-200 (prep)",
+        "lines": [
+          "X[曹操]队当前士气值为116.40，造成伤害不变",
+          "[关羽]队当前士气值为98.40，造成伤害降低1.12%",
+          "兵种适性加成",
+          "[曹操]队获得【兵战-武】强化效果。【武力】属性提升了20",
+          "[曹操]队获得【兵战-谋】强化效果，【智力】属性提升了20",
+          "[曹操]队获得【兵战-防】强化效果，【统率】属性提升了20",
+          "[曹操]队获得【兵战-速】强化效果，【速度】属性提升了6",
+          "[貂蝉]获得【协力-汉】强化效果，获得经验提升了10.0%",
+          "[曹操]获得【协力-汉】强化效果，获得经验提升了10.0%",
+          "[卢植]获得【协力-汉】强化效果，获得经验提升了10.0%",
+          "[曹操]队获得【汉】强化效果，属性提升了10.0%",
+          "[曹操]队获得【弓兵营】强化效果，全属性提升了10",
+          "[关羽]队获得【兵战-武】强化效果，【武力】属性提升了20",
+          "[关羽]队获得【兵战-谋】强化效果，【智力】属性提升了20",
+          "[关羽]队获得【兵战-防】强化效果，【统率】属性提升了20",
+          "[关羽]队获得【兵战-速】强化效果，【速度】属性提升了6",
+          "[关羽]获得【协力-蜀】强化效果，获得经验提升了10.0%",
+          "[马岱]获得【协力-蜀】强化效果，获得经验提升了10.0%",
+          "[法正]获得【协力-蜀】强化效果，获得经验提升了10.0%",
+          "[关羽]队获得【蜀】强化效果，属性提升了10.0%",
+          "[关羽]队获得【盾兵营】强化效果，受到的伤害降低了2.50%",
+          "[关羽]获得【盾兵营】强化效果，发动战法【守御】",
+          "[曹操]获得【弓兵营】强化效果，发动战法【齐射】"
+        ]
+      },
+      "members": [
+        {
+          "name": "SP·曹操",
+          "position": 0,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "isSP": true,
+          "faction": "汉",
+          "cost": 7,
+          "stamina": "120/120",
+          "innateTactic": "承天靖世",
+          "learnedTactics": [
+            "桃园结义",
+            "草船借箭"
+          ],
+          "tactics": [
+            {
+              "name": "承天靖世",
+              "level": 10,
+              "type": "指挥",
+              "source": "innate"
+            },
+            {
+              "name": "桃园结义",
+              "level": 10,
+              "type": "指挥",
+              "source": "learned"
+            },
+            {
+              "name": "草船借箭",
+              "level": 10,
+              "type": "主动",
+              "source": "learned"
+            }
+          ],
+          "bingshuSchool": "始计",
+          "bingshu": [
+            "三军之众",
+            "久战",
+            "统军"
+          ],
+          "equipment": [
+            {
+              "name": "倚天剑",
+              "special": "御策"
+            },
+            {
+              "name": "倚天剑",
+              "special": "妖气"
+            },
+            {
+              "name": "绝影",
+              "special": "倔强"
+            },
+            {
+              "name": "吞天麒麟甲",
+              "special": "活力"
+            },
+            {
+              "name": "吞天麒麟甲",
+              "special": "沉重"
+            },
+            {
+              "name": "孟德新书",
+              "special": "治军"
+            }
+          ],
+          "equipmentNote": "2026-12-31 由本场准备日志的「装备加成」行读取；同一装备的多条特技按多条列出。",
+          "alloc": null,
+          "startTroops": 8957,
+          "remainTroops": 7411,
+          "wounded": null,
+          "advisor": null,
+          "kills": 15369,
+          "heals": 13456,
+          "loss": 1546,
+          "woundedThisBattle": 273,
+          "cumulativeWounded": 364,
+          "aptitudes": [
+            "骑S",
+            "盾A",
+            "弓S",
+            "枪A",
+            "器械B",
+            "水军A"
+          ],
+          "attributes": {
+            "武力": 137.17,
+            "智力": 186.06,
+            "统率": 231.3,
+            "速度": 96.34,
+            "政治": 185.14,
+            "魅力": 191.06
+          },
+          "growth": {
+            "武力": 1.33,
+            "智力": 1.94,
+            "统率": 2.7,
+            "速度": 0.66,
+            "政治": 1.86,
+            "魅力": 1.94
+          },
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 215.18,
+            "统率": 867.98,
+            "智力": 301.97,
+            "速度": 141.06,
+            "状态": [
+              "免疫—卢植【先登死士】",
+              "攻心—卢植【国之桢干】",
+              "攻心—曹操【久战】",
+              "倒戈—卢植【国之桢干】",
+              "倒戈—曹操【久战】"
+            ],
+            "screenshot": null
+          },
+          "points": null,
+          "pointsNote": "加点页不可用；按2026-12-31口径以回合1长按面板替代。",
+          "redStarsNote": "由本场预览/统计页星级读取：5红。",
+          "logName": "曹操",
+          "evidence": {
+            "preview": null,
+            "bingshu": null,
+            "round1": null
+          },
+          "round1": null
+        },
+        {
+          "name": "SP·貂蝉",
+          "position": 1,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "isSP": true,
+          "faction": "汉",
+          "cost": 6,
+          "stamina": "120/120",
+          "innateTactic": "离月",
+          "learnedTactics": [
+            "移花接木",
+            "深藏若虚"
+          ],
+          "tactics": [
+            {
+              "name": "离月",
+              "level": 10,
+              "type": "指挥",
+              "source": "innate"
+            },
+            {
+              "name": "移花接木",
+              "level": 10,
+              "type": "主动",
+              "source": "learned"
+            },
+            {
+              "name": "深藏若虚",
+              "level": 10,
+              "type": "被动",
+              "source": "learned"
+            }
+          ],
+          "bingshuSchool": "始计",
+          "bingshu": [
+            "三军之众",
+            "久战",
+            "统军"
+          ],
+          "equipment": [
+            {
+              "name": "深衣",
+              "special": "雍雅"
+            },
+            {
+              "name": "诗经",
+              "special": "回元"
+            },
+            {
+              "name": "月牙戟",
+              "special": "妖气"
+            },
+            {
+              "name": "月牙戟",
+              "special": "石肤"
+            },
+            {
+              "name": "爪黄飞电",
+              "special": "出奇"
+            }
+          ],
+          "equipmentNote": "2026-12-31 由本场准备日志的「装备加成」行读取；同一装备的多条特技按多条列出。",
+          "alloc": null,
+          "startTroops": 6607,
+          "remainTroops": 1520,
+          "wounded": null,
+          "advisor": null,
+          "kills": 4583,
+          "heals": 15432,
+          "loss": 5087,
+          "woundedThisBattle": 1570,
+          "cumulativeWounded": 2388,
+          "aptitudes": [
+            "骑B",
+            "盾C",
+            "弓S",
+            "枪C",
+            "器械C",
+            "水军A"
+          ],
+          "attributes": {
+            "武力": 48.05,
+            "智力": 179.98,
+            "统率": 112.61,
+            "速度": 93.17,
+            "政治": 104.2,
+            "魅力": 225.32
+          },
+          "growth": {
+            "武力": 0.45,
+            "智力": 2.02,
+            "统率": 1.89,
+            "速度": 0.33,
+            "政治": 0.8,
+            "魅力": 2.68
+          },
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 94.87,
+            "统率": 407.72,
+            "智力": 504.92,
+            "速度": 121.53,
+            "状态": [
+              "犹豫—马岱【密计诛逆】",
+              "免疫—卢植【先登死士】",
+              "攻心—卢植【国之桢干】",
+              "攻心—貂蝉【久战】",
+              "倒戈—卢植【国之桢干】",
+              "倒戈—貂蝉【久战】"
+            ],
+            "screenshot": null
+          },
+          "points": null,
+          "pointsNote": "加点页不可用；按2026-12-31口径以回合1长按面板替代。",
+          "redStarsNote": "由本场预览/统计页星级读取：5红。",
+          "logName": "貂蝉",
+          "evidence": {
+            "preview": null,
+            "bingshu": null,
+            "round1": null
+          },
+          "round1": null
+        },
+        {
+          "name": "SP·卢植",
+          "position": 2,
+          "level": 50,
+          "redStars": 5,
+          "troopRank": "S",
+          "isSP": true,
+          "faction": "汉",
+          "cost": 6,
+          "stamina": "120/120",
+          "innateTactic": "国之桢干",
+          "learnedTactics": [
+            "雁行阵",
+            "先登死士"
+          ],
+          "tactics": [
+            {
+              "name": "国之桢干",
+              "level": 10,
+              "type": "指挥",
+              "source": "innate"
+            },
+            {
+              "name": "雁行阵",
+              "level": 10,
+              "type": "阵法",
+              "source": "learned"
+            },
+            {
+              "name": "先登死士",
+              "level": 10,
+              "type": "兵种",
+              "source": "learned"
+            }
+          ],
+          "bingshuSchool": "始计",
+          "bingshu": [
+            "三军之众",
+            "久战",
+            "统军"
+          ],
+          "equipment": [
+            {
+              "name": "的卢",
+              "special": "护主"
+            },
+            {
+              "name": "青囊书",
+              "special": "长健"
+            },
+            {
+              "name": "青囊书",
+              "special": "回元"
+            },
+            {
+              "name": "吞天麒麟甲",
+              "special": "躲闪"
+            },
+            {
+              "name": "吞天麒麟甲",
+              "special": "活力"
+            },
+            {
+              "name": "方天画戟",
+              "special": "妖气"
+            }
+          ],
+          "equipmentNote": "2026-12-31 由本场准备日志的「装备加成」行读取；同一装备的多条特技按多条列出。",
+          "alloc": null,
+          "startTroops": 9156,
+          "remainTroops": 8442,
+          "wounded": null,
+          "advisor": null,
+          "kills": 636,
+          "heals": 2832,
+          "loss": 714,
+          "woundedThisBattle": 0,
+          "cumulativeWounded": 0,
+          "aptitudes": [
+            "骑B",
+            "盾C",
+            "弓S",
+            "枪B",
+            "器械S",
+            "水军A"
+          ],
+          "attributes": {
+            "武力": 113.96,
+            "智力": 183.43,
+            "统率": 186.45,
+            "速度": 90.95,
+            "政治": 171.24,
+            "魅力": 161.85
+          },
+          "growth": {
+            "武力": 1.04,
+            "智力": 2.07,
+            "统率": 2.05,
+            "速度": 0.55,
+            "政治": 1.76,
+            "魅力": 1.65
+          },
+          "round1Panel": {
+            "round": 1,
+            "label": "回合一开始、尚未行动",
+            "武力": 183.85,
+            "统率": 681.74,
+            "智力": 277.63,
+            "速度": 141.48,
+            "状态": [
+              "免疫—卢植【先登死士】",
+              "攻心—卢植【国之桢干】",
+              "攻心—卢植【久战】",
+              "倒戈—卢植【国之桢干】",
+              "倒戈—卢植【久战】"
+            ],
+            "screenshot": null
+          },
+          "points": null,
+          "pointsNote": "加点页不可用；按2026-12-31口径以回合1长按面板替代。",
+          "redStarsNote": "由本场预览/统计页星级读取：5红。",
+          "logName": "卢植",
+          "evidence": {
+            "preview": null,
+            "bingshu": null,
+            "round1": null
+          },
+          "round1": null
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "runId": "20261231-093224Z-rgc3-dhg007",
+    "truthReport": "truth-20261231-007_dahangong-vs-guanyu-madai-fazheng-8r-draw",
+    "configurationScreenshots": [
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094421Z-dhg007-preview-guanyu.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094425Z-dhg007-preview-madai.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094428Z-dhg007-preview-fazheng.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094432Z-dhg007-preview-diaochan.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094435Z-dhg007-preview-luzhi.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094438Z-dhg007-preview-caocao.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094450Z-dhg007-tactic-huixinyi.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094531Z-dhg007-r1-panel-fazheng.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094537Z-dhg007-r1-panel-guanyu.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094543Z-dhg007-r1-panel-madai.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094548Z-dhg007-r1-panel-luzhi.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094554Z-dhg007-r1-panel-caocao.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-094600Z-dhg007-r1-panel-diaochan.png"
+    ],
+    "screenshots": [
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-093224Z-dhg007-summary.png",
+      "cua/evidence/20261231-093224Z-rgc3-dhg007/screenshots/20261231-093232Z-dhg007-stats.png"
+    ],
+    "extractedAt": "2026-12-31T17:10:00+08:00..2026-12-31T17:59:00+08:00",
+    "confidence": "high_for_read_fields_medium_for_game_mechanics",
+    "sourceEvidence": {
+      "run": "cua/evidence/20261231-093224Z-rgc3-dhg007",
+      "screenshotsNote": "截图原包在本地证据目录，受 .gitignore 忽略，不入库；truth 报告保存完整逐行文本与摘要。",
+      "ocrArtifacts": [
+        "cua/evidence/20261231-093224Z-rgc3-dhg007/ocr/dhg007-log-raw.json",
+        "cua/evidence/20261231-093224Z-rgc3-dhg007/ocr/dhg007-log-stitched.json"
+      ],
+      "ocrTools": "cua/ocr_log.py + cua/stitch_log.py (RapidOCR + overlap stitching)",
+      "lineCountNote": "921 stitched rows total; preparation rows 0..199; rounds start 200."
+    }
+  },
+  "unresolved": [
+    "新推演战法「会心一」：界面已读/已尝试读取，但 wiki/引擎无词条；本 case 尚未完成 G0 闭包，需先按真实原文补 curated 或保留 BLOCKED_INPUT。",
+    "水路/战船：战斗地点为水路或木材（船战）；界面六将均另列「水军S 战船」。引擎当前只接收主兵种（A骑/盾，B弓），未建水战/战船机制；本输入按主兵种传导。",
+    "士气、装备白值、城建在引擎中按既有适配处理；准备日志原文已保存，军师跳过、加点以round1Panel替代。",
+    "OCR 未逐行人工复核；六将预览/回合1面板为视觉读取，红度按本场总结/统计/预览星标核对。"
+  ],
+  "inputHashNote": "filled from truth-20261231-007_dahangong-vs-guanyu-madai-fazheng-8r-draw own-battle evidence (2026-12-31 fresh sample): summary/stats, 921-row stitched detailed log, six previews (base attrs/growth/aptitudes/tactics/red stars), preparation-log bingshu/equipment/start troops, round1 panels.",
+  "resolvedAfterInput": [
+    {
+      "item": "红度/战法/装备/兵书的读取来源",
+      "resolution": "六将预览读红度/战法/基础属性；准备日志读兵书与装备特技；回合1长按面板读四维与当前状态。",
+      "evidence": "screenshots referenced in evidence.configurationScreenshots + truth log"
+    }
+  ],
+  "inputSupport": {
+    "mapGen": true,
+    "mapTactics": "部分：新推演战法 ['会心一'] 待补",
+    "mapBingshu": true,
+    "mapAttributes": "round1Panel → firstTurnStats",
+    "alloc": "以 round1Panel 替代；points=null",
+    "equipment": "严格按准备日志的装备+特技映射；未支持者会出现在 unsupportedInputs",
+    "advisor": "跳过（null）",
+    "startTroops": true,
+    "morale": "A 98.4 / B 116.4（准备日志）",
+    "buildingBuffs": "准备日志原文已保存；campLv=10",
+    "campLv": {
+      "A": 10,
+      "B": 10
+    },
+    "bonds": "未见额外缘分战法；协力-汉/吴/蜀仅经验加成",
+    "fullLogs": "summary/stats + 921-row stitched detailed log",
+    "redStars": true,
+    "bingshu": true,
+    "learnedTactics": false,
+    "G5G6": "统计页六将汇总已入 actual；totalKills/totalHeals 已核对"
+  },
+  "display": {
+    "sideA": "我方（左）",
+    "sideB": "敌方/大汉弓（右）；B按主将优先重排，视觉顺序见 truth.teamsB",
+    "selectionNote": "007 队列 2：16:54:04 蜀(SP关羽/马岱/SP法正) 对 汉 大汉弓；平，8回合。",
+    "filterDeviation": "本轮为剔除 PvE 城防守军/駐城部队，使用了「战报范围=仅敌方」且选目标在B侧的列表；50份正式批次规则要求「不限」，是否计入正式批次待主DSH确认。"
+  }
+}

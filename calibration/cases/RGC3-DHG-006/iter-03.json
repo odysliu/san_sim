@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "iteration": 3,
+  "engineSha": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+  "inputHash": "862a75c89f6d2afa9af8b5c404d04b1b871fc3fd1df900bbc95468eef2772fb6",
+  "seedBlockId": "rgc3-block-20261231-2000",
+  "nSamples": 2000,
+  "result": "FAIL",
+  "pass": false,
+  "gates": {
+    "input": true,
+    "outcome": true,
+    "rounds": false,
+    "totalRemain": true,
+    "damage": true,
+    "healing": false,
+    "mechanisms": false,
+    "perUnit": false
+  },
+  "metrics": {
+    "n": 2000,
+    "sameOutcomeSamples": 1780,
+    "outcomeProbability": 0.89,
+    "actualOutcome": "B",
+    "simulatedOutcomeRates": {
+      "A": 0,
+      "B": 0.89,
+      "D": 0.11
+    },
+    "roundsMedian": 6,
+    "actualRounds": 3,
+    "remainMedian": 23777.5,
+    "actualRemainTotal": 23830,
+    "totalRemainError": 52.5,
+    "damageMedian": 20648,
+    "actualDamage": 20353,
+    "healMedian": 7362.5,
+    "actualHeal": 9314,
+    "unitErrors": [
+      {
+        "side": "A",
+        "name": "周泰",
+        "actual": 0,
+        "median": 0,
+        "tolerance": 1000,
+        "error": 0,
+        "pass": true
+      },
+      {
+        "side": "A",
+        "name": "孙尚香",
+        "actual": 3082,
+        "median": 4584.5,
+        "tolerance": 1383.6000000000001,
+        "error": 1502.5,
+        "pass": false
+      },
+      {
+        "side": "A",
+        "name": "凌统",
+        "actual": 4799,
+        "median": 5067.5,
+        "tolerance": 1479.8000000000002,
+        "error": 268.5,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·曹操",
+        "actual": 7084,
+        "median": 7411,
+        "tolerance": 1482.2,
+        "error": 327,
+        "pass": true
+      },
+      {
+        "side": "B",
+        "name": "SP·貂蝉",
+        "actual": 1344,
+        "median": 0,
+        "tolerance": 1000,
+        "error": 1344,
+        "pass": false
+      },
+      {
+        "side": "B",
+        "name": "SP·卢植",
+        "actual": 7521,
+        "median": 7204,
+        "tolerance": 1688.4,
+        "error": 317,
+        "pass": true
+      }
+    ]
+  },
+  "summary": {
+    "n": 2000,
+    "outcomeRates": {
+      "A": 0,
+      "B": 0.89,
+      "D": 0.11
+    },
+    "rounds": {
+      "median": 6,
+      "p05": 4,
+      "p95": 8
+    },
+    "remainTotal": {
+      "median": 23613,
+      "p05": 17430.8,
+      "p95": 27410.1
+    },
+    "totalKills": {
+      "median": 21071,
+      "p05": 14940.85,
+      "p95": 29039.2
+    },
+    "totalHeals": {
+      "median": 7606.5,
+      "p05": 4795.65,
+      "p95": 10550
+    },
+    "units": [
+      {
+        "side": "A",
+        "name": "周泰",
+        "remainMedian": 0,
+        "remainP05": 0,
+        "remainP95": 1042.7499999999993,
+        "killsMedian": 370.5,
+        "healsMedian": 1277
+      },
+      {
+        "side": "A",
+        "name": "孙尚香",
+        "remainMedian": 4490.5,
+        "remainP05": 1954.85,
+        "remainP95": 6073,
+        "killsMedian": 5627,
+        "healsMedian": 209
+      },
+      {
+        "side": "A",
+        "name": "凌统",
+        "remainMedian": 4961,
+        "remainP05": 2454.05,
+        "remainP95": 6555.15,
+        "killsMedian": 3788,
+        "healsMedian": 0
+      },
+      {
+        "side": "B",
+        "name": "SP·曹操",
+        "remainMedian": 7411,
+        "remainP05": 7125.85,
+        "remainP95": 7411,
+        "killsMedian": 9938,
+        "healsMedian": 2109.5
+      },
+      {
+        "side": "B",
+        "name": "SP·貂蝉",
+        "remainMedian": 0,
+        "remainP05": 0,
+        "remainP95": 0,
+        "killsMedian": 0,
+        "healsMedian": 0
+      },
+      {
+        "side": "B",
+        "name": "SP·卢植",
+        "remainMedian": 7114,
+        "remainP05": 3067.4500000000003,
+        "remainP95": 8282.1,
+        "killsMedian": 865,
+        "healsMedian": 3695
+      }
+    ]
+  },
+  "diagnosis": {
+    "confirmation": true,
+    "note": "Final confirmation round with identical input/engine/seeds; case frozen NOT_CONVERGED."
+  },
+  "patchRef": null
+}

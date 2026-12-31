@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "batchId": "RGC3-DAHANGONG-50",
+  "caseId": "RGC3-DHG-009",
+  "lineup": [
+    "SP·曹操",
+    "SP·卢植",
+    "SP·貂蝉"
+  ],
+  "createdAt": "2026-12-31",
+  "searchQuery": {
+    "mode": "同盟战报（只看同盟）→ SP曹操/SP貂蝉/SP卢植 三将搜索 → 搜索",
+    "selectedGenerals": [
+      "SP曹操",
+      "SP貂蝉",
+      "SP卢植"
+    ],
+    "filters": {
+      "部队兵种": "不限",
+      "战斗胜负": "不限",
+      "战报范围": "仅敌方（非正式50规则\"不限\"；为剔除城防守军/駐城部队PvE）"
+    },
+    "resultPick": "结果按时间倒序：16:54:21→16:54:04→16:46:54→16:40:59→16:35:12（目标大汉弓均在右侧B/敌方）；五份全部采为006–010。"
+  },
+  "candidateRows": [
+    {
+      "rank": 1,
+      "time": "2026-12-31 16:54:21",
+      "location": "水路(1444,1257)",
+      "sides": "006 队列 1：16:54:21 吴(周泰/孙尚香/凌统) 对 汉 大汉弓；A 败 B 胜，3回合周泰阵亡。",
+      "accepted": false,
+      "why": "本轮同批另一份已采集样本。"
+    },
+    {
+      "rank": 2,
+      "time": "2026-12-31 16:54:04",
+      "location": "水路(1444,1257)",
+      "sides": "007 队列 2：16:54:04 蜀(SP关羽/马岱/SP法正) 对 汉 大汉弓；平，8回合。",
+      "accepted": false,
+      "why": "本轮同批另一份已采集样本。"
+    },
+    {
+      "rank": 3,
+      "time": "2026-12-31 16:46:54",
+      "location": "水路(1444,1257)",
+      "sides": "008 队列 3：16:46:54 吴(甘宁/程普/太史慈) 对 汉 大汉弓；A 败 B 胜，8回合末甘宁阵亡。",
+      "accepted": false,
+      "why": "本轮同批另一份已采集样本。"
+    },
+    {
+      "rank": 4,
+      "time": "2026-12-31 16:40:59",
+      "location": "空地(1054,1069)",
+      "sides": "009 队列 4：16:40:59 空地 群(袁术/公孙瓒/SP袁绍) 对 汉 大汉弓；A 败 B 胜，3回合袁术阵亡；双方满兵30000。",
+      "accepted": true,
+      "why": "本 case 取用。"
+    },
+    {
+      "rank": 5,
+      "time": "2026-12-31 16:35:12",
+      "location": "7级木材(1445,1257)",
+      "sides": "010 队列 5：16:35:12 7级木材 吴(周泰/凌统/孙尚香) 对 汉 大汉弓；A 败 B 胜，3回合周泰阵亡；B 三将均4红。",
+      "accepted": false,
+      "why": "本轮同批另一份已采集样本。"
+    }
+  ],
+  "picked": {
+    "caseId": "RGC3-DHG-009",
+    "time": "2026-12-31 16:40:59",
+    "location": "空地(1054,1069)",
+    "outcomeFromA": "败",
+    "truthReport": "truth-20261231-009_dahangong-vs-yuanshu-gongsunzan-yuanshao-3r-win",
+    "reason": "009 队列 4：16:40:59 空地 群(袁术/公孙瓒/SP袁绍) 对 汉 大汉弓；A 败 B 胜，3回合袁术阵亡；双方满兵30000。"
+  },
+  "pvpFilterNote": "为避开大量城防守军/駐城部队，本轮加「仅敌方」范围；这与正式50份任务的「不限」规则不一致，作为新鲜 PvP 补充样本记录，不擅自改变正式批次口径。",
+  "screenshots": [
+    "cua/evidence/20261231-091022Z-rgc3-dhg009/screenshots/20261231-091023Z-dhg009-summary.png",
+    "cua/evidence/20261231-091022Z-rgc3-dhg009/screenshots/20261231-091024Z-dhg009-stats.png"
+  ],
+  "evidenceRun": "cua/evidence/20261231-091022Z-rgc3-dhg009"
+}

@@ -281,7 +281,34 @@
       "status": "partially-fixed",
       "confidence": "low-medium（机制方向有原文；div=5000 仅为未校准占位，003 的实际桃园伤害异常高于004/005，说明另有因素/累计口径未明，禁止为单场调常数）",
       "fixNote": "初版打通 team-wide overflow 聚合/重置原语与数据接线；曲线、除数、累计口径（是否仅 wasted heal、是否与真实治疗同源）仍待多场锚点校准。005 仅作日志锚点，不计 accepted/usable。"
+    },
+    {
+      "findingId": "RGC3-F16",
+      "symptom": "2026-12-31 新鲜 PvP 006–010 每场都带一个新的「推演」战法（三千世界/会心一/破阵一十二/破阵二十二/兵刃二十）及新装备特技；007–010 在G0被阻断。006 补「三千世界」后G0通过，但2000场基线P(B胜)=0.89时回合中位6 vs 实际3、治疗7362.5 vs 9314、B低兵SP貂蝉模型余兵0/治疗0（实际1344/3469）→三轮NOT_CONVERGED。",
+      "gate": "G0 input closure / G-healing / G-rounds / G-perUnit / G-mechanisms",
+      "evidenceCaseIds": [
+        "RGC3-DHG-006",
+        "RGC3-DHG-007",
+        "RGC3-DHG-008",
+        "RGC3-DHG-009",
+        "RGC3-DHG-010"
+      ],
+      "actualQuoteRef": "006 凌统 三千世界：对敌方兵力最低单体100%兵刃、对敌方全体32%兵刃、对敌方统率最低单体88%兵刃；007 SP法正 会心一：35%会心1回合/90%必中2回合/+50武力2回合；008 太史慈 破阵一十二：S突击40%，我方武力最高单体39%破阵1回合、敌方统率最低单体147%兵刃；009 袁术 破阵二十二未取全文；010 凌统 兵刃二十：敌方兵力最低单体300%兵刃。",
+      "hypothesis": "G0：按原文补 会心一/破阵一十二/破阵二十二/兵刃二十 与未映射装备特技，并补 009 公孙瓒第三兵书；006 的失败根因是低兵SP貂蝉在模拟中过早阵亡（生存/治疗/目标选择），以及水路战船未建模，不应为单场调占位常数。",
+      "changedFiles": [
+        "calibration/cases/RGC3-DHG-006..010/*",
+        "data/curated/battle-truth-reports.json",
+        "data/curated/engine-tactics-supplement.json",
+        "calibration/batch/RGC3-DAHANGONG-50/batch.json",
+        "calibration/ledger.jsonl",
+        "tests/data.test.mjs",
+        "docs/HANDOFF/NEXT_TASKS"
+      ],
+      "tests": "006: G0 clean；2000 seeds `rgc3-block-20261231-2000`，iter-01..03 FAIL（outcome/totalRemain/damage通过；rounds/healing/perUnit失败；mechanisms未评估）；007/008/009/010 iter-01 BLOCKED_INPUT（G0）；npm test 46/46；typecheck通过；锁定结果仍5胜3负42平。",
+      "status": "open",
+      "confidence": "high（G0缺口与006三轮结果均为确定性记录）；机制根因低兵貂蝉/水战尚无补丁证据",
+      "fixNote": "三千世界已按原文补入并用于006；其余四个推演战法、装备特技、009第三兵书仍待补。"
     }
   ],
-  "note": "W-RGC3-50 执行后填写。每项：findingId, symptom, gate, evidenceCaseIds, actualQuoteRef, hypothesis, changedFiles, tests, status, confidence。"
+  "note": "W-RGC3-50 执行后填写。每项：findingId, symptom, gate, evidenceCaseIds, actualQuoteRef, hypothesis, changedFiles, tests, status, confidence。 2026-12-31 晚：新增 F16（fresh 006–010 的推演战法/装备G0与006低兵貂蝉/水战失败）。"
 }

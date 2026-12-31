@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T17:00:15+08:00",
+  "updatedAt": "2026-12-31T18:10:00+08:00",
   "from": "main-dsh (macOS)",
   "to": "windows-dsh / next main-dsh",
   "sourceState": "after c2ebf57 + rule/bingshu rerun (4-4-42) + 2026-12-31 W-P0-01 comparative truth-20261230-003 + W-P0-02 full per-general config",
@@ -3069,25 +3069,25 @@
     "wp001Tests": "npm test 37/37; npm run typecheck pass",
     "wp002": "done 2026-12-31",
     "rgc3Progress": {
-      "at": "2026-12-31 10:15 CST",
+      "at": "2026-12-31 18:10 CST",
       "batchId": "RGC3-DAHANGONG-50",
       "progress": {
-        "candidateScanned": 5,
-        "accepted": 4,
-        "extracted": 4,
-        "iterationsRun": 9,
+        "candidateScanned": 10,
+        "accepted": 9,
+        "extracted": 9,
+        "iterationsRun": 12,
         "pass": 0,
-        "notConverged": 3,
-        "blockedInput": 1,
-        "usableCount": 3
+        "notConverged": 4,
+        "blockedInput": 5,
+        "usableCount": 4
       },
-      "engineSha": "2d1f3a60423f6cc1231ca2a6bfeca21c76b58a6467f93d9cce3f741859196cf3",
+      "engineSha": "dcc31d46024d984a3994bf16232a8bdb71e37be68d74cb9625575aa848598558",
       "lockedResults": {
         "winsA": 5,
         "winsB": 3,
         "draws": 42
       },
-      "tests": "45/45",
+      "tests": "46/46",
       "typecheck": "pass",
       "cases": [
         {
@@ -3113,17 +3113,44 @@
           "status": "NOT_CONVERGED",
           "inputHash": "6df96e1180d7f01bd56cbb10f47c91de73aee33e1684a8350903133023cfa51f",
           "correction": "马岱红度4→0并重跑"
+        },
+        {
+          "caseId": "RGC3-DHG-006",
+          "truth": "truth-20261231-006_dahangong-vs-zhoutai-sunshangxiang-lingtong-3r-win",
+          "status": "NOT_CONVERGED",
+          "usable": true,
+          "inputHash": "862a75c89f6d2afa9af8b5c404d04b1b871fc3fd1df900bbc95468eef2772fb6"
+        },
+        {
+          "caseId": "RGC3-DHG-007",
+          "truth": "truth-20261231-007_dahangong-vs-guanyu-madai-fazheng-8r-draw",
+          "status": "BLOCKED_INPUT",
+          "usable": false
+        },
+        {
+          "caseId": "RGC3-DHG-008",
+          "truth": "truth-20261231-008_dahangong-vs-ganning-chengpu-taishici-8r-win",
+          "status": "BLOCKED_INPUT",
+          "usable": false
+        },
+        {
+          "caseId": "RGC3-DHG-009",
+          "truth": "truth-20261231-009_dahangong-vs-yuanshu-gongsunzan-yuanshao-3r-win",
+          "status": "BLOCKED_INPUT",
+          "usable": false,
+          "comparative": true
+        },
+        {
+          "caseId": "RGC3-DHG-010",
+          "truth": "truth-20261231-010_dahangong-vs-zhoutai-lingtong-sunshangxiang-3r-win",
+          "status": "BLOCKED_INPUT",
+          "usable": false
         }
       ],
       "nextCase": {
         "caseId": "RGC3-DHG-005",
-        "time": "2026-12-30 21:31:35",
-        "location": "空地(1054,1069)",
-        "result": "平",
-        "troops": "30000 vs 30000",
-        "evidenceRun": "cua/evidence/20261230-184538Z-rgc3-dhg005-first",
-        "logRows": 917,
-        "status": "evidence captured; case not built; round1 panels pending"
+        "status": "skipped_per_user_2026-12-31_16:56",
+        "note": "不找回面板、不建正式case、不计accepted/usable；仅保留本地证据作机制锚点"
       },
       "knownRootCauses": [
         "离月 overflowDiv=10000 占位/量级",
@@ -3136,8 +3163,31 @@
       ],
       "fiveStatus": "skipped_per_user_2026-12-31_16:56；证据仅作锚点；未计入 batch",
       "anchors": "calibration/anchors/overflow-anchors-003-004-005.md",
-      "nextAction": "continue 离月/水淹七军 anchor work + mechanism fixes; do not tune to single report",
-      "taoyuanOverflow": "initial teamOverflow primitive implemented; div=5000 _est uncalibrated; regression 5-3-42 unchanged"
+      "nextAction": "补 会心一/破阵一十二/破阵二十二/兵刃二十、未映射装备特技与009公孙瓒第三兵书 → 重跑007–010；006 做低兵貂蝉/离月与水战机制；确认 freshSet 是否计入正式50",
+      "taoyuanOverflow": "initial teamOverflow primitive implemented; div=5000 _est uncalibrated; regression 5-3-42 unchanged",
+      "engineFileShaRaw": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+      "freshSet": {
+        "caseIds": [
+          "RGC3-DHG-006",
+          "RGC3-DHG-007",
+          "RGC3-DHG-008",
+          "RGC3-DHG-009",
+          "RGC3-DHG-010"
+        ],
+        "filter": "同盟战报搜索，兵种不限/胜负不限/战报范围=仅敌方（正式50份规则为不限；待确认）",
+        "pvpOnly": true,
+        "truthCountAfter": 10,
+        "comparativeReportsAfter": 2
+      },
+      "newTacticsNotInWiki": [
+        "会心一（007 SP法正，原文已取）",
+        "破阵一十二（008 太史慈，原文已取）",
+        "破阵二十二（009 袁术，原文未取）",
+        "兵刃二十（010 凌统，原文已取）"
+      ],
+      "curatedAddedThisRound": [
+        "三千世界（006 凌统）"
+      ]
     }
   },
   "strategyUpdate_2026-12-31_afternoon": {

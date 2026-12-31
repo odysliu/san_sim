@@ -354,6 +354,59 @@
       ],
       "wikiName": "桃园结义",
       "choicesIndependent": true
+    },
+    {
+      "wikiName": "三千世界",
+      "nameZh": "三千世界",
+      "type": "active",
+      "kind": "phys",
+      "coef": 0,
+      "rate": 0.5,
+      "n": 1,
+      "prep": 0,
+      "effects": [],
+      "extraHits": [
+        {
+          "coef": 1.0,
+          "kind": "phys",
+          "n": 1,
+          "targetSel": "minTroop",
+          "_note": "RGC3-DHG-006：凌统[推演]战法原文「对敌方兵力最低单体造成兵刃伤害（伤害率100%，受武力影响）」；targetSel:minTroop。"
+        },
+        {
+          "coef": 0.32,
+          "kind": "phys",
+          "n": 3,
+          "_note": "原文「对敌方全体造成兵刃伤害（伤害率32%，受武力影响）」；n:3 选择敌方全体存活单位。"
+        },
+        {
+          "coef": 0.88,
+          "kind": "phys",
+          "n": 1,
+          "targetSel": "minCommand",
+          "_note": "原文「对敌方统率最低单体造成兵刃伤害（伤害率88%，受武力影响）」；targetSel:minCommand。"
+        }
+      ],
+      "quality": "S",
+      "cat": "ACTIVE",
+      "src": "CUSTOM",
+      "tags": [
+        "推演"
+      ],
+      "troopLimit": [
+        "CAVALRY",
+        "SHIELD",
+        "BOW",
+        "SPEAR",
+        "SIEGE"
+      ],
+      "effectText": "对敌方兵力最低单体造成兵刃伤害（伤害率100%，受武力影响）；对敌方全体造成兵刃伤害（伤害率32%，受武力影响）；对敌方统率最低单体造成兵刃伤害（伤害率88%，受武力影响）",
+      "gameEvidence": {
+        "run": "cua/evidence/20261231-094619Z-rgc3-dhg006",
+        "screenshot": "screenshots/20261231-095341Z-dhg006-tactic-sanqian.png",
+        "observedText": "主动 50%；对敌方兵力最低单体100%兵刃；对敌方全体32%兵刃；对敌方统率最低单体88%兵刃（受武力影响）"
+      },
+      "_note": "RGC3-DHG-006 凌统第三学习战法，界面标注[推演]；2026-12-31 详细战报→总结→凌统预览→查看取得全文。引擎以三段 extraHits 建模；未取专属数值锚点，先按原文伤害率。"
     }
   ],
   "patches": [

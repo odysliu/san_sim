@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "iteration": 1,
+  "engineSha": "e4cfff212099b2b6bb26ba4c59eaf4f95bad723951c91e382f0c192e214c5698",
+  "inputHash": "b993a5c2ca3242c88f2b9f0c97f8ea627ff03832700c85a38dceda43f600b890",
+  "seedBlockId": "rgc3-block-20261231-2000",
+  "result": "BLOCKED_INPUT",
+  "gates": null,
+  "diagnosis": {
+    "blockerNote": "G0 blocked: A 袁术 第三学习战法「破阵二十二」缺失且未取得原文；A 公孙瓒第三兵书缺失；A 装备特技「黄骠马·轻盈」「文绣披·祝福」「思召刀·号令」未映射。",
+    "blocker": "INPUT_GAP",
+    "errors": [
+      "A[0] 袁术: tactic not mapped: 破阵二十二",
+      "A[1] 公孙瓒: bingshu not mapped: null"
+    ],
+    "unsupportedInputs": [
+      "A[1] 公孙瓒:equipment-special(黄骠马[轻盈])",
+      "A[2] SP·袁绍:equipment-special(文绣披[祝福])",
+      "A[2] SP·袁绍:equipment-special(思召刀[号令])"
+    ]
+  }
+}

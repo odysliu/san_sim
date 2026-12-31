@@ -13,6 +13,14 @@
 
 > **2026-12-31 状态更新（Windows DSH）**：**W-P0-01 完成**。`truth-20261230-003_dahangong-vs-wumouqi-30000` 已写入 `data/curated/battle-truth-reports.json`：2026-12-30 21:42:45、校场(1445,1257)，五谋骑（防守）对大汉弓（进攻），双方各3将×10000＝**30000 vs 30000**，8回合平；`comparative:true`。`roundsText` 为官方“简略”视图**全量700行**（8回合、48个武将行动回合，末屏“平局！”），`preparationLog` 172行；六将末次兵力与统计页6项全部一致。采集/OCR/对齐证据在本地 `cua/evidence/20261230-134435Z-rgc3-ui-3general`（截图不入库），反思见 `calibration/notes/2026-12-31-wp001-reading-reflections.md`。**W-P0-02 也已完成**（同一场 truth-003，逐将配置与回合1长按面板见下）；W-RGC3-50 仍只正式落盘1份 BLOCKED_INPUT（`usableCount=0`）。
 
+> **2026-12-31 18:10 最新状态（Windows DSH，覆盖下面的旧进度）**：
+> - 用户指示：跳过 005；先采集另外 5 份战报。已采 **006–010** 五份新鲜 PvP（summary/stats、完整日志、六将预览、准备日志兵书/装备、回合1六面板），并落库 case/input/selection/truth/iter/report。
+> - **进度**：`candidateScanned=10`、`accepted=9`、`extracted=9`、`iterationsRun=12`、`pass=0`、`notConverged=4`、`blockedInput=5`、`usableCount=4`。**选样偏差警示**：本轮用「战报范围=仅敌方」剔除 PvE，正式50份规则要求「不限」；是否计入正式50份需主 DSH 确认（batch.freshSet/selection.json 已记录）。
+> - **006**：补 凌统「三千世界[推演]」后 G0 通过；三轮 FAIL → NOT_CONVERGED（P(B胜)=0.89、回合中位6 vs 3、总余兵23777.5 vs 23830过、杀敌20648 vs 20353过、治疗7362.5 vs 9314失败；低兵SP貂蝉模型余兵0/治疗0；水战未建模）。
+> - **007/008/009/010**：G0 BLOCKED_INPUT。新推演战法：007 会心一、008 破阵一十二、009 破阵二十二（原文未取）、010 兵刃二十；另有 007/008/009 及010孙尚香未映射装备特技；009 还缺公孙瓒第三兵书。**009 是双方30000满兵，truth comparative=true（新增满兵样本）**；010 的 B 三将均4红。
+> - **truth 现共 10 份、comparativeReports=2**；引擎未改（sha LF dcc31d46…），锁定结果 5胜3负42平；`npm test` 46/46、typecheck 通过。
+> - **下一步**：补 4 个推演战法原文/装备特技/009 兵书 → 重跑 007–010；006 需查低兵貂蝉保护/治疗 + 水战机制；请确认 freshSet 口径。005 仍不计 accepted/usable。
+
 > **2026-12-31 10:15 最新状态（Windows DSH 第37轮，覆盖上面的旧进度）**：
 > - **P0**：W-P0-01/W-P0-02 已完成；W-P0-04 已删除；**唯一剩余 P0 = W-RGC3-50**。
 > - **W-RGC3-50 进度**：`accepted=4`、`extracted=4`、`iterationsRun=9`、`pass=0`、`notConverged=3`、`blockedInput=1`、**`usableCount=3`**（`calibration/batches/RGC3-DAHANGONG-50/batch.json`）。
