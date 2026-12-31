@@ -308,7 +308,7 @@ test('真实同盟战报摘录带版本信息、双方阵容/统计与 comparati
   assert.ok(e.unresolved.length > 0);
 });
 
-test('2026-12-31 非攻制胜/桃园结义独立判定修复后：5 胜 3 负 42 平，主将阵亡提前结束', () => {
+test('2026-12-31 非攻制胜/桃园结义独立判定与团队溢出初版修复后：5 胜 3 负 42 平，主将阵亡提前结束', () => {
   const res = wiki.results;
   assert.equal(res.schemaVersion, 2);
   assert.deepEqual({ winsA: res.overall.winsA, winsB: res.overall.winsB, draws: res.overall.draws }, { winsA: 5, winsB: 3, draws: 42 });
@@ -322,7 +322,7 @@ test('2026-12-31 非攻制胜/桃园结义独立判定修复后：5 胜 3 负 42
   assert.equal(draw.length, 42);
   assert.ok(draw.every((b) => b.rounds === 8 && b.mainDeathSide === null));
   const early = all.find((b) => b.id === 'dahan-vs-wumouqi--20261230');
-  assert.equal(early.winner, 'D'); assert.equal(early.rounds, 8); assert.equal(early.mainDeathSide, null); assert.equal(early.remainA, 18644);
+  assert.equal(early.winner, 'D'); assert.equal(early.rounds, 8); assert.equal(early.mainDeathSide, null); assert.equal(early.remainA, 18646);
   const by = Object.fromEntries(res.matchups.map((m) => [m.id, m.summary]));
   assert.deepEqual(by['dahan-vs-xiangxiangwuqi'] && [by['dahan-vs-xiangxiangwuqi'].winsA, by['dahan-vs-xiangxiangwuqi'].draws, by['dahan-vs-xiangxiangwuqi'].winsB], [5, 4, 1]);
   assert.deepEqual(by['dahan-vs-huangma'] && [by['dahan-vs-huangma'].winsA, by['dahan-vs-huangma'].draws, by['dahan-vs-huangma'].winsB], [0, 10, 0]);

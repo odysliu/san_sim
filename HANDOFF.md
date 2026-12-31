@@ -35,7 +35,7 @@
   - `RGC3-DHG-002`（truth-003，满兵 30000 vs 30000）：三轮 **NOT_CONVERGED**；iter-03 仅 G4 每将余兵失败。已修 离月 evtTarget、承天靖世统率防御。
   - `RGC3-DHG-003`（truth-004，鏖战4场第三场 21:41:30，残兵）：三轮 **NOT_CONVERGED**；iter-01 基线 FAIL；iter-02 修 `非攻制胜`（友军触发 + 武力最高者过滤 + 按造成伤害者武力缩放）；iter-03 修 `桃园结义` 三分支独立判定（`choicesIndependent`）。iter-03：总余兵/机制/结局/回合通过；杀敌 25815 vs 55314、治疗 15113 vs 35931、perUnit A貂蝉/B关羽失败。`inputHash=7598e1ca…`。
   - `RGC3-DHG-004`（truth-005，鏖战4场第二场 21:34:36，残兵，第3回合关羽阵亡→A胜）：三轮 **NOT_CONVERGED**，iter-02/03 为同引擎确认轮。**第37轮复核更正**：马岱为普通马岱（无SP徽章）且为 **5黄星=0红**（不是4红）；关羽4红/法正5红。更正后重跑：outcome P(A胜)=0（2000场全8回合平）；总余兵 34750 vs 34675（误差75，通过）；杀敌 24306 vs 16073；治疗 14391.5 vs 4099；perUnit A貂蝉5447 vs 7838、B关羽6136.5 vs 0失败。`inputHash=6df96e11…`。
-- **当前引擎**：`third_party/sgs-pei-jiang-engine.js` sha256=`09f25e4e928966fb2ebedc7f5babab3122f4781613465fc07823562dc6cb618e`；锁定模拟结果 **5胜3负42平**（桃园结义独立判定后）；`npm test` **45/45**、`npm run typecheck` 通过。
+- **当前引擎**：`third_party/sgs-pei-jiang-engine.js` sha256=`dcc31d46024d984a3994bf16232a8bdb71e37be68d74cb9625575aa848598558`；锁定模拟结果 **5胜3负42平**（桃园结义独立判定后）；`npm test` **45/45**、`npm run typecheck` 通过。
 - **最新提交**：`253227f`（RGC3-DHG-004 truth-005 初版）+ 本次交接提交（见 `git log -2`；已推送 origin/main）。工作区干净。
 - **下一份进行中：`RGC3-DHG-005`（尚未建 case）**
   - 「鏖战4场」**第一场**：2026-12-30 **21:31:35**，**空地(1054,1069)**，**平**，**双方各 10000×3 = 30000 vs 30000 满兵**（`comparative=true` 候选）。

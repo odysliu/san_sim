@@ -219,3 +219,5 @@ calibration/
 ## 10. 结束时要交付
 
 一份可复查的 case：`PASS@i` 或 `NOT_CONVERGED` + 哪3个根因 + 改了哪些文件 + 每条证据原文/截图 + 全部 gate 数值 + 剩余风险。另有一条更新到 `calibration/ledger.jsonl`。不要只说“优化得差不多了”。
+
+> - **2026-12-31 锚点/初版桃园团队溢出**：新增 `calibration/anchors/overflow-anchors-003-004-005.{md,json}`（003/004/005 逐次离月/桃园结义/水淹七军伤害、水攻/决战、逐回合治疗；总量与统计页对齐）。引擎 `strike.overflowScale` 初版：teamOverflow=allies.healOverflowAccum 求和，伤害×(1+Σ/div)，成功后全队 healOverflowAccum 归零；`桃园结义` 两伤害分支 div=5000（`_est` 未校准）。120种子中位：003桃园2082→2398（实际11176）、004 2298→2665（实际3348）、005代理2688（实际3226）；锁定总体5胜3负42平不变。**003的桃园实际值异常高于004/005，提示累计口径或另缺因素，禁止对单场调div**。RGC3-DHG-005 按用户 2026-12-31 16:56 指示跳过正式 case（证据仅作锚点、不计 accepted/usable）。

@@ -256,6 +256,31 @@
       "status": "open",
       "confidence": "high（结局/回合/逐来源日志/门禁数值一致）",
       "correction": "第37轮：马岱红度由误记4红更正为0红（5黄星）并重跑；旧指标（remain35145/kill23949.5/heal14345）作废。"
+    },
+    {
+      "findingId": "RGC3-F15",
+      "symptom": "桃园结义「该战法伤害率受我军累计溢出治疗量影响，触发后重置累计进度」未建模：strike 两个伤害分支没有 overflow 缩放，只有三分支独立判定。",
+      "gate": "G-damage/G-healing",
+      "evidenceCaseIds": [
+        "RGC3-DHG-003",
+        "RGC3-DHG-004",
+        "RGC3-DHG-005(log-only anchor)"
+      ],
+      "actualQuoteRef": "卡面「每回合有40%概率（受统率影响，每种效果独立判定）…该战法伤害率受我军累计溢出治疗量影响，触发后重置累计进度」；逐次伤害锚点 calibration/anchors/overflow-anchors-003-004-005.md（003桃园10行11176；004 3行3348；005 11行3226）",
+      "hypothesis": "引擎新增 strike.overflowScale：对 alliesOf(caster) 的 healOverflowAccum 求和 → 伤害系数×(1+Σaccum/div)，成功命中后归零全队 healOverflowAccum；桃园结义两伤害分支接 overflowScale(teamOverflow, div=5000 _est, reset=true)。",
+      "changedFiles": [
+        "third_party/sgs-pei-jiang-engine.js",
+        "data/curated/engine-tactics-supplement.json",
+        "tests/sim.test.mjs",
+        "tests/data.test.mjs",
+        "public/data/wiki.json",
+        "data/derived/results.json",
+        "public/data/battle-logs/*"
+      ],
+      "tests": "trace(seed2026123000,003)出现「桃園結義 累計溢出治療 2200（teamOverflow），傷害×1.44」；120种子中位：003桃园2082→2398（实际11176），004 2298→2665（实际3348），005代理2688（实际3226，未建正式case）；锁定总体仍5胜3负42平（dahan-vs-wumouqi--20261230 remainA 18644→18646）；npm test 45/45；typecheck通过",
+      "status": "partially-fixed",
+      "confidence": "low-medium（机制方向有原文；div=5000 仅为未校准占位，003 的实际桃园伤害异常高于004/005，说明另有因素/累计口径未明，禁止为单场调常数）",
+      "fixNote": "初版打通 team-wide overflow 聚合/重置原语与数据接线；曲线、除数、累计口径（是否仅 wasted heal、是否与真实治疗同源）仍待多场锚点校准。005 仅作日志锚点，不计 accepted/usable。"
     }
   ],
   "note": "W-RGC3-50 执行后填写。每项：findingId, symptom, gate, evidenceCaseIds, actualQuoteRef, hypothesis, changedFiles, tests, status, confidence。"

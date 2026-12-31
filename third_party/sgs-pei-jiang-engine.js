@@ -6516,9 +6516,26 @@ this.g = g; this.ttype = ttype; this.maxTroop = Math.max(0, Number(startTroop));
           // 但「速度」等非kind預設載體屬性需要額外scale縮放係數才能表達, 對稱amp/heal等效果
           // 早已支援的e.scale*scaleOf()寫法補上, 無e.scale時scaleOf()回傳1(零回歸既有全部
           // strike用例)。
-          const strikeCoef = (e.coef ?? 1) * (e.scale ? scaleOf(caster, e.scale, e.scaleDiv) : 1);
+          // RGC-3 2026-12-31 桃园结义：e.overflowScale —— strike 的伤害率按「我军累计溢出治疗量」
+          // 缩放，并在实际命中后按原文「触发后重置累计进度」归零全队 healOverflowAccum。
+          // 现有 healOverflowAccum 是每个单位作为治疗施放者时、因伤兵池已空/满编而浪费的治疗量
+          // （见 Unit 构造式/heal 分支），不是实际治疗量；桃园结义原文是「我军累计溢出治疗量」，
+          // 因此这里用 teamOverflow 对 alliesOf(caster) 求和。default div=10000 沿用既有
+          // overflowStrike 的占位曲线，可由数据层 e.overflowScale.div 覆盖并标 _est。
+          const _osCfg = e.overflowScale;
+          const _osUnits = _osCfg ? ((_osCfg.scope || 'teamOverflow') === 'teamOverflow' ? (allies || [caster]) : [caster]) : null;
+          let _osAccum = 0, _osMult = 1;
+          if (_osCfg) {
+            _osAccum = _osUnits.reduce((s, u) => s + Math.max(0, u.healOverflowAccum || 0), 0);
+            _osMult = 1 + _osAccum / (_osCfg.div || 10000);
+          }
+          const strikeCoef = (e.coef ?? 1) * (e.scale ? scaleOf(caster, e.scale, e.scaleDiv) : 1) * _osMult;
           hit(caster, v, strikeCoef, e.kind || t.kind || "intel", false, _FIGHT_CTX.onHit, _FIGHT_CTX.onDeal, undefined, undefined, undefined, effectSrcName(t, e) || t.nameZh);
           if (TRACE) lg(`　▸ ${caster.nm} 觸發追加攻擊 → ${v.nm}`);
+          if (_osCfg) {
+            if (TRACE) lg(`　▸ ${t.nameZh || "?"} 累計溢出治療 ${Math.round(_osAccum)}（${_osCfg.scope || "teamOverflow"}），傷害×${_osMult.toFixed(2)}`);
+            if (_osCfg.reset !== false) for (const _u of _osUnits) _u.healOverflowAccum = 0;
+          }
           // 無雙CO批2新原語: e.thenAmp —— strike命中後, 對同一個v(剛被打的那個目標)額外套用
           // 一段amp debuff(降低其造成的傷害), 與傷害本身atomic綁定同一目標、同一次觸發(不像
           // 另開一個independent的k=="amp"效果段那樣需要sameTargets+opt.mainHitTgts跨呼叫

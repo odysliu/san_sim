@@ -173,6 +173,7 @@ test('truth-004 新口径集成：SP·马岱别名/会心四十二/奇算/非攻
   assert.ok(lines.some((l) => l.includes('判定成功率 +3个百分点')), '奇算的 nativeEffectRateBonus 应在装备结算日志出现');
   assert.ok(lines.some((l) => l.includes('非攻制勝') && l.includes('友軍/敵軍造成傷害觸發')), '非攻制胜应由友军造成兵刃伤害触发');
   assert.ok(lines.filter((l) => l.includes('桃園結義') && l.includes('發動戰法')).length >= 4, '桃园结义三分支应独立判定，单种子触发数应高于旧实现');
+  assert.ok(lines.some((l) => l.includes('桃園結義') && l.includes('累計溢出治療') && l.includes('teamOverflow')), '桃园结义伤害分支应读取我军累计溢出治疗量并在触发后重置');
   const fz = r.stats.find((s) => s.name === 'SP 法正');
   assert.ok(fz && (fz.rows || []).some((x) => x.tag === '非攻制勝' && x.heal > 0), '非攻制胜应产生按伤害来源武力缩放的治疗');
 });
