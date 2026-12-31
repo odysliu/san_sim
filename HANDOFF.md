@@ -23,6 +23,7 @@
 > **10:30 主 DSH 路线重排**：先补「当前三根因的最小资料包」，不是先全量清 87/131/30 缺口。顺序：005输入→补离月/桃园结义/水淹七军锚点→修机制→用005满兵验证→继续扫50。详见 [docs/NEXT_STEPS_2026-12-31.md](docs/NEXT_STEPS_2026-12-31.md)。
 
 > 本节覆盖后面旧段落中的进度数字；旧文保留作历史。更细的 005 证据见 [calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md](calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md)。
+> 本节覆盖后面旧段落中的进度数字；旧文保留作历史。更细的 005 证据见 [calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md](calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md)。**给主 DSH 的单页 HTML 回望（37 轮：学到了什么 / 还差什么 / 待确认什么）**：[docs/RGC3-rounds-review-2026-12-31.html](docs/RGC3-rounds-review-2026-12-31.html)。**给主 DSH 的单页 HTML 回望（37 轮：学到了什么 / 还差什么 / 待确认什么）**：[docs/RGC3-rounds-review-2026-12-31.html](docs/RGC3-rounds-review-2026-12-31.html)。
 
 - **P0**：`W-P0-01`、`W-P0-02` 已完成；`W-P0-04` 已从任务板删除。**唯一剩余 P0 = `W-RGC3-50`**（50 份大汉弓战报）。
 - **批次进度**（`calibration/batches/RGC3-DAHANGONG-50/batch.json`）：`candidateScanned=5`、`accepted=4`、`extracted=4`、`iterationsRun=9`、`pass=0`、`notConverged=3`、`blockedInput=1`、**`usableCount=3`**。

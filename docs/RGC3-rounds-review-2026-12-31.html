@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RGC-3 · 37 轮回望与交接</title>
+<style>
+  :root{
+    --bg:#f4f0e7;
+    --paper:#fffdf8;
+    --ink:#1b2522;
+    --muted:#5d6b66;
+    --line:#ded7c8;
+    --teal:#0f5c55;
+    --teal2:#1b7a70;
+    --gold:#b9862f;
+    --red:#a8342a;
+    --green:#1f6b45;
+    --amber:#986516;
+    --blue:#235c8a;
+    --shadow:0 10px 28px rgba(24,35,30,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);background:var(--bg);
+    font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.65;font-size:15px;
+  }
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,92,85,.25)}
+  a:hover{border-bottom-color:var(--teal)}
+  .hero{
+    color:#f4f1e8;position:relative;overflow:hidden;
+    padding:38px 24px 46px;
+    background:
+      radial-gradient(1000px 380px at 85% -10%, rgba(185,134,47,.4), transparent 62%),
+      radial-gradient(800px 340px at 8% 20%, rgba(27,122,112,.55), transparent 60%),
+      linear-gradient(135deg,#102a27 0%,#0f3a35 48%,#12211f 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+    background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+    background-size:42px 42px;
+  }
+  .hero-in{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:#f0c97a;font-weight:700}
+  h1{font-size:clamp(30px,4.8vw,56px);line-height:1.12;margin:14px 0 12px;font-weight:800;letter-spacing:-.02em}
+  .lede{max-width:840px;color:#d9e4dd;font-size:clamp(15px,1.6vw,18px);margin:0 0 26px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 22px}
+  .chip{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);border-radius:999px;padding:4px 11px;font-size:12.5px;color:#e9efe9}
+  .chip.gold{border-color:rgba(240,201,122,.55);color:#f0c97a}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+  .stat{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 14px;backdrop-filter:blur(2px)}
+  .stat .n{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  .stat .l{font-size:12px;color:#c9d9d0;margin-top:4px}
+  .stat small{font-size:12px;color:#a9c0b5;font-weight:500}
+  .progress{margin-top:18px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+  .progress .row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#d2e0d8;margin-bottom:7px}
+  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.13);overflow:hidden;display:flex}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#efc164,#d5a342)}
+  .bar b{display:block;height:100%;background:rgba(255,255,255,.16)}
+  .bar em{display:block;height:100%;background:rgba(255,255,255,.08)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:11.5px;color:#bcd0c5}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .dot.a{background:#efc164}.dot.b{background:rgba(255,255,255,.45)}.dot.c{background:rgba(255,255,255,.2)}
+  nav.topnav{
+    position:sticky;top:0;z-index:20;background:rgba(244,240,231,.92);
+    border-bottom:1px solid var(--line);backdrop-filter:blur(10px);
+  }
+  .nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:4px 16px;padding:10px 24px;flex-wrap:wrap}
+  .brand{font-weight:800;color:var(--teal);letter-spacing:.02em;margin-right:auto}
+  .topnav a{border:0;color:var(--muted);font-size:13px;padding:3px 0}
+  .topnav a:hover{color:var(--teal)}
+  main{max-width:1180px;margin:0 auto;padding:28px 24px 56px}
+  section{scroll-margin-top:58px;margin:34px 0 44px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:800}
+  h2{font-size:clamp(22px,2.6vw,32px);line-height:1.2;margin:0;letter-spacing:-.01em}
+  h3{font-size:18px;line-height:1.3;margin:0 0 6px}
+  h4{font-size:14px;margin:0 0 5px}
+  .sub{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+  .callout{
+    background:linear-gradient(135deg,#fff9ec,#fffdf8);border:1px solid #e6d5ad;border-left:5px solid var(--gold);
+    border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);
+  }
+  .callout p{margin:6px 0 0}
+  .callout strong{color:#7c5414}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .case{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .case::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--teal)}
+  .case.nc::before{background:var(--amber)}
+  .case.blocked::before{background:var(--muted)}
+  .case.wip::before{background:var(--blue)}
+  .case.small h3{font-size:17px}
+  .case-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .case-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+  .badge.ok{background:#e6f1e9;color:var(--green);border-color:#bbd8c6}
+  .badge.no{background:#f8e8e4;color:var(--red);border-color:#ecc4bc}
+  .badge.warn{background:#f8eed9;color:var(--amber);border-color:#e8d09c}
+  .badge.info{background:#e8f0f7;color:var(--blue);border-color:#c5d7e8}
+  .badge.muted{background:#eef0ef;color:var(--muted);border-color:#d7dcd9}
+  .case .meta{color:var(--muted);font-size:12.5px;margin:5px 0 10px}
+  .case p{margin:7px 0;font-size:13.5px}
+  .case ul{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+  .case li{margin:3px 0}
+  .metric{display:flex;gap:8px 18px;flex-wrap:wrap;margin:10px 0 8px;padding:9px 11px;background:#f7f3ea;border-radius:10px;font-size:12.5px}
+  .metric b{display:block;font-size:16px;color:var(--teal)}
+  .metric span{color:var(--muted)}
+  .lesson{border-top:1px dashed var(--line);margin-top:10px;padding-top:9px;font-size:13px;color:#3f4e48}
+  .lesson b{color:var(--teal)}
+  .table-wrap{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:auto;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+  th,td{padding:10px 12px;border-bottom:1px solid #ebe5d8;text-align:left;vertical-align:top}
+  th{background:#f5f0e4;color:#4d5a54;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .g{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:24px;border-radius:7px;font-size:12px;font-weight:800;margin:1px}
+  .g.ok{background:#e4f1e8;color:var(--green)}
+  .g.no{background:#f8e3df;color:var(--red)}
+  .g.na{background:#eef0ef;color:var(--muted)}
+  .gates{white-space:nowrap}
+  .legend2{display:flex;flex-wrap:wrap;gap:10px 18px;color:var(--muted);font-size:12px;margin-top:9px}
+  .timeline{position:relative;margin:8px 0 0 8px;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),#b9c8c1,var(--gold))}
+  .tl-item{position:relative;padding:0 0 22px 4px}
+  .tl-item::before{content:"";position:absolute;left:-25px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--teal);box-shadow:0 0 0 3px var(--bg)}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-date{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.04em}
+  .tl-title{font-size:17px;font-weight:800;margin:2px 0 3px}
+  .tl-body{color:#46544f;font-size:13.5px}
+  .tl-body p{margin:5px 0}
+  .tl-body ul{margin:5px 0 0;padding-left:18px}
+  .tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .tag{font-size:11.5px;border-radius:6px;background:#eef4f1;color:#3c5b51;padding:2px 7px;border:1px solid #d7e4de}
+  .tag.warn{background:#fbf2df;color:#805b1c;border-color:#ead5a5}
+  .tag.red{background:#f9e9e5;color:#8d3329;border-color:#ecc8bf}
+  .learn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .learn{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .learn .no{font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:.08em}
+  .learn p{margin:6px 0 0;font-size:13.2px;color:#3f4e48}
+  .learn p b{color:var(--teal)}
+  .gap-table td:first-child{font-weight:700;color:var(--teal);white-space:nowrap}
+  .pri{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .pri.p0{background:#f6e1dc;color:#9d2f23}
+  .pri.p1{background:#fbf0d9;color:#885e18}
+  .pri.p2{background:#eaf1f6;color:#305c7c}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .panel.confirmed{border-top:4px solid var(--green)}
+  .panel.ask{border-top:4px solid var(--gold)}
+  .panel h3{display:flex;align-items:center;gap:8px}
+  .panel .mini{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+  .checklist{list-style:none;margin:0;padding:0}
+  .checklist li{position:relative;padding:9px 0 9px 26px;border-bottom:1px dashed var(--line);font-size:13.3px}
+  .checklist li:last-child{border-bottom:0}
+  .checklist li::before{content:"✓";position:absolute;left:0;top:9px;color:var(--green);font-weight:800}
+  .asklist{list-style:none;margin:0;padding:0;counter-reset:q}
+  .asklist li{position:relative;padding:9px 0 9px 32px;border-bottom:1px dashed var(--line);font-size:13.3px;counter-increment:q}
+  .asklist li:last-child{border-bottom:0}
+  .asklist li::before{content:counter(q);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:#f1e2bf;color:#7b5614;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .asklist b{color:#6e4b10}
+  .pill{display:inline-block;font-size:11px;border-radius:5px;padding:1px 6px;margin-left:3px;border:1px solid #e4d3ad;color:#7c5b20;background:#fbf5e8;white-space:nowrap}
+  .next{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .step{background:linear-gradient(180deg,#f7fbf9,#fffdf8);border:1px solid #d6e5df;border-radius:14px;padding:15px 17px}
+  .step .n{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.08em}
+  .step h3{font-size:16px;margin:4px 0 4px}
+  .step p{margin:0;color:#46544f;font-size:13.2px}
+  .foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  .foot code{background:#ebe6da;padding:1px 4px;border-radius:4px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cards,.learn-grid,.two-col,.next{grid-template-columns:1fr}
+  }
+  @media print{
+    .topnav{display:none}
+    body{background:#fff}
+    .hero{padding:24px}
+    section{margin:20px 0;break-inside:avoid}
+    .case,.learn,.panel,.tl-item,.step{break-inside:avoid;box-shadow:none}
+    table{min-width:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div class="eyebrow">RGC-3 · W-RGC3-50 · 第 37 轮交接</div>
+    <h1>37 轮之后，<br>我们知道了什么，还缺什么</h1>
+    <p class="lede">这不是「37 份战报」的故事，而是一条从<b>把战报读对</b>、<b>把输入装对</b>，到<b>发现引擎到底哪里没建模</b>的校准轨迹。真正入库的正式 case 是 4 份（可用 3 份），第 5 份的证据已经采到，case 还没建。</p>
+    <div class="hero-meta">
+      <span class="chip gold">数据截至 2026-12-31 10:15 CST</span>
+      <span class="chip">引擎 sha 2d1f3a60…</span>
+      <span class="chip">最新提交 dbcbd14</span>
+      <span class="chip">npm test 45/45</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">4<small> / 50</small></div><div class="l">已 accepted（001–004）</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">usableCount（001 为 blocked）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">PASS（还没有一轮全过）</div></div>
+      <div class="stat"><div class="n">9</div><div class="l">iterationsRun（3×3 已结案）</div></div>
+    </div>
+    <div class="progress" aria-label="50份进度">
+      <div class="row"><span>50 份目标进度</span><span>accepted 4 + 在途 005 未计入 → 还差 46 份正式入库</span></div>
+      <div class="bar"><i style="width:8%"></i><b style="width:6%"></b><em style="width:86%"></em></div>
+      <div class="legend">
+        <span><i class="dot a"></i>accepted 4（8%）</span>
+        <span><i class="dot b"></i>可用但未收敛 / blocked 等差异另计</span>
+        <span><i class="dot c"></i>尚未取用 46 份</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="页内导航">
+  <div class="nav-in">
+    <span class="brand">RGC-3 · 37 轮回望</span>
+    <a href="#summary">速读</a>
+    <a href="#timeline">轮次时间线</a>
+    <a href="#cases">已入库 case</a>
+    <a href="#learned">学到了什么</a>
+    <a href="#gaps">还差什么</a>
+    <a href="#confirm">待确认</a>
+    <a href="#next">下一步 / 交接</a>
+    <a href="#" onclick="window.print();return false;">打印</a>
+  </div>
+</nav>
+
+<main>
+  <section id="summary">
+    <div class="callout">
+      <div class="kicker">先看结论</div>
+      <p><strong>不是 37 份，是第 37 个 goal round。</strong> 前 30 多轮主要在补 P0、采集流程、真值 001–003 与输入口径；从 002 开始才进入「一份战报 ≈ 一个轮次」的完整 RGC-3 闭环。每份都要读 400–900+ 行日志、六将预览/兵书/回合1面板、跑到 3×2000 个种子、还要修引擎和测试；004 又因红度误读返工一次，005 目前只采了证据。</p>
+      <p><strong>已落盘：</strong>001 blocked_input；002/003/004 三轮后都是 NOT_CONVERGED；005（鏖战4场第一场，满兵 30000 vs 30000）证据齐、case 未建。<strong>模型层面还没有任何一份 PASS；</strong>三个未解根因集中在「离月 overflow / 桃园结义 team overflow / 水淹七军」。</p>
+      <p><strong>最想确认的：</strong>① 50 份目标是否允许用多场锚点拟合 overflow 估算公式，还是必须等更硬的公式锚点；② 当前剩余 23 轮内完成 46 份不现实，是否延长轮次 / 允许降低每份深度批量采集；③ accepted 是否包含 blocked_input（目前 4 accepted / 3 usable）。详见 <a href="#confirm">待确认清单</a>。</p>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="sec-head"><div><div class="kicker">ROUND LOG</div><h2>轮次时间线：每一段真正换来了什么</h2><p class="sub">已确认的提交节点用 commit 对齐；更早轮次无逐轮日志，以阶段概括，不硬编不存在的「第 N 轮」。</p></div></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">早期 · 约 R1–R33</div>
+        <div class="tl-title">打地基：把「能读、能写、能复现」跑通</div>
+        <div class="tl-body">
+          <p>P0 清单清理与补齐：<b>W-P0-01</b>（truth-003 满兵基准）、<b>W-P0-02</b>（truth-003 逐将配置与证据）、<b>W-P0-04</b> 删除。建立 CUA 只读流程、证据 run、详细日志连续滚动 + RapidOCR + 重叠拼接、RGC-3 输入 schema 与门禁评测。</p>
+          <ul>
+            <li>旧口径的 <b>RGC3-DHG-001</b>（残兵局）记为 <span class="mono">BLOCKED_INPUT</span>；这条规则后来被 2026-12-31 新口径取代，但它仍留在 ledger 里，`unusable`。</li>
+            <li>学会并固化：点开六将预览、兵书页、回合1长按面板、统计页六将汇总；把官方「简略」与「详细」日志区别开来（truth-003 的 700 行简略日志不含逐条 buff）。</li>
+            <li>把「六将属性/成长/适性/三战法/兵书/装备特技/回合1面板/士气/建筑/阵营/入场兵力」整理成可映射的 input。</li>
+          </ul>
+          <div class="tl-tags"><span class="tag">CUA 只读流程</span><span class="tag">OCR / 拼接</span><span class="tag">RGC-3 门禁</span><span class="tag warn">旧口径 001 blocked</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">R34 · commit f38deaf</div>
+        <div class="tl-title">RGC3-DHG-002 / truth-003：第一次完整三轮闭环</div>
+        <div class="tl-body">
+          <p>五谋骑 vs 大汉弓，双方各 30000、8 回合平。iter-01 基线 FAIL；<b>iter-02</b> 修 <span class="mono">离月</span> 的 <span class="mono">who:eventTarget</span> 减伤段没拿到 <span class="mono">evtTarget</span>（静默失效）；<b>iter-03</b> 按游戏原文实现 <span class="mono">承天靖世</span> 主将条款：前3回合受谋略伤害 35% 概率改用统率作为防御属性（<span class="mono">intelDefAsCommand</span>），并把 <span class="mono">untilRound</span> 从残留全局 <span class="mono">CUR_R</span> 里拔出来，修同进程复现漂移。</p>
+          <ul>
+            <li>iter-03：P(平)=0.72、P(A 胜)=0.28；总余兵/总伤害/总治疗门禁通过，只剩 <b>G4 每将余兵</b>失败（A 郭嘉、B 曹操、B 卢植）。</li>
+            <li>教训：<b>同一个战法描述可以有两种完全不同的机制解释</b>——「35% 概率被统率属性降低」不是固定减伤，而是换防御属性；不读原文只调数会一直在错维度上打转。</li>
+            <li>三轮用尽 → <b>NOT_CONVERGED</b>，冻结输入与种子；这成为后面「三轮最多、不磨第4轮」的样本。</li>
+          </ul>
+          <div class="tl-tags"><span class="tag">离月 evtTarget</span><span class="tag">承天靖世</span><span class="tag">untilRound 确定性</span><span class="tag red">仅 G4 失败</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">R35 · commit 854c152</div>
+        <div class="tl-title">RGC3-DHG-003 / truth-004：残兵鏖战第三场，两个机制修复</div>
+        <div class="tl-body">
+          <p>「鏖战4场」第三场，2026-12-30 21:41:30，平；A 大汉弓 25587→17110（伤兵3334），B 蜀 27236→16330（伤兵3977）；总杀敌 55314、总治疗 35931。完整详细日志 904 行（准备197 + 回合707），149 帧 OCR。</p>
+          <ul>
+            <li>本轮首次补 <span class="mono">会心四十二</span>（35% 会心 + 90% 概率 +50 武力）、<span class="mono">奇算</span>（自带战法发动率/效果判定 +3%，含刚毅 blockRate）、<span class="mono">忠诚</span>、<span class="mono">守心</span>、<span class="mono">出奇</span>、<span class="mono">利爪</span>，并给 <span class="mono">SP·马岱→馬岱</span> 加适配别名（后来发现「SP」是误读）。</li>
+            <li><b>iter-02</b> 修 <span class="mono">非攻制胜</span>：原实现只在持有者（法正）自身造成伤害时触发、且按持有者武力缩放；改成友军触发 + <span class="mono">srcHighestStat:"force"</span>（只由我军武力最高者关羽的兵刃伤害触发）+ 按造成伤害者武力缩放（<span class="mono">ofDamageScaleFromEventSource / evtSrc</span>）。单种子：法正治疗 963→2062。</li>
+            <li><b>iter-03</b> 修 <span class="mono">桃园结义</span>：原实现用 <span class="mono">choices</span> 三选一、每次只触发一个分支；卡面是「每种效果独立判定」。新增 <span class="mono">choicesIndependent</span>，三分支各自 40% 掷骰。总杀敌中位 24048→25815、总治疗 14256→15113；但已看到伤害/治疗仍只有实际的一半左右。</li>
+            <li>结果：总余兵门禁回到容差内，但 damage/healing/perUnit 仍失败 → <b>NOT_CONVERGED</b>。</li>
+          </ul>
+          <div class="tl-tags"><span class="tag">非攻制胜</span><span class="tag">桃园结义独立判定</span><span class="tag">奇算 / 会心四十二</span><span class="tag red">damage/healing/perUnit 失败</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">R36 · commit 253227f</div>
+        <div class="tl-title">RGC3-DHG-004 / truth-005：鏖战第二场，第一次遇到「第3回合提前结束」</div>
+        <div class="tl-body">
+          <p>同组第二场，21:34:36，胜；A 25954→25587（伤兵0），B 21704→9088（伤兵7120）。第3回合 B 主将关羽兵力 0，A 胜。B 为关羽4红/马岱0红/法正5红（当时误把马岱记成4红，R37 更正）。</p>
+          <ul>
+            <li>实际杀敌 16073、治疗 4099；逐来源：<b>离月 7027</b>（仅 1 条，直接击杀关羽）/ 桃园结义 3348 / 水淹七军 2082 / 承天靖世 1196 / 齐射 460 / 普攻 1960。</li>
+            <li>iter-01 基线：模型 2000 场全部 8 回合平（P(A 胜)=0）；rounds 8 vs 3；总余兵 35145 vs 34675 通过；damage 23949.5 vs 16073、heal 14345 vs 4099 失败；A 貂蝉/B 关羽 perUnit 失败。</li>
+            <li>iter-02/03 不做新引擎改动，作为同引擎确认轮（结果一致）→ <b>NOT_CONVERGED</b>。原因：<span class="mono">离月</span> 的 <span class="mono">overflowDiv=10000</span> 占位量级不够；<span class="mono">桃园结义</span> 的团队累计溢出治疗量缩放还没建模；<span class="mono">水淹七军</span> 多实例 DoT/决战还低估。</li>
+            <li>数据教训：主将阵亡后法正/马岱额外损失 686/323 计入「损失」但不计入敌方「杀敌」；A 杀敌 12628 = B 损失 12616 + B 救援 1021 − 1009。</li>
+          </ul>
+          <div class="tl-tags"><span class="tag warn">提前结束未复现</span><span class="tag">逐来源日志归因</span><span class="tag">阵亡额外损失</span><span class="tag red">NOT_CONVERGED</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">R37 · commit dbcbd14</div>
+        <div class="tl-title">红度更正 + 005 证据采集 + 交接文档</div>
+        <div class="tl-body">
+          <p>放大复核第二场星级：马岱是 <b>5 颗黄星 = 0 红</b>，不是 4 红；4 红是「4 橙 + 1 黄」，黄星不是进阶。更正后 004 重跑三轮（inputHash 从 fb2b9462 变为 6df96e11）：总余兵 34750 vs 34675（误差 75，通过）；damage 24306 vs 16073、healing 14391.5 vs 4099；A 貂蝉 5447 vs 7838、B 关羽 6136.5 vs 0 perUnit 失败；仍 NOT_CONVERGED。</p>
+          <ul>
+            <li>同时采集到下一份 <b>RGC3-DHG-005</b>（「鏖战4场」第一场，21:31:35，满兵 30000 vs 30000，平）：summary/stats、<b>917 行完整日志</b>（准备194 + 回合723，8回合，末行「平局！」）、150 帧 OCR/stitch；六将统计与逐来源伤害已读出。</li>
+            <li><b>005 尚未建 case</b>：回合1 六将长按面板还没读；`selection/input/iter-01..03/report`、truth-006、ledger/batch 均未写。当前 game 停在第一场详细战报「回合一」顶部。</li>
+            <li>把全部状态写进 <a href="../HANDOFF.md">HANDOFF.md §0</a>、<a href="../NEXT_TASKS.md">NEXT_TASKS.md</a>、<a href="../cua/next-tasks.json">cua/next-tasks.json</a>、<a href="../calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md">005 进行中记录</a>，准备交给主 DSH。</li>
+          </ul>
+          <div class="tl-tags"><span class="tag warn">红度 4→0 更正</span><span class="tag">005 证据已采</span><span class="tag warn">case 未建</span><span class="tag">交接完成</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="sec-head"><div><div class="kicker">CASE BOOK</div><h2>已入库的 4 份 + 在途的 1 份</h2><p class="sub">门禁：G-input / G-outcome / G-rounds / G-totalRemain / G-damage / G-healing / G-mechanisms / G-perUnit。三轮最多，第三轮仍不过 → NOT_CONVERGED。</p></div></div>
+    <div class="cards">
+      <article class="case blocked small">
+        <div class="case-top"><div><span class="case-id">RGC3-DHG-001</span><h3>truth-001 · 旧口径残兵局</h3></div><span class="badge muted">BLOCKED_INPUT</span></div>
+        <div class="meta">最早取用 · 旧口径（2026-12-31 新口径之前）</div>
+        <p>残兵局，字段口径与「残兵/缺页/输入不全」的旧规则冲突；当时可作为第一条 ledger，但 <b>unusable</b>。这就是为什么 accepted=4 而 usableCount 只有 3。</p>
+        <div class="lesson"><b>学到：</b>选样规则本身是模型的一部分；旧口径的 blocked 不会被后续新口径自动「洗白」，要单列，不混进可用样本。</div>
+      </article>
+
+      <article class="case nc small">
+        <div class="case-top"><div><span class="case-id">RGC3-DHG-002 · truth-003</span><h3>五谋骑 vs 大汉弓 · 30000 vs 30000 · 平</h3></div><span class="badge warn">NOT_CONVERGED</span></div>
+        <div class="meta">2026-12-30 21:42:45 · 校场(1445,1257) · 8回合 · 700行简略日志+172行准备</div>
+        <div class="metric"><div><b>P(平) 0.72</b><span>P(A胜) 0.28</span></div><div><b>41139.5</b><span>余兵 / 实际 46949 ✓</span></div><div><b>51610</b><span>杀敌 / 实际 45807 ✓</span></div><div><b>32120</b><span>治疗 / 实际 32756 ✓</span></div></div>
+        <ul>
+          <li>iter-01 FAIL；iter-02 修 离月 evtTarget；iter-03 承天靖世统率防御后，仅 G4 每将余兵失败。</li>
+          <li>perUnit：A 郭嘉 8917 vs 6776（+2141）；B 曹操 5653.5 vs 9298；B 卢植 4256.5 vs 7685。</li>
+        </ul>
+        <div class="lesson"><b>学到：</b>「总余兵过、逐将不过」说明结构/总量对了，但分配和联动还不对；离月和承天靖世只是把第一层错误剥开。</div>
+      </article>
+
+      <article class="case nc small">
+        <div class="case-top"><div><span class="case-id">RGC3-DHG-003 · truth-004</span><h3>大汉弓 vs 蜀（马岱/法正/关羽）· 鏖战4场·第三场</h3></div><span class="badge warn">NOT_CONVERGED</span></div>
+        <div class="meta">2026-12-30 21:41:30 · 烬｜管刷(1055,1068) · 残兵 · 8回合平 · 904行详细日志（197+707）</div>
+        <div class="metric"><div><b>P(平) 0.9975</b><span>实际平</span></div><div><b>38614</b><span>余兵 / 实际 33440 ✓</span></div><div><b>25815</b><span>杀敌 / 实际 55314 ✗</span></div><div><b>15113</b><span>治疗 / 实际 35931 ✗</span></div></div>
+        <ul>
+          <li>iter-01 基线：damage/healing/perUnit 失败；iter-02 修非攻制胜；iter-03 桃园结义独立判定后 damage 24169→25815、healing 13272.5→15113，但余量仍大。</li>
+          <li>perUnit：A 貂蝉 3983 vs 2309（误差 1674 &gt; 容差 1567.6）；B 关羽 8098 vs 4447。</li>
+          <li>实际逐来源：水淹七军 20713（含决战 3616）/ 桃园结义 11176 / 承天靖世 8785 / 离月 4336 / 密计诛逆 1751 / 以寡敌众 894 / 齐射 494 / 荆棘 54 / 普攻 7111。</li>
+        </ul>
+        <div class="lesson"><b>学到：</b>非攻制胜的「友军触发 + 来源武力缩放」和桃园结义的「独立判定」是硬机制的文本错配；修完仍差，说明<b>数值缩放层（overflow）没建模</b>，不是再加触发概率能解决。</div>
+      </article>
+
+      <article class="case nc small">
+        <div class="case-top"><div><span class="case-id">RGC3-DHG-004 · truth-005</span><h3>大汉弓 vs 蜀 · 鏖战4场·第二场（第3回合关羽阵亡 → A 胜）</h3></div><span class="badge warn">NOT_CONVERGED</span></div>
+        <div class="meta">2026-12-30 21:34:36 · 空地(1054,1069) · 残兵 · 3回合 · 416行日志（194+222）· 红度：关羽4 / 马岱0 / 法正5</div>
+        <div class="metric"><div><b>0</b><span>P(A胜)；模型全平</span></div><div><b>34750</b><span>余兵 / 实际 34675 ✓</span></div><div><b>24306</b><span>杀敌 / 实际 16073 ✗</span></div><div><b>14391.5</b><span>治疗 / 实际 4099 ✗</span></div></div>
+        <ul>
+          <li>实际第3回合 <b>离月 7027 一击使关羽兵力 0</b> → 提前结束；模型 2000 场全部 8 回合平，伤害/治疗因此被拖长累积而高估。</li>
+          <li>更正马岱红度 4→0 后重跑（inputHash 6df96e11…）：remain 34750 vs 34675（误差 75 通过）；perUnit A 貂蝉 5447 vs 7838、B 关羽 6136.5 vs 0 失败。</li>
+          <li>实际逐来源：离月 7027 / 桃园结义 3348 / 水淹七军 2082 / 承天靖世 1196 / 齐射 460 / 普攻 1960 = 16073。</li>
+        </ul>
+        <div class="lesson"><b>学到：</b>若不能复现「第 3 回合击杀主将」，后面的总伤害/治疗/逐将余兵比较都会失真；<b>提前结束是模型输出的一部分</b>，不是事后过滤。红度必须放大看星色（黄≠红）。</div>
+      </article>
+
+      <article class="case wip small" style="grid-column:1 / -1">
+        <div class="case-top"><div><span class="case-id">RGC3-DHG-005 · 进行中（不计入 accepted）</span><h3>大汉弓 vs 蜀 · 鏖战4场·第一场 · 满兵 30000 vs 30000 · 平</h3></div><span class="badge info">EVIDENCE CAPTURED</span></div>
+        <div class="meta">2026-12-30 21:31:35 · 空地(1054,1069) · 8回合平 · 917行详细日志（194+723）· 150帧OCR · 红度：关羽4 / 马岱0 / 法正5</div>
+        <div class="metric"><div><b>47658</b><span>余兵 / 60000</span></div><div><b>57076</b><span>总杀敌</span></div><div><b>44734</b><span>总治疗</span></div><div><b>917</b><span>日志行（准备194+回合723）</span></div></div>
+        <ul>
+          <li>证据 run：<span class="mono">cua/evidence/20261230-184538Z-rgc3-dhg005-first</span>（本地证据目录，不入 git）；A 伤兵185、B 伤兵2673；A 25954/30000、B 21704/30000。</li>
+          <li>己读出六将统计与逐来源伤害：离月9883、桃园结义3226、水淹七军23963+决战3743、承天靖世7090、以寡敌众1431、密计诛逆584+337、齐射435、普攻6384。</li>
+          <li><b>尚未做：</b>第一场回合1六个长按面板（游戏停在「回合一」顶部；顺序 法正→关羽→马岱→卢植→曹操→貂蝉）；<span class="mono">calibration/cases/RGC3-DHG-005/</span> 的 selection/input/iter-01..03/report；truth-006；ledger/batch/modelFindings 更新。</li>
+          <li>为什么值得等：本场是<b>双方满兵 30000 vs 30000</b> 的 comparative 样本，可作为第三个 overflow 锚点（003 残兵、004 残兵提前结束）。</li>
+        </ul>
+        <div class="lesson"><b>学到（截至目前）：</b>证据采到了，不等于战报整理完了；没有 input/iter/report 之前，batch 不能把它算进 accepted。</div>
+      </article>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="sec-head"><div><div class="kicker">GATE MATRIX</div><h3 style="margin:0">三轮终局门禁矩阵（各 case 的 iter-03 / 最新轮）</h3><p class="sub">✓=通过，✗=失败；—=不适用/未建。002 的 iter-03、003 的 iter-03、004 的 iter-03 均已用尽三轮。</p></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Case / 终局</th><th>input</th><th>outcome</th><th>rounds</th><th>totalRemain</th><th>damage</th><th>healing</th><th>mechanisms</th><th>perUnit</th><th>结论</th></tr></thead>
+          <tbody>
+            <tr><td><b>002</b> iter-03</td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g no">✗</span></td><td>NOT_CONVERGED（仅 G4）</td></tr>
+            <tr><td><b>003</b> iter-03</td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g no">✗</span></td><td class="gates"><span class="g no">✗</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g no">✗</span></td><td>NOT_CONVERGED</td></tr>
+            <tr><td><b>004</b> iter-03（更正后）</td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g no">✗</span></td><td class="gates"><span class="g no">✗</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g no">✗</span></td><td class="gates"><span class="g no">✗</span></td><td class="gates"><span class="g ok">✓</span></td><td class="gates"><span class="g no">✗</span></td><td>NOT_CONVERGED（iter-02/03 确认轮）</td></tr>
+            <tr><td><b>005</b> 在途</td><td class="gates"><span class="g na">—</span></td><td class="gates"><span class="g na">—</span></td><td class="gates"><span class="g na">—</span></td><td class="gates"><span class="g na">—</span></td><td class="gates"><span class="g na">—</span></td><td class="gates"><span class="g na">—</span></td><td class="gates"><span class="g na">—</span></td><td class="gates"><span class="g na">—</span></td><td>未建 case</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="legend2"><span><span class="g ok">✓</span> 通过门禁</span><span><span class="g no">✗</span> 失败门禁</span><span><span class="g na">—</span> 未评/未建</span><span>门禁阈值见 <span class="mono">calibration/loop.config.json</span>：outcome≥0.20、rounds±1、总余兵±10%、伤害/治疗±15%（下限500）、每将余兵±20%（下限1000）。</span></div>
+    </div>
+  </section>
+
+  <section id="learned">
+    <div class="sec-head"><div><div class="kicker">WHAT WE LEARNED</div><h2>机制之外，真正长出来的经验</h2><p class="sub">按「输入读法 / 游戏规则 / 引擎机制 / 评测方法 / 数据陷阱」归类。</p></div></div>
+    <div class="learn-grid">
+      <div class="learn"><div class="no">01 · 输入读法</div><h3>照片不是数据，字段才是</h3><p>六将预览必须逐将读取六维、成长、适性、战法等级与类型；兵书页、装备页、准备日志、统计页分别给出不同字段，缺一不可。新口径下：<b>回合1长按面板替代加点</b>，装备白值忽略但特技保留，军师跳过；被截断的面板/装备槽要写进 <span class="mono">unresolved</span>，不能静默默认。</p></div>
+      <div class="learn"><div class="no">02 · 游戏规则</div><h3>胜负与损失都有「脚注」</h3><p>主将兵力 0 立即结束；8 回合双方主将活着=平。主将阵亡后，副将的额外损失（004：法正686+马岱323=1009）计入「损失」但不计入敌方「杀敌」——否则恒等式对不上。士气值（103.80/104.40）在当前模拟里只记录，因为原文是「造成伤害不变」。</p></div>
+      <div class="learn"><div class="no">03 · 引擎机制</div><h3>一字之差，机制完全不同</h3><p>「35% 概率被统率属性降低」= 受谋略伤害时按概率换防御属性（<span class="mono">intelDefAsCommand</span>），不是固定减伤。「每次只随机一个分支」≠「每种效果独立判定」（<span class="mono">choicesIndependent</span>）。「自身触发」≠「我军武力最高者的兵刃伤害触发」（<span class="mono">srcHighestStat</span>）。</p></div>
+      <div class="learn"><div class="no">04 · 评测方法</div><h3>固定输入 + 固定种子 + 三轮上限</h3><p>同一 case 三轮共用 <span class="mono">inputHash</span> 与 seed block（<span class="mono">rgc3-block-20261230-2000</span>，N=2000）；引擎变了 <span class="mono">engineSha</span> 要变，修完要写明 <span class="mono">patchRef</span>。三轮用尽仍不过 → NOT_CONVERGED，冻结，不磨第 4 轮。同输入同种子同引擎复跑必须一致（约 12 秒/轮）。</p></div>
+      <div class="learn"><div class="no">05 · 数据陷阱</div><h3>星星颜色、称号、人名都要放大看</h3><p><b>黄星=未进阶</b>，橙红=进阶。马岱第一/第二场 5 黄=0红、第三场 5 红；关羽第一/第二场 4红、第三场 5红。游戏内是普通「马岱」（无 SP 徽章）；003 输入写成 <span class="mono">SP·马岱</span> 是早期误读，已冻结；004 已更正为 <span class="mono">马岱</span>/0红并重跑。</p></div>
+      <div class="learn"><div class="no">06 · 证据方法</div><h3>逐来源归因能把「差在哪」钉死</h3><p>把 707/723 行详细日志按来源聚合（水淹七军/桃园结义/离月/承天靖世/…）后，可直接看到：003 实际 55314 杀敌里水淹七军 20713、桃园结义 11176；004 第3回合离月 7027 击杀关羽；005 水淹七军 23963+决战3743。日志合计与统计页六将汇总可以对账。</p></div>
+      <div class="learn"><div class="no">07 · 回归</div><h3>修一个机制会改锁定结果</h3><p>桃园结义独立判定修复后，锁定模拟从 <b>4胜5负41平</b> 变为 <b>5胜3负42平</b>（50 场、5 路×10 场同种子）。这不是坏事，但必须作为<b>已知回归变化</b>明示；目前没有 PASS case 可做旧 PASS 回归，只有锁定结果与 45 项测试兜底。</p></div>
+      <div class="learn"><div class="no">08 · 流程</div><h3>最贵的不是模拟，是真机读取</h3><p>每轮 2000 种子约 12 秒；真正耗时的是 CUA：六将预览/兵书/回合1面板、100+ 帧滚动截图、OCR、对齐、复核。004 一次红度误读就导致整份重跑；005 证据采完后还差六个面板 + case 建立。效率瓶颈在采集与核对，不在模拟。</p></div>
+      <div class="learn"><div class="no">09 · 产出</div><h3>“读到了” ≠ “已入库”</h3><p>005 的 summary/stats/917行日志已经在本地 run，且写入了 005 进行中记录，但 <span class="mono">calibration/cases/RGC3-DHG-005/</span> 不存在、batch 未计入 → accepted 仍是 4。只有 input + iter-01..03 + report + ledger/batch/modelFindings 都写了，才算一份战报整理完。</p></div>
+    </div>
+  </section>
+
+  <section id="gaps">
+    <div class="sec-head"><div><div class="kicker">GAP MAP</div><h2>还差什么：三层瓶颈</h2><p class="sub">数据量 → 模型机制 → 流程/验证。P0 = 卡住当前目标；P1 = 影响收敛与可信度；P2 = 以后维护。</p></div></div>
+    <div class="table-wrap">
+      <table class="gap-table">
+        <thead><tr><th>层</th><th>缺口</th><th>现在到哪</th><th>影响</th><th>优先级</th></tr></thead>
+        <tbody>
+          <tr><td>数据量</td><td><b>50 份只完成 4 份</b></td><td>001 blocked_input；002/003/004 NOT_CONVERGED；005 证据在途；距 50 差 46 份</td><td>目标远未达；样本少导致无法验证泛化</td><td><span class="pri p0">P0</span></td></tr>
+          <tr><td>数据量</td><td><b>采集吞吐不足</b></td><td>当前约 1 份/轮（且遇深层机制/返工会更慢）；剩余 23 轮</td><td>按现节奏不可能到 50；需自动化或延长期限</td><td><span class="pri p0">P0</span></td></tr>
+          <tr><td>模型</td><td><b>离月 overflow 公式</b></td><td><span class="mono">overflowDiv=10000</span> 仍是 <span class="mono">_est</span> 占位；004 实际 R3 7027 击杀关羽，模型同种子 112% 伤害率仅 188 点且未打关羽</td><td>003/004 的 damage、perUnit、提前结束都受它影响</td><td><span class="pri p0">P0</span></td></tr>
+          <tr><td>模型</td><td><b>桃园结义 team-wide 溢出治疗量</b></td><td>已做「三分支独立判定」，但「我军累计溢出治疗量影响伤害率，触发后重置」未建模（<span class="mono">_todo</span>）</td><td>A 曹操伤害、A 貂蝉/卢植治疗和倒戈连锁；003 实际桃园伤害 11176 vs 模型单种子 736 级</td><td><span class="pri p0">P0</span></td></tr>
+          <tr><td>模型</td><td><b>水淹七军多实例 DoT / 决战</b></td><td>003 实际 20713（含决战3616）；005 实际 23963+3743；模型量级/分布仍低</td><td>B 关羽输出、A 方余兵与治疗</td><td><span class="pri p0">P0</span></td></tr>
+          <tr><td>模型</td><td><b>提前结束没复现</b></td><td>004 实际第3回合关羽亡；模型 2000 场全是 8 回合平</td><td>outcome/rounds 直接失败，并让总伤害/治疗被拖长累积</td><td><span class="pri p0">P0</span></td></tr>
+          <tr><td>验证</td><td><b>没有任何 PASS case</b></td><td>pass=0；3 份 usable 都是 NOT_CONVERGED；没有旧 PASS 回归集</td><td>不能说模型「已经校准」；需新 seed block 做 out-of-sample</td><td><span class="pri p1">P1</span></td></tr>
+          <tr><td>输入</td><td><b>残差字段</b></td><td>火中无独立数值说明；关羽/法正第4装备槽未取得；马岱回合1面板状态被截断；只读回合1面板（回合2+未长按）；OCR 未逐行人工复核</td><td>个别阈值/机制可能偏差；需要时再补读</td><td><span class="pri p1">P1</span></td></tr>
+          <tr><td>文档/命名</td><td><b>003 历史误记</b></td><td>truth-004/003 input 用 <span class="mono">SP·马岱</span>（冻结，不改 inputHash）；004 已用正确 <span class="mono">马岱</span> 并更正0红</td><td>新读者需知道这是误读；适配器别名保留兼容</td><td><span class="pri p2">P2</span></td></tr>
+          <tr><td>流程</td><td><b>交接已完成但 005 未收尾</b></td><td>HANDOFF §0、NEXT_TASKS、next-tasks.json、005 进行中记录均已写；005 尚缺六面板 + case</td><td>主 DSH 可以直接接续，不丢上下文</td><td><span class="pri p0">P0</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="confirm">
+    <div class="sec-head"><div><div class="kicker">FACT vs QUESTION</div><h2>已经确认的，和还想问你确认的</h2><p class="sub">左边是可以按证据落槌的事实；右边是会影响后续路线、需要你拍板或目前真不知道的事项。</p></div></div>
+    <div class="two-col">
+      <div class="panel confirmed">
+        <h3><span class="badge ok">已有证据</span> 已确认</h3>
+        <p class="mini">这些已经写进 repo / 测试 / 报告，不需要再问。</p>
+        <ul class="checklist">
+          <li><b>胜负规则</b>：主将阵亡即结束；8 回合双方主将存活=平；主将阵亡后副将的额外损失计入「损失」不计入敌方「杀敌」（004 实证 1009）。</li>
+          <li><b>红度逐场读</b>：黄星=未进阶，橙红=进阶。马岱第一/第二场 0红（5黄）、第三场 5红；关羽第一/第二场 4红、第三场 5红；法正 5红。</li>
+          <li><b>名称误读</b>：游戏内是普通「马岱」（无 SP 徽章）。003 input 的 <span class="mono">SP·马岱</span> 是早期误读，已冻结不改；004 已用正确名并更正红度重跑。</li>
+          <li><b>已修机制</b>：离月 evtTarget；承天靖世统率防御；奇算 +3%；非攻制胜友军/武力最高者/来源武力缩放；桃园结义三分支独立；会心四十二/缴械四十三/守心/利爪/护主等映射。</li>
+          <li><b>工程状态</b>：引擎 sha 2d1f3a60…；锁定结果 5胜3负42平；<span class="mono">npm test</span> 45/45；typecheck 通过；三轮同输入同种子复跑一致；005 的 summary/stats/917行日志已采。</li>
+        </ul>
+      </div>
+      <div class="panel ask">
+        <h3><span class="badge warn">想确认</span> 还需要你拍板 / 目前未知</h3>
+        <p class="mini">按优先级排；前 3 条直接影响「能不能到 50 份 / 模型能不能收敛」。</p>
+        <ol class="asklist">
+          <li><b>50 份口径：accepted 是否包含 blocked_input？</b> 现在 accepted=4，但 usableCount=3（001 不可用）。以后汇报「50份」时，你是按 accepted=50 还是 usable=50 验收？<span class="pill">口径</span></li>
+          <li><b>overflow 估算是否可以用多场锚点拟合？</b> 离月 <span class="mono">overflowDiv</span>、桃园结义 team-wide 溢出聚合、水淹七军多实例，目前缺公式锚点。是否允许用 003+004+005 三场实际值拟合/实现估算曲线，并明确标注 <span class="mono">_est</span>？还是必须等更硬的官方公式/更多样本？<span class="pill">建模</span></li>
+          <li><b>速度 vs 深度：剩余 23 轮 vs 还差 46 份。</b> 是延长 goal rounds / 接受先批量把 50 份采到（每份少做深修）/ 还是仍然「一份三轮闭环」优先？按现在节奏 50 份不可能在 60 轮内完成。<span class="pill">范围</span></li>
+          <li><b>鏖战连续场、残兵、红度不对等场次是否都算样本？</b> 现在按任务书是算（comparative=false）；同组第二场/第三场都收了。若你希望「尽量独立遭遇」或「只收某类」，会改变选样顺序。<span class="pill">选样</span></li>
+          <li><b>桃园结义修复让锁定结果从 4-5-41 变成 5-3-42</b>（同种子 50 场）；这个变化是否确认保留？是否要求在 002/003/004 之外再跑一个旧 seed block 的 out-of-sample 复验？<span class="pill">回归</span></li>
+          <li><b>「火中」到底做什么？</b> 游戏卡面只写施加火中并 +50 武力（会心四十二）/ +44 武力（缴械四十三），没有独立数值说明；目前按标记 + 可见数值处理。你那边是否知道火中的真实效果，或能否从其他界面/后续战报确认？<span class="pill">未知</span></li>
+          <li><b>003 的错名要不要在 truth/报告里统一更正？</b> 目前保持 003 input/truth-004 的 <span class="mono">SP·马岱</span> 冻结（哈希一致），只在报告里加了勘误；如果你的交接要求统一名称，需要重跑 003/改哈希。<span class="pill">历史</span></li>
+          <li><b>005 之后是否继续按时间倒序自动取，不指定对手？</b> 005 完成后下一份要向下扫更早独立战报；是否需要优先某个玩家/阵容/红度组合？<span class="pill">后续</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="sec-head"><div><div class="kicker">NEXT / HANDOFF</div><h2>下一步与交接入口</h2><p class="sub">这些已经在 repo 里；主 DSH 可以直接从这里接手。</p></div></div>
+    <div class="next">
+      <div class="step"><div class="n">STEP 01 · 先收尾 005</div><h3>读完六个回合1面板 → 建 005</h3><p>游戏停在第一场详细战报「回合一」顶部（顺序 法正→关羽→马岱→卢植→曹操→貂蝉）；长按六将，保存 <span class="mono">dhg005-r1-panel-*</span>。随后建 <span class="mono">calibration/cases/RGC3-DHG-005/</span> 的 selection/input/iter-01..03/report，加 truth-006，更新 ledger/batch/modelFindings。证据与已读数值见 <a href="../calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md">005 进行中记录</a>。</p></div>
+      <div class="step"><div class="n">STEP 02 · 再攻模型</div><h3>用 003/004/005 三锚点校准 overflow</h3><p>优先级：离月 overflow → 桃园结义 team-wide overflow → 水淹七军多实例/决战。不要为单份战报调占位常数；改完跑 45 项测试、旧 PASS 回归（目前没有 PASS）与锁定结果对照。</p></div>
+      <div class="step"><div class="n">STEP 03 · 提速到 50</div><h3>批量采集/自动 OCR/标准化 case 生成</h3><p>当前瓶颈是 CUA 与人工核对。把六将预览/兵书/回合1面板、滚动截图、OCR/拼接、input 草稿生成尽量脚本化；同时决定是否延长轮次目标（否则 46 份无法在剩余 23 轮完成）。</p></div>
+      <div class="step"><div class="n">STEP 04 · 交接文档入口</div><h3>HANDOFF / NEXT_TASKS / next-tasks.json</h3><p><a href="../HANDOFF.md">HANDOFF.md §0 最新接力状态</a> · <a href="../NEXT_TASKS.md">NEXT_TASKS.md 最新状态</a> · <a href="../cua/next-tasks.json">cua/next-tasks.json</a>（W-RGC3-50 已置为 in_progress）。批次：<a href="../calibration/batches/RGC3-DAHANGONG-50/batch.json">batch.json</a>；发现：<a href="../calibration/batches/RGC3-DAHANGONG-50/modelFindings.json">modelFindings.json</a>；台账：<a href="../calibration/ledger.jsonl">ledger.jsonl</a>。</p></div>
+    </div>
+    <div class="foot">
+      <p><strong>本页数据源</strong>：<span class="mono">calibration/batches/RGC3-DAHANGONG-50/batch.json</span>、<span class="mono">modelFindings.json</span>、<span class="mono">calibration/cases/RGC3-DHG-002..005</span>、<span class="mono">calibration/ledger.jsonl</span>、<span class="mono">cua/next-tasks.json</span>、<span class="mono">HANDOFF.md §0</span>、<span class="mono">calibration/notes/2026-12-31-rgc3-dhg005-inprogress.md</span>。快照时间 2026-12-31 10:15 CST（第 37 轮交接）；最新提交 <span class="mono">dbcbd14</span> 已推送；更晚的变化以仓库 git 为准。</p>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
